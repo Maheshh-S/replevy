@@ -1597,7 +1597,11 @@
 			"apply": "Apply",
 			"owner": "Owner",
 			"dateFrom": "From",
-			"dateTo": "To"
+			"dateTo": "To",
+			"fieldAmount": "Amount",
+			"chipAmount": "Amount: {range}",
+			"fieldType": "Type",
+			"chipType": "Type: {values}"
 		}
 	},
 	"validation": {

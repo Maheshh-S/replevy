@@ -14,6 +14,7 @@ import type { ListReport } from "./types";
 
 function ReportsListHeader({
 	chipCostUnitOptions,
+	chipTypeOptions,
 	chipValues,
 	onChipPatch,
 	className,
@@ -22,13 +23,17 @@ function ReportsListHeader({
 }: React.ComponentProps<"div"> & {
 	table: Table<ListReport>;
 	chipValues: {
+		amountMax?: string;
+		amountMin?: string;
 		status: string[];
 		costUnit: string[];
+		type: string[];
 		owner?: string | null;
 		from: string;
 		to: string;
 	};
 	chipCostUnitOptions: Array<{ label: string; value: string }>;
+	chipTypeOptions: Array<{ label: string; value: string }>;
 	onChipPatch: (patch: {
 		status?: string[];
 		costUnit?: string[];
@@ -37,7 +42,6 @@ function ReportsListHeader({
 		to?: string;
 	}) => void;
 }) {
-	const columnFilters = table.getState().columnFilters;
 	const formatDateRange = (from: string, to: string) =>
 		`${format(new Date(from), "dd.MM.yyyy")} – ${format(new Date(to), "dd.MM.yyyy")}`;
 	const tStatus = useTranslations("enums.reportStatus");
@@ -66,6 +70,7 @@ function ReportsListHeader({
 				formatDateRange={formatDateRange}
 				onPatch={onChipPatch}
 				statusOptions={statusOptions}
+				typeOptions={chipTypeOptions}
 				values={chipValues}
 			/>
 		</div>

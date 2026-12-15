@@ -1597,7 +1597,11 @@
 			"apply": "Anwenden",
 			"owner": "Eigentümer",
 			"dateFrom": "Von",
-			"dateTo": "Bis"
+			"dateTo": "Bis",
+			"fieldAmount": "Betrag",
+			"chipAmount": "Betrag: {range}",
+			"fieldType": "Art",
+			"chipType": "Art: {values}"
 		}
 	},
 	"validation": {

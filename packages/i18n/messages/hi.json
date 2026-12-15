@@ -1597,7 +1597,11 @@
 			"apply": "लागू करें",
 			"owner": "स्वामी",
 			"dateFrom": "से",
-			"dateTo": "तक"
+			"dateTo": "तक",
+			"fieldAmount": "राशि",
+			"chipAmount": "राशि: {range}",
+			"fieldType": "प्रकार",
+			"chipType": "प्रकार: {values}"
 		}
 	},
 	"validation": {

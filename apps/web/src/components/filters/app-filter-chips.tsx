@@ -1,13 +1,17 @@
 "use client";
 
-import { FilterChipBuilder } from "@reimbursex/ui";
+import { FilterChipBuilder, RangeFilter } from "@reimbursex/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { formatMoney } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 
 export type FilterValues = {
+	amountMax?: string;
+	amountMin?: string;
 	status: string[];
 	costUnit: string[];
+	type: string[];
 	owner?: string | null;
 	from: string;
 	to: string;
@@ -20,6 +24,7 @@ export type AppFilterChipsProps = {
 	onPatch: (patch: Partial<FilterValues>) => void;
 	statusOptions: FilterChipOption[];
 	costUnitOptions: FilterChipOption[];
+	typeOptions: FilterChipOption[];
 	/** Admin-only field; omit to hide the Owner editor entirely. */
 	ownerOptions?: FilterChipOption[];
 	/** Formats a date-range chip suffix, e.g. "12.10. – 20.10.2026". */
@@ -39,17 +44,19 @@ export function AppFilterChips({
 	onPatch,
 	statusOptions,
 	costUnitOptions,
+	typeOptions,
 	ownerOptions,
 	formatDateRange,
 	className,
 }: AppFilterChipsProps) {
 	const t = useTranslations("modules.filters");
 	const [editing, setEditing] = useState<
-		"status" | "costUnit" | "owner" | "createdAt" | null
+		"status" | "costUnit" | "owner" | "createdAt" | "amount" | "type" | null
 	>(null);
 	const [draftFrom, setDraftFrom] = useState(values.from);
 	const [draftTo, setDraftTo] = useState(values.to);
 
+	const typeLabels = new Map(typeOptions.map((o) => [o.value, o.label]));
 	const statusLabels = new Map(statusOptions.map((o) => [o.value, o.label]));
 	const costUnitLabels = new Map(costUnitOptions.map((o) => [o.value, o.label]));
 	const chips = [] as { id: string; label: string }[];
@@ -74,6 +81,27 @@ export function AppFilterChips({
 			id: "owner",
 			label: t("fieldOwner"),
 		});
+	}
+	const amountChip =
+		(values.amountMin !== undefined && values.amountMin !== "") ||
+		(values.amountMax !== undefined && values.amountMax !== "")
+			? {
+					id: "amount",
+					label: t("chipAmount", {
+						range: `${formatMoney(Number(values.amountMin ?? 0))} – ${formatMoney(Number(values.amountMax ?? 0))}`,
+					}),
+				}
+			: null;
+	if (values.type.length > 0) {
+		chips.push({
+			id: "type",
+			label: t("chipType", {
+				values: values.type.map((v) => typeLabels.get(v) ?? v).join(", "),
+			}),
+		});
+	}
+	if (amountChip) {
+		chips.push(amountChip);
 	}
 	if (values.from && values.to) {
 		chips.push({
@@ -160,6 +188,55 @@ export function AppFilterChips({
 			</div>
 		),
 		owner: ownerEditor ?? null,
+		amount: (
+			<RangeFilter
+				currencySymbol="₹"
+				labels={{
+					apply: t("apply"),
+					clear: t("clear"),
+					maxLabel: t("dateTo"),
+					maxPlaceholder: t("dateTo"),
+					minLabel: t("dateFrom"),
+					minPlaceholder: t("dateFrom"),
+				}}
+				onApply={(range) => {
+					onPatch({
+						amountMax: range.max ?? "",
+						amountMin: range.min ?? "",
+					});
+					setEditing(null);
+				}}
+				value={{
+					max: values.amountMax,
+					min: values.amountMin,
+				}}
+			/>
+		),
+		type: (
+			<div className="flex flex-col gap-1">
+				{typeOptions.map((option) => {
+					const checked = values.type.includes(option.value);
+					return (
+						<label
+							className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-[13px] text-foreground hover:bg-surface-hover"
+							key={option.value}
+						>
+							<input
+								checked={checked}
+								onChange={(event) => {
+									const next = event.target.checked
+										? [...values.type, option.value]
+										: values.type.filter((v) => v !== option.value);
+									onPatch({ type: next });
+								}}
+								type="checkbox"
+							/>
+							{option.label}
+						</label>
+					);
+				})}
+			</div>
+		),
 		createdAt: (
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center gap-2">
@@ -216,6 +293,8 @@ export function AppFilterChips({
 				fields={[
 					{ key: "status", label: t("fieldStatus") },
 					{ key: "costUnit", label: t("fieldCostUnit") },
+					{ key: "amount", label: t("fieldAmount") },
+					{ key: "type", label: t("fieldType") },
 					...(ownerOptions ? [{ key: "owner", label: t("fieldOwner") }] : []),
 					{ key: "createdAt", label: t("fieldCreated") },
 				]}
@@ -231,13 +310,24 @@ export function AppFilterChips({
 					setEditing(fieldKey as typeof editing);
 				}}
 				onClearAll={() => {
-					onPatch({ status: [], costUnit: [], owner: null, from: "", to: "" });
+					onPatch({
+						status: [],
+						costUnit: [],
+						type: [],
+						owner: null,
+						amountMin: "",
+						amountMax: "",
+						from: "",
+						to: "",
+					});
 					setEditing(null);
 				}}
 				onRemove={(id) => {
 					if (id === "status") onPatch({ status: [] });
 					if (id === "costUnit") onPatch({ costUnit: [] });
 					if (id === "owner") onPatch({ owner: null });
+					if (id === "type") onPatch({ type: [] });
+					if (id === "amount") onPatch({ amountMin: "", amountMax: "" });
 					if (id === "createdAt") onPatch({ from: "", to: "" });
 				}}
 			/>

@@ -1597,7 +1597,11 @@
 			"apply": "適用",
 			"owner": "オーナー",
 			"dateFrom": "開始",
-			"dateTo": "終了"
+			"dateTo": "終了",
+			"fieldAmount": "金額",
+			"chipAmount": "金額: {range}",
+			"fieldType": "種別",
+			"chipType": "種別: {values}"
 		}
 	},
 	"validation": {

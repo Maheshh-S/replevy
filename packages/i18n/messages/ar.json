@@ -1597,7 +1597,11 @@
 			"apply": "تطبيق",
 			"owner": "المالك",
 			"dateFrom": "من",
-			"dateTo": "إلى"
+			"dateTo": "إلى",
+			"fieldAmount": "المبلغ",
+			"chipAmount": "المبلغ: {range}",
+			"fieldType": "النوع",
+			"chipType": "النوع: {values}"
 		}
 	},
 	"validation": {

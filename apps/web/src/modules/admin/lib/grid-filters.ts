@@ -10,7 +10,15 @@ type AdminFilterRule =
 	| { field: "status"; op: "in" | "notIn"; value: ReportStatus[] }
 	| { field: "ownerId"; op: "is" | "isNot"; value: string }
 	| { field: "costUnitId"; op: "in" | "notIn"; value: string[] }
-	| { field: "createdAt"; op: "between"; value: { start: Date; end: Date } };
+	| { field: "createdAt"; op: "between"; value: { start: Date; end: Date } }
+	// Amount + type are URL-driven (never columnFilters); the rules below are
+	// appended by the grid's query builder so the server contract sees them.
+	| {
+			field: "amount";
+			op: "between";
+			value: { max?: number; min?: number };
+	  }
+	| { field: "type"; op: "in"; value: Array<"FOOD" | "RECEIPT" | "TRAVEL"> };
 
 type AdminFilters = { logic: "and"; rules: AdminFilterRule[] };
 

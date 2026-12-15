@@ -75,7 +75,15 @@ function isReportStatusArray(values: unknown[]): values is ReportStatus[] {
 type ReportListFilterRule =
 	| { field: "status"; op: "in" | "notIn"; value: ReportStatus[] }
 	| { field: "costUnitId"; op: "in" | "notIn"; value: string[] }
-	| { field: "createdAt"; op: "between"; value: { start: Date; end: Date } };
+	| { field: "createdAt"; op: "between"; value: { start: Date; end: Date } }
+	// Amount + type are URL-driven (never columnFilters); appended by the
+	// query builder so the server contract sees them.
+	| {
+			field: "amount";
+			op: "between";
+			value: { max?: number; min?: number };
+	  }
+	| { field: "type"; op: "in"; value: Array<"FOOD" | "RECEIPT" | "TRAVEL"> };
 
 type ReportListFilters = {
 	logic: "and";
@@ -132,10 +140,13 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 	// Filters live in the URL (nuqs) — the single source of truth. Chips and
 	// the table read the derived columnFilters; every change writes back here.
 	const [filterUrl, setFilterUrl] = useQueryStates({
+		amountMax: parseAsString.withDefault(""),
+		amountMin: parseAsString.withDefault(""),
 		costUnit: parseAsArrayOf(parseAsString).withDefault([]),
 		from: parseAsString.withDefault(""),
 		status: parseAsArrayOf(parseAsString).withDefault([]),
 		to: parseAsString.withDefault(""),
+		type: parseAsArrayOf(parseAsString).withDefault([]),
 	});
 
 	const columnFilters = useMemo<ColumnFiltersState>(() => {
@@ -179,6 +190,9 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 		const costUnit = next.find((f) => f.id === "costUnit");
 		const createdAt = next.find((f) => f.id === "createdAt");
 		setFilterUrl({
+			amountMax: null,
+			amountMin: null,
+			type: null,
 			status:
 				status && isMultiSelectFilter(status.value)
 					? (status.value.value as string[])
@@ -233,10 +247,33 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 		[costUnitOptions],
 	);
 
-	const queryFilters = useMemo(
-		() => buildReportListFilters(columnFilters),
-		[columnFilters],
-	);
+	const queryFilters = useMemo(() => {
+		const base = buildReportListFilters(columnFilters);
+
+		// Amount + type are URL-driven and server-backed; they never appear in
+		// columnFilters because their semantics live outside TanStack's where.
+		const amountMin = Number(filterUrl.amountMin);
+		const amountMax = Number(filterUrl.amountMax);
+		const rules = base?.rules ?? [];
+		if (filterUrl.amountMin !== "" || filterUrl.amountMax !== "") {
+			rules.push({
+				field: "amount",
+				op: "between",
+				value: {
+					max: filterUrl.amountMax === "" ? undefined : amountMax,
+					min: filterUrl.amountMin === "" ? undefined : amountMin,
+				},
+			});
+		}
+		if (filterUrl.type.length > 0) {
+			rules.push({
+				field: "type",
+				op: "in",
+				value: filterUrl.type as Array<"FOOD" | "RECEIPT" | "TRAVEL">,
+			});
+		}
+		return rules.length > 0 ? { logic: "and" as const, rules } : undefined;
+	}, [columnFilters, filterUrl]);
 
 	const querySorting = useMemo(() => buildReportListSorting(sorting), [sorting]);
 
@@ -297,11 +334,19 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 					label: option.label,
 					value: option.value,
 				}))}
+				chipTypeOptions={[
+					{ label: "RECEIPT", value: "RECEIPT" },
+					{ label: "TRAVEL", value: "TRAVEL" },
+					{ label: "FOOD", value: "FOOD" },
+				]}
 				chipValues={{
+					amountMax: filterUrl.amountMax,
+					amountMin: filterUrl.amountMin,
 					costUnit: filterUrl.costUnit,
 					from: filterUrl.from,
 					status: filterUrl.status,
 					to: filterUrl.to,
+					type: filterUrl.type,
 				}}
 				onChipPatch={(patch) => {
 					setFilterUrl(patch);

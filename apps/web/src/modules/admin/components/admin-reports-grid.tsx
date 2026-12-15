@@ -72,11 +72,14 @@ function AdminReportsGrid({
 	// Filters live in the URL (nuqs) — the single source of truth. Chips and
 	// the table read the derived columnFilters; every change writes back here.
 	const [filterUrl, setFilterUrl] = useQueryStates({
+		amountMax: parseAsString.withDefault(""),
+		amountMin: parseAsString.withDefault(""),
 		costUnit: parseAsArrayOf(parseAsString).withDefault([]),
 		from: parseAsString.withDefault(""),
 		owner: parseAsString.withDefault(""),
 		status: parseAsArrayOf(parseAsString).withDefault([]),
 		to: parseAsString.withDefault(""),
+		type: parseAsArrayOf(parseAsString).withDefault([]),
 	});
 
 	const columnFilters = useMemo<ColumnFiltersState>(() => {
@@ -127,6 +130,9 @@ function AdminReportsGrid({
 		const costUnit = next.find((f) => f.id === "costUnit");
 		const createdAt = next.find((f) => f.id === "createdAt");
 		setFilterUrl({
+			amountMax: null,
+			amountMin: null,
+			type: null,
 			status:
 				status && isMultiSelectFilter(status.value)
 					? (status.value.value as string[])
@@ -159,10 +165,31 @@ function AdminReportsGrid({
 	// queries
 	const [filterOptions] = api.reportFilters.options.useSuspenseQuery();
 
-	const queryFilters = useMemo(
-		() => buildReportGridFilters(columnFilters),
-		[columnFilters],
-	);
+	const queryFilters = useMemo(() => {
+		const base = buildReportGridFilters(columnFilters);
+
+		// Amount + type are URL-driven and server-backed; they never appear in
+		// columnFilters because their semantics live outside TanStack's where.
+		const rules = base?.rules ?? [];
+		if (filterUrl.amountMin !== "" || filterUrl.amountMax !== "") {
+			rules.push({
+				field: "amount",
+				op: "between",
+				value: {
+					max: filterUrl.amountMax === "" ? undefined : Number(filterUrl.amountMax),
+					min: filterUrl.amountMin === "" ? undefined : Number(filterUrl.amountMin),
+				},
+			});
+		}
+		if (filterUrl.type.length > 0) {
+			rules.push({
+				field: "type",
+				op: "in",
+				value: filterUrl.type as Array<"FOOD" | "RECEIPT" | "TRAVEL">,
+			});
+		}
+		return rules.length > 0 ? { logic: "and" as const, rules } : undefined;
+	}, [columnFilters, filterUrl]);
 	const querySorting = useMemo(() => buildReportGridSorting(sorting), [sorting]);
 
 	const reportsQuery = api.report.list.useQuery(
@@ -330,12 +357,20 @@ function AdminReportsGrid({
 					label: tStatus(reportStatusKeys[status]),
 					value: status,
 				}))}
+				typeOptions={[
+					{ label: "RECEIPT", value: "RECEIPT" },
+					{ label: "TRAVEL", value: "TRAVEL" },
+					{ label: "FOOD", value: "FOOD" },
+				]}
 				values={{
+					amountMax: filterUrl.amountMax,
+					amountMin: filterUrl.amountMin,
 					costUnit: filterUrl.costUnit,
 					from: filterUrl.from,
 					owner: filterUrl.owner || null,
 					status: filterUrl.status,
 					to: filterUrl.to,
+					type: filterUrl.type,
 				}}
 			/>
 			<AdminReportsGridToolbar className="container mt-3" table={grid} />

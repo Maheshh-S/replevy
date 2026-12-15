@@ -1597,7 +1597,11 @@
 			"apply": "Aplicar",
 			"owner": "Propietario",
 			"dateFrom": "Desde",
-			"dateTo": "Hasta"
+			"dateTo": "Hasta",
+			"fieldAmount": "Importe",
+			"chipAmount": "Importe: {range}",
+			"fieldType": "Tipo",
+			"chipType": "Tipo: {values}"
 		}
 	},
 	"validation": {
