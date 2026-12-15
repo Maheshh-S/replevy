@@ -50,7 +50,7 @@ function DialogContent({
 			>
 				<DialogPrimitive.Popup
 					className={cn(
-						"group/dialog-content data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-full min-h-0 w-full flex-col rounded-lg bg-background text-base-600 shadow-lg outline-none ring-1 ring-base-700/10 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in data-[size=default]:sm:max-w-md",
+						"group/dialog-content data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-full min-h-0 w-full flex-col rounded-2xl bg-card text-foreground outline-none ring-1 ring-border duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in data-[size=default]:sm:max-w-md",
 						className,
 					)}
 					data-size={size}

@@ -74,7 +74,7 @@ function SaveBar({ className, ...props }: HTMLMotionProps<"div">) {
 				>
 					<motion.div
 						className={cn(
-							"pointer-events-auto flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 shadow-base-900/20 shadow-lg",
+							"pointer-events-auto flex items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2",
 							className,
 						)}
 						data-slot="save-bar"
@@ -106,7 +106,7 @@ function SaveBar({ className, ...props }: HTMLMotionProps<"div">) {
 							transition={{ duration: 0.25, ease: EASE_OUT }}
 						>
 							<Button
-								className={"border-base-700 text-base-200 hover:bg-base-800"}
+								className="border-border/40 text-primary-foreground hover:bg-accent-700"
 								disabled={isSaving}
 								onClick={() => {
 									for (const entry of dirtyEntries) {

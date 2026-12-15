@@ -51,7 +51,7 @@ function SheetContent({
 			<SheetOverlay />
 			<SheetPrimitive.Popup
 				className={cn(
-					"fixed z-50 flex max-h-full min-h-0 flex-col overflow-hidden bg-background bg-clip-padding text-base-600 text-sm shadow-xl ring-1 ring-base-700/10 transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0",
+					"fixed z-50 flex max-h-full min-h-0 flex-col overflow-hidden bg-card bg-clip-padding text-foreground text-sm ring-1 ring-border transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0",
 					// top
 					"data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10 data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-lg",
 					// right
