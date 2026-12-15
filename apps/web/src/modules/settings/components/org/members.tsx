@@ -215,6 +215,7 @@ function createMembersGridColumns(
 
 function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 	const t = useTranslations("modules.settings.members");
+	const tCommon = useTranslations("common");
 	const PAGE_SIZE = 20;
 
 	const [pagination, setPagination] = React.useState<PaginationState>({
@@ -271,7 +272,7 @@ function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 				className="border-base-200 border-t transition-opacity data-[fetching=true]:opacity-50"
 				data-fetching={dataQuery.isFetching}
 			>
-				<Grid className="w-full">
+				<Grid aria-label={tCommon("table.members")} className="w-full">
 					<GridHeader>
 						{table.getHeaderGroups().map((headerGroup) => (
 							<GridRow className="border-b" key={headerGroup.id}>

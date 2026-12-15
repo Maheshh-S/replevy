@@ -425,6 +425,7 @@ function createCostUnitsGridColumns(
 
 function CostUnitsGrid({ className, ...props }: React.ComponentProps<"div">) {
 	const t = useTranslations("modules.settings.costUnits");
+	const tCommon = useTranslations("common");
 
 	const [pagination, setPagination] = React.useState<PaginationState>({
 		pageIndex: 0,
@@ -566,7 +567,7 @@ function CostUnitsGrid({ className, ...props }: React.ComponentProps<"div">) {
 				className="border-base-200 border-t transition-opacity data-[fetching=true]:opacity-50"
 				data-fetching={dataQuery.isFetching}
 			>
-				<Grid className="w-full">
+				<Grid aria-label={tCommon("table.costUnits")} className="w-full">
 					<GridHeader>
 						{table.getHeaderGroups().map((headerGroup) => (
 							<GridRow className="border-b" key={headerGroup.id}>

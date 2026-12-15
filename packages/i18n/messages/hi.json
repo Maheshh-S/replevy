@@ -9,7 +9,13 @@
 			"saved": "सहेजा गया",
 			"savedMessage": "सभी परिवर्तन सहेजे गए"
 		},
-		"skipToContent": "मुख्य सामग्री पर जाएँ"
+		"skipToContent": "मुख्य सामग्री पर जाएँ",
+		"table": {
+			"reports": "रिपोर्ट्स",
+			"members": "सदस्य",
+			"costUnits": "लागत इकाइयाँ",
+			"expenses": "खर्च"
+		}
 	},
 	"enums": {
 		"reportStatus": {

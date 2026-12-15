@@ -9,7 +9,13 @@
 			"saved": "Saved",
 			"savedMessage": "All changes saved"
 		},
-		"skipToContent": "Skip to main content"
+		"skipToContent": "Skip to main content",
+		"table": {
+			"reports": "Reports",
+			"members": "Members",
+			"costUnits": "Cost units",
+			"expenses": "Expenses"
+		}
 	},
 	"enums": {
 		"reportStatus": {

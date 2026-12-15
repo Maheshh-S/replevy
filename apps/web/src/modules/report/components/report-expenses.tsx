@@ -48,6 +48,7 @@ function ReportExpenses({
 	reportId: string;
 }) {
 	const t = useTranslations("enums.expenseType");
+	const tCommon = useTranslations("common");
 	const tExpenses = useTranslations("modules.report.expenses");
 	const utils = api.useUtils();
 
@@ -86,22 +87,34 @@ function ReportExpenses({
 			<ReportExpensesHeader reportId={reportId} />
 
 			<div className="mt-6">
-				<table className="w-full">
+				<table aria-label={tCommon("table.expenses")} className="w-full">
 					<thead>
 						<tr>
-							<th className="border-slate-200 border-b px-2 py-2 pl-0 text-start font-semibold text-slate-800 text-xs">
+							<th
+								className="border-slate-200 border-b px-2 py-2 pl-0 text-start font-semibold text-slate-800 text-xs"
+								scope="col"
+							>
 								{tExpenses("table.type")}
 							</th>
-							<th className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs">
+							<th
+								className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs"
+								scope="col"
+							>
 								{tExpenses("table.description")}
 							</th>
-							<th className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs">
+							<th
+								className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs"
+								scope="col"
+							>
 								{tExpenses("table.date")}
 							</th>
-							<th className="border-slate-200 border-b px-2 py-2 text-end font-semibold text-slate-800 text-xs">
+							<th
+								className="border-slate-200 border-b px-2 py-2 text-end font-semibold text-slate-800 text-xs"
+								scope="col"
+							>
 								{tExpenses("table.amount")}
 							</th>
-							<th className="w-8 border-slate-200 border-b" />
+							<th className="w-8 border-slate-200 border-b" scope="col" />
 						</tr>
 					</thead>
 					<tbody>

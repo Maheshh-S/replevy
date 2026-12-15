@@ -9,7 +9,13 @@
 			"saved": "Enregistré",
 			"savedMessage": "Toutes les modifications enregistrées"
 		},
-		"skipToContent": "Aller au contenu principal"
+		"skipToContent": "Aller au contenu principal",
+		"table": {
+			"reports": "Rapports",
+			"members": "Membres",
+			"costUnits": "Unités de coût",
+			"expenses": "Dépenses"
+		}
 	},
 	"enums": {
 		"reportStatus": {

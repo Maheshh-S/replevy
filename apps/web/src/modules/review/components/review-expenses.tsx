@@ -146,21 +146,39 @@ function ExpensesTable({
 	totalAmount: number;
 }) {
 	const t = useTranslations("modules.review.expenses.table");
+	const tCommon = useTranslations("common");
 
 	return (
-		<table className={cn("w-full", className)} data-slot="component" {...props}>
+		<table
+			aria-label={tCommon("table.expenses")}
+			className={cn("w-full", className)}
+			data-slot="component"
+			{...props}
+		>
 			<thead>
 				<tr className="border-b">
-					<th className="py-3 text-start font-medium text-xs text-zinc-500">
+					<th
+						className="py-3 text-start font-medium text-xs text-zinc-500"
+						scope="col"
+					>
 						{t("title")}
 					</th>
-					<th className="py-3 text-start font-medium text-xs text-zinc-500">
+					<th
+						className="py-3 text-start font-medium text-xs text-zinc-500"
+						scope="col"
+					>
 						{t("date")}
 					</th>
-					<th className="py-3 text-end font-medium text-xs text-zinc-500">
+					<th
+						className="py-3 text-end font-medium text-xs text-zinc-500"
+						scope="col"
+					>
 						{t("amount")}
 					</th>
-					<th className="py-3 text-end font-medium text-xs text-zinc-500">
+					<th
+						className="py-3 text-end font-medium text-xs text-zinc-500"
+						scope="col"
+					>
 						{t("actions")}
 					</th>
 				</tr>

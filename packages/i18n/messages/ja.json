@@ -9,7 +9,13 @@
 			"saved": "保存されました",
 			"savedMessage": "すべての変更が保存されました"
 		},
-		"skipToContent": "メインコンテンツへスキップ"
+		"skipToContent": "メインコンテンツへスキップ",
+		"table": {
+			"reports": "レポート",
+			"members": "メンバー",
+			"costUnits": "コスト単位",
+			"expenses": "経費"
+		}
 	},
 	"enums": {
 		"reportStatus": {

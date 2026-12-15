@@ -9,7 +9,13 @@
 			"saved": "Saved",
 			"savedMessage": "All changes saved"
 		},
-		"skipToContent": "تخطَّ إلى المحتوى الرئيسي"
+		"skipToContent": "تخطَّ إلى المحتوى الرئيسي",
+		"table": {
+			"reports": "التقارير",
+			"members": "الأعضاء",
+			"costUnits": "وحدات التكلفة",
+			"expenses": "المصروفات"
+		}
 	},
 	"enums": {
 		"reportStatus": {

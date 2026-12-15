@@ -64,6 +64,7 @@ function AdminReportsGrid({
 }: React.ComponentProps<"div">) {
 	// translations
 	const t = useTranslations("modules.admin.grid");
+	const tCommon = useTranslations("common");
 	const tColumns = useTranslations("modules.admin.columns");
 	const tStatus = useTranslations("enums.reportStatus");
 
@@ -424,6 +425,7 @@ function AdminReportsGrid({
 				</div>
 			) : null}
 			<Grid
+				aria-label={tCommon("table.reports")}
 				className={cn("border-t data-[loading=true]:opacity-50")}
 				data-loading={reportsQuery.isFetching}
 			>

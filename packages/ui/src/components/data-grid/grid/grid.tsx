@@ -108,6 +108,7 @@ function GridHead({ className, ...props }: React.ComponentProps<"th">) {
 				className,
 			)}
 			data-slot="table-head"
+			scope="col"
 			{...props}
 		/>
 	);
