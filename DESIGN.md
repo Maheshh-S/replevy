@@ -82,6 +82,34 @@ System: ~99% achromatic warm-neutral ramp on a Linen canvas; the aubergine-black
 
 Forbidden: violet→sky gradients, gradient text, glows, colored shadows, blobs, purple/violet in any UI role, a second "success" green, neon borders, blue or green accents on actions.
 
+## 2.1 Semantic role addendum (ratified)
+
+These four semantic roles complete the palette for component-level patterns.
+They are additive; §2's locked tokens are unchanged.
+
+**`surface-hover`** — Background for interactive row/selection/active-item
+states. Definition: Bone tinted 4–6% toward Ink (must pass AA for text on top).
+Applies to: table row hover, selected row, active nav item, bulk-selection
+bar. Replaces: any `bg-primary/10` ad-hoc usage in existing components —
+never use a chromatic tint for hover (that was the purple tell).
+
+**`surface-2`** — Badge background role. Definition: Bone with a subtle tint
+step (may equal `surface-hover` if simpler). Applies to: status-badge pills,
+nested panel chrome.
+
+**`status-tint` pairing rule** — How six status colors pair with badge chrome.
+Rule: badge = pill on `surface-2` background + 8px status dot (full status
+color) + status label (status color darkened until AA-compliant, or Ink for
+PAID). PAID is the terminal exception: Ink fill + Linen text (paper-on-ink,
+heaviest treatment). NEVER: colored badge backgrounds (only the dot is
+chromatic); NEVER color-only (dot + label always).
+
+**`callout` surface** — Inline banner for errors and disclosures. Definition:
+Bone panel with 2px leading rule (Madder for error, Ink for disclosure,
+Stone for note). No background tint. Icon optional (only when it explains
+state). Text 15px Inter 400. Used for: form submit errors, disclosure
+paragraphs, trial-terms explanation.
+
 ## 3. Typography
 
 - **Interface + body: Inter (400/500; 600 rare).** Locked answer Q2: no GT America license. Inter is Duna's documented substitute for GT America — adopted **deliberately**, and revisited post-seed if a licensed editorial grotesque is bought. Hierarchy comes from size, never boldness (Jeton rule: never 600+).
