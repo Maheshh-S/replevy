@@ -1581,6 +1581,23 @@
 			"adminActions": "管理アクション",
 			"openReport": "レポート #{id} を確認のために開く",
 			"hints": "↑↓ 移動 · ⏎ 開く · Esc 閉じる"
+		},
+		"filters": {
+			"addFilter": "フィルタを追加",
+			"clear": "フィルタをクリア",
+			"remove": "フィルタを削除",
+			"filters": "フィルタ",
+			"fieldStatus": "ステータス",
+			"fieldCostUnit": "コストセンター",
+			"fieldCreated": "作成日",
+			"fieldOwner": "オーナー",
+			"chipStatus": "ステータス: {values}",
+			"chipCostUnit": "コストセンター: {values}",
+			"chipCreated": "作成日: {range}",
+			"apply": "適用",
+			"owner": "オーナー",
+			"dateFrom": "開始",
+			"dateTo": "終了"
 		}
 	},
 	"validation": {

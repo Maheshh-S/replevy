@@ -1581,6 +1581,23 @@
 			"adminActions": "एडमिन कार्य",
 			"openReport": "रिपोर्ट #{id} समीक्षा के लिए खोलें",
 			"hints": "↑↓ नेविगेट · ⏎ खोलें · Esc बंद"
+		},
+		"filters": {
+			"addFilter": "फ़िल्टर जोड़ें",
+			"clear": "फ़िल्टर हटाएँ",
+			"remove": "फ़िल्टर हटाएँ",
+			"filters": "फ़िल्टर",
+			"fieldStatus": "स्थिति",
+			"fieldCostUnit": "लागत केंद्र",
+			"fieldCreated": "बनाई गई",
+			"fieldOwner": "स्वामी",
+			"chipStatus": "स्थिति: {values}",
+			"chipCostUnit": "लागत केंद्र: {values}",
+			"chipCreated": "बनाई गई: {range}",
+			"apply": "लागू करें",
+			"owner": "स्वामी",
+			"dateFrom": "से",
+			"dateTo": "तक"
 		}
 	},
 	"validation": {

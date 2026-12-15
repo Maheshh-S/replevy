@@ -1581,6 +1581,23 @@
 			"adminActions": "Acciones de administración",
 			"openReport": "Abrir el informe #{id} para revisarlo",
 			"hints": "↑↓ navegar · ⏎ abrir · Esc cerrar"
+		},
+		"filters": {
+			"addFilter": "Añadir filtro",
+			"clear": "Borrar filtros",
+			"remove": "Quitar filtro",
+			"filters": "Filtros",
+			"fieldStatus": "Estado",
+			"fieldCostUnit": "Centro de coste",
+			"fieldCreated": "Creado",
+			"fieldOwner": "Propietario",
+			"chipStatus": "Estado: {values}",
+			"chipCostUnit": "Centro de coste: {values}",
+			"chipCreated": "Creado: {range}",
+			"apply": "Aplicar",
+			"owner": "Propietario",
+			"dateFrom": "Desde",
+			"dateTo": "Hasta"
 		}
 	},
 	"validation": {

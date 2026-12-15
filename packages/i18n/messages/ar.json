@@ -1581,6 +1581,23 @@
 			"adminActions": "إجراءات المشرف",
 			"openReport": "افتح التقرير #{id} للمراجعة",
 			"hints": "↑↓ تنقّل · ⏎ فتح · Esc إغلاق"
+		},
+		"filters": {
+			"addFilter": "إضافة عامل تصفية",
+			"clear": "مسح عوامل التصفية",
+			"remove": "إزالة عامل التصفية",
+			"filters": "عوامل التصفية",
+			"fieldStatus": "الحالة",
+			"fieldCostUnit": "مركز التكلفة",
+			"fieldCreated": "تاريخ الإنشاء",
+			"fieldOwner": "المالك",
+			"chipStatus": "الحالة: {values}",
+			"chipCostUnit": "مركز التكلفة: {values}",
+			"chipCreated": "تاريخ الإنشاء: {range}",
+			"apply": "تطبيق",
+			"owner": "المالك",
+			"dateFrom": "من",
+			"dateTo": "إلى"
 		}
 	},
 	"validation": {

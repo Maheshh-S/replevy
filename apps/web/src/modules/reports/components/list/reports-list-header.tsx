@@ -1,24 +1,50 @@
 import type { ReportStatus } from "@reimbursex/db";
+import { reportStatusKeys } from "@reimbursex/i18n";
 import { Button } from "@reimbursex/ui";
 import type { Table } from "@tanstack/react-table";
-import { ListFilterIcon, Settings2Icon } from "lucide-react";
+import { format } from "date-fns";
+import { Settings2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DisplayOptions } from "@/components/data/display-options";
-import { FilterList } from "@/components/data/filter-list";
-import { FilterMenu } from "@/components/data/filter-menu";
 import type { MultiSelectFilterValue } from "@/components/data/filter-types";
+import { AppFilterChips } from "@/components/filters/app-filter-chips";
 import { cn } from "@/lib/utils";
+import { REPORT_STATUSES } from "./reports-list";
 import type { ListReport } from "./types";
 
 function ReportsListHeader({
+	chipCostUnitOptions,
+	chipValues,
+	onChipPatch,
 	className,
 	table,
 	...props
 }: React.ComponentProps<"div"> & {
 	table: Table<ListReport>;
+	chipValues: {
+		status: string[];
+		costUnit: string[];
+		owner?: string | null;
+		from: string;
+		to: string;
+	};
+	chipCostUnitOptions: Array<{ label: string; value: string }>;
+	onChipPatch: (patch: {
+		status?: string[];
+		costUnit?: string[];
+		owner?: string | null;
+		from?: string;
+		to?: string;
+	}) => void;
 }) {
 	const columnFilters = table.getState().columnFilters;
-	const hasActiveFilters = columnFilters.length >= 1;
+	const formatDateRange = (from: string, to: string) =>
+		`${format(new Date(from), "dd.MM.yyyy")} – ${format(new Date(to), "dd.MM.yyyy")}`;
+	const tStatus = useTranslations("enums.reportStatus");
+	const statusOptions = REPORT_STATUSES.map((status) => ({
+		label: tStatus(reportStatusKeys[status]),
+		value: status,
+	}));
 
 	return (
 		<div
@@ -29,24 +55,19 @@ function ReportsListHeader({
 			<div className="container flex max-w-none items-center justify-between">
 				<ReportsListQuickActions table={table} />
 				<div className="flex items-center justify-center gap-2">
-					<FilterMenu size={"icon-sm"} table={table} variant={"outline"}>
-						<ListFilterIcon />
-					</FilterMenu>
 					<DisplayOptions display={table} size={"icon-sm"} variant={"outline"}>
 						<Settings2Icon />
 					</DisplayOptions>
 				</div>
 			</div>
-			<div className={cn("container max-w-none", hasActiveFilters && "block")}>
-				<div
-					className={cn(
-						"hidden rounded-lg bg-zinc-100 p-4",
-						hasActiveFilters && "block",
-					)}
-				>
-					<FilterList table={table} />
-				</div>
-			</div>
+			<AppFilterChips
+				className="container max-w-none"
+				costUnitOptions={chipCostUnitOptions}
+				formatDateRange={formatDateRange}
+				onPatch={onChipPatch}
+				statusOptions={statusOptions}
+				values={chipValues}
+			/>
 		</div>
 	);
 }

@@ -1581,6 +1581,23 @@
 			"adminActions": "Admin-Aktionen",
 			"openReport": "Bericht #{id} zur Prüfung öffnen",
 			"hints": "↑↓ navigieren · ⏎ öffnen · Esc schließen"
+		},
+		"filters": {
+			"addFilter": "Filter hinzufügen",
+			"clear": "Filter löschen",
+			"remove": "Filter entfernen",
+			"filters": "Filter",
+			"fieldStatus": "Status",
+			"fieldCostUnit": "Kostenstelle",
+			"fieldCreated": "Erstellt",
+			"fieldOwner": "Eigentümer",
+			"chipStatus": "Status: {values}",
+			"chipCostUnit": "Kostenstelle: {values}",
+			"chipCreated": "Erstellt: {range}",
+			"apply": "Anwenden",
+			"owner": "Eigentümer",
+			"dateFrom": "Von",
+			"dateTo": "Bis"
 		}
 	},
 	"validation": {

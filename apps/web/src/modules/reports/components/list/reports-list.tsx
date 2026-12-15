@@ -17,6 +17,7 @@ import {
 } from "@tanstack/react-table";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { parseAsArrayOf, parseAsString, useQueryStates } from "nuqs";
 import { useMemo, useState } from "react";
 import { DataListGroupHeader } from "@/components/data/data-list";
 import {
@@ -56,7 +57,7 @@ function buildReportListSorting(
 	return [{ id: sort.id, desc: sort.desc }];
 }
 
-const REPORT_STATUSES = [
+export const REPORT_STATUSES = [
 	"DRAFT",
 	"PENDING_APPROVAL",
 	"NEEDS_REVISION",
@@ -128,7 +129,75 @@ function buildReportListFilters(
 function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 	const t = useTranslations("modules.reports.pagination");
 	const [page, setPage] = useState<number>(1);
-	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+	// Filters live in the URL (nuqs) — the single source of truth. Chips and
+	// the table read the derived columnFilters; every change writes back here.
+	const [filterUrl, setFilterUrl] = useQueryStates({
+		costUnit: parseAsArrayOf(parseAsString).withDefault([]),
+		from: parseAsString.withDefault(""),
+		status: parseAsArrayOf(parseAsString).withDefault([]),
+		to: parseAsString.withDefault(""),
+	});
+
+	const columnFilters = useMemo<ColumnFiltersState>(() => {
+		const filters: ColumnFiltersState = [];
+		if (filterUrl.status.length > 0) {
+			filters.push({
+				id: "status",
+				value: {
+					filterType: "multiselect",
+					operator: "in",
+					value: filterUrl.status,
+				},
+			});
+		}
+		if (filterUrl.costUnit.length > 0) {
+			filters.push({
+				id: "costUnit",
+				value: {
+					filterType: "multiselect",
+					operator: "in",
+					value: filterUrl.costUnit,
+				},
+			});
+		}
+		if (filterUrl.from !== "" && filterUrl.to !== "") {
+			filters.push({
+				id: "createdAt",
+				value: {
+					filterType: "date-range",
+					start: new Date(filterUrl.from),
+					end: new Date(filterUrl.to),
+					label: "",
+				},
+			});
+		}
+		return filters;
+	}, [filterUrl]);
+
+	const applyColumnFilters = (next: ColumnFiltersState) => {
+		const status = next.find((f) => f.id === "status");
+		const costUnit = next.find((f) => f.id === "costUnit");
+		const createdAt = next.find((f) => f.id === "createdAt");
+		setFilterUrl({
+			status:
+				status && isMultiSelectFilter(status.value)
+					? (status.value.value as string[])
+					: null,
+			costUnit:
+				costUnit && isMultiSelectFilter(costUnit.value)
+					? (costUnit.value.value as string[])
+					: null,
+			from:
+				createdAt && isDateRangeFilter(createdAt.value)
+					? createdAt.value.start.toISOString().slice(0, 10)
+					: null,
+			to:
+				createdAt && isDateRangeFilter(createdAt.value)
+					? createdAt.value.end.toISOString().slice(0, 10)
+					: null,
+		});
+		setPage(1);
+	};
 	const [grouping, setGrouping] = useState<string[]>([]);
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
@@ -203,8 +272,7 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 		onColumnFiltersChange: (updater: Updater<ColumnFiltersState>) => {
 			const next =
 				typeof updater === "function" ? updater(columnFilters) : updater;
-			setColumnFilters(next);
-			setPage(1);
+			applyColumnFilters(next);
 		},
 		onExpandedChange: setExpanded,
 		onRowSelectionChange: setRowSelection,
@@ -224,7 +292,23 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 
 	return (
 		<div className={cn("", className)} data-slot="reports-list" {...props}>
-			<ReportsListHeader table={table} />
+			<ReportsListHeader
+				chipCostUnitOptions={costUnitOptions.map((option) => ({
+					label: option.label,
+					value: option.value,
+				}))}
+				chipValues={{
+					costUnit: filterUrl.costUnit,
+					from: filterUrl.from,
+					status: filterUrl.status,
+					to: filterUrl.to,
+				}}
+				onChipPatch={(patch) => {
+					setFilterUrl(patch);
+					setPage(1);
+				}}
+				table={table}
+			/>
 
 			<div
 				className="transition-opacity data-[fetching=true]:opacity-50"
@@ -240,7 +324,7 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 					columnFilters.length > 0 && (
 						<ReportsListNoResults
 							className="mt-32"
-							onClearFilters={() => setColumnFilters([])}
+							onClearFilters={() => applyColumnFilters([])}
 						/>
 					)}
 

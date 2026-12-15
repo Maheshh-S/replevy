@@ -1581,6 +1581,23 @@
 			"adminActions": "Admin actions",
 			"openReport": "Open report #{id} to review",
 			"hints": "↑↓ navigate · ⏎ open · Esc close"
+		},
+		"filters": {
+			"addFilter": "Add filter",
+			"clear": "Clear filters",
+			"remove": "Remove filter",
+			"filters": "Filters",
+			"fieldStatus": "Status",
+			"fieldCostUnit": "Cost unit",
+			"fieldCreated": "Created",
+			"fieldOwner": "Owner",
+			"chipStatus": "Status: {values}",
+			"chipCostUnit": "Cost unit: {values}",
+			"chipCreated": "Created: {range}",
+			"apply": "Apply",
+			"owner": "Owner",
+			"dateFrom": "From",
+			"dateTo": "To"
 		}
 	},
 	"validation": {
