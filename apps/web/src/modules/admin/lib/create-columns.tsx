@@ -255,7 +255,19 @@ function createAdminReportsColumns({
 			enableSorting: true,
 			enableHiding: true,
 			cell: ({ row }) => {
-				return formatDateTime(row.original.createdAt);
+				// P0 hydration fix: date-fns formats in the *local* timezone, so the
+				// server (UTC) and the client (user TZ) could render different text
+				// for the same instant and crash hydration (React #418). The text is
+				// wrapped in <time suppressHydrationWarning> as the interim; the
+				// server-format-in-UTC + user-TZ display conversation is a follow-up.
+				return (
+					<time
+						dateTime={row.original.createdAt.toISOString()}
+						suppressHydrationWarning
+					>
+						{formatDateTime(row.original.createdAt)}
+					</time>
+				);
 			},
 			header: ({ column }) => (
 				<DataGridColumnHeader
@@ -279,7 +291,14 @@ function createAdminReportsColumns({
 			enableSorting: true,
 			enableHiding: true,
 			cell: ({ row }) => {
-				return formatDateTime(row.original.lastUpdatedAt);
+				return (
+					<time
+						dateTime={row.original.lastUpdatedAt.toISOString()}
+						suppressHydrationWarning
+					>
+						{formatDateTime(row.original.lastUpdatedAt)}
+					</time>
+				);
 			},
 			header: ({ column }) => (
 				<DataGridColumnHeader
