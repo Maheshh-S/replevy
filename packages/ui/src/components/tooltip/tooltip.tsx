@@ -54,7 +54,7 @@ function TooltipContent({
 			>
 				<TooltipPrimitive.Popup
 					className={cn(
-						"group/tooltip z-50 inline-flex w-fit max-w-sm origin-(--transform-origin) items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-primary-foreground text-[13px]",
+						"group/tooltip z-50 inline-flex w-fit max-w-sm origin-(--transform-origin) items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-[13px] text-primary-foreground",
 						// kbd
 						"has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
 						// top

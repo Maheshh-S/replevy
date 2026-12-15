@@ -152,6 +152,13 @@ export {
 	FieldSet,
 	FieldTitle,
 } from "./field";
+export {
+	type ActiveFilterChip,
+	FilterChipBuilder,
+	type FilterChipBuilderLabels,
+	type FilterChipBuilderProps,
+	type FilterFieldOption,
+} from "./filter-chip-builder";
 export { Input } from "./input";
 export {
 	InputGroup,
@@ -185,6 +192,12 @@ export {
 	PropertyValue,
 } from "./properties";
 export { RadioGroup, RadioGroupItem } from "./radio-group";
+export {
+	RangeFilter,
+	type RangeFilterLabels,
+	type RangeFilterProps,
+	type RangeFilterValue,
+} from "./range-filter";
 export { ScrollArea, ScrollBar } from "./scroll-area";
 export {
 	SegmentedControl,
