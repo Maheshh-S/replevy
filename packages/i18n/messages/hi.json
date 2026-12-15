@@ -1562,6 +1562,16 @@
 					"subtitle": "यहाँ आप Replevy के साथ क्या कर सकते हैं।"
 				}
 			}
+		},
+		"commandPalette": {
+			"label": "कमांड पैलेट",
+			"open": "जाएँ…",
+			"noResults": "\"{query}\" के लिए कोई परिणाम नहीं",
+			"noResultsHint": "रिपोर्ट नंबर या पेज का नाम आज़माएँ",
+			"navigation": "नेविगेशन",
+			"adminActions": "एडमिन कार्य",
+			"openReport": "रिपोर्ट #{id} समीक्षा के लिए खोलें",
+			"hints": "↑↓ नेविगेट · ⏎ खोलें · Esc बंद"
 		}
 	},
 	"validation": {

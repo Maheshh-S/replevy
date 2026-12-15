@@ -1562,6 +1562,16 @@
 					"subtitle": "Voici ce que vous pouvez faire avec Replevy."
 				}
 			}
+		},
+		"commandPalette": {
+			"label": "Palette de commandes",
+			"open": "Aller à…",
+			"noResults": "Aucun résultat pour « {query} »",
+			"noResultsHint": "Essayez un numéro de rapport ou un nom de page",
+			"navigation": "Navigation",
+			"adminActions": "Actions admin",
+			"openReport": "Ouvrir le rapport #{id} pour vérification",
+			"hints": "↑↓ naviguer · ⏎ ouvrir · Échap fermer"
 		}
 	},
 	"validation": {

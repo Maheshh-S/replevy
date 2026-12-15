@@ -1562,6 +1562,16 @@
 					"subtitle": "Here is what you can do with Replevy."
 				}
 			}
+		},
+		"commandPalette": {
+			"label": "コマンドパレット",
+			"open": "移動…",
+			"noResults": "「{query}」の結果はありません",
+			"noResultsHint": "レポート番号またはページ名を入力してください",
+			"navigation": "ナビゲーション",
+			"adminActions": "管理アクション",
+			"openReport": "レポート #{id} を確認のために開く",
+			"hints": "↑↓ 移動 · ⏎ 開く · Esc 閉じる"
 		}
 	},
 	"validation": {

@@ -1562,6 +1562,16 @@
 					"subtitle": "Here is what you can do with Replevy."
 				}
 			}
+		},
+		"commandPalette": {
+			"label": "لوحة الأوامر",
+			"open": "الانتقال إلى…",
+			"noResults": "لا نتائج لـ «{query}»",
+			"noResultsHint": "جرّب رقم تقرير أو اسم صفحة",
+			"navigation": "التنقل",
+			"adminActions": "إجراءات المشرف",
+			"openReport": "افتح التقرير #{id} للمراجعة",
+			"hints": "↑↓ تنقّل · ⏎ فتح · Esc إغلاق"
 		}
 	},
 	"validation": {
