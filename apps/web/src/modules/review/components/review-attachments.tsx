@@ -10,6 +10,7 @@ import {
 	Skeleton,
 } from "@reimbursex/ui";
 import { DownloadIcon, EyeIcon, FileIcon } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useCallback, useState } from "react";
@@ -252,12 +253,13 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 								{attachment.originalName}
 							</DialogTitle>
 						</DialogHeader>
-						<div className="flex max-h-[75vh] items-center justify-center overflow-auto rounded-lg border bg-muted/30 p-2">
-							{/* eslint-disable-next-line @next/next/no-img-element */}
-							<img
+						<div className="relative flex max-h-[75vh] min-h-[200px] items-center justify-center overflow-auto rounded-lg border bg-muted/30 p-2">
+							<Image
 								alt={attachment.originalName}
 								className="max-h-[70vh] w-auto rounded object-contain"
+								fill
 								src={`/api/attachments/${attachment.id}`}
+								unoptimized
 							/>
 						</div>
 					</DialogContent>
