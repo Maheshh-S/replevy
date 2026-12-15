@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { isRtlLocale } from "@reimbursex/i18n";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { CurrencyProvider } from "@/components/currency-provider";
@@ -79,6 +79,12 @@ const inter = Inter({
 	variable: "--font-inter",
 });
 
+// DESIGN.md §3: Geist Mono is the data voice — amounts, dates, IDs, audit entries.
+const geistMono = Geist_Mono({
+	subsets: ["latin"],
+	variable: "--font-geist-mono",
+});
+
 export default async function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -86,7 +92,7 @@ export default async function RootLayout({
 
 	return (
 		<html
-			className={inter.variable}
+			className={`${inter.variable} ${geistMono.variable}`}
 			dir={isRtlLocale(locale) ? "rtl" : "ltr"}
 			lang={locale}
 			suppressHydrationWarning

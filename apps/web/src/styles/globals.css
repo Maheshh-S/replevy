@@ -19,7 +19,8 @@
 
 @theme inline {
 	--font-sans: var(--font-sans);
-	--font-mono: var(--font-mono);
+	--font-mono:
+		var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -52,6 +53,25 @@
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
+	/* §2.1 semantic roles → Tailwind utilities (bg-surface-hover, etc.) */
+	--color-surface-hover: var(--surface-hover);
+	--color-surface-2: var(--surface-2);
+	--color-callout-bg: var(--callout-bg);
+	--color-callout-error: var(--callout-rule-error);
+	--color-callout-disclosure: var(--callout-rule-disclosure);
+	--color-callout-note: var(--callout-rule-note);
+	--color-status-draft: var(--status-draft);
+	--color-status-pending: var(--status-pending);
+	--color-status-revision: var(--status-revision);
+	--color-status-accepted: var(--status-accepted);
+	--color-status-rejected: var(--status-rejected);
+	--color-status-paid: var(--status-paid);
+	--color-status-draft-ink: var(--status-draft-ink);
+	--color-status-pending-ink: var(--status-pending-ink);
+	--color-status-revision-ink: var(--status-revision-ink);
+	--color-status-accepted-ink: var(--status-accepted-ink);
+	--color-status-rejected-ink: var(--status-rejected-ink);
+	--color-status-paid-ink: var(--status-paid-ink);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -62,39 +82,63 @@
 }
 
 :root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.27 0.01 286);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.141 0.005 285.823);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.141 0.005 285.823);
-	--primary: oklch(0.488 0.243 264.376);
-	--primary-foreground: oklch(0.97 0.014 254.604);
-	--secondary: oklch(0.967 0.001 286.375);
-	--secondary-foreground: oklch(0.21 0.006 285.885);
-	--muted: oklch(0.967 0.001 286.375);
-	--muted-foreground: oklch(0.552 0.016 285.938);
-	--accent: oklch(0.967 0.001 286.375);
-	--accent-foreground: oklch(0.21 0.006 285.885);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.92 0.004 286.32);
-	--input: oklch(0.92 0.004 286.32);
-	--ring: oklch(0.705 0.015 286.067);
-	--chart-1: oklch(0.809 0.105 251.813);
-	--chart-2: oklch(0.623 0.214 259.815);
-	--chart-3: oklch(0.546 0.245 262.881);
-	--chart-4: oklch(0.488 0.243 264.376);
-	--chart-5: oklch(0.424 0.199 265.638);
+	/* DESIGN.md §2 locked palette (values replaced; token names preserved) */
+	--background: #f7f7f5; /* Linen canvas */
+	--foreground: #1b0624; /* Aubergine Ink */
+	--card: #ffffff; /* Paper */
+	--card-foreground: #1b0624;
+	--popover: #ffffff;
+	--popover-foreground: #1b0624;
+	--primary: #160f0c; /* Espresso Ink — the ONLY filled action color */
+	--primary-foreground: #ffffff;
+	--secondary: #edece7; /* Bone */
+	--secondary-foreground: #1b0624;
+	--muted: #edece7;
+	--muted-foreground: #6b5f71; /* AA on Linen */
+	--accent: #edece7;
+	--accent-foreground: #1b0624;
+	--destructive: #a03028; /* Madder */
+	--destructive-foreground: #ffffff;
+	--border: #e3e1dc; /* hairline */
+	--input: #e3e1dc;
+	--ring: #160f0c;
+	/* Neutral ink steps replace the violet chart set (one accent per chart) */
+	--chart-1: #898683;
+	--chart-2: #6b5f71;
+	--chart-3: #4a4453;
+	--chart-4: #2e2a33;
+	--chart-5: #160f0c;
 	--radius: 0.5rem;
-	/* --sidebar: oklch(0.985 0 0); */
-	--sidebar: oklch(98.4% 0.003 247.858);
-	--sidebar-foreground: oklch(0.141 0.005 285.823);
-	--sidebar-primary: oklch(0.546 0.245 262.881);
-	--sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-	--sidebar-accent: oklch(0.967 0.001 286.375);
-	--sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-	--sidebar-border: oklch(0.92 0.004 286.32);
-	--sidebar-ring: oklch(0.705 0.015 286.067);
+	--sidebar: #f7f7f5;
+	--sidebar-foreground: #1b0624;
+	--sidebar-primary: #160f0c;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #ebe9e4; /* surface-hover */
+	--sidebar-accent-foreground: #1b0624;
+	--sidebar-border: #e3e1dc;
+	--sidebar-ring: #160f0c;
+
+	/* DESIGN.md §2.1 semantic roles (additive) */
+	--surface-hover: #ebe9e4; /* Bone tinted toward Ink; AA with Ink text */
+	--surface-2: #edece7; /* badge background */
+	--callout-bg: #edece7;
+	--callout-rule-error: #a03028;
+	--callout-rule-disclosure: #160f0c;
+	--callout-rule-note: #898683;
+
+	/* Status ramp (DESIGN.md §2/§6) + AA label inks (status-tint rule) */
+	--status-draft: #898683; /* Stone */
+	--status-pending: #b58a3c; /* Ochre */
+	--status-revision: #c2643c; /* Burnt Sienna */
+	--status-accepted: #4a7a5e; /* Moss */
+	--status-rejected: #a03028; /* Madder */
+	--status-paid: #160f0c; /* Espresso (terminal) */
+	--status-draft-ink: #5c5855;
+	--status-pending-ink: #7c5a1d;
+	--status-revision-ink: #9c4220;
+	--status-accepted-ink: #3d6549;
+	--status-rejected-ink: #a03028;
+	--status-paid-ink: #ffffff; /* paper-on-ink */
 }
 
 .dark {
