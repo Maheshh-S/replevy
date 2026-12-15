@@ -25,6 +25,21 @@ const config = {
 	serverExternalPackages: ["pdfkit", "@appsignal/nodejs"],
 	// @reimbursex/ui exports raw .ts/.tsx source rather than a prebuilt dist.
 	transpilePackages: ["@reimbursex/email", "@reimbursex/ui"],
+	// 301s from the pre-rename compare slugs (brand was formerly ReimburseX).
+	async redirects() {
+		return [
+			{
+				source: "/compare/reimbursex-vs-expensify",
+				destination: "/compare/replevy-vs-expensify",
+				permanent: true,
+			},
+			{
+				source: "/compare/reimbursex-vs-zoho-expense",
+				destination: "/compare/replevy-vs-zoho-expense",
+				permanent: true,
+			},
+		];
+	},
 	// Required for standalone output to correctly trace workspace package files
 	// (packages/db, packages/encryption) in the monorepo.
 	outputFileTracingRoot: path.resolve(import.meta.dirname, "../.."),

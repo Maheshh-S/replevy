@@ -2,7 +2,6 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { env } from "@/env";
 import { db } from "@/server/db";
 
-const DEMO_EMAIL = "demo@maheshs.site";
 const DEFAULT_MCP_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 function getSigningSecret(): string | null {
@@ -180,7 +179,7 @@ function parseAndVerifyToken(
 
 /**
  * Extracts and verifies the MCP token from `Authorization: Bearer <token>`
- * or `?token=<token>` query parameter. Also supports `token=demo` when DEMO_MODE=true.
+ * or `?token=<token>` query parameter.
  */
 export async function resolveMcpAuth(
 	req: Request,
@@ -194,38 +193,6 @@ export async function resolveMcpAuth(
 	const token = bearerToken || queryToken;
 
 	if (!token) return null;
-
-	if (token === "demo") {
-		if (!env.DEMO_MODE) return null;
-		const user = await db.user.findUnique({
-			where: { email: DEMO_EMAIL },
-			select: {
-				id: true,
-				name: true,
-				email: true,
-				lastActiveOrganizationId: true,
-				members: {
-					orderBy: { createdAt: "asc" },
-					take: 1,
-					select: {
-						role: true,
-						organization: { select: { id: true, name: true } },
-					},
-				},
-			},
-		});
-		if (!user) return null;
-		const membership = user.members[0];
-		if (!membership) return null;
-		return {
-			userId: user.id,
-			userName: user.name ?? "Demo User",
-			userEmail: user.email,
-			organizationId: membership.organization.id,
-			organizationName: membership.organization.name,
-			orgRole: membership.role,
-		};
-	}
 
 	const verified = parseAndVerifyToken(token);
 	if (!verified) return null;
