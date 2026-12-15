@@ -158,6 +158,14 @@
 					"expenses": "経費",
 					"status": "状態"
 				}
+			},
+			"spendInsights": {
+				"trendTitle": "支出の推移",
+				"trendMeta": "直近6か月",
+				"breakdownTitle": "コストセンター",
+				"budgetTitle": "予算使用状況",
+				"empty": "まだグラフ化できる支出はありません",
+				"emptyAction": "レポートを開始"
 			}
 		},
 		"review": {

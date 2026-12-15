@@ -158,6 +158,14 @@
 					"expenses": "Dépenses",
 					"status": "Statut"
 				}
+			},
+			"spendInsights": {
+				"trendTitle": "Tendance des dépenses",
+				"trendMeta": "6 derniers mois",
+				"breakdownTitle": "Centres de coûts",
+				"budgetTitle": "Utilisation du budget",
+				"empty": "Aucune dépense à afficher pour l'instant",
+				"emptyAction": "Démarrer un rapport"
 			}
 		},
 		"review": {

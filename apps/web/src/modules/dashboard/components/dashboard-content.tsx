@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { DashboardNavbar } from "./dashboard-navbar";
 import { DashboardReportList } from "./dashboard-report-list";
+import { DashboardSpendInsights } from "./dashboard-spend-insights";
 import { DashboardStats } from "./dashboard-stats";
 
 function DashboardContent({
@@ -15,6 +16,9 @@ function DashboardContent({
 			<main className="py-12">
 				<section className="container">
 					<DashboardStats />
+				</section>
+				<section className="container mt-12">
+					<DashboardSpendInsights />
 				</section>
 				<section className="container mt-20">
 					<DashboardReportList />

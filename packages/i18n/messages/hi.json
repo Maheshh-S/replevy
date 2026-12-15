@@ -158,6 +158,14 @@
 					"expenses": "खर्च",
 					"status": "स्थिति"
 				}
+			},
+			"spendInsights": {
+				"trendTitle": "खर्च का रुझान",
+				"trendMeta": "पिछले 6 महीने",
+				"breakdownTitle": "लागत केंद्र",
+				"budgetTitle": "बजट उपयोग",
+				"empty": "चार्ट के लिए कोई खर्च नहीं",
+				"emptyAction": "रिपोर्ट शुरू करें"
 			}
 		},
 		"review": {

@@ -158,6 +158,14 @@
 					"expenses": "Kosten",
 					"status": "Status"
 				}
+			},
+			"spendInsights": {
+				"trendTitle": "Ausgabentrend",
+				"trendMeta": "Letzte 6 Monate",
+				"breakdownTitle": "Kostenstellen",
+				"budgetTitle": "Budgetnutzung",
+				"empty": "Noch keine Ausgaben zum Darstellen",
+				"emptyAction": "Bericht starten"
 			}
 		},
 		"review": {

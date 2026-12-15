@@ -66,6 +66,7 @@ import { cn } from "@/lib/utils";
 import type { RouterInputs, RouterOutputs } from "@/trpc/react";
 import { api } from "@/trpc/react";
 import { SettingsSubtitle, SettingsTitle } from "../settings-typography";
+import { CostUnitBudgets } from "./cost-unit-budgets";
 import {
 	type CreateCostUnitHandle,
 	CreateCostUnitSheet,
@@ -104,6 +105,7 @@ function OrgSettingsCostUnits({
 			<div className="mt-12 max-w-full">
 				<CostUnitsGrid />
 			</div>
+			<CostUnitBudgets className="container mt-12 max-w-4xl" />
 		</main>
 	);
 }

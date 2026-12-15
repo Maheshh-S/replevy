@@ -158,6 +158,14 @@
 					"expenses": "Expenses",
 					"status": "Status"
 				}
+			},
+			"spendInsights": {
+				"trendTitle": "اتجاه الإنفاق",
+				"trendMeta": "آخر 6 أشهر",
+				"breakdownTitle": "مراكز التكلفة",
+				"budgetTitle": "استخدام الميزانية",
+				"empty": "لا يوجد إنفاق لعرضه بعد",
+				"emptyAction": "ابدأ تقريرًا"
 			}
 		},
 		"review": {
