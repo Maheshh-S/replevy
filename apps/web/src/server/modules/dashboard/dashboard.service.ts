@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@reimbursex/db";
 import type {
 	GetStatInput,
+	MemberCostUnitRow,
 	ReportCountResult,
 	StatSeries,
 } from "./dashboard.dto";
@@ -90,6 +91,15 @@ export function createDashboardService(deps: { repo: DashboardRepository }) {
 				from,
 			});
 			return { count };
+		},
+
+		async myCostUnitBreakdown(
+			ctx: DashboardServiceContext,
+		): Promise<MemberCostUnitRow[]> {
+			return repo.memberCostUnitBreakdown(ctx.db, {
+				organizationId: ctx.organizationId,
+				userId: ctx.userId,
+			});
 		},
 	};
 }

@@ -113,6 +113,48 @@ export const dashboardRepository = {
 			},
 		});
 	},
+
+	/**
+	 * The member's own spend per cost unit, all time, top 5 — the data behind
+	 * the dashboard's cost-unit breakdown chart and budget bars. All time
+	 * (not 90 days) so the bar and its cap describe the unit's ledger, not a
+	 * window of it.
+	 */
+	async memberCostUnitBreakdown(
+		db: Db,
+		args: Pick<StatQueryArgs, "organizationId" | "userId">,
+	): Promise<
+		Array<{
+			costUnitId: string;
+			costUnitName: string;
+			budgetLimit: number | null;
+			total: number;
+		}>
+	> {
+		const rows = await db.$queryRaw<
+			Array<{
+				costUnitId: string;
+				costUnitName: string;
+				budgetLimit: number | null;
+				total: number;
+			}>
+		>`
+			SELECT
+				cu.id AS "costUnitId",
+				cu.title AS "costUnitName",
+				cu."budgetLimit"::float8 AS "budgetLimit",
+				SUM(e."amount")::float8 AS total
+			FROM "expense" e
+			JOIN "report" r ON e."reportId" = r."id"
+			JOIN "cost_unit" cu ON r."costUnitId" = cu.id
+			WHERE r."ownerId" = ${args.userId}
+				AND r."organizationId" = ${args.organizationId}
+			GROUP BY cu.id, cu.title, cu."budgetLimit"
+			ORDER BY total DESC
+			LIMIT 5
+		`;
+		return rows;
+	},
 } as const;
 
 export type DashboardRepository = typeof dashboardRepository;

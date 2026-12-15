@@ -33,7 +33,13 @@ export type ReportingServiceContext = {
 	orgRole: string;
 };
 
-type Bucket = { label: string; amount: number; count: number };
+type Bucket = {
+	label: string;
+	amount: number;
+	count: number;
+	/** The cost-unit cap for cost-unit buckets; undefined for other keys. */
+	budgetLimit?: number | null;
+};
 
 /**
  * Re-buckets DB-aggregated per-report sums by an arbitrary report attribute.
@@ -64,7 +70,12 @@ function bucketReportsBy<K extends string>(args: {
 			existing.amount += amount;
 			existing.count += 1;
 		} else {
-			buckets.set(key, { label: args.labelOf(report), amount, count: 1 });
+			buckets.set(key, {
+				label: args.labelOf(report),
+				amount,
+				count: 1,
+				budgetLimit: report.costUnit.budgetLimit,
+			});
 		}
 	}
 
@@ -221,6 +232,7 @@ export function createReportingService(deps: { repo: ReportingRepository }) {
 				label: reportStatusLabel(status),
 				amount: bucket.amount,
 				count: bucket.count,
+				budgetLimit: null,
 			}));
 		},
 
@@ -246,6 +258,7 @@ export function createReportingService(deps: { repo: ReportingRepository }) {
 				label: bucket.label,
 				amount: bucket.amount,
 				count: bucket.count,
+				budgetLimit: bucket.budgetLimit ?? null,
 			}));
 		},
 
@@ -271,6 +284,7 @@ export function createReportingService(deps: { repo: ReportingRepository }) {
 				label: bucket.label,
 				amount: bucket.amount,
 				count: bucket.count,
+				budgetLimit: null,
 			}));
 		},
 
@@ -294,6 +308,7 @@ export function createReportingService(deps: { repo: ReportingRepository }) {
 				label: expenseTypeLabel(row.type),
 				amount: row.amount,
 				count: row.count,
+				budgetLimit: null,
 			}));
 		},
 

@@ -40,3 +40,12 @@ export type StatSeries = z.infer<typeof statSeriesSchema>;
 
 export const reportCountResultSchema = z.object({ count: z.number() });
 export type ReportCountResult = z.infer<typeof reportCountResultSchema>;
+
+/** One row of the member's own top-cost-unit breakdown (dashboard). */
+export const memberCostUnitRowSchema = z.object({
+	costUnitId: z.string(),
+	costUnitName: z.string(),
+	budgetLimit: z.number().nullable(),
+	total: z.number(),
+});
+export type MemberCostUnitRow = z.infer<typeof memberCostUnitRowSchema>;

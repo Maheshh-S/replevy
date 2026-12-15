@@ -16,7 +16,7 @@ export type ReportingReportRow = {
 	costUnitId: string;
 	ownerId: string;
 	status: ReportStatus;
-	costUnit: { tag: string; title: string };
+	costUnit: { tag: string; title: string; budgetLimit: number | null };
 	owner: { name: string };
 };
 
@@ -63,17 +63,27 @@ export const reportingRepository = {
 		db: Db,
 		where: Prisma.ReportWhereInput,
 	): Promise<ReportingReportRow[]> {
-		return db.report.findMany({
-			where,
-			select: {
-				id: true,
-				costUnitId: true,
-				ownerId: true,
-				status: true,
-				costUnit: { select: { tag: true, title: true } },
-				owner: { select: { name: true } },
-			},
-		});
+		return db.report
+			.findMany({
+				where,
+				select: {
+					id: true,
+					costUnitId: true,
+					ownerId: true,
+					status: true,
+					costUnit: { select: { tag: true, title: true, budgetLimit: true } },
+					owner: { select: { name: true } },
+				},
+			})
+			.then((rows) =>
+				rows.map((row) => ({
+					...row,
+					costUnit: {
+						...row.costUnit,
+						budgetLimit: nullableDecimalToNumber(row.costUnit.budgetLimit),
+					},
+				})),
+			);
 	},
 
 	/**

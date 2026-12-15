@@ -74,6 +74,9 @@ export const reportingBreakdownRowSchema = z.object({
 	label: z.string(),
 	amount: z.number(),
 	count: z.number(),
+	/** The bucket's cost-unit cap when the breakdown is cost-unit-keyed;
+	 *  null for every other breakdown and for units without a cap. */
+	budgetLimit: z.number().nullable(),
 });
 export type ReportingBreakdownRow = z.infer<typeof reportingBreakdownRowSchema>;
 
