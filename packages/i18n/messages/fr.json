@@ -1195,7 +1195,8 @@
 			"content": {
 				"title": "Content de te revoir!",
 				"subtitle": "Inscrivez-vous ou connectez-vous pour continuer.",
-				"legal": "En créant un compte, vous acceptez les <terms>Conditions d'utilisation</terms> et confirmez que vous avez lu la <privacy>Politique de confidentialité</privacy> et les <platform>Politiques de la plateforme</platform>."
+				"legal": "En créant un compte, vous acceptez les <terms>Conditions d'utilisation</terms> et confirmez que vous avez lu la <privacy>Politique de confidentialité</privacy> et les <platform>Politiques de la plateforme</platform>.",
+				"heading": "Se connecter à Replevy"
 			},
 			"form": {
 				"continueWithMicrosoft": "Continuer avec Microsoft",

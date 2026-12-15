@@ -66,11 +66,11 @@ function ReportingByCostUnitCard({
 	if (query.isPending) {
 		return (
 			<div
-				className={cn("rounded-sm bg-white p-4", className)}
+				className={cn("rounded-sm bg-card p-4", className)}
 				data-slot="reporting-cost-units"
 				{...props}
 			>
-				<p className="mb-3 font-semibold text-slate-700 text-xs">
+				<p className="mb-3 font-semibold text-foreground text-xs">
 					{t("loadingTitle")}
 				</p>
 				<Skeleton className="h-8 w-16" />
@@ -126,12 +126,12 @@ function ReportingByCostUnitCard({
 					<ul>
 						{data.map((row) => (
 							<li
-								className="flex items-center justify-start gap-3 border-slate-200 border-b py-3 text-sm *:whitespace-nowrap first:pt-0 last:border-b-0 last:pb-0"
+								className="flex items-center justify-start gap-3 border-border border-b py-3 text-sm *:whitespace-nowrap first:pt-0 last:border-b-0 last:pb-0"
 								key={row.key}
 							>
-								<TagIcon className="size-3.5 text-slate-500" />
-								<span className="truncate text-slate-700">{row.label}</span>
-								<span className="ms-auto shrink-0 font-semibold text-slate-800">
+								<TagIcon className="size-3.5 text-muted-foreground" />
+								<span className="truncate text-foreground">{row.label}</span>
+								<span className="ms-auto shrink-0 font-semibold text-foreground">
 									₹{row.amount.toFixed(2)}
 								</span>
 							</li>

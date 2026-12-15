@@ -13,10 +13,11 @@ function AuthContent({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div className={cn("relative z-20 w-full max-w-sm", className)} {...props}>
 			<Image alt="" className="size-8" src={ReplevyIcon} />
-			{/* The product name, which is a name rather than copy — the sentence
-			    under it is the part that has a language. The page's heading, so
-			    assistive technology can name the page it is on. */}
-			<h1 className="mt-10 font-semibold text-base-800 text-lg">Replevy</h1>
+			{/* The product name is a name rather than copy — the sentence under it
+			    is the part that has a language. The page's heading says what the
+			    page is for; the name stays a label beside it. */}
+			<p className="mt-10 font-semibold text-base-800 text-lg">Replevy</p>
+			<h1 className="sr-only">{t("heading")}</h1>
 			<p className="mt-0.5 text-base-500 text-sm">{t("subtitle")}</p>
 
 			<AuthError className="mt-8" />

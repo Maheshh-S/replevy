@@ -126,7 +126,7 @@ export function FloatingPitchWidget() {
 						</button>
 						<button
 							aria-label="Minimize walkthrough pill"
-							className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+							className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
 							onClick={() => setMinimized(true)}
 							type="button"
 						>

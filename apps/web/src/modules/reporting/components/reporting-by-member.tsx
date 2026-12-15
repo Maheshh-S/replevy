@@ -64,11 +64,11 @@ function ReportingByMembersCard({
 	if (query.isPending) {
 		return (
 			<div
-				className={cn("rounded-sm bg-white p-4", className)}
+				className={cn("rounded-sm bg-card p-4", className)}
 				data-slot="reporting-expense-types"
 				{...props}
 			>
-				<p className="mb-3 font-semibold text-slate-700 text-xs">
+				<p className="mb-3 font-semibold text-foreground text-xs">
 					{t("loadingTitle")}
 				</p>
 				<Skeleton className="h-8 w-16" />
@@ -114,7 +114,7 @@ function ReportingByMembersCard({
 					<ul>
 						{data.map((row, index) => (
 							<li
-								className="flex items-center justify-start gap-3 border-slate-200 border-b py-3 text-sm *:whitespace-nowrap first:pt-0 last:border-b-0 last:pb-0"
+								className="flex items-center justify-start gap-3 border-border border-b py-3 text-sm *:whitespace-nowrap first:pt-0 last:border-b-0 last:pb-0"
 								key={row.key}
 							>
 								<div
@@ -127,8 +127,8 @@ function ReportingByMembersCard({
 										index === 4 && "bg-yellow-400",
 									)}
 								/>
-								<span className="truncate text-slate-700">{row.label}</span>
-								<span className="ms-auto shrink-0 font-semibold text-slate-800">
+								<span className="truncate text-foreground">{row.label}</span>
+								<span className="ms-auto shrink-0 font-semibold text-foreground">
 									₹{row.amount.toFixed(2)}
 								</span>
 							</li>

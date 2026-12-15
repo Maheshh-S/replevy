@@ -105,7 +105,7 @@ export default async function RootLayout({
 					<Providers>
 						<TRPCReactProvider>
 							<CurrencyProvider>{children}</CurrencyProvider>
-							<ReactQueryDevtools />
+							{process.env.NODE_ENV === "development" ? <ReactQueryDevtools /> : null}
 						</TRPCReactProvider>
 						<Toaster />
 						<FloatingPitchWidget />

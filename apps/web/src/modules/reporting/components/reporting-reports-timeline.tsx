@@ -91,7 +91,7 @@ function ReportingReportsTimeline({
 	if (query.isPending) {
 		return (
 			<div
-				className={cn("rounded-sm bg-white p-4", className)}
+				className={cn("rounded-sm bg-card p-4", className)}
 				data-slot="reporting-timeline"
 				{...props}
 			>

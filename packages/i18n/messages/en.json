@@ -1195,7 +1195,8 @@
 			"content": {
 				"title": "Welcome back!",
 				"subtitle": "Sign up or log in to continue.",
-				"legal": "By creating an account, you accept the <terms>Terms of Use</terms> and confirm that you have read the <privacy>Privacy Policy</privacy> and the <platform>Platform Policies</platform>."
+				"legal": "By creating an account, you accept the <terms>Terms of Use</terms> and confirm that you have read the <privacy>Privacy Policy</privacy> and the <platform>Platform Policies</platform>.",
+				"heading": "Sign in to Replevy"
 			},
 			"form": {
 				"continueWithMicrosoft": "Continue with Microsoft",

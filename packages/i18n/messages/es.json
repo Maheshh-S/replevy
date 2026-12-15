@@ -1195,7 +1195,8 @@
 			"content": {
 				"title": "¡Bienvenido de nuevo!",
 				"subtitle": "Regístrate o inicia sesión para continuar.",
-				"legal": "Al crear una cuenta, acepta los <terms>Términos de uso</terms> y confirma que ha leído la <privacy>Política de privacidad</privacy> y las <platform>Políticas de la plataforma</platform>."
+				"legal": "Al crear una cuenta, acepta los <terms>Términos de uso</terms> y confirma que ha leído la <privacy>Política de privacidad</privacy> y las <platform>Políticas de la plataforma</platform>.",
+				"heading": "Inicia sesión en Replevy"
 			},
 			"form": {
 				"continueWithMicrosoft": "Continuar con Microsoft",

@@ -1195,7 +1195,8 @@
 			"content": {
 				"title": "Willkommen zurück!",
 				"subtitle": "Registrieren Sie sich oder melden Sie sich an, um fortzufahren.",
-				"legal": "Durch die Erstellung eines Kontos akzeptieren Sie die <terms>Nutzungsbedingungen</terms> und bestätigen, dass Sie die <privacy>Datenschutzerklärung</privacy> und die <platform>Plattformrichtlinien</platform> gelesen haben."
+				"legal": "Durch die Erstellung eines Kontos akzeptieren Sie die <terms>Nutzungsbedingungen</terms> und bestätigen, dass Sie die <privacy>Datenschutzerklärung</privacy> und die <platform>Plattformrichtlinien</platform> gelesen haben.",
+				"heading": "Bei Replevy anmelden"
 			},
 			"form": {
 				"continueWithMicrosoft": "Weiter mit Microsoft",

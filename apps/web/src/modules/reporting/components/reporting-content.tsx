@@ -23,7 +23,7 @@ function ReportingContent({
 				</div>
 				<ReportingHeader />
 				<section className="container mt-12">
-					<div className="grid gap-2 rounded-xl bg-slate-100 p-2 lg:grid-cols-2 xl:grid-cols-3">
+					<div className="grid gap-2 rounded-xl bg-muted p-2 lg:grid-cols-2 xl:grid-cols-3">
 						<ReportingOverviewCard className="lg:col-span-2" />
 						<ReportingByMembersCard />
 

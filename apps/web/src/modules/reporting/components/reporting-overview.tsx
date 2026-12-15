@@ -51,11 +51,11 @@ function ReportingOverviewCard({
 	if (query.isPending) {
 		return (
 			<div
-				className={cn("rounded-sm bg-white p-4", className)}
+				className={cn("rounded-sm bg-card p-4", className)}
 				data-slot="reporting-cost-units"
 				{...props}
 			>
-				<p className="mb-3 font-semibold text-slate-700 text-xs">{t("title")}</p>
+				<p className="mb-3 font-semibold text-foreground text-xs">{t("title")}</p>
 
 				<div className="mt-4 grid grid-cols-2 gap-4">
 					{[1, 2, 3, 4, 5, 6].map((row) => (
@@ -83,8 +83,8 @@ function ReportingOverviewCard({
 			</ReportingCardHeader>
 			<ReportingCardBody className="grid gap-4 pb-4 sm:grid-cols-2">
 				<div className="space-y-2">
-					<p className="flex items-center justify-start gap-2 text-slate-500 text-sm">
-						<StatusIcons.ACCEPTED className="size-3.5 text-slate-500" />
+					<p className="flex items-center justify-start gap-2 text-muted-foreground text-sm">
+						<StatusIcons.ACCEPTED className="size-3.5 text-muted-foreground" />
 						{acceptedLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
@@ -93,8 +93,8 @@ function ReportingOverviewCard({
 					</ReportingCardTitle>
 				</div>
 				<div className="space-y-2">
-					<p className="flex items-center justify-start gap-2 text-slate-500 text-sm">
-						<StatusIcons.REJECTED className="size-3.5 text-slate-500" />
+					<p className="flex items-center justify-start gap-2 text-muted-foreground text-sm">
+						<StatusIcons.REJECTED className="size-3.5 text-muted-foreground" />
 						{rejectedLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
@@ -103,8 +103,8 @@ function ReportingOverviewCard({
 					</ReportingCardTitle>
 				</div>
 				<div className="space-y-2">
-					<p className="flex items-center justify-start gap-2 text-slate-500 text-sm">
-						<StatusIcons.PENDING_APPROVAL className="size-3.5 text-slate-500" />
+					<p className="flex items-center justify-start gap-2 text-muted-foreground text-sm">
+						<StatusIcons.PENDING_APPROVAL className="size-3.5 text-muted-foreground" />
 						{pendingApprovalLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
@@ -113,8 +113,8 @@ function ReportingOverviewCard({
 					</ReportingCardTitle>
 				</div>
 				<div className="space-y-2">
-					<p className="flex items-center justify-start gap-2 text-slate-500 text-sm">
-						<StatusIcons.NEEDS_REVISION className="size-3.5 text-slate-500" />
+					<p className="flex items-center justify-start gap-2 text-muted-foreground text-sm">
+						<StatusIcons.NEEDS_REVISION className="size-3.5 text-muted-foreground" />
 						{needsRevisionLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
@@ -123,8 +123,8 @@ function ReportingOverviewCard({
 					</ReportingCardTitle>
 				</div>
 				<div className="space-y-2">
-					<p className="flex items-center justify-start gap-2 text-slate-500 text-sm">
-						<StatusIcons.DRAFT className="size-3.5 text-slate-500" />
+					<p className="flex items-center justify-start gap-2 text-muted-foreground text-sm">
+						<StatusIcons.DRAFT className="size-3.5 text-muted-foreground" />
 						{draftLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
@@ -133,8 +133,8 @@ function ReportingOverviewCard({
 					</ReportingCardTitle>
 				</div>
 				<div className="space-y-2">
-					<p className="flex items-center justify-start gap-2 text-slate-500 text-sm">
-						<StatusIcons.PAID className="size-3.5 text-slate-500" />
+					<p className="flex items-center justify-start gap-2 text-muted-foreground text-sm">
+						<StatusIcons.PAID className="size-3.5 text-muted-foreground" />
 						{paidLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
