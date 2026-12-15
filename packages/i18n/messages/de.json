@@ -1602,7 +1602,8 @@
 			"fieldAmount": "Betrag",
 			"chipAmount": "Betrag: {range}",
 			"fieldType": "Art",
-			"chipType": "Art: {values}"
+			"chipType": "Art: {values}",
+			"activeSummary": "Angewendete Filter: {values}"
 		}
 	},
 	"validation": {

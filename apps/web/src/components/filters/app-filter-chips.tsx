@@ -288,6 +288,21 @@ export function AppFilterChips({
 			className={cn("flex flex-col gap-2", className)}
 			data-slot="app-filter-chips"
 		>
+			{/* The chips are interactive, so the announcement lives in its own
+			    polite live region: add, remove and clear all are spoken once. */}
+			<p
+				aria-atomic="true"
+				aria-live="polite"
+				className="sr-only"
+				data-slot="app-filter-announcement"
+				role="status"
+			>
+				{chips.length > 0
+					? t("activeSummary", {
+							values: chips.map((chip) => chip.label).join(", "),
+						})
+					: ""}
+			</p>
 			<FilterChipBuilder
 				active={chips}
 				fields={[

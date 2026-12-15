@@ -1602,7 +1602,8 @@
 			"fieldAmount": "राशि",
 			"chipAmount": "राशि: {range}",
 			"fieldType": "प्रकार",
-			"chipType": "प्रकार: {values}"
+			"chipType": "प्रकार: {values}",
+			"activeSummary": "लागू फ़िल्टर: {values}"
 		}
 	},
 	"validation": {

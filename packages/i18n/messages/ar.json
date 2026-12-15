@@ -1602,7 +1602,8 @@
 			"fieldAmount": "المبلغ",
 			"chipAmount": "المبلغ: {range}",
 			"fieldType": "النوع",
-			"chipType": "النوع: {values}"
+			"chipType": "النوع: {values}",
+			"activeSummary": "عوامل التصفية المطبقة: {values}"
 		}
 	},
 	"validation": {

@@ -472,7 +472,11 @@ function AdminReportsGrid({
 							    meaningful page count to show or paginate against. */}
 							{data === undefined ? null : (
 								<div className="flex flex-wrap justify-between gap-4 border-slate-200">
-									<span className="text-slate-500 text-sm">
+									<span
+										aria-live="polite"
+										className="text-slate-500 text-sm"
+										role="status"
+									>
 										{t("reportsCount", { count: data.pagination.totalCount })}
 									</span>
 									<div className="flex items-center justify-center gap-2">

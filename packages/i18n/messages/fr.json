@@ -1602,7 +1602,8 @@
 			"fieldAmount": "Montant",
 			"chipAmount": "Montant : {range}",
 			"fieldType": "Type",
-			"chipType": "Type : {values}"
+			"chipType": "Type : {values}",
+			"activeSummary": "Filtres appliqués : {values}"
 		}
 	},
 	"validation": {

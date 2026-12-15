@@ -1602,7 +1602,8 @@
 			"fieldAmount": "Importe",
 			"chipAmount": "Importe: {range}",
 			"fieldType": "Tipo",
-			"chipType": "Tipo: {values}"
+			"chipType": "Tipo: {values}",
+			"activeSummary": "Filtros aplicados: {values}"
 		}
 	},
 	"validation": {

@@ -1602,7 +1602,8 @@
 			"fieldAmount": "金額",
 			"chipAmount": "金額: {range}",
 			"fieldType": "種別",
-			"chipType": "種別: {values}"
+			"chipType": "種別: {values}",
+			"activeSummary": "適用中のフィルター: {values}"
 		}
 	},
 	"validation": {
