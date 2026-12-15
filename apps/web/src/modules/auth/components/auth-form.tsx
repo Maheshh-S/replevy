@@ -2,24 +2,18 @@
 
 import { Button, Field, FieldContent, FieldError, Input } from "@reimbursex/ui";
 import { useForm } from "@tanstack/react-form";
-import { ClockIcon, MailIcon, SparklesIcon } from "lucide-react";
+import { MailIcon, SparklesIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { ROUTES } from "@/lib/routes";
-import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 import { cn } from "@/lib/utils";
 import { authClient } from "@/server/better-auth/client";
 
 const MAGIC_LINK_FORM_ID = "auth-magic-link-form";
 const EMAIL_PASSWORD_FORM_ID = "auth-email-password-form";
-
-const DEMO_EMAIL = "demo@maheshs.site";
-const DEMO_PASSWORD = "Demo@1234567";
-const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
-const DEMO_END_STORAGE_KEY = "reimbursex_demo_window_end";
 
 const magicLinkSchema = z.object({
 	email: z.email(),
@@ -30,52 +24,6 @@ const emailPasswordSchema = z.object({
 	email: z.string().email(),
 	password: z.string().min(8),
 });
-
-function formatCountdown(remainingMs: number) {
-	const totalSeconds = Math.max(0, Math.floor(remainingMs / 1000));
-	const days = Math.floor(totalSeconds / 86400);
-	const hours = Math.floor((totalSeconds % 86400) / 3600);
-	const minutes = Math.floor((totalSeconds % 3600) / 60);
-	const seconds = totalSeconds % 60;
-	const pad = (n: number) => String(n).padStart(2, "0");
-	return {
-		days,
-		hours: pad(hours),
-		minutes: pad(minutes),
-		seconds: pad(seconds),
-	};
-}
-
-function DemoCountdownBadge() {
-	const [remainingMs, setRemainingMs] = useState<number>(FIVE_DAYS_MS);
-
-	useEffect(() => {
-		let endAt = Number(window.localStorage.getItem(DEMO_END_STORAGE_KEY));
-		if (!endAt || Number.isNaN(endAt) || endAt <= Date.now()) {
-			endAt = Date.now() + FIVE_DAYS_MS;
-			window.localStorage.setItem(DEMO_END_STORAGE_KEY, String(endAt));
-		}
-
-		const update = () => setRemainingMs(Math.max(0, endAt - Date.now()));
-		update();
-		const id = window.setInterval(update, 1000);
-		return () => window.clearInterval(id);
-	}, []);
-
-	const { days, hours, minutes, seconds } = formatCountdown(remainingMs);
-
-	return (
-		<div className="mb-3 flex items-center justify-between rounded-md border border-amber-200 bg-amber-100/80 px-3 py-1.5 font-medium text-amber-900 text-xs dark:border-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-			<span className="flex items-center gap-1.5">
-				<ClockIcon className="size-3.5 animate-pulse text-amber-600 dark:text-amber-400" />
-				Demo Mode Active (5 Days)
-			</span>
-			<span className="font-mono font-semibold tabular-nums">
-				{days}d {hours}h {minutes}m {seconds}s
-			</span>
-		</div>
-	);
-}
 
 export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 	const router = useRouter();
@@ -149,25 +97,11 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 		},
 	});
 
-	const [demoMode, setDemoMode] = useState(false);
-
-	useEffect(() => {
-		const isDemo = getPublicRuntimeEnv().demoMode;
-		setDemoMode(isDemo);
-		if (isDemo) {
-			emailPasswordForm.setFieldValue("email", DEMO_EMAIL);
-			emailPasswordForm.setFieldValue("password", DEMO_PASSWORD);
-		}
-	}, [emailPasswordForm]);
-
 	const switchMode = (mode: "signin" | "signup") => {
 		setAuthMode(mode);
 		if (mode === "signup") {
 			emailPasswordForm.setFieldValue("email", "");
 			emailPasswordForm.setFieldValue("password", "");
-		} else if (demoMode) {
-			emailPasswordForm.setFieldValue("email", DEMO_EMAIL);
-			emailPasswordForm.setFieldValue("password", DEMO_PASSWORD);
 		} else {
 			emailPasswordForm.setFieldValue("email", "");
 			emailPasswordForm.setFieldValue("password", "");
@@ -176,23 +110,9 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 
 	return (
 		<div className={cn("flex flex-col gap-5", className)} {...props}>
-			{/* ── Demo & Email/Password Box ───────────────────────────── */}
-			<div
-				className={cn(
-					"rounded-xl border p-4 shadow-xs",
-					demoMode
-						? "border-amber-300/90 bg-amber-50/70 dark:border-amber-700/80 dark:bg-amber-950/30"
-						: "border-border bg-card",
-				)}
-			>
-				{demoMode ? <DemoCountdownBadge /> : null}
-
-				<div
-					className={cn(
-						"mb-3 grid grid-cols-2 gap-1 rounded-lg p-1",
-						demoMode ? "bg-amber-100/70 dark:bg-amber-900/30" : "bg-muted",
-					)}
-				>
+			{/* ── Email/Password Box ─────────────────────────────────── */}
+			<div className="rounded-xl border border-border bg-card p-4 shadow-xs">
+				<div className="mb-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
 					<button
 						className={cn(
 							"rounded-md py-1.5 font-semibold text-xs transition-colors",
@@ -203,7 +123,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 						onClick={() => switchMode("signin")}
 						type="button"
 					>
-						{demoMode ? "Sign In (Demo)" : "Sign In"}
+						Sign In{" "}
 					</button>
 					<button
 						className={cn(
@@ -300,20 +220,11 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 										: "Signing in…"
 									: authMode === "signup"
 										? "Sign Up with Email"
-										: demoMode
-											? "Sign In with Demo / Password"
-											: "Sign In with Password"}
+										: "Sign In with Password"}
 							</Button>
 						)}
 					</emailPasswordForm.Subscribe>
 				</form>
-
-				{demoMode && authMode === "signin" && (
-					<p className="mt-2.5 text-center text-amber-800 text-xs dark:text-amber-300">
-						Demo Email: <strong className="select-all">{DEMO_EMAIL}</strong> ·
-						Password: <strong className="select-all">{DEMO_PASSWORD}</strong>
-					</p>
-				)}
 			</div>
 
 			{/* ── Divider ────────────────────────────────────────────── */}

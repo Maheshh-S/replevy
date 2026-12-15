@@ -315,6 +315,7 @@ function AdminReportsGrid({
 											})}
 										</span>
 										<Button
+											aria-label={t("previousPage")}
 											disabled={page <= 1}
 											onClick={() => setPage((current) => current - 1)}
 											size={"icon-sm"}
@@ -323,6 +324,7 @@ function AdminReportsGrid({
 											<ChevronLeftIcon />
 										</Button>
 										<Button
+											aria-label={t("nextPage")}
 											disabled={page >= data.pagination.pageCount}
 											onClick={() => setPage((current) => current + 1)}
 											size={"icon-sm"}

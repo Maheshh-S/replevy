@@ -71,6 +71,8 @@
 			"grid": {
 				"noResults": "कोई परिणाम नहीं.",
 				"reportsCount": "{count} रिपोर्ट",
+				"previousPage": "पिछला पेज",
+				"nextPage": "अगला पेज",
 				"pageIndicator": "पृष्ठ {current} / {total}"
 			},
 			"sidebar": {

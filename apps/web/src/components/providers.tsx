@@ -1,6 +1,7 @@
 "use client";
 
 import { FieldErrorFormatProvider, TooltipProvider } from "@reimbursex/ui";
+import { MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -22,12 +23,17 @@ export function Providers({
 				forcedTheme="light"
 				{...props}
 			>
-				<NavigationProgress />
-				{/* One provider for every tooltip: they open without delay, and once
-				    one is open its neighbours open instantly too. */}
-				<TooltipProvider>
-					<ValidationMessages>{children}</ValidationMessages>
-				</TooltipProvider>
+				{/* reducedMotion="user" makes every `motion` component follow the
+				    OS prefers-reduced-motion setting; the CSS media query in
+				    globals.css covers plain CSS transitions/animations. */}
+				<MotionConfig reducedMotion="user">
+					<NavigationProgress />
+					{/* One provider for every tooltip: they open without delay, and once
+					    one is open its neighbours open instantly too. */}
+					<TooltipProvider>
+						<ValidationMessages>{children}</ValidationMessages>
+					</TooltipProvider>
+				</MotionConfig>
 			</NextThemesProvider>
 		</NuqsAdapter>
 	);

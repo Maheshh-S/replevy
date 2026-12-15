@@ -11,9 +11,7 @@ import {
 	ShieldCheckIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 
 const PRICING_TIERS = [
 	{
@@ -320,12 +318,6 @@ const STRUCTURED_DATA = {
 };
 
 export function MarketingLanding() {
-	const [demoMode, setDemoMode] = useState(false);
-
-	useEffect(() => {
-		setDemoMode(getPublicRuntimeEnv().demoMode);
-	}, []);
-
 	return (
 		<div className="min-h-screen bg-background text-foreground">
 			<script
@@ -361,12 +353,6 @@ export function MarketingLanding() {
 						View INR Pricing
 					</Link>
 				</div>
-				{demoMode ? (
-					<p className="mt-4 text-muted-foreground text-xs">
-						Live Demo Account: <code className="font-mono">demo@maheshs.site</code> /{" "}
-						<code className="font-mono">Demo@1234567</code>
-					</p>
-				) : null}
 			</section>
 
 			{/* How It Works */}

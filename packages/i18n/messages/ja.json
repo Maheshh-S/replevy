@@ -71,6 +71,8 @@
 			"grid": {
 				"noResults": "結果はありません。",
 				"reportsCount": "{count} レポート",
+				"previousPage": "前のページ",
+				"nextPage": "次のページ",
 				"pageIndicator": "ページ {current} / {total}"
 			},
 			"sidebar": {

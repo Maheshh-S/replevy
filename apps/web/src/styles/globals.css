@@ -140,6 +140,23 @@
 	}
 }
 
+/* Respect prefers-reduced-motion globally (P0 A3): every CSS transition and
+   keyframe animation collapses to instant when the user asks for reduced
+   motion. Components using the `motion` library additionally honour this via
+   <MotionConfig reducedMotion="user"> in providers.tsx. */
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion overrides must beat utility-class transitions and keyframes */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion overrides must beat utility-class transitions and keyframes */
+
 @utility container {
 	@apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full;
 }

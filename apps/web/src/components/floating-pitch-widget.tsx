@@ -2,8 +2,31 @@
 
 import { Button, Dialog, DialogContent, DialogTitle } from "@reimbursex/ui";
 import { PlayIcon, XIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
+
+/**
+ * App surfaces where the pitch widget must never appear (P0 A2): the widget
+ * stays a marketing-page affordance only.
+ */
+const APP_SURFACE_PREFIXES = [
+	"/dashboard",
+	"/reports",
+	"/pre-spend",
+	"/admin",
+	"/mcp",
+	"/settings",
+	"/onboarding",
+	"/r",
+	"/welcome",
+];
+
+function isAppSurface(pathname: string): boolean {
+	return APP_SURFACE_PREFIXES.some(
+		(prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+	);
+}
 
 const DRIVE_VIEW_URL =
 	"https://drive.google.com/file/d/19rLxze4qbM_v54W3-2w7iES14Dp6BFGp/view?usp=sharing";
@@ -53,6 +76,7 @@ function GoogleDriveLogo({ className }: { className?: string }) {
 }
 
 export function FloatingPitchWidget() {
+	const pathname = usePathname();
 	const [enabled, setEnabled] = useState(false);
 	const [open, setOpen] = useState(false);
 	const [minimized, setMinimized] = useState(false);
@@ -70,7 +94,7 @@ export function FloatingPitchWidget() {
 		return () => clearInterval(id);
 	}, [enabled, minimized, open]);
 
-	if (!enabled) return null;
+	if (!enabled || isAppSurface(pathname)) return null;
 
 	return (
 		<>

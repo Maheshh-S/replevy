@@ -35,12 +35,10 @@ export default async function McpPage() {
 	const endpointUrl = `${origin}/api/mcp`;
 	const token = createMcpToken(session.user.id, orgId);
 	const mcpUrl = `${endpointUrl}?token=${encodeURIComponent(token)}`;
-	const demoMcpUrl = `${endpointUrl}?token=demo`;
 
 	return (
 		<McpConnectView
 			bearerToken={token}
-			demoMcpUrl={demoMcpUrl}
 			endpointUrl={endpointUrl}
 			mcpUrl={mcpUrl}
 			organizationName={org?.name ?? "Your Organization"}

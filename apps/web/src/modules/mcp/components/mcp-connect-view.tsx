@@ -25,7 +25,6 @@ import {
 	EyeOffIcon,
 	KeyIcon,
 	Loader2Icon,
-	ShieldCheckIcon,
 	SparklesIcon,
 	TerminalIcon,
 	WrenchIcon,
@@ -37,7 +36,6 @@ interface McpConnectViewProps {
 	organizationName: string;
 	userEmail: string;
 	mcpUrl: string;
-	demoMcpUrl: string;
 	bearerToken: string;
 	endpointUrl: string;
 }
@@ -249,7 +247,6 @@ export function McpConnectView({
 	organizationName,
 	userEmail,
 	mcpUrl,
-	demoMcpUrl,
 	bearerToken,
 	endpointUrl,
 }: McpConnectViewProps) {
@@ -492,10 +489,6 @@ export function McpConnectView({
 							<WrenchIcon className="size-3.5" />
 							Available Tools ({TOOLS.length})
 						</TabsTrigger>
-						<TabsTrigger className="gap-1.5" value="demo">
-							<ShieldCheckIcon className="size-3.5" />
-							Public Demo URL
-						</TabsTrigger>
 					</TabsList>
 
 					<TabsContent className="pt-4" value="prompts">
@@ -565,28 +558,6 @@ export function McpConnectView({
 								))}
 							</CardContent>
 						</Card>
-					</TabsContent>
-
-					<TabsContent className="pt-4" value="demo">
-						<ConnectionCard
-							description={
-								<>
-									Ready-to-test public endpoint bound to{" "}
-									<code className="font-mono text-xs">demo@maheshs.site</code> for
-									reviewers & judges. Supports both{" "}
-									<code className="font-mono text-xs">?token=demo</code> and{" "}
-									<code className="font-mono text-xs">Authorization: Bearer ...</code>.
-								</>
-							}
-							title="Reviewer / Judge Demo MCP Endpoint"
-						>
-							<UrlRow
-								action={<CopyButton label="Demo MCP URL" value={demoMcpUrl} />}
-								icon={ExternalLinkIcon}
-								label="Demo MCP URL"
-								value={demoMcpUrl}
-							/>
-						</ConnectionCard>
 					</TabsContent>
 				</Tabs>
 			</div>

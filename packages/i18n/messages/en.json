@@ -71,6 +71,8 @@
 			"grid": {
 				"noResults": "No results.",
 				"reportsCount": "{count} reports",
+				"previousPage": "Previous page",
+				"nextPage": "Next page",
 				"pageIndicator": "Page {current} / {total}"
 			},
 			"sidebar": {
