@@ -37,7 +37,11 @@ function CurrencyAmount({
 	...props
 }: CurrencyAmountProps) {
 	return (
-		<bdi className={cn("inline-flex flex-col items-end", className)} dir="ltr">
+		<bdi
+			className={cn("inline-flex flex-col items-end", className)}
+			dir="ltr"
+			{...props}
+		>
 			<span
 				className={cn(
 					"font-mono tabular-nums leading-none",

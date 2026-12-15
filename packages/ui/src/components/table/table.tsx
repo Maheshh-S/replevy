@@ -18,7 +18,10 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
 	return (
 		<thead
-			className={cn("border-base-200 [&_tr]:border-b", className)}
+			className={cn(
+				"border-t-2 border-t-primary bg-secondary [&_tr]:border-border [&_tr]:border-b",
+				className,
+			)}
 			data-slot="table-header"
 			{...props}
 		/>
@@ -39,7 +42,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 	return (
 		<tfoot
 			className={cn(
-				"border-base-200 border-t bg-base-100 font-medium [&>tr]:last:border-b-0 [&_td]:text-base-800",
+				"border-border border-t bg-secondary font-medium [&>tr]:last:border-b-0 [&_td]:text-foreground",
 				className,
 			)}
 			data-slot="table-footer"
@@ -52,7 +55,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
 	return (
 		<tr
 			className={cn(
-				"border-base-200 border-b transition-colors hover:bg-base-100 has-aria-expanded:bg-base-100 data-[state=selected]:bg-accent-100 data-[state=selected]:**:text-accent-500",
+				"border-border border-b transition-colors hover:bg-surface-hover has-aria-expanded:bg-surface-hover data-[state=selected]:bg-surface-hover",
 				className,
 			)}
 			data-slot="table-row"
@@ -65,7 +68,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
 	return (
 		<th
 			className={cn(
-				"h-8 whitespace-nowrap px-2 text-left align-middle font-medium text-base-700 text-xs has-[[role=checkbox]]:pr-0",
+				"h-10 whitespace-nowrap px-2 text-left align-middle font-medium text-[13px] text-foreground has-[[role=checkbox]]:pr-0",
 				className,
 			)}
 			data-slot="table-head"
@@ -78,7 +81,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
 	return (
 		<td
 			className={cn(
-				"whitespace-nowrap px-2 py-3 align-middle text-base-500 has-[[role=checkbox]]:pr-0",
+				"whitespace-nowrap px-2 py-3 align-middle text-foreground has-[[role=checkbox]]:pr-0",
 				className,
 			)}
 			data-slot="table-cell"
@@ -93,7 +96,7 @@ function TableCaption({
 }: React.ComponentProps<"caption">) {
 	return (
 		<caption
-			className={cn("mt-4 text-base-500 text-xs", className)}
+			className={cn("mt-4 text-muted-foreground text-xs", className)}
 			data-slot="table-caption"
 			{...props}
 		/>

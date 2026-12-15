@@ -57,7 +57,10 @@ function Grid({
 function GridHeader({ className, ...props }: React.ComponentProps<"thead">) {
 	return (
 		<thead
-			className={cn("border-base-200 [&_tr]:border-b", className)}
+			className={cn(
+				"border-t-2 border-t-primary bg-secondary [&_tr]:border-b",
+				className,
+			)}
 			data-slot="table-header"
 			{...props}
 		/>
@@ -74,7 +77,7 @@ function GridFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 	return (
 		<tfoot
 			className={cn(
-				"border-base-200 border-t bg-base-100 font-medium [&>tr]:last:border-b-0 [&_td]:text-base-800",
+				"border-border border-t bg-secondary font-medium [&>tr]:last:border-b-0 [&_td]:text-foreground",
 				className,
 			)}
 			data-slot="table-footer"
@@ -87,7 +90,7 @@ function GridRow({ className, ...props }: React.ComponentProps<"tr">) {
 	return (
 		<tr
 			className={cn(
-				"border-base-200 transition-colors [&_td]:border-b [&_th]:border-b",
+				"border-border transition-colors hover:bg-surface-hover [&_td]:border-border [&_td]:border-b [&_th]:border-border [&_th]:border-b",
 				className,
 			)}
 			data-slot="table-row"
@@ -100,7 +103,7 @@ function GridHead({ className, ...props }: React.ComponentProps<"th">) {
 	return (
 		<th
 			className={cn(
-				"items-center whitespace-nowrap border-base-200 border-r bg-background px-(--grid-cell-px) py-(--grid-cell-py) font-normal text-base-500 text-sm [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-400",
+				"items-center whitespace-nowrap border-border border-r bg-secondary px-(--grid-cell-px) py-(--grid-cell-py) font-medium text-[13px] text-foreground [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-muted-foreground",
 				"**:data-content:flex **:data-content:items-center **:data-content:justify-start **:data-content:gap-2",
 				className,
 			)}
@@ -125,7 +128,7 @@ function GridCell({
 	return (
 		<td
 			className={cn(
-				"whitespace-nowrap border-base-200 border-r bg-background align-middle text-base-500 last:border-r-0",
+				"whitespace-nowrap border-border border-r bg-background align-middle text-foreground last:border-r-0",
 				className,
 			)}
 			data-slot="table-cell"

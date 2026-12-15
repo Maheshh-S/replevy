@@ -13,6 +13,11 @@ export {
 	AlertDialogTrigger,
 } from "./alert-dialog";
 export {
+	type AuditTrailEntry,
+	AuditTrailList,
+	type AuditTrailListProps,
+} from "./audit-trail-list";
+export {
 	Avatar,
 	AvatarBadge,
 	AvatarFallback,
@@ -182,6 +187,11 @@ export {
 export { RadioGroup, RadioGroupItem } from "./radio-group";
 export { ScrollArea, ScrollBar } from "./scroll-area";
 export {
+	SegmentedControl,
+	type SegmentedControlOption,
+	type SegmentedControlProps,
+} from "./segmented-control";
+export {
 	Select,
 	SelectContent,
 	SelectGroup,
@@ -237,6 +247,7 @@ export {
 	type StatusBadgeProps,
 	type StatusBadgeState,
 } from "./status-badge";
+export { Stepper, type StepperProps, type StepperStep } from "./stepper";
 export { Switch } from "./switch";
 export {
 	Table,
