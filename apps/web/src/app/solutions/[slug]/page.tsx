@@ -97,7 +97,7 @@ export default async function SolutionPage({
 	if (!data) notFound();
 
 	return (
-		<div className="min-h-screen bg-background text-foreground">
+		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
 				<Badge variant="outline">{data.badge}</Badge>

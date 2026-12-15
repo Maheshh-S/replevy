@@ -50,7 +50,7 @@ export default function FxExpenseCalculatorPage() {
 	};
 
 	return (
-		<div className="min-h-screen bg-background text-foreground">
+		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

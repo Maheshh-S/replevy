@@ -322,7 +322,10 @@ const STRUCTURED_DATA = {
 
 export function MarketingLanding() {
 	return (
-		<div className="min-h-screen bg-background text-foreground">
+		// The marketing copy is written in English and is not routed through the
+		// message catalogue yet: naming that keeps the page's language honest
+		// under a locale like Arabic (WCAG 3.1.1), whichever way the page is read.
+		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD schema
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}

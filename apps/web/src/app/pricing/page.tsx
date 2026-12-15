@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
 	return (
-		<div className="min-h-screen bg-background text-foreground">
+		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<MarketingNavbar />
 			<main id="main">
 				<header className="mx-auto max-w-6xl px-6 pt-16 text-center">
