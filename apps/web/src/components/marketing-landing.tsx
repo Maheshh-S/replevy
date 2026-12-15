@@ -145,7 +145,10 @@ export function PricingSection() {
 				</p>
 			</div>
 
-			<div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+			{/* Pattern 5: mobile (<640px) stacked ruled cards; the ruled grid owns ≥640px. */}
+			<PricingStack tiers={PRICING_TIERS} />
+
+			<div className="mt-12 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
 				{PRICING_TIERS.map((tier) => (
 					<div
 						className={`flex flex-col justify-between rounded-xl border p-6 ${
@@ -508,6 +511,72 @@ export function MarketingLanding() {
 					</Link>
 				</div>
 			</footer>
+		</div>
+	);
+}
+
+type PricingTier = (typeof PRICING_TIERS)[number];
+
+/**
+ * Pattern 5 — mobile (<640px) pricing variant: vertically stacked ruled
+ * cards (2px Ink top rule, like the desktop table), features collapsed into
+ * a details accordion, one full-width Ink pill per tier. The highlighted
+ * tier keeps an Ink band header; no "Popular" badge, no colored highlight.
+ */
+function PricingStack({ tiers }: { tiers: PricingTier[] }) {
+	return (
+		<div className="mt-12 flex flex-col gap-4 sm:hidden">
+			{tiers.map((tier) => (
+				<div className="rounded-xl border bg-card" key={tier.name}>
+					{tier.highlighted ? (
+						<p className="rounded-t-xl bg-primary px-6 py-2 font-medium text-[13px] text-primary-foreground">
+							{tier.name}
+						</p>
+					) : null}
+					<div className="p-6">
+						<h3 className="font-medium text-lg">
+							{tier.highlighted ? null : tier.name}
+						</h3>
+						<p className="mt-2 flex items-baseline gap-1">
+							<span className="font-medium font-mono text-4xl tracking-tight">
+								{tier.price}
+							</span>
+							<span className="text-muted-foreground text-xs">{tier.period}</span>
+						</p>
+						<p className="mt-1 font-medium text-muted-foreground text-xs">
+							{tier.seats}
+						</p>
+						<p className="mt-3 text-muted-foreground text-xs leading-relaxed">
+							{tier.description}
+						</p>
+						<details className="group mt-4">
+							<summary className="cursor-pointer font-medium text-[13px] text-foreground underline underline-offset-4">
+								All features
+							</summary>
+							<ul className="mt-3 space-y-2.5 text-[13px]">
+								{tier.features.map((feature) => (
+									<li className="flex items-start gap-2" key={feature}>
+										<CheckIcon
+											aria-hidden="true"
+											className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
+										/>
+										<span>{feature}</span>
+									</li>
+								))}
+							</ul>
+						</details>
+						<Link
+							className={buttonVariants({
+								className: "mt-6 h-12 w-full",
+								variant: tier.highlighted ? "default" : "outline",
+							})}
+							href={tier.href}
+						>
+							{tier.cta}
+						</Link>
+					</div>
+				</div>
+			))}
 		</div>
 	);
 }
