@@ -1,6 +1,6 @@
 # Project Timeline & Milestones
 
-This timeline tracks the evolution of **ReimburseX** from initial workspace setup to a live, multi-tenant, MCP-enabled Indian fintech & college reimbursement platform.
+This timeline tracks the evolution of **Replevy** from initial workspace setup to a live, multi-tenant, MCP-enabled Indian fintech & college reimbursement platform.
 
 ---
 
@@ -10,7 +10,7 @@ Phase 1: Foundation        Phase 2: India & INR       Phase 3: MCP Server       
 • Turborepo monorepo       • 100% pure English i18n   • Streamable HTTP MCP      • Vercel (apps/web)        • 3 VVIET Club Orgs
 • Neon Postgres + Prisma   • INR (₹) & en-IN format   • 9 typed MCP tools        • Railway (apps/api PDF)   • 24+ seeded users & S3 bills
 • Neon S3 + Resend         • Indian UPI QR & IFSC     • HMAC + ?token=demo       • Custom domain:           • In-app receipt preview
-• Better Auth (Email/OTP)  • GST-ready PDF exports    • /mcp Connect AI UI         reimbursex.maheshs.tech  • ThemeToggle & fast loading
+• Better Auth (Email/OTP)  • GST-ready PDF exports    • /mcp Connect AI UI         replevy.maheshs.tech  • ThemeToggle & fast loading
 ```
 
 ---
@@ -33,10 +33,10 @@ Phase 1: Foundation        Phase 2: India & INR       Phase 3: MCP Server       
 
 ### Phase 4 — Production Deployment (Vercel + Railway + Custom Domain)
 - Configured `apps/web/vercel.json` and `turbo.json` (`globalPassThroughEnv`) for clean monorepo builds on Vercel.
-- Deployed `apps/api` (Hono PDFKit sidecar) to Railway (`reimbursexapi-production.up.railway.app`).
-- Connected custom domain **`https://reimbursex.maheshs.tech/`** with SSL and end-to-end production verification.
+- Deployed `apps/api` (Hono PDFKit sidecar) to Railway (`replevyapi-production.up.railway.app`).
+- Connected custom domain **`https://replevy.maheshs.tech/`** with SSL and end-to-end production verification.
 
 ### Phase 5 — VVIET College Ecosystem, Receipt Proofs & UX Polish
-- Seeded **3 VVIET clubs** (`Vistara — College Fest`, `Gravviety — Cultural Club`, `GDGoC VVIET`) + `ReimburseX India` as a 4th workspace, with **Chairman (`owner`)**, **Treasurer (`admin`)**, and **22 student coordinators** (`member`).
+- Seeded **3 VVIET clubs** (`Vistara — College Fest`, `Gravviety — Cultural Club`, `GDGoC VVIET`) + `Replevy India` as a 4th workspace, with **Chairman (`owner`)**, **Treasurer (`admin`)**, and **22 student coordinators** (`member`).
 - Uploaded **17 authentic Indian bill/invoice images** (IndianOil, HP Petrol, Mysore & Bengaluru restaurants, stage sound/lighting, flex printing, hackathon swag, and hotel stay) to Neon S3.
 - Added `/api/attachments/[id]` proxy + **in-app Receipt Image Preview**, wired **Dark/Light ThemeToggle (`⌘+D`)**, eliminated all remaining German strings/date formats, and added route-level `loading.tsx` skeletons for instant navigation.

@@ -18,7 +18,7 @@ import { z } from "zod";
  * Which tier to buy.
  *
  * A non-empty string is the whole check worth doing here — whether the price is
- * one ReimburseX actually sells is a question only the Stripe catalogue can answer,
+ * one Replevy actually sells is a question only the Stripe catalogue can answer,
  * and `startCheckout` asks it before creating a session.
  */
 export const startCheckoutInputSchema = z.object({

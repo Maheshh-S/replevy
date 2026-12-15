@@ -1,15 +1,15 @@
 # Architectural Decision Records (ADRs)
 
-This document captures the key architectural and product decisions behind **ReimburseX** and why each trade-off was chosen.
+This document captures the key architectural and product decisions behind **Replevy** and why each trade-off was chosen.
 
 ---
 
 ## ADR-01: "Zero AI Inside" via Streamable HTTP MCP
 
 - **Context**: Embedding OpenAI or Anthropic SDKs directly into a SaaS backend introduces variable token costs per user, API key management, and vendor lock-in.
-- **Decision**: Ship **zero AI SDKs** inside ReimburseX. Instead, expose a stateless **Streamable HTTP MCP server** at `/api/mcp` with 9 typed tools and HMAC-SHA256 bearer authentication.
+- **Decision**: Ship **zero AI SDKs** inside Replevy. Instead, expose a stateless **Streamable HTTP MCP server** at `/api/mcp` with 9 typed tools and HMAC-SHA256 bearer authentication.
 - **Consequences**:
-  - **₹0 AI inference cost** on ReimburseX servers—making SaaS unit economics ~90% gross margin.
+  - **₹0 AI inference cost** on Replevy servers—making SaaS unit economics ~90% gross margin.
   - Works seamlessly across **Claude Desktop**, **Claude Web**, **Cursor**, **ChatGPT**, and **Antigravity**.
   - Business rules (RBAC, INR policy rates, banking snapshots) remain strictly enforced on the backend regardless of which AI client calls the tool.
 

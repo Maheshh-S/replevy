@@ -71,7 +71,7 @@ export const auth = betterAuth({
 	},
 
 	/**
-	 * An address is verified by ReimburseX or not at all (ADR-0008).
+	 * An address is verified by Replevy or not at all (ADR-0008).
 	 *
 	 * Asked for lazily rather than at every first login: most people arrive
 	 * through a tenant joining rule, which reads `tid` and needs no verified
@@ -113,7 +113,7 @@ export const auth = betterAuth({
 
 	/**
 	 * A Microsoft sign-in joins an existing user with the same address only on
-	 * proof from both sides: ReimburseX verified the user's address, and the token
+	 * proof from both sides: Replevy verified the user's address, and the token
 	 * proves its own (`mapProfileToUser` above). Anything less is refused with
 	 * `account_not_linked`, which the sign-in page explains.
 	 *
@@ -172,7 +172,7 @@ export const auth = betterAuth({
 		user: {
 			create: {
 				/**
-				 * An address is verified by ReimburseX or not at all (ADR-0008).
+				 * An address is verified by Replevy or not at all (ADR-0008).
 				 *
 				 * Better Auth's Entra provider will happily set `emailVerified`
 				 * from the provider's own claims — `email_verified`, or the
@@ -180,7 +180,7 @@ export const auth = betterAuth({
 				 * `verified_secondary_email`, which a personal Microsoft account
 				 * does return. Left alone, such an account would arrive already
 				 * verified and pass both the invitation gate and organization
-				 * creation without ReimburseX ever sending a mail.
+				 * creation without Replevy ever sending a mail.
 				 *
 				 * Microsoft's own documentation says the email claim "isn't
 				 * guaranteed to be correct" and must never be used for
@@ -331,7 +331,7 @@ export const auth = betterAuth({
 			allowUserToCreateOrganization: false,
 
 			// An invitation is a grant addressed to an email, so accepting one
-			// requires that ReimburseX has proved the address (ADR-0008).
+			// requires that Replevy has proved the address (ADR-0008).
 			requireEmailVerificationOnInvitation: true,
 			sendInvitationEmail: async (data) => {
 				await sendOrgInvitationEmail(data);

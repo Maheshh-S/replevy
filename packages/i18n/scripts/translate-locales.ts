@@ -37,7 +37,7 @@ async function translateText(
 	text: string,
 	targetLang: string,
 ): Promise<string> {
-	if (!text.trim() || text === "ReimburseX") return text;
+	if (!text.trim() || text === "Replevy") return text;
 	// Preserve complex ICU plural blocks verbatim if nested braces exist
 	if (text.includes(", plural,") || text.includes(", select,")) {
 		return text;

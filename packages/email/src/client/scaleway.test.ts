@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createScalewayClient } from "./scaleway";
 
-const FROM = { name: "reimbursex", email: "noreply@send.maheshs.site" };
+const FROM = { name: "replevy", email: "noreply@send.maheshs.site" };
 
 function client() {
 	return createScalewayClient({

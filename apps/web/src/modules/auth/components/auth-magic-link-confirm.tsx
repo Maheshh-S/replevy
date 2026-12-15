@@ -1,7 +1,7 @@
 import { Button } from "@reimbursex/ui";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import ReimburseXIcon from "public/assets/reimbursex-icon-light.svg";
+import ReplevyIcon from "public/assets/replevy-icon-light.svg";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ function AuthMagicLinkConfirm({
 
 	return (
 		<div className={cn("relative z-20 w-full max-w-sm", className)} {...props}>
-			<Image alt="" className="size-8" src={ReimburseXIcon} />
+			<Image alt="" className="size-8" src={ReplevyIcon} />
 			<h1 className="mt-10 font-semibold text-base-800 text-lg">{t("title")}</h1>
 			<p className="mt-0.5 text-base-500 text-sm">{t("body")}</p>
 

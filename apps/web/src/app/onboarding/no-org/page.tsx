@@ -10,7 +10,7 @@ import { requireOnboardedAndOrgless } from "@/server/modules/onboarding";
 export default async function OnboardingNoOrgPage() {
 	const session = await requireOnboardedAndOrgless();
 
-	// Nothing is listed for an address ReimburseX has not verified. Naming the
+	// Nothing is listed for an address Replevy has not verified. Naming the
 	// organizations that invited someone is itself something the address
 	// grants, and an unproven address grants nothing (ADR-0008). It costs the
 	// invited person nothing: their invitation arrived by email, and its link

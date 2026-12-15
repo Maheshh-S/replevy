@@ -17,7 +17,7 @@
  * exported maps, without installing the monorepo.
  *
  * Usage:
- *   APPSIGNAL_PUSH_API_KEY=... APPSIGNAL_APP_NAME="reimbursex-web" \
+ *   APPSIGNAL_PUSH_API_KEY=... APPSIGNAL_APP_NAME="replevy-web" \
  *   APPSIGNAL_APP_ENV=staging APP_REVISION=<sha> \
  *   ASSET_ORIGIN=https://staging.maheshs.site \
  *   node apps/web/scripts/upload-sourcemaps.mjs [sourcemapDir]

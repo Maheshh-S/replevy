@@ -18,7 +18,7 @@ const publicRuntimeEnvSchema = z.object({
 export type PublicRuntimeEnv = z.infer<typeof publicRuntimeEnvSchema>;
 
 /** Global key under which the injected public runtime env is stored. */
-export const PUBLIC_ENV_WINDOW_KEY = "__REIMBURSEX_PUBLIC_ENV__";
+export const PUBLIC_ENV_WINDOW_KEY = "__REPLEVY_PUBLIC_ENV__";
 
 interface PublicEnvWindow {
 	[PUBLIC_ENV_WINDOW_KEY]?: unknown;

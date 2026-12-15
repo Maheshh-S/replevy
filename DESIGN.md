@@ -30,11 +30,11 @@ colors:
 
 > Primary source: **Duna** (styles.refero.design `8cf4a580` — warm editorial compliance, aubergine-black, pill buttons, hairline elevation). Detail borrows: Mercury `3172cd4d` (one-accent discipline), Jeton `1f32d914` (tight editorial heading rhythm), Atlas Card `3f6ef3c1` (monospace metadata voice). Marketing-hero composition borrows Origin Financial `c60f05ff` and must not leak into app UI.
 >
-> LOCKED. Pre-launch replacement: nothing is preserved for legacy reasons. The purple accent, Inter-only type discipline, shadcn defaults, the "Reimbursex/ReimburseX" name and every audit-flagged copy pattern are replaced.
+> LOCKED. Pre-launch replacement: nothing is preserved for legacy reasons. The purple accent, Inter-only type discipline, shadcn defaults, the "Replevy/Replevy" name and every audit-flagged copy pattern are replaced.
 
 ## 1. Brand
 
-- **Name:** Replevy. Canonical spelling: **Replevy** (capital R only). The spellings "Reimbursex" and "ReimburseX" are **deprecated** — zero occurrences are permitted in any customer-facing string, email, legal page, metadata or locale file (grep: `/Reimburse[xX]/` must return nothing in customer-facing files).
+- **Name:** Replevy. Canonical spelling: **Replevy** (capital R only). The spellings "Replevy" and "Replevy" are **deprecated** — zero occurrences are permitted in any customer-facing string, email, legal page, metadata or locale file (grep: `/Reimburse[xX]/` must return nothing in customer-facing files).
 - **Domain:** replevy.in. All product URLs, email senders and legal references point at replevy.in.
 - **Wordmark:** flat wordmark in Inter 500, no pictogram, no icon, no gradient, no tile, no sparkles. The product name set as type IS the logo.
 - **Positioning (one line):** Replevy — the reimbursement record-keeper for finance teams. You submit, your organization reviews and pays, Replevy keeps the record.

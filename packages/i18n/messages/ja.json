@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "ReimburseX",
+		"appName": "Replevy",
 		"saveBar": {
 			"message": "未保存の変更があります",
 			"save": "保存",
@@ -1207,7 +1207,7 @@
 			},
 			"error": {
 				"accountNotLinked": "この電子メール アドレスのアカウントは既に存在するため、この Microsoft アカウントに接続できませんでした。代わりに、そのアドレスへのサインイン リンクを使用してサインインします。",
-				"accountPendingVerification": "このメール アドレスのアカウントは Microsoft アカウントで作成されましたが、まだ確認されていません。その Microsoft アカウントでサインインし、そこで住所を確認します。自分のものでない場合は、ReimburseX サポートにお問い合わせください。",
+				"accountPendingVerification": "このメール アドレスのアカウントは Microsoft アカウントで作成されましたが、まだ確認されていません。その Microsoft アカウントでサインインし、そこで住所を確認します。自分のものでない場合は、Replevy サポートにお問い合わせください。",
 				"generic": "Sign-in could not be completed. Please try again."
 			}
 		},
@@ -1379,7 +1379,7 @@
 				},
 				"paymentFailing": {
 					"title": "組織への支払いが失敗しました",
-					"description": "ReimburseX は、支払いが再試行されている間も動作し続けます。支払い方法を更新すると、サブスクリプションが失効することがなくなりました。"
+					"description": "Replevy は、支払いが再試行されている間も動作し続けます。支払い方法を更新すると、サブスクリプションが失効することがなくなりました。"
 				},
 				"readOnly": {
 					"title": "組織のサブスクリプションが期限切れになりました",
@@ -1393,9 +1393,9 @@
 				"memberHint": "Contact your organization owner to resolve this.",
 				"trial": {
 					"title": "トライアル中",
-					"description": "You have {days, plural, one {one day} other {# days}} left of your ReimburseX trial. Add payment details so your organization can keep working afterwards.",
+					"description": "You have {days, plural, one {one day} other {# days}} left of your Replevy trial. Add payment details so your organization can keep working afterwards.",
 					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
-					"descriptionNoDate": "ReimburseX を試しています。トライアル終了後も組織が業務を継続できるように、支払いの詳細を追加します。"
+					"descriptionNoDate": "Replevy を試しています。トライアル終了後も組織が業務を継続できるように、支払いの詳細を追加します。"
 				}
 			}
 		},
@@ -1470,7 +1470,7 @@
 			"invitationsHint": "その組織に参加するための招待を受け入れます。",
 			"openInvitation": "招待状を開く",
 			"createTitle": "Create your own organization",
-			"createHint": "Create an organization for your initiative. You get 30 days of ReimburseX free, with no payment details.",
+			"createHint": "Create an organization for your initiative. You get 30 days of Replevy free, with no payment details.",
 			"nameLabel": "組織名",
 			"namePlaceholder": "e.g. Robotics Society",
 			"createButton": "組織の作成",
@@ -1496,7 +1496,7 @@
 			},
 			"name": {
 				"title": "What should we call you?",
-				"subtitle": "Your name appears on the reports you submit and in the emails ReimburseX sends about them.",
+				"subtitle": "Your name appears on the reports you submit and in the emails Replevy sends about them.",
 				"label": "フルネーム",
 				"placeholder": "例えばアレックス・ブラウン",
 				"submit": "続く",
@@ -1515,7 +1515,7 @@
 			},
 			"create": {
 				"title": "組織を作成する",
-				"subtitle": "あなたはその所有者になります。 ReimburseX は 30 日間無料で、支払いの詳細はありません。",
+				"subtitle": "あなたはその所有者になります。 Replevy は 30 日間無料で、支払いの詳細はありません。",
 				"nameLabel": "組織名",
 				"namePlaceholder": "e.g. Robotics Society",
 				"nameRequired": "Please enter a name",
@@ -1540,7 +1540,7 @@
 				"inviteSent": "{count, plural, one {One invitation sent} other {# invitations sent}}"
 			},
 			"trial": {
-				"title": "Try ReimburseX free for 30 days",
+				"title": "Try Replevy free for 30 days",
 				"subtitle": "Your organization is fully usable for 30 days, with no payment details. After that you choose a tier; without one, everything already recorded stays readable and exportable.",
 				"features": {
 					"reports": "Collect expenses into reports and submit them together",
@@ -1559,7 +1559,7 @@
 				},
 				"ready": {
 					"title": "Your organization is ready",
-					"subtitle": "Here is what you can do with ReimburseX."
+					"subtitle": "Here is what you can do with Replevy."
 				}
 			}
 		}
@@ -1592,15 +1592,15 @@
 		"shared": {
 			"supportPrompt": "If you have any questions, please contact <email>contact@maheshs.site</email>.",
 			"regards": "Best regards,",
-			"team": "Your ReimburseX team",
+			"team": "Your Replevy team",
 			"linkText": "here"
 		},
 		"reportReceived": {
 			"subject": "New expense report submitted",
 			"preview": "\"{title}\" from {from}",
 			"greeting": "Hello,",
-			"body": "User <strong>{from}</strong> has submitted a new expense report via ReimburseX. You can review the report <link>here</link>.",
-			"footer": "ReimburseX にレビュアーとして登録されている方にこのメールをお送りしました。査読者ではない場合は、このメールを無視してください。"
+			"body": "User <strong>{from}</strong> has submitted a new expense report via Replevy. You can review the report <link>here</link>.",
+			"footer": "Replevy にレビュアーとして登録されている方にこのメールをお送りしました。査読者ではない場合は、このメールを無視してください。"
 		},
 		"reportSubmitted": {
 			"subject": "Expense report submitted",
@@ -1621,40 +1621,40 @@
 			"preview": "{inviter} invited you to {organization}",
 			"heading": "Invitation to {organization}",
 			"greeting": "Hello,",
-			"body": "<strong>{inviter}</strong> が ReimburseX の <strong>{organization}</strong> に招待しました。",
+			"body": "<strong>{inviter}</strong> が Replevy の <strong>{organization}</strong> に招待しました。",
 			"cta": "Accept invitation",
 			"expiry": "This link expires in 48 hours.",
-			"footer": "You received this email because you were invited to an organization in ReimburseX. If you did not expect this, please ignore this email."
+			"footer": "You received this email because you were invited to an organization in Replevy. If you did not expect this, please ignore this email."
 		},
 		"emailVerification": {
 			"subject": "メールアドレスを確認してください",
-			"preview": "Confirm your email address for ReimburseX",
+			"preview": "Confirm your email address for Replevy",
 			"heading": "メールアドレスを確認してください",
 			"greeting": "Hello,",
 			"body": "Please confirm that this email address belongs to you. Until you do, you cannot accept an invitation or create an organization.",
 			"cta": "Confirm email address",
 			"expiry": "This link expires in 24 hours.",
-			"footer": "You are receiving this email because this address was used at ReimburseX. If that was not you, you can ignore this email."
+			"footer": "You are receiving this email because this address was used at Replevy. If that was not you, you can ignore this email."
 		},
 		"magicLink": {
-			"subject": "ReimburseX のサインイン リンク",
-			"preview": "ReimburseX のサインイン リンク",
+			"subject": "Replevy のサインイン リンク",
+			"preview": "Replevy のサインイン リンク",
 			"heading": "RemburseX にサインインする",
 			"greeting": "Hello,",
 			"body": "Use the button below to sign in. Opening it also confirms that this email address belongs to you.",
 			"cta": "Sign in",
 			"expiry": "This link expires in 15 minutes and can only be used once.",
-			"footer": "You are receiving this email because a sign-in was requested for this address at ReimburseX. If that was not you, you can ignore this email."
+			"footer": "You are receiving this email because a sign-in was requested for this address at Replevy. If that was not you, you can ignore this email."
 		},
 		"trialEnding": {
-			"subject": "Your ReimburseX trial ends in three days",
+			"subject": "Your Replevy trial ends in three days",
 			"preview": "The trial for {organization} ends in three days",
 			"heading": "The trial for {organization} is ending",
 			"greeting": "Hello,",
 			"body": "The free trial for {organization} ends in three days.",
 			"consequence": "Without payment details the organization becomes read-only afterwards: everything already recorded stays visible and exportable, but no new reports can be created or submitted.",
 			"cta": "Add payment details",
-			"footer": "You are receiving this email because you own this organization at ReimburseX."
+			"footer": "You are receiving this email because you own this organization at Replevy."
 		}
 	}
 }

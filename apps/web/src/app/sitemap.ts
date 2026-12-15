@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const baseUrl =
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
+	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
 	const now = new Date();
 	return [
 		{
@@ -54,13 +53,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 0.8,
 		},
 		{
-			url: `${baseUrl}/compare/reimbursex-vs-expensify`,
+			url: `${baseUrl}/compare/replevy-vs-expensify`,
 			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.8,
 		},
 		{
-			url: `${baseUrl}/compare/reimbursex-vs-zoho-expense`,
+			url: `${baseUrl}/compare/replevy-vs-zoho-expense`,
 			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.8,

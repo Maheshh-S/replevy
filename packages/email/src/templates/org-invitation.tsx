@@ -47,5 +47,5 @@ OrgInvitationEmail.PreviewProps = {
 	organizationName: "Move e.V.",
 	inviterName: "Markus Müller",
 	acceptUrl: "http://localhost:3000/accept-invitation/abcdefg",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

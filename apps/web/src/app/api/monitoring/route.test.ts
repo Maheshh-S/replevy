@@ -11,10 +11,8 @@ function reportRequest(
 	body = '{"error":"boom"}',
 	init: RequestInit & { url?: string } = {},
 ) {
-	const {
-		url = "https://ReimburseX.test/api/monitoring?version=1.6.1",
-		...rest
-	} = init;
+	const { url = "https://Replevy.test/api/monitoring?version=1.6.1", ...rest } =
+		init;
 	return new Request(url, { method: "POST", body, ...rest });
 }
 
@@ -65,7 +63,7 @@ describe("the AppSignal browser tunnel", () => {
 
 		await POST(
 			reportRequest('{"error":"boom"}', {
-				url: "https://ReimburseX.test/api/monitoring?api_key=someone_elses_key",
+				url: "https://Replevy.test/api/monitoring?api_key=someone_elses_key",
 			}),
 		);
 
@@ -81,7 +79,7 @@ describe("the AppSignal browser tunnel", () => {
 
 		await POST(
 			reportRequest('{"error":"boom"}', {
-				url: "https://ReimburseX.test/api/monitoring?version=%26api_key%3Devil",
+				url: "https://Replevy.test/api/monitoring?version=%26api_key%3Devil",
 			}),
 		);
 

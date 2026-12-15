@@ -36,7 +36,7 @@ export type EntitlementInput = {
 };
 
 /**
- * Maps a Stripe subscription status to what ReimburseX does about it.
+ * Maps a Stripe subscription status to what Replevy does about it.
  *
  * Every status Stripe documents today is named here, including the ones the
  * spec did not call out. Falling open is the right answer for a word we have
@@ -70,7 +70,7 @@ export function entitlementFromStripeStatus(status: string): EntitlementState {
 		// reports `paused` when a trial ended without a payment method: no
 		// invoices are raised and Stripe will not move the subscription on by
 		// itself. Entitled, because nobody should be locked out of a state the
-		// operator arranged — but never silently, or an organization uses ReimburseX
+		// operator arranged — but never silently, or an organization uses Replevy
 		// indefinitely with nothing to pay against and no one told. The banner
 		// asks for the card, which is exactly what resuming needs.
 		case "paused":
@@ -109,7 +109,7 @@ export function isEntitled(state: EntitlementState): boolean {
 /**
  * Whether an organization may start a hosted checkout.
  *
- * ReimburseX keeps one subscription row per organization, so a second live
+ * Replevy keeps one subscription row per organization, so a second live
  * subscription would be billed by Stripe and not recorded here — and cancelling
  * either one would then write a terminal status over an organization that is
  * still paying. A subscription Stripe still considers live is therefore changed

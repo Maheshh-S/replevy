@@ -17,8 +17,7 @@ export async function POST(req: Request) {
 		);
 	}
 
-	const baseUrl =
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
+	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
 	const body = (await req.json().catch(() => ({}))) as { urls?: string[] };
 	const urlList =
 		Array.isArray(body.urls) && body.urls.length > 0

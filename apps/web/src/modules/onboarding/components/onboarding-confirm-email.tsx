@@ -11,7 +11,7 @@ import { OnboardingSendVerificationButton } from "./onboarding-send-verification
  * the mailbox was read, and a work or school tenant that proved the address's
  * domain says so in the token (ADR-0008, ADR-0010). This is for the cases those
  * do not cover: a personal Microsoft account, or a work account on a domain its
- * tenant has not proved, whose address ReimburseX has been told about and has not
+ * tenant has not proved, whose address Replevy has been told about and has not
  * confirmed.
  */
 async function OnboardingConfirmEmail({

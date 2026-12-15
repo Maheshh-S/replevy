@@ -9,7 +9,7 @@ import { billingRepository } from "./billing.repository";
 import { isTrialStartedFor, notifyTrialEnding } from "./billing.trial";
 
 /**
- * Keeping ReimburseX's copy of a subscription in step with Stripe.
+ * Keeping Replevy's copy of a subscription in step with Stripe.
  *
  * The event is treated as a signal that something changed, never as a claim
  * about what it changed to: the subscription is re-fetched from the API before
@@ -30,7 +30,7 @@ export type WebhookDependencies = {
 /**
  * What became of an event.
  *
- * `ignored` is a success: an event ReimburseX has no use for, and one about a
+ * `ignored` is a success: an event Replevy has no use for, and one about a
  * customer it does not know, are both ordinary. Only a genuine failure throws,
  * because a throw is what asks Stripe to redeliver.
  */
@@ -46,7 +46,7 @@ function idOf(
 
 /**
  * The subscription this event is about, without reading its state — and the
- * one place that decides which events ReimburseX acts on at all.
+ * one place that decides which events Replevy acts on at all.
  *
  * A checkout session names its subscription; the subscription events are about
  * themselves. Anything else, and a session that started no subscription
@@ -200,7 +200,7 @@ async function applyEvent(
 		? await billingRepository.findOrganizationIdByStripeCustomer(db, customerId)
 		: null;
 
-	// A customer ReimburseX does not know is not an error: the same Stripe account
+	// A customer Replevy does not know is not an error: the same Stripe account
 	// may serve another environment, and a deleted organization leaves its
 	// customer behind.
 	if (!organizationId) {
@@ -261,7 +261,7 @@ async function applyEvent(
 	const tier = tierFromPrice(item.price);
 
 	// An untagged price means someone subscribed an organization to a price
-	// that was never set up as a tier. ReimburseX will not invent commercial terms
+	// that was never set up as a tier. Replevy will not invent commercial terms
 	// (ADR-0003): the status still moves, and whatever tier is on record stays.
 	if (!tier) {
 		const updated = await billingRepository.updateSubscriptionIfPresent(
@@ -270,7 +270,7 @@ async function applyEvent(
 			facts,
 		);
 
-		logger.error("Stripe price carries no ReimburseX tier metadata", {
+		logger.error("Stripe price carries no Replevy tier metadata", {
 			eventId: event.id,
 			priceId: item.price.id,
 			organizationId,
@@ -286,7 +286,7 @@ async function applyEvent(
 		seatLimit: tier.seatLimit,
 	});
 
-	// A trial ReimburseX started is enforced from the moment it exists, and this is
+	// A trial Replevy started is enforced from the moment it exists, and this is
 	// Stripe confirming that it does. `startTrial` normally got there first; when
 	// its own write failed after Stripe had created the subscription, this is
 	// what keeps a card-less trial from staying entitled after Stripe cancels it.

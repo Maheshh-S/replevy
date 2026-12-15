@@ -1,15 +1,15 @@
 <div align="center">
 
-# ReimburseX
+# Replevy
 
 **Multi-Tenant Indian INR (`₹`) Expense & Reimbursement Platform — Built to Run on Claude via MCP, with Zero AI Inside**
 
-[![Live App](https://img.shields.io/badge/Live_App-reimbursex.maheshs.tech-6d28d9?style=for-the-badge)](https://reimbursex.maheshs.tech/)
-[![Live MCP](https://img.shields.io/badge/MCP_Server-Streamable_HTTP-059669?style=for-the-badge)](https://reimbursex.maheshs.tech/api/mcp?token=demo)
+[![Live App](https://img.shields.io/badge/Live_App-replevy.maheshs.tech-6d28d9?style=for-the-badge)](https://replevy.maheshs.tech/)
+[![Live MCP](https://img.shields.io/badge/MCP_Server-Streamable_HTTP-059669?style=for-the-badge)](https://replevy.maheshs.tech/mcp)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![Prisma 7](https://img.shields.io/badge/Neon_PostgreSQL-Prisma_7-2D3748?style=for-the-badge&logo=prisma)](https://neon.tech/)
 
-[**Live App**](https://reimbursex.maheshs.tech/) • [**Connect AI (`/mcp`)**](https://reimbursex.maheshs.tech/mcp) • [**Architecture**](./docs/architecture.md) • [**MCP Guide**](./docs/mcp-guide.md) • [**Decisions (ADRs)**](./docs/decisions.md) • [**Timeline**](./docs/timeline.md) • [**Future Plans**](./docs/future-plans.md)
+[**Live App**](https://replevy.maheshs.tech/) • [**Connect AI (`/mcp`)**](https://replevy.maheshs.tech/mcp) • [**Architecture**](./docs/architecture.md) • [**MCP Guide**](./docs/mcp-guide.md) • [**Decisions (ADRs)**](./docs/decisions.md) • [**Timeline**](./docs/timeline.md) • [**Future Plans**](./docs/future-plans.md)
 
 </div>
 
@@ -17,15 +17,15 @@
 
 ## Overview
 
-**ReimburseX** solves expense management and reimbursement for Indian startups, SMBs, and college clubs (**INR `₹`**, **UPI QR**, **Bank Account / IFSC**, and **GST receipt proofs**).
+**Replevy** solves expense management and reimbursement for Indian startups, SMBs, and college clubs (**INR `₹`**, **UPI QR**, **Bank Account / IFSC**, and **GST receipt proofs**).
 
-Instead of embedding expensive LLM APIs inside the backend, ReimburseX exposes a **Streamable HTTP Model Context Protocol (MCP) server** at `/api/mcp`. Users connect their own **Claude, ChatGPT, Cursor, or Antigravity** client—letting AI handle receipt reading, policy math, and cost-center matching while ReimburseX enforces RBAC, encryption, audit trails, and instant UPI settlement at **₹0 server AI cost**.
+Instead of embedding expensive LLM APIs inside the backend, Replevy exposes a **Streamable HTTP Model Context Protocol (MCP) server** at `/api/mcp`. Users connect their own **Claude, ChatGPT, Cursor, or Antigravity** client—letting AI handle receipt reading, policy math, and cost-center matching while Replevy enforces RBAC, encryption, audit trails, and instant UPI settlement at **₹0 server AI cost**.
 
 ---
 
 ## System Architecture
 
-![ReimburseX System Architecture](./docs/diagrams/system-architecture.svg)
+![Replevy System Architecture](./docs/diagrams/system-architecture.svg)
 
 > Deep dive: [docs/architecture.md](./docs/architecture.md) • [docs/decisions.md](./docs/decisions.md)
 
@@ -35,10 +35,10 @@ Instead of embedding expensive LLM APIs inside the backend, ReimburseX exposes a
 
 ![Zero AI Inside — Streamable HTTP MCP Flow](./docs/diagrams/mcp-zero-ai-flow.svg)
 
-| Capability | What Claude / AI Does | What ReimburseX Does |
+| Capability | What Claude / AI Does | What Replevy Does |
 | :--- | :--- | :--- |
 | **Filing** | Reads plain-English prompts or receipt photos, calculates `₹/km` & meal per diem | Validates inputs, enforces org & cost-center rules, persists to Neon PostgreSQL |
-| **Security** | Authenticates with user's scoped HMAC Bearer token (`rx_...`) or `?token=demo` | Verifies HMAC-SHA256 signature, isolates tenant data, encrypts UPI/IFSC via AES-256-GCM |
+| **Security** | Authenticates with user's scoped HMAC Bearer token (`rx_...`) | Verifies HMAC-SHA256 signature, isolates tenant data, encrypts UPI/IFSC via AES-256-GCM |
 | **Settlement** | Summarizes pending claims & spend analytics for reviewers | Generates immutable `ReportBankingSnapshot`, previews S3 GST bills, renders **UPI QR** & PDF exports |
 
 > Full tool reference & Claude/Cursor/Antigravity setup: [docs/mcp-guide.md](./docs/mcp-guide.md)
@@ -47,18 +47,11 @@ Instead of embedding expensive LLM APIs inside the backend, ReimburseX exposes a
 
 ## Live Multi-Tenant Demo: VVIET College Clubs
 
-ReimburseX ships with a realistic, end-to-end Indian college ecosystem modeling **VVIET Mysuru** across 3 club organizations (plus `ReimburseX India` as a 4th workspace), 2 college-wide administrators (**Chairman** & **Treasurer**), **22 student coordinators**, Cost Center Groups, and **17 real Indian GST/petrol/restaurant receipts** stored in Neon S3.
+Replevy ships with a realistic, end-to-end Indian college ecosystem modeling **VVIET Mysuru** across 3 club organizations (plus `Replevy India` as a 4th workspace), 2 college-wide administrators (**Chairman** & **Treasurer**), **22 student coordinators**, Cost Center Groups, and **17 real Indian GST/petrol/restaurant receipts** stored in Neon S3.
 
 ![VVIET Multi-Club RBAC & Cost Centers](./docs/diagrams/vviet-multi-tenant.svg)
 
-### Live Demo Credentials
-
-| Role | Email | Password | Access |
-| :--- | :--- | :--- | :--- |
-| **Chairman (Owner)** | `demo@maheshs.site` | `Demo@1234567` | All 3 VVIET clubs + ReimburseX India |
-| **Treasurer (Admin)** | `treasurer@vviet.edu.in` | `Treasurer@1234` | Approve, request revision, mark paid across all 3 clubs |
-| **Student Member** | `aditya.gdgoc@vviet.edu.in` | `Student@1234` | GDGoC VVIET student coordinator |
-| **Public MCP URL** | `https://reimbursex.maheshs.tech/api/mcp?token=demo` | — | Ready to paste into Claude Custom Connectors |
+Demo workspaces are seeded for the maintainer's evaluation only; sign-in credentials are not published. Each user generates their own scoped MCP token from `/mcp`.
 
 ---
 
@@ -88,7 +81,7 @@ ReimburseX ships with a realistic, end-to-end Indian college ecosystem modeling 
 ## Repository Structure
 
 ```text
-reimbursex/
+replevy/
 ├── apps/
 │   ├── web/              # Next.js 16 App Router, tRPC v11, Better Auth, /api/mcp, /api/attachments
 │   └── api/              # Hono + PDFKit INR PDF export service (Railway)

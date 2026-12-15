@@ -18,7 +18,7 @@ import { isOrganizationEntitled } from "./billing.service";
  *
  * Three operations — start a report, add an expense, submit a report — and
  * five paths, because adding an expense is three procedures. Everything else
- * keeps working while a subscription is lapsed: the data in ReimburseX is the
+ * keeps working while a subscription is lapsed: the data in Replevy is the
  * organization's own financial record, and it is needed most during exactly
  * the period a payment has failed.
  *

@@ -15,7 +15,7 @@ const { POST } = await import("./route");
 describe("the Stripe webhook route with billing switched off", () => {
 	it("offers no endpoint at all", async () => {
 		const response = await POST(
-			new Request("https://ReimburseX.test/api/billing/webhook", {
+			new Request("https://Replevy.test/api/billing/webhook", {
 				method: "POST",
 				headers: { "stripe-signature": "t=1,v1=good" },
 				body: "{}",

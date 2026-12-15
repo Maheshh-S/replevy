@@ -61,10 +61,10 @@ function returnUrl(appUrl: string, result: CheckoutResult): string {
  * Starts a hosted checkout for a tier and returns where to send the owner.
  *
  * The price is checked against the catalogue rather than taken on trust: it
- * arrives from the client, and only a price Stripe carries ReimburseX tier metadata
+ * arrives from the client, and only a price Stripe carries Replevy tier metadata
  * on is a tier anyone may subscribe to.
  *
- * Nothing about the subscription is written here. ReimburseX learns the outcome from
+ * Nothing about the subscription is written here. Replevy learns the outcome from
  * the webhook, so abandoning checkout leaves the organization exactly as it
  * was — bar the customer, which is reused by the next attempt.
  */
@@ -91,7 +91,7 @@ export async function startCheckout(
 	// The interface hides the tier list from an organization that already
 	// subscribes, but hiding is presentation: a stale tab, a double submit or a
 	// direct call would otherwise buy a second Stripe subscription against the
-	// same customer, which Stripe bills and ReimburseX cannot record.
+	// same customer, which Stripe bills and Replevy cannot record.
 	const organization = await billingRepository.findOrganizationBilling(
 		deps.db,
 		actor.organizationId,

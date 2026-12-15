@@ -101,7 +101,7 @@ export async function startTrial(
 				items: [{ price: tier.priceId, quantity: 1 }],
 				trial_period_days: TRIAL_PERIOD_DAYS,
 				// The whole decision, in one field. `cancel` lands on `canceled`,
-				// which ReimburseX already maps to read-only and already receives as
+				// which Replevy already maps to read-only and already receives as
 				// `customer.subscription.deleted`; `pause` would leave the
 				// organization entitled forever (ADR-0009).
 				trial_settings: {

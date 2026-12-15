@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDbClient } from "./client";
 
 declare global {
-	var __reimbursex_db: unknown;
+	var __replevy_db: unknown;
 }
 
 beforeEach(() => {
-	global.__reimbursex_db = undefined;
+	global.__replevy_db = undefined;
 });
 
 describe("createDbClient", () => {

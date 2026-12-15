@@ -1,31 +1,31 @@
 import { NextResponse } from "next/server";
 
-const LLMS_TXT = `# ReimburseX
+const LLMS_TXT = `# Replevy
 
 > Global multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP with zero AI inside.
 
-ReimburseX helps companies, startups, universities, nonprofits, and distributed teams worldwide file expense claims via Claude, Cursor, or ChatGPT, convert 30+ currencies with live ECB/FX rates, enforce Cost Center budgets and duplicate checks, and settle approved claims globally or via instant UPI QR in India.
+Replevy helps companies, startups, universities, nonprofits, and distributed teams worldwide file expense claims via Claude, Cursor, or ChatGPT, convert 30+ currencies with live ECB/FX rates, enforce Cost Center budgets and duplicate checks, and settle approved claims globally or via instant UPI QR in India.
 
-## When to use ReimburseX
+## When to use Replevy
 
-Use ReimburseX when a user or agent needs to:
+Use Replevy when a user or agent needs to:
 - File, edit, or submit an expense reimbursement report (RECEIPT, TRAVEL, or FOOD) in any supported currency (INR, USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, etc.) from a chat prompt.
 - List Cost Centers or check remaining department, team, or club budget before submitting an expense.
 - Audit pending reimbursement claims for duplicate amounts, missing receipts, or invalid 15-character Indian GSTIN checksums.
 - Review, approve, reject, or settle approved claims via UPI QR, Razorpay, or UTR payout references.
 - Generate shareable HMAC-signed public audit links (\`/r/[token]\`) and clean PDF/CSV reimbursement summaries.
 
-Do NOT use ReimburseX for personal consumer budgeting, consumer crypto wallets, or direct bank-to-bank payroll outside an organization workspace.
+Do NOT use Replevy for personal consumer budgeting, consumer crypto wallets, or direct bank-to-bank payroll outside an organization workspace.
 
 ## MCP Server (Streamable HTTP)
 
-- Endpoint: https://reimbursex.maheshs.tech/api/mcp
+- Endpoint: https://replevy.in/api/mcp
 - Transport: Streamable HTTP (JSON-RPC over HTTP POST/GET)
 - Universal Browser Device Auth: \`POST /api/mcp/connect/start\` -> user signs in at \`/mcp/connect?code=...\` -> agent polls \`GET /api/mcp/connect/poll?pollToken=...\`
 - Authentication: \`Authorization: Bearer <mcp_token>\` (or \`?token=<mcp_token>\`)
-- Discovery Card: https://reimbursex.maheshs.tech/.well-known/mcp.json
-- Agent Card: https://reimbursex.maheshs.tech/.well-known/agent-card.json
-- Full Setup Guide: https://reimbursex.maheshs.tech/docs
+- Discovery Card: https://replevy.in/.well-known/mcp.json
+- Agent Card: https://replevy.in/.well-known/agent-card.json
+- Full Setup Guide: https://replevy.in/docs
 
 ### Available MCP Tools (13)
 
@@ -52,14 +52,14 @@ Do NOT use ReimburseX for personal consumer budgeting, consumer crypto wallets, 
 
 ## Key Pages
 
-- Homepage: https://reimbursex.maheshs.tech/
-- API & MCP Docs: https://reimbursex.maheshs.tech/docs
-- Pricing: https://reimbursex.maheshs.tech/pricing
-- About: https://reimbursex.maheshs.tech/about
-- Contact: https://reimbursex.maheshs.tech/contact
-- Privacy Policy: https://reimbursex.maheshs.tech/legal/privacy-policy
-- Terms of Use: https://reimbursex.maheshs.tech/legal/terms-of-use
-- Sitemap: https://reimbursex.maheshs.tech/sitemap.xml
+- Homepage: https://replevy.in/
+- API & MCP Docs: https://replevy.in/docs
+- Pricing: https://replevy.in/pricing
+- About: https://replevy.in/about
+- Contact: https://replevy.in/contact
+- Privacy Policy: https://replevy.in/legal/privacy-policy
+- Terms of Use: https://replevy.in/legal/terms-of-use
+- Sitemap: https://replevy.in/sitemap.xml
 
 ## Contact
 

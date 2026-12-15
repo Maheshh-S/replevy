@@ -1,12 +1,12 @@
 import type { PrismaClient } from "./generated/prisma/client";
 
 const g = globalThis as unknown as {
-	__reimbursex_db: PrismaClient | undefined;
+	__replevy_db: PrismaClient | undefined;
 };
 
 export function createDbClient(create: () => PrismaClient): PrismaClient {
-	if (!g.__reimbursex_db) {
-		g.__reimbursex_db = create();
+	if (!g.__replevy_db) {
+		g.__replevy_db = create();
 	}
-	return g.__reimbursex_db;
+	return g.__replevy_db;
 }

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { MarketingNavbar } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "ReimburseX API & MCP Server Documentation",
+	title: "Replevy API & MCP Server Documentation",
 	description:
-		"Official developer documentation for the ReimburseX Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
+		"Official developer documentation for the Replevy Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
 	alternates: { canonical: "/docs" },
 };
 
@@ -81,11 +81,11 @@ export default function DocsPage() {
 			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16">
 				<header className="space-y-3">
 					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
-						ReimburseX API &amp; MCP Server Documentation
+						Replevy API &amp; MCP Server Documentation
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">
-						Connect Claude Desktop, Cursor, ChatGPT, or custom agents to ReimburseX
-						using our Streamable HTTP Model Context Protocol (MCP) server.
+						Connect Claude Desktop, Cursor, ChatGPT, or custom agents to Replevy using
+						our Streamable HTTP Model Context Protocol (MCP) server.
 					</p>
 				</header>
 
@@ -95,7 +95,7 @@ export default function DocsPage() {
 						<li>
 							<strong className="text-foreground">MCP Endpoint:</strong>{" "}
 							<code className="font-mono text-xs">
-								https://reimbursex.maheshs.tech/api/mcp
+								https://replevy.maheshs.tech/api/mcp
 							</code>
 						</li>
 						<li>
@@ -135,7 +135,7 @@ export default function DocsPage() {
 						</li>
 					</ul>
 					<pre className="mt-3 overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs">
-						{`curl -X POST https://reimbursex.maheshs.tech/api/mcp \\
+						{`curl -X POST https://replevy.maheshs.tech/api/mcp \\
   -H "Authorization: Bearer <your_mcp_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`}
@@ -166,7 +166,7 @@ export default function DocsPage() {
 						View /llms.txt
 					</a>
 					<Link className="underline" href="/about">
-						About ReimburseX
+						About Replevy
 					</Link>
 				</section>
 			</main>

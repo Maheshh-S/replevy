@@ -7,11 +7,11 @@ import { handleStripeEvent, type WebhookDependencies } from "./billing.webhook";
 const sendTrialEnding = vi.fn().mockResolvedValue({ ok: true, messageIds: [] });
 vi.mock("@/server/email", () => ({
 	getEmailer: () => ({ sendTrialEnding }),
-	absoluteUrl: (path: string) => `https://ReimburseX.test${path}`,
+	absoluteUrl: (path: string) => `https://Replevy.test${path}`,
 	logSend: () => {},
 }));
 
-/** A Stripe price carrying valid ReimburseX tier metadata. */
+/** A Stripe price carrying valid Replevy tier metadata. */
 function price(overrides: Record<string, unknown> = {}) {
 	return {
 		id: "price_m",
@@ -521,7 +521,7 @@ describe("handleStripeEvent unrecognised subjects", () => {
 	});
 });
 
-describe("handleStripeEvent: a trial ReimburseX started", () => {
+describe("handleStripeEvent: a trial Replevy started", () => {
 	const ENFORCE = {
 		where: { id: "org_1" },
 		data: { billingEnforced: true },
@@ -545,7 +545,7 @@ describe("handleStripeEvent: a trial ReimburseX started", () => {
 		expect(d.db.organization.updateMany).toHaveBeenCalledWith(ENFORCE);
 	});
 
-	it("leaves enforcement alone for a subscription that is not a ReimburseX trial", async () => {
+	it("leaves enforcement alone for a subscription that is not a Replevy trial", async () => {
 		// An organization can be exempt on purpose (ADR-0001); an ordinary
 		// subscription must not override that.
 		const d = deps({ subscription: { metadata: { organizationId: "org_1" } } });
@@ -679,7 +679,7 @@ describe("handleStripeEvent: a trial about to end", () => {
 
 		expect(sendTrialEnding).toHaveBeenCalledWith(
 			expect.objectContaining({
-				billingUrl: "https://ReimburseX.test/settings/billing/org_1",
+				billingUrl: "https://Replevy.test/settings/billing/org_1",
 			}),
 		);
 	});

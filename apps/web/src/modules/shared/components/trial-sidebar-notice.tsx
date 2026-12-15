@@ -40,7 +40,7 @@ function TrialSidebarNotice({
 
 	// Zero means the end has passed and Stripe has not yet said so: the trial
 	// is over, not ending today. No end date at all is a trial whose length
-	// ReimburseX cannot state, so it states none.
+	// Replevy cannot state, so it states none.
 	const description =
 		trialDays === null
 			? t("trial.descriptionNoDate")

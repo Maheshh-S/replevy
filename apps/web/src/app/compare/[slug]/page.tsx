@@ -10,82 +10,82 @@ interface ComparisonData {
 	competitor: string;
 	title: string;
 	summary: string;
-	rows: { feature: string; reimbursex: string; competitor: string }[];
+	rows: { feature: string; replevy: string; competitor: string }[];
 	verdict: string;
 }
 
 const COMPARISONS: Record<string, ComparisonData> = {
-	"reimbursex-vs-expensify": {
-		slug: "reimbursex-vs-expensify",
+	"replevy-vs-expensify": {
+		slug: "replevy-vs-expensify",
 		competitor: "Expensify",
-		title: "ReimburseX vs Expensify (2026 Comparison)",
+		title: "Replevy vs Expensify (2026 Comparison)",
 		summary:
-			"Compare ReimburseX and Expensify on AI filing via MCP, server-side AI pricing markup, multi-currency FX, Indian UPI QR + GSTIN compliance, and shareable audit links.",
+			"Compare Replevy and Expensify on AI filing via MCP, server-side AI pricing markup, multi-currency FX, Indian UPI QR + GSTIN compliance, and shareable audit links.",
 		rows: [
 			{
 				feature: "Claude / Cursor / ChatGPT MCP Filing",
-				reimbursex: "Native 11-tool Streamable HTTP MCP (/api/mcp)",
+				replevy: "Native 11-tool Streamable HTTP MCP (/api/mcp)",
 				competitor: "Closed proprietary chat; no remote MCP",
 			},
 			{
 				feature: "AI Token / Seat Markup",
-				reimbursex: "₹0 AI markup (bring your own AI subscription)",
+				replevy: "₹0 AI markup (bring your own AI subscription)",
 				competitor: "Bundled per-user subscription tiers",
 			},
 			{
 				feature: "Indian UPI QR & GSTIN Mod-36",
-				reimbursex: "Built-in Mod-36 checksum & one-scan UPI QR",
+				replevy: "Built-in Mod-36 checksum & one-scan UPI QR",
 				competitor: "US/card-centric; no native UPI QR",
 			},
 			{
 				feature: "Multi-Currency & 7-Language RTL",
-				reimbursex: "30+ ECB FX currencies + 7 languages (incl. Arabic RTL)",
+				replevy: "30+ ECB FX currencies + 7 languages (incl. Arabic RTL)",
 				competitor: "Multi-currency supported on higher tiers",
 			},
 			{
 				feature: "External Auditor Share Links",
-				reimbursex: "HMAC-SHA256 signed read-only links (/r/[token])",
+				replevy: "HMAC-SHA256 signed read-only links (/r/[token])",
 				competitor: "Requires workspace seat or PDF export",
 			},
 		],
 		verdict:
-			"Choose ReimburseX if your team already uses Claude or Cursor and wants zero AI markup, fast multi-currency claims, or native Indian UPI QR & GSTIN compliance.",
+			"Choose Replevy if your team already uses Claude or Cursor and wants zero AI markup, fast multi-currency claims, or native Indian UPI QR & GSTIN compliance.",
 	},
-	"reimbursex-vs-zoho-expense": {
-		slug: "reimbursex-vs-zoho-expense",
+	"replevy-vs-zoho-expense": {
+		slug: "replevy-vs-zoho-expense",
 		competitor: "Zoho Expense",
-		title: "ReimburseX vs Zoho Expense (2026 Comparison)",
+		title: "Replevy vs Zoho Expense (2026 Comparison)",
 		summary:
-			"Compare ReimburseX and Zoho Expense on AI-native MCP workflows, campus/startup onboarding speed, Cost Center budgets, and transparent open-protocol integrations.",
+			"Compare Replevy and Zoho Expense on AI-native MCP workflows, campus/startup onboarding speed, Cost Center budgets, and transparent open-protocol integrations.",
 		rows: [
 			{
 				feature: "AI-First Submission via MCP",
-				reimbursex: "File, audit, and approve directly from Claude/Cursor",
+				replevy: "File, audit, and approve directly from Claude/Cursor",
 				competitor: "Zia OCR inside Zoho UI only",
 			},
 			{
 				feature: "Setup Time for Startups & Clubs",
-				reimbursex: "60-second preset onboarding + Interactive Tour",
+				replevy: "60-second preset onboarding + Interactive Tour",
 				competitor: "Heavy ERP-style configuration",
 			},
 			{
 				feature: "Security & Banking Snapshots",
-				reimbursex: "AES-256-GCM encrypted + immutable submission snapshots",
+				replevy: "AES-256-GCM encrypted + immutable submission snapshots",
 				competitor: "Standard account-level storage",
 			},
 			{
 				feature: "Instant UPI QR & Tally XML",
-				reimbursex: "Instant UPI QR payouts + Tally Prime XML export",
+				replevy: "Instant UPI QR payouts + Tally Prime XML export",
 				competitor: "Zoho Books native; manual bank batching",
 			},
 			{
 				feature: "Free Campus / Beta Tier",
-				reimbursex: "Up to 10 members free with full MCP access",
+				replevy: "Up to 10 members free with full MCP access",
 				competitor: "Limited to 3 users on free plan",
 			},
 		],
 		verdict:
-			"Choose ReimburseX for AI-native expense filing via MCP, 10-seat free campus/startup tier, and instant UPI QR + multi-currency FX without Zoho suite lock-in.",
+			"Choose Replevy for AI-native expense filing via MCP, 10-seat free campus/startup tier, and instant UPI QR + multi-currency FX without Zoho suite lock-in.",
 	},
 };
 
@@ -123,7 +123,7 @@ export default async function ComparePage({
 		mainEntity: [
 			{
 				"@type": "Question",
-				name: `How does ReimburseX compare to ${data.competitor}?`,
+				name: `How does Replevy compare to ${data.competitor}?`,
 				acceptedAnswer: {
 					"@type": "Answer",
 					text: data.verdict,
@@ -154,7 +154,7 @@ export default async function ComparePage({
 						<thead className="border-b bg-muted/40">
 							<tr>
 								<th className="px-4 py-3 font-semibold">Capability</th>
-								<th className="px-4 py-3 font-semibold">ReimburseX</th>
+								<th className="px-4 py-3 font-semibold">Replevy</th>
 								<th className="px-4 py-3 font-semibold">{data.competitor}</th>
 							</tr>
 						</thead>
@@ -165,7 +165,7 @@ export default async function ComparePage({
 									<td className="px-4 py-3">
 										<span className="inline-flex items-start gap-1.5 text-emerald-700 dark:text-emerald-400">
 											<CheckIcon className="mt-0.5 size-4 shrink-0" />
-											{row.reimbursex}
+											{row.replevy}
 										</span>
 									</td>
 									<td className="px-4 py-3 text-muted-foreground">

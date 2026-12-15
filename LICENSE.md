@@ -1,1 +1,1 @@
-Copyright (c) 2026 Mahesh — ReimburseX. All rights reserved.
+Copyright (c) 2026 Mahesh — Replevy. All rights reserved.

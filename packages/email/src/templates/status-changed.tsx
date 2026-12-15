@@ -44,5 +44,5 @@ StatusChangedEmail.PreviewProps = {
 	title: "Report 1",
 	statusLabel: "Zur Prüfung eingereicht",
 	reportUrl: "http://localhost:3000/reports/123",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

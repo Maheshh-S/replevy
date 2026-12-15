@@ -29,7 +29,7 @@ const { POST } = await import("./route");
 
 function post(headers: Record<string, string> = {}) {
 	return POST(
-		new Request("https://ReimburseX.test/api/billing/webhook", {
+		new Request("https://Replevy.test/api/billing/webhook", {
 			method: "POST",
 			headers,
 			body: '{"id":"evt_1"}',
@@ -96,7 +96,7 @@ describe("the Stripe webhook route", () => {
 describe("the Stripe webhook route body limit", () => {
 	function postBody(body: string, headers: Record<string, string> = {}) {
 		return POST(
-			new Request("https://ReimburseX.test/api/billing/webhook", {
+			new Request("https://Replevy.test/api/billing/webhook", {
 				method: "POST",
 				headers: { "stripe-signature": "t=1,v1=deadbeef", ...headers },
 				body,

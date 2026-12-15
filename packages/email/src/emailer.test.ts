@@ -3,7 +3,7 @@ import { createEmailer } from "./emailer";
 
 const CONFIG = {
 	apiKey: "test-secret-key",
-	from: { name: "ReimburseX", email: "noreply@send.maheshs.site" },
+	from: { name: "Replevy", email: "noreply@send.maheshs.site" },
 	appUrl: "https://staging.maheshs.site",
 };
 
@@ -39,7 +39,7 @@ describe("createEmailer", () => {
 		const payload = sentPayload();
 		expect(payload.subject).toBe("New expense report submitted");
 		expect(payload.to).toEqual(["reviewer@example.de"]);
-		expect(payload.from).toBe("ReimburseX <noreply@send.maheshs.site>");
+		expect(payload.from).toBe("Replevy <noreply@send.maheshs.site>");
 		expect(payload.html).toContain(
 			"https://staging.maheshs.site/admin/reports/report-1",
 		);
@@ -96,7 +96,7 @@ describe("createEmailer", () => {
 		expect(payload.text.trim()).not.toBe("");
 	});
 
-	it("includes ReimburseX branding and support link in html", async () => {
+	it("includes Replevy branding and support link in html", async () => {
 		await createEmailer(CONFIG).sendReportSubmitted({
 			to: "owner@example.de",
 			name: "Markus",

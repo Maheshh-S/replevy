@@ -104,7 +104,7 @@ export function resolveBillingBanner(
  * - `trial` — it is trialing: the thirty days, no card.
  * - `subscribe` — billing applies and it is not entitled, because the person
  *   has had their one trial (ADR-0009). It starts read-only, and saying
- *   otherwise would be the first thing ReimburseX tells them that is untrue.
+ *   otherwise would be the first thing Replevy tells them that is untrue.
  * - `ready` — nothing to pay for yet: billing switched off, or a trial that
  *   could not start and left the organization working without one.
  */

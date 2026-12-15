@@ -302,7 +302,7 @@ describe("startTrial when the trial price is misconfigured", () => {
 		);
 	});
 
-	it("names a tagged price that is not a tier ReimburseX can sell", async () => {
+	it("names a tagged price that is not a tier Replevy can sell", async () => {
 		// Missing seats: dropped from the catalogue like any half-tagged price,
 		// but reported as what it is rather than as "nothing tagged".
 		await expectNotStarted(

@@ -6,7 +6,7 @@ import { getEmailer, logSend } from "@/server/email";
  *
  * Microsoft's tokens carry no `email_verified` claim and its documentation says
  * the address "isn't guaranteed to be correct" and must never be used for
- * authorization — so the proof has to come from ReimburseX, and this is where it is
+ * authorization — so the proof has to come from Replevy, and this is where it is
  * asked for (ADR-0008).
  */
 export async function sendEmailVerification(args: {

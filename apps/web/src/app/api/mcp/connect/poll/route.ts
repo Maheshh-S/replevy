@@ -103,7 +103,7 @@ export async function GET(req: Request) {
 			accessToken,
 			tokenType: "Bearer",
 			organizationId: connectSession.organizationId,
-			organizationName: org?.name ?? "ReimburseX Workspace",
+			organizationName: org?.name ?? "Replevy Workspace",
 		},
 		{ status: 200, headers: CORS_HEADERS },
 	);

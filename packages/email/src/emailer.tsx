@@ -92,7 +92,7 @@ export function createEmailer({
 }: EmailerConfig): Emailer {
 	const client = createResendClient({ apiKey });
 	const logoUrl = new URL(
-		"/assets/reimbursex-logo-woodmark.png",
+		"/assets/replevy-logo-woodmark.png",
 		appUrl,
 	).toString();
 

@@ -1,6 +1,6 @@
 # Production Cutover Checklist (Beta → Live)
 
-Use this checklist when moving from the **50–60 user beta** (`sk_test_...` / `rzp_test_...`) to live paid production on `https://reimbursex.maheshs.tech/`.
+Use this checklist when moving from the **50–60 user beta** (`sk_test_...` / `rzp_test_...`) to live paid production on `https://replevy.maheshs.tech/`.
 
 ---
 
@@ -9,11 +9,11 @@ Use this checklist when moving from the **50–60 user beta** (`sk_test_...` / `
 | Variable | Beta Value | Live Production Action |
 | :--- | :--- | :--- |
 | `STRIPE_SECRET_KEY` | `sk_test_...` | Replace with **Live** `sk_live_...` from Stripe Dashboard |
-| `STRIPE_WEBHOOK_SECRET` | `whsec_...` (test) | Create live webhook pointing to `https://reimbursex.maheshs.tech/api/billing/webhook` and paste live `whsec_...` |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_...` (test) | Create live webhook pointing to `https://replevy.maheshs.tech/api/billing/webhook` and paste live `whsec_...` |
 | `BILLING_ENABLED` | `true` | Keep `true` (ensure live Stripe prices carry `reimbursex_tier`, `reimbursex_seats`, `reimbursex_trial`) |
 | `RAZORPAY_KEY_ID` | `rzp_test_...` | Replace with **Live** `rzp_live_...` |
 | `RAZORPAY_KEY_SECRET` | Test secret | Replace with **Live** Razorpay Key Secret |
-| `APPSIGNAL_*` | Live (`reimbursex-web`) | Already production-ready |
+| `APPSIGNAL_*` | Live (`replevy-web`) | Already production-ready |
 | `UPSTASH_REDIS_REST_*` | Live Upstash DB | Already production-ready |
 
 ---

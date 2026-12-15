@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "ReimburseX",
+		"appName": "Replevy",
 		"saveBar": {
 			"message": "Sie haben nicht gespeicherte Änderungen",
 			"save": "Speichern",
@@ -1195,7 +1195,7 @@
 				"emailRequired": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
 			},
 			"magicLink": {
-				"title": "Melden Sie sich bei ReimburseX an",
+				"title": "Melden Sie sich bei Replevy an",
 				"body": "Bestätigen Sie mit einem Klick, dass Sie sich anmelden möchten.",
 				"submit": "Melden Sie sich jetzt an"
 			},
@@ -1207,7 +1207,7 @@
 			},
 			"error": {
 				"accountNotLinked": "Ein Konto mit dieser E-Mail-Adresse existiert bereits und konnte nicht mit diesem Microsoft-Konto verbunden werden. Melden Sie sich stattdessen mit einem Anmeldelink zu dieser Adresse an.",
-				"accountPendingVerification": "Ein Konto für diese E-Mail-Adresse wurde mit einem Microsoft-Konto erstellt und noch nicht bestätigt. Melden Sie sich mit diesem Microsoft-Konto an und bestätigen Sie dort Ihre Adresse. Wenn es nicht Ihnen gehört, wenden Sie sich bitte an den ReimburseX-Support.",
+				"accountPendingVerification": "Ein Konto für diese E-Mail-Adresse wurde mit einem Microsoft-Konto erstellt und noch nicht bestätigt. Melden Sie sich mit diesem Microsoft-Konto an und bestätigen Sie dort Ihre Adresse. Wenn es nicht Ihnen gehört, wenden Sie sich bitte an den Replevy-Support.",
 				"generic": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut."
 			}
 		},
@@ -1379,7 +1379,7 @@
 				},
 				"paymentFailing": {
 					"title": "Eine Zahlung für Ihre Organisation ist fehlgeschlagen",
-					"description": "ReimburseX funktioniert weiter, während die Zahlung erneut versucht wird. Durch die Aktualisierung der Zahlungsmethode wird nun verhindert, dass das Abonnement verfällt."
+					"description": "Replevy funktioniert weiter, während die Zahlung erneut versucht wird. Durch die Aktualisierung der Zahlungsmethode wird nun verhindert, dass das Abonnement verfällt."
 				},
 				"readOnly": {
 					"title": "Das Abonnement Ihrer Organisation ist abgelaufen",
@@ -1393,9 +1393,9 @@
 				"memberHint": "Wenden Sie sich an den Eigentümer Ihrer Organisation, um dieses Problem zu beheben.",
 				"trial": {
 					"title": "Prozess läuft",
-					"description": "You have {days, plural, one {one day} other {# days}} left of your ReimburseX trial. Add payment details so your organization can keep working afterwards.",
+					"description": "You have {days, plural, one {one day} other {# days}} left of your Replevy trial. Add payment details so your organization can keep working afterwards.",
 					"descriptionEnded": "Ihre Testversion ist beendet. Ohne Zahlungsdetails ist Ihre Organisation in Kürze schreibgeschützt.",
-					"descriptionNoDate": "Sie versuchen ReimburseX. Fügen Sie Zahlungsdetails hinzu, damit Ihre Organisation nach der Testversion weiterarbeiten kann."
+					"descriptionNoDate": "Sie versuchen Replevy. Fügen Sie Zahlungsdetails hinzu, damit Ihre Organisation nach der Testversion weiterarbeiten kann."
 				}
 			}
 		},
@@ -1470,7 +1470,7 @@
 			"invitationsHint": "Nehmen Sie eine Einladung zum Beitritt zu dieser Organisation an.",
 			"openInvitation": "Einladung öffnen",
 			"createTitle": "Erstellen Sie Ihre eigene Organisation",
-			"createHint": "Erstellen Sie eine Organisation für Ihre Initiative. Sie erhalten ReimburseX 30 Tage lang kostenlos, ohne Zahlungsdetails.",
+			"createHint": "Erstellen Sie eine Organisation für Ihre Initiative. Sie erhalten Replevy 30 Tage lang kostenlos, ohne Zahlungsdetails.",
 			"nameLabel": "Name der Organisation",
 			"namePlaceholder": "z.B. Robotik-Gesellschaft",
 			"createButton": "Organisation schaffen",
@@ -1496,7 +1496,7 @@
 			},
 			"name": {
 				"title": "Wie sollen wir dich nennen?",
-				"subtitle": "Ihr Name erscheint in den von Ihnen eingereichten Berichten und in den E-Mails, die ReimburseX darüber sendet.",
+				"subtitle": "Ihr Name erscheint in den von Ihnen eingereichten Berichten und in den E-Mails, die Replevy darüber sendet.",
 				"label": "Vollständiger Name",
 				"placeholder": "z.B. Alex Braun",
 				"submit": "Weitermachen",
@@ -1515,7 +1515,7 @@
 			},
 			"create": {
 				"title": "Erstellen Sie Ihre Organisation",
-				"subtitle": "Sie werden sein Eigentümer. ReimburseX ist 30 Tage lang kostenlos und erfordert keine Zahlungsdetails.",
+				"subtitle": "Sie werden sein Eigentümer. Replevy ist 30 Tage lang kostenlos und erfordert keine Zahlungsdetails.",
 				"nameLabel": "Name der Organisation",
 				"namePlaceholder": "z.B. Robotik-Gesellschaft",
 				"nameRequired": "Bitte geben Sie einen Namen ein",
@@ -1540,7 +1540,7 @@
 				"inviteSent": "{count, plural, one {One invitation sent} other {# invitations sent}}"
 			},
 			"trial": {
-				"title": "Testen Sie ReimburseX 30 Tage lang kostenlos",
+				"title": "Testen Sie Replevy 30 Tage lang kostenlos",
 				"subtitle": "Ihre Organisation ist 30 Tage lang uneingeschränkt nutzbar, ohne Zahlungsangaben. Danach wählen Sie eine Stufe; Ohne ein solches bleibt alles, was bereits aufgezeichnet wurde, lesbar und exportierbar.",
 				"features": {
 					"reports": "Sammeln Sie Ausgaben in Berichten und reichen Sie diese gemeinsam ein",
@@ -1559,7 +1559,7 @@
 				},
 				"ready": {
 					"title": "Ihre Organisation ist bereit",
-					"subtitle": "Folgendes können Sie mit ReimburseX tun."
+					"subtitle": "Folgendes können Sie mit Replevy tun."
 				}
 			}
 		}
@@ -1592,15 +1592,15 @@
 		"shared": {
 			"supportPrompt": "Wenn Sie Fragen haben, wenden Sie sich bitte an <email>contact@maheshs.site</email>.",
 			"regards": "Beste grüße,",
-			"team": "Ihr ReimburseX-Team",
+			"team": "Ihr Replevy-Team",
 			"linkText": "Hier"
 		},
 		"reportReceived": {
 			"subject": "Neue Spesenabrechnung eingereicht",
 			"preview": "„{title}“ von {from}",
 			"greeting": "Hallo,",
-			"body": "Benutzer <strong>{from}</strong> hat eine neue Spesenabrechnung über ReimburseX eingereicht. Sie können den Bericht <link>hier</link> einsehen.",
-			"footer": "Sie haben diese E-Mail erhalten, weil Sie als Prüfer bei ReimburseX registriert sind. Wenn Sie kein Rezensent sind, ignorieren Sie diese E-Mail bitte."
+			"body": "Benutzer <strong>{from}</strong> hat eine neue Spesenabrechnung über Replevy eingereicht. Sie können den Bericht <link>hier</link> einsehen.",
+			"footer": "Sie haben diese E-Mail erhalten, weil Sie als Prüfer bei Replevy registriert sind. Wenn Sie kein Rezensent sind, ignorieren Sie diese E-Mail bitte."
 		},
 		"reportSubmitted": {
 			"subject": "Spesenabrechnung eingereicht",
@@ -1621,40 +1621,40 @@
 			"preview": "{inviter} hat Sie eingeladen zu {organization}",
 			"heading": "Einladung zu {organization}",
 			"greeting": "Hallo,",
-			"body": "<strong>{inviter}</strong> hat Sie zu <strong>{organization}</strong> auf ReimburseX eingeladen.",
+			"body": "<strong>{inviter}</strong> hat Sie zu <strong>{organization}</strong> auf Replevy eingeladen.",
 			"cta": "Einladung annehmen",
 			"expiry": "Dieser Link läuft in 48 Stunden ab.",
-			"footer": "Sie haben diese E-Mail erhalten, weil Sie zu einer Organisation in ReimburseX eingeladen wurden. Wenn Sie damit nicht gerechnet haben, ignorieren Sie diese E-Mail bitte."
+			"footer": "Sie haben diese E-Mail erhalten, weil Sie zu einer Organisation in Replevy eingeladen wurden. Wenn Sie damit nicht gerechnet haben, ignorieren Sie diese E-Mail bitte."
 		},
 		"emailVerification": {
 			"subject": "Bestätigen Sie Ihre E-Mail-Adresse",
-			"preview": "Bestätigen Sie Ihre E-Mail-Adresse für ReimburseX",
+			"preview": "Bestätigen Sie Ihre E-Mail-Adresse für Replevy",
 			"heading": "Bestätigen Sie Ihre E-Mail-Adresse",
 			"greeting": "Hallo,",
 			"body": "Bitte bestätigen Sie, dass diese E-Mail-Adresse Ihnen gehört. Solange Sie dies nicht tun, können Sie keine Einladung annehmen oder eine Organisation erstellen.",
 			"cta": "E-Mail-Adresse bestätigen",
 			"expiry": "Dieser Link läuft in 24 Stunden ab.",
-			"footer": "Sie erhalten diese E-Mail, weil diese Adresse bei ReimburseX verwendet wurde. Wenn Sie das nicht waren, können Sie diese E-Mail ignorieren."
+			"footer": "Sie erhalten diese E-Mail, weil diese Adresse bei Replevy verwendet wurde. Wenn Sie das nicht waren, können Sie diese E-Mail ignorieren."
 		},
 		"magicLink": {
-			"subject": "Ihr Anmeldelink für ReimburseX",
-			"preview": "Ihr Anmeldelink für ReimburseX",
-			"heading": "Melden Sie sich bei ReimburseX an",
+			"subject": "Ihr Anmeldelink für Replevy",
+			"preview": "Ihr Anmeldelink für Replevy",
+			"heading": "Melden Sie sich bei Replevy an",
 			"greeting": "Hallo,",
 			"body": "Verwenden Sie die Schaltfläche unten, um sich anzumelden. Durch das Öffnen wird außerdem bestätigt, dass diese E-Mail-Adresse Ihnen gehört.",
 			"cta": "anmelden",
 			"expiry": "Dieser Link läuft in 15 Minuten ab und kann nur einmal verwendet werden.",
-			"footer": "Sie erhalten diese E-Mail, weil bei ReimburseX eine Anmeldung für diese Adresse angefordert wurde. Wenn Sie das nicht waren, können Sie diese E-Mail ignorieren."
+			"footer": "Sie erhalten diese E-Mail, weil bei Replevy eine Anmeldung für diese Adresse angefordert wurde. Wenn Sie das nicht waren, können Sie diese E-Mail ignorieren."
 		},
 		"trialEnding": {
-			"subject": "Ihre ReimburseX-Testversion endet in drei Tagen",
+			"subject": "Ihre Replevy-Testversion endet in drei Tagen",
 			"preview": "Der Prozess für {organization} endet in drei Tagen",
 			"heading": "Der Prozess für {organization} endet",
 			"greeting": "Hallo,",
 			"body": "Die kostenlose Testversion für {organization} endet in drei Tagen.",
 			"consequence": "Ohne Zahlungsdetails ist die Organisation anschließend schreibgeschützt: Alles, was bereits erfasst wurde, bleibt sichtbar und exportierbar, es können jedoch keine neuen Berichte erstellt oder übermittelt werden.",
 			"cta": "Zahlungsdetails hinzufügen",
-			"footer": "Sie erhalten diese E-Mail, weil Sie Eigentümer dieser Organisation bei ReimburseX sind."
+			"footer": "Sie erhalten diese E-Mail, weil Sie Eigentümer dieser Organisation bei Replevy sind."
 		}
 	}
 }

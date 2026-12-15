@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
 
 export function GET() {
-	const baseUrl =
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
+	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
 
 	return NextResponse.json(
 		{
-			name: "ReimburseX MCP Server",
+			name: "Replevy MCP Server",
 			description:
 				"Streamable HTTP Model Context Protocol server for global multi-currency expense & reimbursement management with zero server-side AI.",
 			version: "2.0.0",

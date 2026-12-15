@@ -1,14 +1,14 @@
 # System Architecture
 
-> **Live Production:** [reimbursex.maheshs.tech](https://reimbursex.maheshs.tech/) • **PDF API Sidecar:** Railway • **Database & Storage:** Neon PostgreSQL + Neon S3
+> **Live Production:** [replevy.maheshs.tech](https://replevy.maheshs.tech/) • **PDF API Sidecar:** Railway • **Database & Storage:** Neon PostgreSQL + Neon S3
 
-ReimburseX is a multi-tenant Indian expense & reimbursement platform engineered as a Turborepo monorepo. It separates the **Next.js 16 web & MCP runtime** (deployed on Vercel) from the **Hono PDF rendering sidecar** (deployed on Railway), backed by **Neon PostgreSQL** and **Neon S3 Object Storage**.
+Replevy is a multi-tenant Indian expense & reimbursement platform engineered as a Turborepo monorepo. It separates the **Next.js 16 web & MCP runtime** (deployed on Vercel) from the **Hono PDF rendering sidecar** (deployed on Railway), backed by **Neon PostgreSQL** and **Neon S3 Object Storage**.
 
 ---
 
 ## High-Level Architecture
 
-![ReimburseX System Architecture](./diagrams/system-architecture.svg)
+![Replevy System Architecture](./diagrams/system-architecture.svg)
 
 ---
 
@@ -31,7 +31,7 @@ ReimburseX is a multi-tenant Indian expense & reimbursement platform engineered 
 ![Expense Report Lifecycle](./diagrams/report-lifecycle.svg)
 
 1. **Drafting (`DRAFT`)**: Students or employees attach itemized `RECEIPT`, `TRAVEL` (auto-calculated at `₹12/km`), or `FOOD` (daily meal allowance) entries and upload bill images directly to Neon S3.
-2. **Submission (`PENDING_APPROVAL`)**: On submit, ReimburseX copies the user's decrypted/encrypted payout method into an **immutable `ReportBankingSnapshot`**. Even if the user later edits or deletes their bank/UPI details, finalized reports and PDF exports remain auditable.
+2. **Submission (`PENDING_APPROVAL`)**: On submit, Replevy copies the user's decrypted/encrypted payout method into an **immutable `ReportBankingSnapshot`**. Even if the user later edits or deletes their bank/UPI details, finalized reports and PDF exports remain auditable.
 3. **Review (`ACCEPTED` / `NEEDS_REVISION` / `REJECTED`)**: Organization admins (e.g., College Chairman or Treasurer) inspect itemized costs and preview uploaded GST bills inline via the authenticated proxy `GET /api/attachments/[id]`.
 4. **Settlement (`PAID`)**: Marking a report as `ACCEPTED` or `PAID` generates an instant **UPI QR code** (`upi://pay?...`) for one-scan Indian settlement and records an `AuditEvent` timestamp.
 

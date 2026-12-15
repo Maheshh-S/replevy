@@ -132,7 +132,7 @@ export async function findPendingInvitations(db: PrismaClient, email: string) {
 /**
  * One invitation, as the link that carries it needs to describe it.
  *
- * Read from ReimburseX's own tables rather than through Better Auth's
+ * Read from Replevy's own tables rather than through Better Auth's
  * `getInvitation`, which refuses on the same email mismatch this is here to
  * explain.
  */

@@ -47,8 +47,8 @@ const TIERS = [
 	{ name: "M", seats: 25, amount: 1900 },
 ];
 
-const PRODUCT_NAME = "ReimburseX (sandbox fixture)";
-const CUSTOMER_EMAIL = "sandbox@ReimburseX.test";
+const PRODUCT_NAME = "Replevy (sandbox fixture)";
+const CUSTOMER_EMAIL = "sandbox@Replevy.test";
 
 async function organization() {
 	const org = await db.organization.findFirst({ orderBy: { createdAt: "asc" } });
@@ -166,7 +166,7 @@ async function create(tierName: string) {
 	const org = await organization();
 	if (!org.stripeCustomerId) throw new Error("Run `seed` first.");
 
-	// ReimburseX keeps one subscription row per organization and teardown cancels
+	// Replevy keeps one subscription row per organization and teardown cancels
 	// one subscription, so a second live one would bill with nothing on either
 	// side of the integration showing it.
 	const existing = await currentSubscription();
@@ -276,7 +276,7 @@ async function checkout(tierName: string) {
 	);
 }
 
-/** What Stripe holds beside what ReimburseX holds. */
+/** What Stripe holds beside what Replevy holds. */
 async function show() {
 	const org = await organization();
 	const local = await db.subscription.findUnique({
@@ -300,7 +300,7 @@ async function show() {
 		console.log(`  cancelAt : ${remote.cancel_at_period_end}`);
 	}
 
-	console.log("ReimburseX:");
+	console.log("Replevy:");
 	if (!local) {
 		console.log("  (no subscription row)");
 	} else {

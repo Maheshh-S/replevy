@@ -239,7 +239,7 @@ export const orgAdminProcedure = orgProcedure.use(({ ctx, next }) => {
  * committing an organization to a recurring financial obligation is an
  * owner-level act, not an operational one, so an administrator who may
  * approve every report in the organization still may not commit it to
- * paying for ReimburseX.
+ * paying for Replevy.
  */
 export const orgOwnerProcedure = orgProcedure.use(({ ctx, next }) => {
 	if (!isOrganizationOwnerRole(ctx.orgRole)) {

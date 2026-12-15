@@ -11,7 +11,7 @@ import { withStripe } from "./billing.stripe";
  * (ADR-0003).
  */
 
-/** The price metadata keys that mark a Stripe price as a ReimburseX tier. */
+/** The price metadata keys that mark a Stripe price as a Replevy tier. */
 const TIER_KEY = "reimbursex_tier";
 const SEATS_KEY = "reimbursex_seats";
 
@@ -20,7 +20,7 @@ const SEATS_KEY = "reimbursex_seats";
  *
  * Absent on a published tier, which is what everyone sees. Present on a
  * negotiated deal, which only the organization it was negotiated for may see or
- * buy — a price has to carry ReimburseX's tier metadata for the webhook to record a
+ * buy — a price has to carry Replevy's tier metadata for the webhook to record a
  * tier from it (ADR-0003), so without this a bespoke XL rate would sit in the
  * public catalogue for every other customer to read and subscribe to.
  */
@@ -66,7 +66,7 @@ export type TierPriceSource = {
  * refused here, where it costs nobody anything, rather than at the webhook's
  * write — a price the catalogue does not carry is one checkout will not sell
  * (ADR-0003), so the misconfiguration surfaces before an organization has paid
- * for a subscription ReimburseX would then fail to store.
+ * for a subscription Replevy would then fail to store.
  */
 const MAX_SEAT_LIMIT = 2_147_483_647;
 
@@ -101,7 +101,7 @@ export function tierFromPrice(price: Stripe.Price): Tier | null {
 
 	// A price charged every three months is not a monthly price, and showing it
 	// as one understates what the customer is about to agree to by a factor of
-	// three. ReimburseX displays one amount against one interval, so a price whose
+	// three. Replevy displays one amount against one interval, so a price whose
 	// interval it cannot state plainly is not offered at all — the dashboard is
 	// the source of truth (ADR-0003), and a tier misconfigured there should be
 	// invisible rather than misleading.
@@ -141,7 +141,7 @@ type CatalogueEntry = {
  * A price tagged as the trial tier, kept whether or not it is a valid tier.
  *
  * Read before {@link tierFromPrice} decides anything, because a tagged price
- * that fails it is the operator saying "trial on this" about a price ReimburseX
+ * that fails it is the operator saying "trial on this" about a price Replevy
  * cannot use. Dropped silently like any other half-tagged price, it would read
  * as "no price is tagged" — pointing whoever reads the log at the wrong fault.
  */
@@ -209,7 +209,7 @@ async function fetchCatalogue(stripe: TierPriceSource): Promise<Catalogue> {
 	}
 
 	// Cheapest first, so a tier added in the dashboard lands in its place
-	// without anything in ReimburseX knowing the order tiers are meant to come in.
+	// without anything in Replevy knowing the order tiers are meant to come in.
 	entries.sort((a, b) => a.tier.amount - b.tier.amount);
 
 	return { entries, trialTagged };
@@ -271,7 +271,7 @@ export async function listTiers(
  *   picking one: tagged prices can differ in interval and currency, so "the
  *   cheapest" is not a comparison that means anything, and the trial is billed
  *   on whichever is chosen once it ends.
- * - `invalid` — the one tagged price is not a tier ReimburseX can sell (missing or
+ * - `invalid` — the one tagged price is not a tier Replevy can sell (missing or
  *   bad seats, no recurring amount).
  * - `negotiated` — the one tagged price is a deal for a single organization,
  *   which is not something to hand everyone who signs up.

@@ -58,7 +58,7 @@ export const billingRouter = createTRPCRouter({
 	 * invoices, switch tier or cancel.
 	 *
 	 * Owner-only for the same reason as checkout, and not audited: what the
-	 * owner then does is Stripe's to record, and ReimburseX only learns the outcome
+	 * owner then does is Stripe's to record, and Replevy only learns the outcome
 	 * from the webhook (ADR-0007).
 	 */
 	openPortal: orgOwnerProcedure.mutation(({ ctx }) =>

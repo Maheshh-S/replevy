@@ -23,7 +23,7 @@ export default async function AcceptInvitationPage({
 	const { id } = await params;
 	const invitation = await findInvitationById(db, id);
 
-	// Read from ReimburseX's own tables and decided here, rather than left to the
+	// Read from Replevy's own tables and decided here, rather than left to the
 	// accept call: Better Auth answers a mismatch with "you are not the
 	// recipient", which never names the address that would work.
 	const gate = gateInvitation(

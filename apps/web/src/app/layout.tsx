@@ -14,18 +14,16 @@ import { PublicEnvScript } from "@/lib/runtime-env/public-env-script";
 import { TRPCReactProvider } from "@/trpc/react";
 
 export const metadata: Metadata = {
-	metadataBase: new URL(
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech",
-	),
+	metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "https://replevy.in"),
 	title: {
 		default:
-			"ReimburseX — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
-		template: "%s | ReimburseX",
+			"Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
+		template: "%s | Replevy",
 	},
 	description:
 		"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
 	keywords: [
-		"ReimburseX",
+		"Replevy",
 		"expense management SaaS",
 		"multi-currency reimbursement",
 		"MCP expense server",
@@ -44,34 +42,34 @@ export const metadata: Metadata = {
 	icons: {
 		icon: [
 			{
-				url: "/icons/ReimburseX-icon-light-filled.svg",
+				url: "/icons/Replevy-icon-light-filled.svg",
 				type: "image/svg+xml",
 				media: "(prefers-color-scheme: light)",
 			},
 			{
-				url: "/icons/ReimburseX-icon-dark-filled.svg",
+				url: "/icons/Replevy-icon-dark-filled.svg",
 				type: "image/svg+xml",
 				media: "(prefers-color-scheme: dark)",
 			},
 		],
-		apple: "/icons/ReimburseX-icon-light-filled.svg",
+		apple: "/icons/Replevy-icon-light-filled.svg",
 	},
 	openGraph: {
 		title:
-			"ReimburseX — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
+			"Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
 		description:
 			"Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
-		images: ["/assets/reimbursex-logo-woodmark.png"],
+		images: ["/assets/replevy-logo-woodmark.png"],
 		type: "website",
-		siteName: "ReimburseX",
+		siteName: "Replevy",
 	},
 	twitter: {
 		card: "summary_large_image",
 		title:
-			"ReimburseX — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
+			"Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
 		description:
 			"Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
-		images: ["/assets/reimbursex-logo-woodmark.png"],
+		images: ["/assets/replevy-logo-woodmark.png"],
 	},
 };
 

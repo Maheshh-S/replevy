@@ -59,14 +59,14 @@ export default async function McpOAuthAuthorizePage({
 		<div className="flex min-h-screen items-center justify-center bg-muted/30 p-6">
 			<div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm">
 				<div className="text-muted-foreground text-xs uppercase tracking-wider">
-					ReimburseX MCP Authorization
+					Replevy MCP Authorization
 				</div>
 				<h1 className="mt-2 font-bold text-xl tracking-tight">
 					Authorize AI Agent Access
 				</h1>
 				<p className="mt-2 text-muted-foreground text-sm">
 					An external AI client (<strong>{clientId}</strong>) is requesting
-					permission to access your ReimburseX workspace via MCP.
+					permission to access your Replevy workspace via MCP.
 				</p>
 
 				<div className="mt-5 space-y-2 rounded-xl border bg-muted/30 p-4 text-xs">

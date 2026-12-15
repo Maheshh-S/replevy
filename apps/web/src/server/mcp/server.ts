@@ -34,18 +34,18 @@ function parseDateInput(value?: string): Date {
  * Creates a fresh per-request McpServer bound to the authenticated user & organization.
  * Zero AI keys or LLM calls inside — the client (Claude, ChatGPT, Cursor, etc.) does all reasoning.
  */
-export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
+export function createReplevyMcpServer(auth: McpAuthContext): McpServer {
 	const server = new McpServer({
-		name: "ReimburseX",
+		name: "Replevy",
 		version: "1.0.0",
 	});
 
 	// ── Resource: Organization Reimbursement Policy ─────────────────────
 	server.registerResource(
 		"organization-policy",
-		"reimbursex://policy",
+		"replevy://policy",
 		{
-			title: "ReimburseX Organization Policy & INR Rates",
+			title: "Replevy Organization Policy & INR Rates",
 			description:
 				"Active cost centers and reimbursement allowance rates (INR ₹) for this organization.",
 			mimeType: "application/json",
@@ -94,7 +94,7 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 		{
 			title: "File Expense Report from Receipt or Description",
 			description:
-				"Guides the AI assistant to parse a receipt or trip description, match a Cost Center, and create an INR expense report in ReimburseX.",
+				"Guides the AI assistant to parse a receipt or trip description, match a Cost Center, and create an INR expense report in Replevy.",
 			argsSchema: {
 				details: z.string().describe("Expense description or receipt text/details"),
 			},
@@ -106,7 +106,7 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 					content: {
 						type: "text",
 						text: [
-							"You are helping a user file an expense reimbursement in ReimburseX (currency: Indian Rupees ₹).",
+							"You are helping a user file an expense reimbursement in Replevy (currency: Indian Rupees ₹).",
 							"1. Call `list_cost_centers` and `list_bank_accounts` first to get valid IDs and INR allowance rates.",
 							"2. Match the expense to the best Cost Center and calculate the exact INR amount.",
 							"3. Call `create_expense_report` with itemized expenses and return the report ID and total in ₹.",
@@ -371,7 +371,7 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 		{
 			title: "Create Expense Report (INR)",
 			description:
-				"Creates a new expense report in ReimburseX with optional itemized expenses (RECEIPT, TRAVEL, or FOOD) in Indian Rupees (₹). Can also submit immediately for approval.",
+				"Creates a new expense report in Replevy with optional itemized expenses (RECEIPT, TRAVEL, or FOOD) in Indian Rupees (₹). Can also submit immediately for approval.",
 			inputSchema: {
 				title: z
 					.string()

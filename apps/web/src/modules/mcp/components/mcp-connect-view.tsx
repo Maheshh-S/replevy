@@ -51,13 +51,13 @@ const EXAMPLE_PROMPTS = [
 		badge: "Student • Mileage & Per Diem",
 		label: "Calculate highway mileage & meal allowance",
 		prompt:
-			"Create a ReimburseX draft report for my 290 km Bengaluru-Mysuru round trip and 2 days of meal allowance using our organization's INR policy rates.",
+			"Create a Replevy draft report for my 290 km Bengaluru-Mysuru round trip and 2 days of meal allowance using our organization's INR policy rates.",
 	},
 	{
 		badge: "Chairman / Treasurer • Audit",
 		label: "Audit pending club claims & spend analytics",
 		prompt:
-			"Show me all pending ReimburseX expense reports, summarize our total INR spend by cost center, and approve any valid report under ₹5,000.",
+			"Show me all pending Replevy expense reports, summarize our total INR spend by cost center, and approve any valid report under ₹5,000.",
 	},
 ];
 
@@ -261,7 +261,7 @@ export function McpConnectView({
 	const jsonConfig = JSON.stringify(
 		{
 			mcpServers: {
-				reimbursex: {
+				replevy: {
 					url: endpointUrl,
 					headers: {
 						Authorization: `Bearer ${bearerToken}`,
@@ -274,7 +274,7 @@ export function McpConnectView({
 	);
 
 	const appOrigin = endpointUrl.replace(/\/api\/mcp$/, "");
-	const universalSetupPrompt = `Connect to my ReimburseX workspace ("${organizationName}") via MCP without asking me for secret tokens in chat:
+	const universalSetupPrompt = `Connect to my Replevy workspace ("${organizationName}") via MCP without asking me for secret tokens in chat:
 1. Run: POST ${appOrigin}/api/mcp/connect/start (no auth needed) to get { connectUrl, pollUrl }.
 2. Show me connectUrl (or open it in my default browser) so I can sign in and click "Authorize & Connect AI Agent".
 3. Poll GET pollUrl every 2 seconds until { status: "authorized", endpoint, accessToken } is returned.
@@ -347,13 +347,13 @@ export function McpConnectView({
 								<span className="text-muted-foreground">{userEmail}</span>
 							</div>
 							<h2 className="font-bold text-2xl tracking-tight">
-								Run ReimburseX from Claude, ChatGPT, or Cursor
+								Run Replevy from Claude, ChatGPT, or Cursor
 							</h2>
 							<p className="max-w-2xl text-muted-foreground text-sm">
 								Bring your own AI subscription. Your AI assistant reads receipts, checks
 								INR club policies, files claims, and runs audits over{" "}
 								<strong>Model Context Protocol (MCP)</strong> — with zero AI API keys
-								stored in ReimburseX.
+								stored in Replevy.
 							</p>
 						</div>
 						<div
@@ -428,7 +428,7 @@ export function McpConnectView({
 						</p>
 						<p className="mt-1 font-medium text-sm">Approve & Pay via UPI QR</p>
 						<p className="mt-0.5 text-muted-foreground text-xs">
-							Chairman & Treasurer review claims in ReimburseX and settle via UPI.
+							Chairman & Treasurer review claims in Replevy and settle via UPI.
 						</p>
 					</div>
 				</div>

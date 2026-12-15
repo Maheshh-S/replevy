@@ -80,7 +80,7 @@ export const settingsRouter = createTRPCRouter({
 				throw new TRPCError({ code: "BAD_REQUEST", message: check.reason });
 			}
 			const ok = await dispatchOrgWebhook(input.webhookUrl, {
-				title: "ReimburseX Test Notification",
+				title: "Replevy Test Notification",
 				body:
 					"Webhook connected! Status updates (Submitted, Accepted, Paid) will appear here.",
 			});

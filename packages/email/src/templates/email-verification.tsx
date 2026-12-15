@@ -32,5 +32,5 @@ export default function EmailVerificationEmail({
 
 EmailVerificationEmail.PreviewProps = {
 	verifyUrl: "http://localhost:3000/api/auth/verify-email?token=abcdefg",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

@@ -1,4 +1,4 @@
-// ReimburseX's cached copy of what Stripe knows about an organization's
+// Replevy's cached copy of what Stripe knows about an organization's
 // subscription. Stripe owns the history (ADR-0003); these are current-state
 // rows only, overwritten as events arrive.
 

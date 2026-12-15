@@ -31,5 +31,5 @@ export default function ReportSubmittedEmail({
 ReportSubmittedEmail.PreviewProps = {
 	name: "John Doe",
 	title: "Report 1",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import ReimburseXLogo from "public/assets/reimbursex-logo.svg";
+import ReplevyLogo from "public/assets/replevy-logo.svg";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -23,11 +23,7 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 				<div className="flex flex-col gap-8 border-zinc-200 border-x px-6 py-12 md:px-12">
 					<div className="flex shrink-0 flex-wrap items-center justify-between gap-4">
 						<Link href="/">
-							<Image
-								alt="ReimburseX Logo"
-								className="h-5 w-fit"
-								src={ReimburseXLogo}
-							/>
+							<Image alt="Replevy Logo" className="h-5 w-fit" src={ReplevyLogo} />
 						</Link>
 					</div>
 					<article className="w-full max-w-3xl">

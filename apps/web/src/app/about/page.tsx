@@ -3,9 +3,9 @@ import Link from "next/link";
 import { MarketingNavbar } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "About ReimburseX",
+	title: "About Replevy",
 	description:
-		"Learn how ReimburseX brings MCP-native expense filing, Indian GSTIN validation, Cost Center budgeting, and instant UPI QR payouts to startups and campus organizations.",
+		"Learn how Replevy brings MCP-native expense filing, Indian GSTIN validation, Cost Center budgeting, and instant UPI QR payouts to startups and campus organizations.",
 	alternates: { canonical: "/about" },
 };
 
@@ -16,10 +16,10 @@ export default function AboutPage() {
 			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16">
 				<header className="space-y-4">
 					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
-						About ReimburseX
+						About Replevy
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">
-						ReimburseX is an Indian INR expense and reimbursement platform built in
+						Replevy is an Indian INR expense and reimbursement platform built in
 						Mysuru, Karnataka, designed for startups, SMBs, and campus clubs that want
 						financial rigor without spreadsheet chaos.
 					</p>
@@ -29,7 +29,7 @@ export default function AboutPage() {
 					<div className="rounded-xl border bg-card p-6">
 						<h2 className="font-semibold text-lg">Zero Server-Side AI Cost</h2>
 						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Instead of charging inflated AI markups, ReimburseX exposes a Streamable
+							Instead of charging inflated AI markups, Replevy exposes a Streamable
 							HTTP Model Context Protocol (MCP) server at{" "}
 							<code className="font-mono text-xs">/api/mcp</code>. Employees and
 							students connect their own Claude, Cursor, or ChatGPT client to file and

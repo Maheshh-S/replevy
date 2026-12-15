@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 
-const BASE_URL = "https://reimbursex.maheshs.tech";
+const BASE_URL = "https://replevy.maheshs.tech";
 
 const MARKDOWN_PAGES: Record<string, string> = {
-	"/": `# ReimburseX — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP
+	"/": `# Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP
 
 > Expense reimbursements that run on Claude, Cursor, and ChatGPT — with zero AI inside.
 
-ReimburseX is a multi-tenant, multi-currency expense & reimbursement SaaS built for companies, startups, universities, nonprofits, and distributed teams worldwide. Employees and members prompt their own AI assistant via Streamable HTTP MCP to file claims; finance teams verify receipts, enforce Cost Center budgets, convert 30+ currencies with live ECB/FX rates, and settle globally or via instant UPI QR in India.
+Replevy is a multi-tenant, multi-currency expense & reimbursement SaaS built for companies, startups, universities, nonprofits, and distributed teams worldwide. Employees and members prompt their own AI assistant via Streamable HTTP MCP to file claims; finance teams verify receipts, enforce Cost Center budgets, convert 30+ currencies with live ECB/FX rates, and settle globally or via instant UPI QR in India.
 
 ## Core Capabilities
 
@@ -21,15 +21,15 @@ ReimburseX is a multi-tenant, multi-currency expense & reimbursement SaaS built 
 
 - [API & MCP Documentation](${BASE_URL}/docs)
 - [Pricing](${BASE_URL}/pricing)
-- [About ReimburseX](${BASE_URL}/about)
+- [About Replevy](${BASE_URL}/about)
 - [Contact](${BASE_URL}/contact)
 - [llms.txt](${BASE_URL}/llms.txt)
 `,
-	"/welcome": `# ReimburseX — Welcome
+	"/welcome": `# Replevy — Welcome
 
 See the full product overview at ${BASE_URL}/ and developer docs at ${BASE_URL}/docs.
 `,
-	"/pricing": `# ReimburseX Pricing
+	"/pricing": `# Replevy Pricing
 
 Simple seat-based pricing with zero AI token markup — bring your own Claude, Cursor, or ChatGPT subscription.
 
@@ -40,19 +40,19 @@ Simple seat-based pricing with zero AI token markup — bring your own Claude, C
 
 Start free at ${BASE_URL}/auth.
 `,
-	"/about": `# About ReimburseX
+	"/about": `# About Replevy
 
-ReimburseX is built in Mysuru, Karnataka, India to eliminate manual spreadsheet chasing for global startups, universities, nonprofits, and distributed teams.
+Replevy is built in Mysuru, Karnataka, India to eliminate manual spreadsheet chasing for global startups, universities, nonprofits, and distributed teams.
 
 ## Architecture Principles
 
-1. **Zero Server-Side AI Cost**: Instead of embedding expensive LLM wrappers inside the SaaS, ReimburseX exposes a typed Streamable HTTP MCP server at \`${BASE_URL}/api/mcp\`.
+1. **Zero Server-Side AI Cost**: Instead of embedding expensive LLM wrappers inside the SaaS, Replevy exposes a typed Streamable HTTP MCP server at \`${BASE_URL}/api/mcp\`.
 2. **Global Multi-Currency + India-First Compliance**: Live ECB/FX conversion across 30+ currencies, 7-language UI (including Arabic RTL), plus native INR (₹), 15-character GSTIN Mod-36 checksum validation, and UPI QR settlement.
 3. **Production Security**: AES-256-GCM field encryption for banking details, HMAC-SHA256 signed MCP & audit-link tokens, and strict multi-tenant RBAC.
 
 Contact: maheshdotwork@gmail.com | Source: https://github.com/Maheshh-S/reimbursex
 `,
-	"/contact": `# Contact ReimburseX
+	"/contact": `# Contact Replevy
 
 - **Support & Onboarding Email**: maheshdotwork@gmail.com
 - **Location**: Mysuru, Karnataka, India
@@ -60,9 +60,9 @@ Contact: maheshdotwork@gmail.com | Source: https://github.com/Maheshh-S/reimburs
 - **Live App**: ${BASE_URL}
 - **MCP Endpoint**: ${BASE_URL}/api/mcp
 `,
-	"/docs": `# ReimburseX API & MCP Server Documentation
+	"/docs": `# Replevy API & MCP Server Documentation
 
-Connect Claude Desktop, Cursor, or any MCP-compatible client to ReimburseX via Streamable HTTP.
+Connect Claude Desktop, Cursor, or any MCP-compatible client to Replevy via Streamable HTTP.
 
 ## Endpoint & Authentication
 
@@ -92,7 +92,7 @@ export function GET(req: Request) {
 	if (isNotFound) {
 		const body = `# 404 — Page Not Found
 
-The requested path \`${path}\` does not exist on ReimburseX.
+The requested path \`${path}\` does not exist on Replevy.
 
 Explore these resources instead:
 - [Homepage](${BASE_URL}/)
@@ -110,7 +110,7 @@ Explore these resources instead:
 	}
 
 	const normalized = path.startsWith("/legal/")
-		? `# ReimburseX Legal Document (${path})\n\nRead the full legal document in HTML at ${BASE_URL}${path}, or inspect ${BASE_URL}/llms.txt.\n`
+		? `# Replevy Legal Document (${path})\n\nRead the full legal document in HTML at ${BASE_URL}${path}, or inspect ${BASE_URL}/llms.txt.\n`
 		: (MARKDOWN_PAGES[path] ?? MARKDOWN_PAGES["/"]);
 
 	return new NextResponse(normalized, {

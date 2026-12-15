@@ -79,7 +79,7 @@ function ReportingHeader({
 			if (formatType === "tally") {
 				downloadFile(
 					buildTallyPrimeXml(rows),
-					"reimbursex-tally-prime-vouchers.xml",
+					"replevy-tally-prime-vouchers.xml",
 					"application/xml;charset=utf-8;",
 				);
 				toast.success(`Exported ${rows.length} Tally Prime vouchers`);
@@ -88,7 +88,7 @@ function ReportingHeader({
 			if (formatType === "journal") {
 				downloadFile(
 					buildAccountingJournalCsv(rows),
-					"reimbursex-zoho-quickbooks-journal.csv",
+					"replevy-zoho-quickbooks-journal.csv",
 					"text/csv;charset=utf-8;",
 				);
 				toast.success(`Exported ${rows.length} journal entries`);
@@ -123,7 +123,7 @@ function ReportingHeader({
 			const csv = [headers.join(","), ...csvLines].join("\n");
 			downloadFile(
 				csv,
-				"reimbursex-accounting-export.csv",
+				"replevy-accounting-export.csv",
 				"text/csv;charset=utf-8;",
 			);
 			toast.success(`Exported ${rows.length} accounting rows`);

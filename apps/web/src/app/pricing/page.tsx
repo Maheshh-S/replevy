@@ -5,7 +5,7 @@ import {
 } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "Pricing | ReimburseX",
+	title: "Pricing | Replevy",
 	description:
 		"Simple INR seat-based pricing with zero AI markup for Indian startups, SMBs, and college clubs.",
 };

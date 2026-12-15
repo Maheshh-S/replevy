@@ -35,7 +35,7 @@ export function getStripe(): Stripe {
  * raised it; the caller gets one sentence it can act on.
  *
  * The same boundary {@link mapPrismaError} draws for the database, drawn for
- * the one other service that talks to something outside ReimburseX.
+ * the one other service that talks to something outside Replevy.
  */
 export async function withStripe<T>(
 	operation: string,

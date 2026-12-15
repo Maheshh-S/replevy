@@ -88,7 +88,7 @@ const CONFIRMATION_TIMEOUT_MS = 60_000;
  * The subscription an organization pays for, once it has one.
  *
  * While an owner is returning from a completed checkout the subscription may
- * not have arrived yet — ReimburseX learns it from the webhook, which races the
+ * not have arrived yet — Replevy learns it from the webhook, which races the
  * browser — so the query is polled for a bounded while rather than telling
  * someone who has just paid that they have nothing.
  */
@@ -154,7 +154,7 @@ function SubscriptionSection({
 			return null;
 		}
 
-		// Paid for, but ReimburseX has not been told yet. Never a spinner without an
+		// Paid for, but Replevy has not been told yet. Never a spinner without an
 		// end: either it is still arriving, or it should have by now and the
 		// owner is told so plainly rather than left watching.
 		return (
@@ -463,7 +463,7 @@ const INTERVAL_KEYS = {
  * all, and 1.900 KWD, which has three. Dividing by a hundred would put a price
  * on the page that Checkout then disagrees with, which is what ADR-0003 exists
  * to prevent. The exponent is asked of `Intl`, which carries the currency data
- * already: writing the exponents out here would put commercial fact in ReimburseX
+ * already: writing the exponents out here would put commercial fact in Replevy
  * instead of at the provider, and would be wrong for the first currency nobody
  * thought to add. It is a property of the currency rather than of the reader,
  * so the locale plays no part in it.

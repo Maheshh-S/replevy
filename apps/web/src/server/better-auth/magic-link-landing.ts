@@ -16,12 +16,12 @@ export const MAGIC_LINK_PARAMS = [
  *
  * Better Auth's link opens its verify endpoint, which consumes the single-use
  * token on the first request it receives. Mail security scanners — Microsoft
- * Defender's Safe Links among them, and the people ReimburseX is for are largely on
+ * Defender's Safe Links among them, and the people Replevy is for are largely on
  * Microsoft 365 — fetch every link in a message before it is delivered, so the
  * token was spent before the person ever clicked and they landed on "invalid
  * token".
  *
- * So the mail links to a page of ReimburseX's instead, with the same query, and the
+ * So the mail links to a page of Replevy's instead, with the same query, and the
  * page's button opens the endpoint. Scanners fetch links; they do not submit
  * forms. Only the path changes: the token and the callbacks travel exactly as
  * Better Auth wrote them, so the endpoint, its origin checks and the checks

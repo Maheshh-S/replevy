@@ -44,7 +44,7 @@ export function toBillingDependencies(
 	if (!billingConfig.enabled) {
 		throw new TRPCError({
 			code: "PRECONDITION_FAILED",
-			message: "This ReimburseX instance does not handle billing.",
+			message: "This Replevy instance does not handle billing.",
 		});
 	}
 

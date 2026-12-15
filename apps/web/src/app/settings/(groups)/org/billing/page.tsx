@@ -16,7 +16,7 @@ export default async function ServerPage(
 	}
 
 	// The group layout admits administrators, who may run the organization but
-	// may not commit it to paying for ReimburseX. `organization: ["delete"]` is the
+	// may not commit it to paying for Replevy. `organization: ["delete"]` is the
 	// owner's alone.
 	const isOwner = await auth.api.hasPermission({
 		headers: await headers(),

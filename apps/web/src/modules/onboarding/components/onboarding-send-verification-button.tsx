@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { authClient } from "@/server/better-auth/client";
 
 /**
- * Asking ReimburseX to send the confirmation mail.
+ * Asking Replevy to send the confirmation mail.
  *
  * Shared by the confirmation step and `/onboarding/no-org`, because a gate
  * with no way through it is just a wall (ADR-0008) and both places have to

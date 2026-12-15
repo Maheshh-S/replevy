@@ -19,9 +19,9 @@ import {
 	useState,
 } from "react";
 
-const SEEN_ROUTES_KEY = "reimbursex_seen_routes_v2";
-const TOUR_MUTED_KEY = "reimbursex_tour_muted_v2";
-export const START_TOUR_EVENT = "reimbursex:start-tour";
+const SEEN_ROUTES_KEY = "replevy_seen_routes_v2";
+const TOUR_MUTED_KEY = "replevy_tour_muted_v2";
+export const START_TOUR_EVENT = "replevy:start-tour";
 
 interface TourStep {
 	id: string;

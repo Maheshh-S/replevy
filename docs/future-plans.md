@@ -1,6 +1,6 @@
 # Future Plans & Built-In Optional Capabilities
 
-ReimburseX is architected for production scale. Several enterprise capabilities are **already implemented in the codebase behind optional environment flags** (currently turned off for the zero-cost demo deployment) and can be enabled instantly without code changes, alongside our next-phase product roadmap.
+Replevy is architected for production scale. Several enterprise capabilities are **already implemented in the codebase behind optional environment flags** (currently turned off for the zero-cost demo deployment) and can be enabled instantly without code changes, alongside our next-phase product roadmap.
 
 ---
 
@@ -33,7 +33,7 @@ All variables below are validated in [`apps/web/src/env.js`](../apps/web/src/env
 - **Enable With:**
   ```env
   APPSIGNAL_PUSH_API_KEY=...
-  APPSIGNAL_APP_NAME=reimbursex-web
+  APPSIGNAL_APP_NAME=replevy-web
   APPSIGNAL_APP_ENV=production
   APPSIGNAL_FRONTEND_KEY=...
   APP_REVISION=<git-sha>

@@ -24,7 +24,7 @@ function deps(
 	return {
 		db,
 		stripe: { billingPortal: { sessions: { create } } },
-		appUrl: "https://ReimburseX.test",
+		appUrl: "https://Replevy.test",
 		create,
 	} as unknown as PortalDependencies & {
 		db: ReturnType<typeof createMockDb>;
@@ -62,7 +62,7 @@ describe("openBillingPortal", () => {
 
 		expect(d.create).toHaveBeenCalledWith(
 			expect.objectContaining({
-				return_url: "https://ReimburseX.test/settings/org/billing",
+				return_url: "https://Replevy.test/settings/org/billing",
 			}),
 		);
 	});

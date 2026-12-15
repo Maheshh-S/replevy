@@ -56,9 +56,9 @@ export async function dispatchOrgEventWebhooks(
 					method: "POST",
 					headers: {
 						"Content-Type": "application/json",
-						"X-ReimburseX-Event": input.event,
-						"X-ReimburseX-Timestamp": String(timestamp),
-						"X-ReimburseX-Signature": `sha256=${signature}`,
+						"X-Replevy-Event": input.event,
+						"X-Replevy-Timestamp": String(timestamp),
+						"X-Replevy-Signature": `sha256=${signature}`,
 					},
 					body,
 					signal: AbortSignal.timeout(5000),

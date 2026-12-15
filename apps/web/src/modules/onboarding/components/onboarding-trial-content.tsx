@@ -20,7 +20,7 @@ import { OnboardingBox, OnboardingBoxHeader } from "./primtives/onboarding-box";
 import { OnboardingDesc, OnboardingTitle } from "./primtives/onboarding-text";
 
 /**
- * The last page of the flow: what ReimburseX does, and the way into it.
+ * The last page of the flow: what Replevy does, and the way into it.
  *
  * Reading it is the step. There is nothing to agree to and nothing to pay —
  * the trial itself was started when the organization was created (ADR-0009) —
@@ -29,7 +29,7 @@ import { OnboardingDesc, OnboardingTitle } from "./primtives/onboarding-text";
  *
  * No price is named here. Tiers and their amounts live in Stripe and nowhere
  * else (ADR-0003), so a figure written into this page would be a second copy
- * of a fact ReimburseX deliberately does not hold, and would go stale the first
+ * of a fact Replevy deliberately does not hold, and would go stale the first
  * time it changed in Stripe. What the page promises instead is what is true
  * without asking Stripe anything: thirty days, no card, and — because
  * read-only means what ADR-0006 says it means — nothing lost afterwards.

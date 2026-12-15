@@ -40,5 +40,5 @@ ReportReceivedEmail.PreviewProps = {
 	submittedBy: "Markus Müller",
 	title: "Report 1",
 	reportUrl: "http://localhost:3000/admin/reports/abcdefg",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

@@ -35,5 +35,5 @@ export default function TrialEndingEmail({
 TrialEndingEmail.PreviewProps = {
 	organizationName: "Move e.V.",
 	billingUrl: "http://localhost:3000/settings/org/billing",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

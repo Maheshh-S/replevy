@@ -66,7 +66,7 @@ export const billingRepository = {
 	 * Conditional on purpose: two checkouts started at once would each create a
 	 * customer, and the loser's would be left holding a subscription no
 	 * organization claims — the webhook looks organizations up by customer, so
-	 * that subscription would be invisible to ReimburseX forever. The winner is
+	 * that subscription would be invisible to Replevy forever. The winner is
 	 * whichever update matches; the caller reads back who that was.
 	 */
 	async claimStripeCustomer(
@@ -126,7 +126,7 @@ export const billingRepository = {
 		return existing !== null;
 	},
 
-	/** The organization paying as this Stripe customer, if ReimburseX knows one. */
+	/** The organization paying as this Stripe customer, if Replevy knows one. */
 	async findOrganizationIdByStripeCustomer(
 		db: Db,
 		stripeCustomerId: string,
@@ -199,7 +199,7 @@ export const billingRepository = {
 
 	/**
 	 * Updates a subscription only where one already exists, reporting how many
-	 * rows moved. Used where ReimburseX has facts to record but not enough to create
+	 * rows moved. Used where Replevy has facts to record but not enough to create
 	 * a row from.
 	 */
 	async updateSubscriptionIfPresent(

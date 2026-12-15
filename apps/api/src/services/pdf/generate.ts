@@ -63,7 +63,7 @@ function formatExpenseDetails(expense: PdfExpense): string {
 export function buildReportPdfFilename(
 	report: Pick<Report, "tag" | "title">,
 ): string {
-	return `ReimburseX_${report.tag}_${toSnakeCaseFilenameSegment(report.title)}.pdf`;
+	return `Replevy_${report.tag}_${toSnakeCaseFilenameSegment(report.title)}.pdf`;
 }
 
 async function convertToJpeg(

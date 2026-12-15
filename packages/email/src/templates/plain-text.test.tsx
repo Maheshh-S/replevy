@@ -4,7 +4,7 @@ import { createEmailer } from "../emailer";
 const CONFIG = {
 	apiKey: "test-secret-key",
 	projectId: "test-project-id",
-	from: { name: "reimbursex", email: "noreply@send.maheshs.site" },
+	from: { name: "replevy", email: "noreply@send.maheshs.site" },
 	appUrl: "https://staging.maheshs.site",
 };
 
@@ -69,5 +69,5 @@ it.each([
 	expect(text.trim()).not.toBe("");
 	expect(text).not.toContain("DOCTYPE");
 	expect(text).not.toMatch(/<[a-z/]/i);
-	expect(text).toContain("ReimburseX");
+	expect(text).toContain("Replevy");
 });

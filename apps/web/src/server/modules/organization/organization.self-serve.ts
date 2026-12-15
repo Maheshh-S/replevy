@@ -12,7 +12,7 @@ import type { SelfServeRefusal } from "@/lib/organization";
 export type { SelfServeRefusal };
 
 export type SelfServeFacts = {
-	/** Verified by ReimburseX, never by an identity provider (ADR-0008). */
+	/** Verified by Replevy, never by an identity provider (ADR-0008). */
 	emailVerified: boolean;
 };
 

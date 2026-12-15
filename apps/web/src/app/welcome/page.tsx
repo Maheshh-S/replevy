@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MarketingLanding } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "Welcome | ReimburseX",
+	title: "Welcome | Replevy",
 	description:
 		"Multi-tenant Indian INR expense & reimbursement SaaS powered by Streamable HTTP MCP with zero AI inside.",
 };

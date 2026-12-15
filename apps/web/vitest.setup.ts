@@ -18,4 +18,4 @@ delete process.env.STRIPE_WEBHOOK_SECRET;
 
 // Required in production, so nothing that reads it guards against absence. The
 // suite skips env validation, so it has to be supplied here instead.
-process.env.BETTER_AUTH_URL = "https://ReimburseX.test";
+process.env.BETTER_AUTH_URL = "https://Replevy.test";

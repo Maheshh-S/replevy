@@ -46,5 +46,5 @@ export default function MagicLinkEmail({
 
 MagicLinkEmail.PreviewProps = {
 	signInUrl: "http://localhost:3000/api/auth/magic-link/verify?token=abcdefg",
-	logoUrl: "http://localhost:3000/assets/reimbursex-logo-woodmark.png",
+	logoUrl: "http://localhost:3000/assets/replevy-logo-woodmark.png",
 };

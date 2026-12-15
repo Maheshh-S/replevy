@@ -71,7 +71,7 @@ function deps(
 			customers: { create: customersCreate, del: customersDel },
 			checkout: { sessions: { create: sessionsCreate } },
 		},
-		appUrl: "https://ReimburseX.test",
+		appUrl: "https://Replevy.test",
 		customersCreate,
 		customersDel,
 		sessionsCreate,
@@ -296,10 +296,10 @@ describe("startCheckout session", () => {
 			cancel_url: string;
 		};
 		expect(session.success_url).toBe(
-			"https://ReimburseX.test/settings/org/billing?checkout=complete",
+			"https://Replevy.test/settings/org/billing?checkout=complete",
 		);
 		expect(session.cancel_url).toBe(
-			"https://ReimburseX.test/settings/org/billing?checkout=cancelled",
+			"https://Replevy.test/settings/org/billing?checkout=cancelled",
 		);
 	});
 

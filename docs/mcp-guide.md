@@ -1,8 +1,8 @@
 # Model Context Protocol (MCP) Guide — Zero AI Inside
 
-> **Live Public Demo MCP URL:** `https://reimbursex.maheshs.tech/api/mcp?token=demo`
+> **Connect from your workspace:** open `/mcp` in the app and copy your personal MCP URL.
 
-ReimburseX is built on a **"Zero AI Inside"** architecture: the application contains **zero LLM SDKs and zero AI API keys**. All natural-language reasoning, receipt reading, categorization, and policy math run on **the user's own AI subscription** (Claude, ChatGPT, Cursor, or Antigravity) via **Streamable HTTP MCP**.
+Replevy is built on a **"Zero AI Inside"** architecture: the application contains **zero LLM SDKs and zero AI API keys**. All natural-language reasoning, receipt reading, categorization, and policy math run on **the user's own AI subscription** (Claude, ChatGPT, Cursor, or Antigravity) via **Streamable HTTP MCP**.
 
 ---
 
@@ -11,9 +11,9 @@ ReimburseX is built on a **"Zero AI Inside"** architecture: the application cont
 ![Zero AI Inside MCP Flow](./diagrams/mcp-zero-ai-flow.svg)
 
 1. **User Prompts Their AI Client**: e.g. *"I spent ₹2,450 on snacks and workshop handouts for our VVIET x Volopay Fintech session."*
-2. **AI Client Reasons Locally/Cloud**: Claude reads the prompt (or uploaded receipt image) using the user's own Claude plan—**₹0 inference cost** to ReimburseX.
-3. **MCP Tool Execution (`/api/mcp`)**: Claude invokes ReimburseX's Streamable HTTP MCP tools to inspect active cost centers, fetch the user's saved UPI ID, create the report, and submit it.
-4. **Live Persistence & Settlement**: The report lands immediately in Neon PostgreSQL and appears in the ReimburseX dashboard for Chairman/Treasurer approval and UPI QR payout.
+2. **AI Client Reasons Locally/Cloud**: Claude reads the prompt (or uploaded receipt image) using the user's own Claude plan—**₹0 inference cost** to Replevy.
+3. **MCP Tool Execution (`/api/mcp`)**: Claude invokes Replevy's Streamable HTTP MCP tools to inspect active cost centers, fetch the user's saved UPI ID, create the report, and submit it.
+4. **Live Persistence & Settlement**: The report lands immediately in Neon PostgreSQL and appears in the Replevy dashboard for Chairman/Treasurer approval and UPI QR payout.
 
 ---
 
@@ -24,7 +24,6 @@ Implemented in [`apps/web/src/server/mcp/auth.ts`](../apps/web/src/server/mcp/au
 | Mode | Format | Use Case |
 | :--- | :--- | :--- |
 | **Personal HMAC Bearer Token** | `Authorization: Bearer rx_<payload>.<sig>` or `?token=rx_...` | Scoped to a logged-in user's `userId` and active `organizationId`, signed with `BETTER_AUTH_SECRET` using HMAC-SHA256. Generated on `/mcp`. |
-| **Public Demo Token** | `?token=demo` or `Authorization: Bearer demo` | Bound to `demo@maheshs.site` in the active demo workspace for instant evaluation by reviewers and judges. |
 
 ---
 
@@ -50,15 +49,15 @@ Implemented in [`apps/web/src/server/mcp/server.ts`](../apps/web/src/server/mcp/
 
 ### Claude Desktop / Claude Web (Custom Connector)
 1. Open **Claude → Settings → Connectors → Add custom connector**.
-2. Paste `https://reimbursex.maheshs.tech/api/mcp?token=demo` (or your personal URL from `/mcp`).
-3. Select **No sign-in** (the token is in the URL) and click **Add**.
+2. Paste your personal MCP URL from `/mcp` (token included) — or use the base URL with a Bearer header as below.
+3. Click **Add**.
 
 ### Cursor / `claude_desktop_config.json`
 ```json
 {
   "mcpServers": {
-    "reimbursex": {
-      "url": "https://reimbursex.maheshs.tech/api/mcp",
+    "replevy": {
+      "url": "https://replevy.maheshs.tech/api/mcp",
       "headers": {
         "Authorization": "Bearer <YOUR_TOKEN_FROM_/mcp>"
       }
@@ -71,8 +70,11 @@ Implemented in [`apps/web/src/server/mcp/server.ts`](../apps/web/src/server/mcp/
 ```json
 {
   "mcpServers": {
-    "reimbursex": {
-      "serverUrl": "https://reimbursex.maheshs.tech/api/mcp?token=demo"
+    "replevy": {
+      "serverUrl": "https://replevy.maheshs.tech/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_TOKEN_FROM_/mcp>"
+      }
     }
   }
 }

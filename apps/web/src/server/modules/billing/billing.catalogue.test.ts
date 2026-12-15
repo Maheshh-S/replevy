@@ -53,7 +53,7 @@ describe("tierFromPrice", () => {
 		});
 	});
 
-	it("ignores a price carrying no ReimburseX metadata", () => {
+	it("ignores a price carrying no Replevy metadata", () => {
 		expect(tierFromPrice(price({ metadata: {} }) as never)).toBeNull();
 	});
 
@@ -118,7 +118,7 @@ describe("tierFromPrice", () => {
 });
 
 describe("listTiers", () => {
-	it("lists only the prices carrying ReimburseX metadata", async () => {
+	it("lists only the prices carrying Replevy metadata", async () => {
 		const stripe = stripeWith([
 			price({
 				id: "price_s",

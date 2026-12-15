@@ -25,7 +25,7 @@ interface EmailLayoutProps {
 }
 
 /**
- * Shared layout for all ReimburseX transactional emails.
+ * Shared layout for all Replevy transactional emails.
  */
 export function EmailLayout({
 	preview,

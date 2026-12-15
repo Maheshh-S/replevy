@@ -19,7 +19,7 @@ export const EMAIL_FROM_PATTERN =
 
 /** Stated once so the schema and the split that follows it agree. */
 export const EMAIL_FROM_HINT =
-	'EMAIL_FROM must look like "ReimburseX <noreply@send.maheshs.site>"';
+	'EMAIL_FROM must look like "Replevy <noreply@send.maheshs.site>"';
 
 /**
  * Environment Variables
@@ -192,7 +192,7 @@ export const env = createEnv({
 		 * changing either creates a NEW app on appsignal.com rather than
 		 * renaming the existing one.
 		 */
-		APPSIGNAL_APP_NAME: z.string().min(1).default("reimbursex-web"),
+		APPSIGNAL_APP_NAME: z.string().min(1).default("replevy-web"),
 
 		/**
 		 * AppSignal environment, e.g. "production" or "staging". Falls back to
@@ -215,7 +215,7 @@ export const env = createEnv({
 		APP_REVISION: z.string().min(1).optional(),
 
 		// =================================================================
-		// Billing (optional — ReimburseX runs fully without it)
+		// Billing (optional — Replevy runs fully without it)
 		// =================================================================
 		// Shape only. Whether these are *required* depends on BILLING_ENABLED,
 		// which no per-key schema can express — that cross-field rule lives in

@@ -140,7 +140,7 @@ export function FloatingPitchWidget() {
 				<DialogContent className="data-[size=default]:!max-w-6xl h-[calc(100vh-4rem)] w-[calc(100vw-3rem)] gap-0 overflow-hidden rounded-2xl border border-border/70 bg-background p-0 shadow-2xl md:h-[calc(100vh-7rem)] md:w-[calc(100vw-8rem)]">
 					<div className="flex items-center justify-between border-b px-5 py-3">
 						<DialogTitle className="font-medium text-foreground text-sm tracking-tight">
-							ReimburseX — {CAPTIONS[0]}
+							Replevy — {CAPTIONS[0]}
 						</DialogTitle>
 						<div className="flex items-center gap-2">
 							<a
@@ -169,7 +169,7 @@ export function FloatingPitchWidget() {
 								allowFullScreen
 								className="size-full border-0"
 								src={DRIVE_EMBED_URL}
-								title="ReimburseX Product Walkthrough"
+								title="Replevy Product Walkthrough"
 							/>
 						</div>
 					</div>

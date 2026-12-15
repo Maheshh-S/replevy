@@ -1,4 +1,4 @@
-# ReimburseX — Append-Only Engineering & Product Ledger (`current.md`)
+# Replevy — Append-Only Engineering & Product Ledger (`current.md`)
 
 > **STRICT RULE FOR ALL AGENTS & CONTRIBUTORS:**  
 > This file is **APPEND-ONLY**. Never delete, rewrite, or reorder existing entries.  
@@ -19,7 +19,7 @@
   - **Auth Session Caching**: Enabled 5-minute `cookieCache` in `apps/web/src/server/better-auth/server.ts` to eliminate repeated Postgres session round-trips on every page navigation.
   - **Unpluggable `DEMO_MODE` Toggle**: Gated demo credentials, pitch modal (`floating-pitch-widget.tsx`), beta feedback (`beta-feedback-button.tsx`, `api/feedback/route.ts`), demo MCP bypass (`mcp/auth.ts`), and demo banners (`review-pay.tsx`, `marketing-landing.tsx`, `auth-form.tsx`) behind `DEMO_MODE`.
 - **Tech / Standards**: Next.js 16 Turbopack, Better Auth `cookieCache`, Turborepo, Runtime Env injection (`PublicEnvScript`).
-- **Decisions & Trade-offs**: Chose an explicit `DEMO_MODE` flag over maintaining a separate demo branch so 50–60 beta testers can test on `reimbursex.maheshs.tech` and production cutover is a single env toggle (`DEMO_MODE=false`).
+- **Decisions & Trade-offs**: Chose an explicit `DEMO_MODE` flag over maintaining a separate demo branch so 50–60 beta testers can test on `replevy.maheshs.tech` and production cutover is a single env toggle (`DEMO_MODE=false`).
 - **Verification**: `bun run check`, `bun run typecheck`, `bunx turbo run build --filter=@reimbursex/web...`, and `bun run dev` (Ready in `412ms`) all passed.
 
 ---
@@ -41,7 +41,7 @@
 
 ## Entry 3 — Global Multi-Currency FX Engine, 7-Language RTL i18n & Shareable Audit Links (`08b01ba`)
 
-- **Why**: Expand ReimburseX from an India-only INR tool into a universal global SaaS for startups, companies, universities, nonprofits, and distributed teams worldwide.
+- **Why**: Expand Replevy from an India-only INR tool into a universal global SaaS for startups, companies, universities, nonprofits, and distributed teams worldwide.
 - **How Implemented**:
   - **Universal Org Schema**: Added `OrgType` (`STARTUP`, `ENTERPRISE`, `COLLEGE_CLUB`, `SCHOOL`, `NGO`, `AGENCY`, `COMMUNITY`, `CUSTOM`), `baseCurrency`, `defaultLocale`, and `countryCode` to `organization.prisma`; added `preferredCurrency` to `settings.prisma`; added `originalAmount`, `originalCurrency`, `fxRate`, and `taxAmount` to `report.prisma` (and synced to Neon Postgres).
   - **Personalized Onboarding**: Created `org-presets.ts` and upgraded `onboarding-create-organization-form.tsx` to configure base currency, locale, and sample Cost Centers per organization type.
@@ -55,7 +55,7 @@
 
 ## Entry 4 — Interactive Spotlight Product Tour (`e5c9393`)
 
-- **Why**: Give newly onboarded users a clear, non-intrusive, interactive walkthrough of ReimburseX's core surfaces with Next, Back, Skip, and replay capability.
+- **Why**: Give newly onboarded users a clear, non-intrusive, interactive walkthrough of Replevy's core surfaces with Next, Back, Skip, and replay capability.
 - **How Implemented**:
   - Created `apps/web/src/components/product-tour.tsx` (`ProductTour` + `ProductTourTriggerButton`) using spotlight bounding-box highlighting on `data-tour` targets (`org-switcher`, `nav-mcp`, `nav-settings`, etc.), keyboard navigation (Arrow keys / Esc), and `localStorage` completion persistence.
   - Wired into `app-sidebar.tsx`, `app-navbar.tsx`, and `apps/web/src/app/(app)/layout.tsx`.
@@ -66,7 +66,7 @@
 
 ## Entry 5 — Technical, GEO & Agentic SEO Hardening (`89eee10`)
 
-- **Why**: Align ReimburseX with `ai-seo`, `seo-technical`, `seo-schema`, `seo-geo`, and `seo-agentic` guidelines so search engines and AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews) cite accurate pricing, currencies, languages, and MCP capabilities.
+- **Why**: Align Replevy with `ai-seo`, `seo-technical`, `seo-schema`, `seo-geo`, and `seo-agentic` guidelines so search engines and AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews) cite accurate pricing, currencies, languages, and MCP capabilities.
 - **How Implemented**:
   - **Deliberate Crawler Groups**: Updated `apps/web/src/app/robots.ts` with explicit rules for `Googlebot`, `Bingbot`, `Applebot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `GPTBot`, `ClaudeBot`, and `Google-Extended`, allowing `/.well-known/`.
   - **Fact Consistency & Discovery**: Synced `llms.txt/route.ts`, `api/agent-md/route.ts`, `.well-known/mcp.json/route.ts`, `layout.tsx`, and `page.tsx` to accurate global positioning and pricing (`₹0`, `₹999`, `₹2,499`, `₹6,999`).
@@ -84,7 +84,7 @@
   - **Phase 2 (Programmatic SEO & Free Tools)**:
     - `apps/web/src/app/tools/gstin-validator/page.tsx` (15-char Mod-36 checksum, 37-state/UT decoder, PAN extractor, `WebApplication` JSON-LD).
     - `apps/web/src/app/tools/fx-expense-calculator/page.tsx` (multi-currency converter, `WebApplication` JSON-LD).
-    - `apps/web/src/app/compare/[slug]/page.tsx` (`reimbursex-vs-expensify`, `reimbursex-vs-zoho-expense` with `FAQPage` JSON-LD).
+    - `apps/web/src/app/compare/[slug]/page.tsx` (`replevy-vs-expensify`, `replevy-vs-zoho-expense` with `FAQPage` JSON-LD).
     - `apps/web/src/app/solutions/[slug]/page.tsx` (`startups`, `universities`, `nonprofits`, `remote-teams`).
     - Updated `robots.ts`, `sitemap.ts`, `proxy.ts`, and added `apps/web/src/app/api/seo/indexnow/route.ts` (optional `INDEXNOW_KEY` ping).
   - **Phase 3 (Policy Rules Engine v2 & ChatOps)**:
@@ -98,7 +98,7 @@
     - Added `request_pre_spend` and `review_pre_spend` to `apps/web/src/server/mcp/server.ts` (13 tools total) and updated `.well-known/mcp.json` & `llms.txt`.
   - **Phase 6 (Public API v1 & Outbound Webhooks v2)**:
     - Added `OrgApiKey` and `OrgWebhookEndpoint` in `packages/db/prisma/schema/developer.prisma`.
-    - Built `apps/web/src/server/modules/developer/webhook-dispatcher.ts` (`X-ReimburseX-Signature: sha256=...`) wired into `report.ts` and `pre-spend.ts`.
+    - Built `apps/web/src/server/modules/developer/webhook-dispatcher.ts` (`X-Replevy-Signature: sha256=...`) wired into `report.ts` and `pre-spend.ts`.
     - Built SHA-256 Bearer-authenticated REST endpoint `apps/web/src/app/api/v1/reports/route.ts`, `apps/web/src/server/api/routers/developer.ts`, and UI `apps/web/src/app/settings/org/developers/page.tsx` linked in `apps/web/src/modules/settings/lib/routes.ts`.
 - **Decisions & Trade-offs**:
   - Kept Server Component comparison/solution pages free of client `buttonVariants()` calls (plain Tailwind utility classes) so Next.js 16 static prerendering succeeds cleanly.
@@ -145,7 +145,7 @@
 
 - **Why**: Iterate across every customer-facing and admin-facing feature to ensure complete UI parity, internal SEO linking, and smooth end-to-end workflows.
 - **How Implemented**:
-  - **Public Landing & Docs (`marketing-landing.tsx`, `apps/web/src/app/docs/page.tsx`)**: Added Docs & Free Tools links in `MarketingNavbar`, added footer internal links to `/tools/gstin-validator`, `/tools/fx-expense-calculator`, `/compare/reimbursex-vs-expensify`, and `/solutions/startups`, and updated `/docs` to document all 13 MCP tools, OAuth 2.1 browser authorization, and `GET /api/v1/reports`.
+  - **Public Landing & Docs (`marketing-landing.tsx`, `apps/web/src/app/docs/page.tsx`)**: Added Docs & Free Tools links in `MarketingNavbar`, added footer internal links to `/tools/gstin-validator`, `/tools/fx-expense-calculator`, `/compare/replevy-vs-expensify`, and `/solutions/startups`, and updated `/docs` to document all 13 MCP tools, OAuth 2.1 browser authorization, and `GET /api/v1/reports`.
   - **Pre-Spend KPIs & Filtering (`apps/web/src/app/(app)/pre-spend/page.tsx`)**: Added summary KPI cards (`Pending Review`, `Approved & Ready`, `Converted to Claims`), status filter buttons (`ALL`, `PENDING`, `APPROVED`, `CONVERTED`, `REJECTED`), and a `View Report` link for converted requests.
   - **Policy Rules Engine v2 UI (`apps/web/src/modules/settings/components/org/policy-guardrails-card.tsx`)**: Added UI controls for `autoApproveBelow`, `multiLevelAbove` (Owner sign-off threshold), and per-category caps (`RECEIPT`, `TRAVEL`, `FOOD`) wired to `settings.updatePolicies`.
   - **Developer Settings UX (`apps/web/src/app/settings/org/developers/page.tsx`)**: Added Active/Paused status badge and live `Switch` toggle (`developer.toggleWebhook`) per webhook endpoint plus a 1-click Copy cURL quick-start block for `GET /api/v1/reports`.
@@ -164,7 +164,7 @@
   2. Give every user a clear UI in `/settings/user/general` (and mobile navbar) to change their **Platform Language** (7 languages incl. Arabic RTL) and **Preferred Currency** (`INR`, `USD`, `EUR`, `GBP`, `AED`, `SGD`, `JPY`, `AUD`, `CAD`).
   3. Enable organization admins/owners to **remove members** from an organization cleanly with audit logging.
 - **How Implemented**:
-  - **MCP OAuth-Only 1-Click Prompt & Cursor Deeplink (`apps/web/src/modules/mcp/components/mcp-connect-view.tsx`)**: Removed `bearerToken` from `universalSetupPrompt` and `cursorDeepLink`; both now point strictly to the OAuth 2.1 endpoint (`https://reimbursex.maheshs.tech/api/mcp`) so agents open the browser consent page (`/mcp/authorize`) instead of embedding secret tokens in chat prompts or deeplink URLs.
+  - **MCP OAuth-Only 1-Click Prompt & Cursor Deeplink (`apps/web/src/modules/mcp/components/mcp-connect-view.tsx`)**: Removed `bearerToken` from `universalSetupPrompt` and `cursorDeepLink`; both now point strictly to the OAuth 2.1 endpoint (`https://replevy.maheshs.tech/api/mcp`) so agents open the browser consent page (`/mcp/authorize`) instead of embedding secret tokens in chat prompts or deeplink URLs.
   - **User Language & Preferred Currency (`apps/web/src/lib/currency.ts`, `apps/web/src/server/api/routers/preferences.ts`, `apps/web/src/modules/settings/components/user/general-content.tsx`, `app-navbar.tsx`)**:
     - Exported `SUPPORTED_CURRENCIES` from `lib/currency.ts`.
     - Added `preferences.getDisplay` and `preferences.updateDisplay` in `preferences.ts`.
@@ -186,7 +186,7 @@
 - **Why**: Fix broken spotlight positioning, collapsed/hidden sidebar targets, mobile incompatibility, and passive-only steps, and make the guide automatically explain each new route a user visits across both `(app)` and `/settings/*`.
 - **How Implemented**:
   - **Route-Aware Guide Engine (`apps/web/src/components/product-tour.tsx`)**:
-    - Tracks visited routes in `localStorage` (`reimbursex_seen_routes_v2`) and supports global opt-out (`reimbursex_tour_muted_v2`) plus `?tour=1` and navbar `Tour` replay (`START_TOUR_EVENT`).
+    - Tracks visited routes in `localStorage` (`replevy_seen_routes_v2`) and supports global opt-out (`replevy_tour_muted_v2`) plus `?tour=1` and navbar `Tour` replay (`START_TOUR_EVENT`).
     - Automatically launches contextual guidance whenever a user visits a new route (`/dashboard`, `/reports`, `/pre-spend`, `/mcp`, `/admin/reports`, `/admin/reporting`, `/settings/user/general`, `/settings/org/members`, `/settings/org/allowances`, `/settings/org/cost-units`, `/settings/org/developers`).
     - Automatically expands the desktop sidebar via `[data-sidebar="trigger"]` if collapsed on a sidebar step, waits via `requestAnimationFrame` + `ResizeObserver` after `scrollIntoView` for pixel-accurate spotlight tracking, measures real popover dimensions (`cardRef`), docks to the **right** of left-sidebar items with directional carets (`◀` / `▲` / `▼`), and includes direct **"Open Feature →"** action buttons.
     - Made `ProductTourTriggerButton` visible on mobile (`inline-flex` with `hidden sm:inline` label).

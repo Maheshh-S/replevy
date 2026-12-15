@@ -1,6 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { resolveMcpAuth } from "@/server/mcp/auth";
-import { createReimburseXMcpServer } from "@/server/mcp/server";
+import { createReplevyMcpServer } from "@/server/mcp/server";
 import { checkMcpRateLimit } from "@/server/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -82,7 +82,7 @@ async function handleMcpRequest(req: Request): Promise<Response> {
 	const transport = new WebStandardStreamableHTTPServerTransport({
 		sessionIdGenerator: undefined,
 	});
-	const server = createReimburseXMcpServer(auth);
+	const server = createReplevyMcpServer(auth);
 	await server.connect(transport);
 
 	const res = await transport.handleRequest(req);

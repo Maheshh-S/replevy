@@ -7,7 +7,7 @@ import { billingRepository } from "./billing.repository";
 import { withStripe } from "./billing.stripe";
 
 /**
- * Managing an existing subscription, which ReimburseX does not do — Stripe's hosted
+ * Managing an existing subscription, which Replevy does not do — Stripe's hosted
  * portal does. Payment methods, invoices, tier changes and cancellation all
  * live there, and none of them are rendered or stored here. That is most of
  * why hosted checkout was chosen in the first place.

@@ -91,7 +91,7 @@ export function MarketingNavbar() {
 					<span className="flex size-7 items-center justify-center rounded-md bg-foreground font-bold text-background text-xs">
 						R
 					</span>
-					<span>ReimburseX</span>
+					<span>Replevy</span>
 				</Link>
 				<nav className="flex items-center gap-4 text-sm sm:gap-6">
 					<Link
@@ -202,19 +202,19 @@ export function PricingSection() {
 
 const FAQ_ITEMS = [
 	{
-		question: "What is ReimburseX?",
+		question: "What is Replevy?",
 		answer:
-			"ReimburseX is a multi-tenant, multi-currency expense and reimbursement SaaS that connects directly to Claude, Cursor, and ChatGPT via Streamable HTTP MCP with zero server-side AI inference cost.",
+			"Replevy is a multi-tenant, multi-currency expense and reimbursement SaaS that connects directly to Claude, Cursor, and ChatGPT via Streamable HTTP MCP with zero server-side AI inference cost.",
 	},
 	{
 		question: "How does multi-currency conversion work?",
 		answer:
-			"Employees can submit claims in 30+ foreign currencies (USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, and more). ReimburseX fetches live ECB/FX rates cached in Upstash Redis and locks the converted ledger amount in your workspace base currency.",
+			"Employees can submit claims in 30+ foreign currencies (USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, and more). Replevy fetches live ECB/FX rates cached in Upstash Redis and locks the converted ledger amount in your workspace base currency.",
 	},
 	{
 		question: "Which languages and regions are supported?",
 		answer:
-			"ReimburseX ships full 1,136-key localization across 7 languages — English, Hindi, German, Spanish, French, Japanese, and Arabic (with full RTL layout) — plus native Indian GSTIN Mod-36 validation and instant UPI QR payouts.",
+			"Replevy ships full 1,136-key localization across 7 languages — English, Hindi, German, Spanish, French, Japanese, and Arabic (with full RTL layout) — plus native Indian GSTIN Mod-36 validation and instant UPI QR payouts.",
 	},
 	{
 		question: "How are bank accounts and receipts secured?",
@@ -228,15 +228,15 @@ const STRUCTURED_DATA = {
 	"@graph": [
 		{
 			"@type": "WebSite",
-			name: "ReimburseX",
-			url: "https://reimbursex.maheshs.tech",
+			name: "Replevy",
+			url: "https://replevy.maheshs.tech",
 		},
 		{
 			"@type": "SoftwareApplication",
-			name: "ReimburseX",
+			name: "Replevy",
 			applicationCategory: "BusinessApplication",
 			operatingSystem: "Web",
-			url: "https://reimbursex.maheshs.tech",
+			url: "https://replevy.maheshs.tech",
 			description:
 				"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
 			keywords:
@@ -278,8 +278,8 @@ const STRUCTURED_DATA = {
 		},
 		{
 			"@type": "Organization",
-			name: "ReimburseX",
-			url: "https://reimbursex.maheshs.tech",
+			name: "Replevy",
+			url: "https://replevy.maheshs.tech",
 			email: "maheshdotwork@gmail.com",
 			sameAs: ["https://github.com/Maheshh-S/reimbursex"],
 			contactPoint: {
@@ -446,7 +446,7 @@ export function MarketingLanding() {
 
 			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
 				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
-					<span>ReimburseX • Built for Global Teams, Startups &amp; Campuses</span>
+					<span>Replevy • Built for Global Teams, Startups &amp; Campuses</span>
 					<Link className="underline hover:text-foreground" href="/about">
 						About
 					</Link>
@@ -470,7 +470,7 @@ export function MarketingLanding() {
 					</Link>
 					<Link
 						className="underline hover:text-foreground"
-						href="/compare/reimbursex-vs-expensify"
+						href="/compare/replevy-vs-expensify"
 					>
 						vs Expensify
 					</Link>

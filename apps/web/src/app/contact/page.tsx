@@ -3,9 +3,9 @@ import Link from "next/link";
 import { MarketingNavbar } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "Contact ReimburseX",
+	title: "Contact Replevy",
 	description:
-		"Get in touch with the ReimburseX team for onboarding, enterprise Indian INR expense management, MCP integrations, or support.",
+		"Get in touch with the Replevy team for onboarding, enterprise Indian INR expense management, MCP integrations, or support.",
 	alternates: { canonical: "/contact" },
 };
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
 			<main className="mx-auto max-w-3xl space-y-8 px-6 py-16">
 				<header className="space-y-3">
 					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
-						Contact ReimburseX
+						Contact Replevy
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">
 						Questions about setting up your organization, configuring Streamable HTTP

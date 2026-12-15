@@ -12,7 +12,7 @@ import type { JoiningRuleMode, JoiningRuleType } from "@reimbursex/db";
 export type PersonSignals = {
 	email: string;
 	/**
-	 * Whether ReimburseX has itself confirmed the address. An address asserted by an
+	 * Whether Replevy has itself confirmed the address. An address asserted by an
 	 * identity provider is not verified, however it arrived (ADR-0008).
 	 */
 	emailVerified: boolean;

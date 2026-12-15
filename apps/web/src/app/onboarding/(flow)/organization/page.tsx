@@ -18,7 +18,7 @@ export default async function OnboardingOrganizationPage() {
 	// exists (ADR-0009).
 	if (state.facts.hasMembership) redirect(ROUTES.ONBOARDING());
 
-	// Nothing is listed for an address ReimburseX has not verified — but the guard
+	// Nothing is listed for an address Replevy has not verified — but the guard
 	// above has already established that it has, so this is the ordinary path
 	// rather than a special case. Naming the organizations that invited someone
 	// is itself something the address grants (ADR-0008).

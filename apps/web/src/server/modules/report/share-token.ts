@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 function getSecret(): string {
 	return (
-		process.env.BETTER_AUTH_SECRET ?? "reimbursex-dev-share-secret-change-in-prod"
+		process.env.BETTER_AUTH_SECRET ?? "replevy-dev-share-secret-change-in-prod"
 	);
 }
 

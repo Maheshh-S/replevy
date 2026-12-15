@@ -198,7 +198,7 @@ function AdminReportsGrid({
 		const url = URL.createObjectURL(blob);
 		const link = document.createElement("a");
 		link.href = url;
-		link.download = `reimbursex-selected-reports.csv`;
+		link.download = `replevy-selected-reports.csv`;
 		link.click();
 		URL.revokeObjectURL(url);
 	}

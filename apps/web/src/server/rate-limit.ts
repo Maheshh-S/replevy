@@ -18,7 +18,7 @@ function getMcpRateLimiter(): Ratelimit | null {
 		redis,
 		limiter: Ratelimit.slidingWindow(60, "1 m"),
 		analytics: true,
-		prefix: "reimbursex:mcp",
+		prefix: "replevy:mcp",
 	});
 	return mcpLimiter;
 }
