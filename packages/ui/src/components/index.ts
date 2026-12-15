@@ -35,6 +35,10 @@ export {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "./breadcrumb";
+export {
+	BudgetProgressBar,
+	type BudgetProgressBarProps,
+} from "./budget-progress-bar";
 export { Button, buttonVariants } from "./button";
 export {
 	ButtonGroup,
