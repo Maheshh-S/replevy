@@ -60,7 +60,7 @@ function ReportingReportsTimeline({
 	const timelineChartConfig = {
 		amount: {
 			label: t("chart.amountLabel"),
-			color: "var(--color-violet-600)",
+			color: "var(--foreground)",
 		},
 	} satisfies ChartConfig;
 

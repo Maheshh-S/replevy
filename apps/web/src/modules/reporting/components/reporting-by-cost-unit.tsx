@@ -5,6 +5,7 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { TagIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import React from "react";
+import { HorizontalBarChart } from "@/components/charts/horizontal-bar-chart";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 import { useUpdateTimer } from "../hooks/use-update-timer";
@@ -102,7 +103,7 @@ function ReportingByCostUnitCard({
 					tooltip={t.rich("tooltip", {
 						count: data.length,
 						amount: `₹${sum.toFixed(2)}`,
-						highlight: (chunks) => <span className="text-violet-600">{chunks}</span>,
+						highlight: (chunks) => <span className="text-foreground">{chunks}</span>,
 					})}
 				>
 					₹{sum.toFixed(2)}
@@ -112,6 +113,16 @@ function ReportingByCostUnitCard({
 				<ReportingCardEmpty />
 			) : (
 				<ReportingCardBody>
+					<HorizontalBarChart
+						aria-label={t("description")}
+						className="mb-4"
+						data={data.slice(0, 5).map((row) => ({
+							key: row.key,
+							label: row.label,
+							value: row.amount,
+							formattedValue: `₹${row.amount.toFixed(2)}`,
+						}))}
+					/>
 					<ul>
 						{data.map((row) => (
 							<li
