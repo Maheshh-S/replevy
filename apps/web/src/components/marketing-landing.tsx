@@ -361,7 +361,10 @@ export function MarketingLanding() {
 
 				{/* How It Works */}
 				<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
-					<div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
+					<h2 className="mx-auto max-w-6xl font-bold text-2xl tracking-tight sm:text-3xl">
+						How it works
+					</h2>
+					<div className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-3">
 						<div className="rounded-xl border bg-card p-6">
 							<BotIcon className="size-5 text-foreground" />
 							<h3 className="mt-4 font-semibold text-base">

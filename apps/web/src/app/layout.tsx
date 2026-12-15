@@ -17,8 +17,7 @@ import { TRPCReactProvider } from "@/trpc/react";
 export const metadata: Metadata = {
 	metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "https://replevy.in"),
 	title: {
-		default:
-			"Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
+		default: "Replevy — Expense reimbursement for finance teams",
 		template: "%s | Replevy",
 	},
 	description:
@@ -56,8 +55,7 @@ export const metadata: Metadata = {
 		apple: "/icons/Replevy-icon-light-filled.svg",
 	},
 	openGraph: {
-		title:
-			"Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
+		title: "Replevy — Expense reimbursement for finance teams",
 		description:
 			"Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
 		images: ["/assets/replevy-logo-woodmark.png"],
@@ -66,8 +64,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title:
-			"Replevy — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
+		title: "Replevy — Expense reimbursement for finance teams",
 		description:
 			"Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
 		images: ["/assets/replevy-logo-woodmark.png"],

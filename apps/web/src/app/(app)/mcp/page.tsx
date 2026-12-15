@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ROUTES } from "@/lib/routes";
@@ -5,6 +6,10 @@ import { McpConnectView } from "@/modules/mcp/components/mcp-connect-view";
 import { getCurrentSession } from "@/server/better-auth/session";
 import { db } from "@/server/db";
 import { createMcpToken } from "@/server/mcp/auth";
+
+export const metadata: Metadata = {
+	title: "Connect AI",
+};
 
 export default async function McpPage() {
 	const session = await getCurrentSession();
