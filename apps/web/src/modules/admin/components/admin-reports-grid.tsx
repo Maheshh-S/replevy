@@ -1,6 +1,5 @@
 "use client";
 
-import { ReportStatus } from "@reimbursex/db";
 import { reportStatusKeys } from "@reimbursex/i18n";
 import {
 	Avatar,
@@ -315,7 +314,19 @@ function AdminReportsGrid({
 					label: option.label,
 					value: option.value,
 				}))}
-				statusOptions={Object.values(ReportStatus).map((status) => ({
+				// Literals, not the Prisma enum — see the note in
+				// lib/report-transitions.ts: the enum drags the Prisma runtime
+				// into the client bundle.
+				statusOptions={(
+					[
+						"DRAFT",
+						"PENDING_APPROVAL",
+						"NEEDS_REVISION",
+						"ACCEPTED",
+						"REJECTED",
+						"PAID",
+					] as const
+				).map((status) => ({
 					label: tStatus(reportStatusKeys[status]),
 					value: status,
 				}))}
