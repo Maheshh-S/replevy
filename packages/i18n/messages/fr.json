@@ -1192,7 +1192,8 @@
 				"continueWithEmail": "Envoyer le lien de connexion",
 				"orSeparator": "ou",
 				"magicLinkError": "Le lien de connexion n'a pas pu être envoyé",
-				"emailRequired": "S'il vous plaît, mettez une adresse email valide"
+				"emailRequired": "S'il vous plaît, mettez une adresse email valide",
+				"signUpError": "Impossible de créer votre compte. Veuillez réessayer."
 			},
 			"magicLink": {
 				"title": "Connectez-vous à Replevy",

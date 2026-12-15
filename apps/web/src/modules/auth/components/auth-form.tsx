@@ -74,7 +74,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 				});
 
 				if (res.error) {
-					toast.error(res.error.message ?? "Could not create account");
+					toast.error(res.error.message ?? t("signUpError"));
 					return;
 				}
 

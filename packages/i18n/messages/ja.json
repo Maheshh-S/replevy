@@ -1192,7 +1192,8 @@
 				"continueWithEmail": "Send sign-in link",
 				"orSeparator": "or",
 				"magicLinkError": "サインインリンクを送信できませんでした",
-				"emailRequired": "有効なメールアドレスを入力してください"
+				"emailRequired": "有効なメールアドレスを入力してください",
+				"signUpError": "アカウントを作成できませんでした。もう一度お試しください。"
 			},
 			"magicLink": {
 				"title": "RemburseX にサインインする",

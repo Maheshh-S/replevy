@@ -1192,7 +1192,8 @@
 				"continueWithEmail": "Send sign-in link",
 				"orSeparator": "or",
 				"magicLinkError": "The sign-in link could not be sent",
-				"emailRequired": "Please enter a valid email address"
+				"emailRequired": "Please enter a valid email address",
+				"signUpError": "Could not create your account. Please try again."
 			},
 			"magicLink": {
 				"title": "Sign in to Replevy",

@@ -1192,7 +1192,8 @@
 				"continueWithEmail": "Enviar enlace de inicio de sesión",
 				"orSeparator": "o",
 				"magicLinkError": "No se pudo enviar el enlace de inicio de sesión",
-				"emailRequired": "Por favor, introduce una dirección de correo electrónico válida"
+				"emailRequired": "Por favor, introduce una dirección de correo electrónico válida",
+				"signUpError": "No se pudo crear tu cuenta. Inténtalo de nuevo."
 			},
 			"magicLink": {
 				"title": "Iniciar sesión en Replevy",

@@ -1192,7 +1192,8 @@
 				"continueWithEmail": "Anmeldelink senden",
 				"orSeparator": "oder",
 				"magicLinkError": "Der Anmeldelink konnte nicht gesendet werden",
-				"emailRequired": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+				"emailRequired": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+				"signUpError": "Ihr Konto konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
 			},
 			"magicLink": {
 				"title": "Melden Sie sich bei Replevy an",
