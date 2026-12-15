@@ -1,5 +1,7 @@
 "use client";
 
+import { ReportStatus } from "@reimbursex/db";
+import { reportStatusKeys } from "@reimbursex/i18n";
 import {
 	Avatar,
 	AvatarFallback,
@@ -27,6 +29,7 @@ import {
 	getCoreRowModel,
 	useReactTable,
 } from "@tanstack/react-table";
+import { format } from "date-fns";
 import {
 	CheckCheckIcon,
 	ChevronLeftIcon,
@@ -36,9 +39,16 @@ import {
 	XIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { parseAsArrayOf, parseAsString, useQueryStates } from "nuqs";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import {
+	isDateRangeFilter,
+	isMultiSelectFilter,
+	isSelectFilter,
+} from "@/components/data/filter-types";
+import { AppFilterChips } from "@/components/filters/app-filter-chips";
 import { COST_UNIT_COLORS } from "@/lib/colors/cost-units";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
@@ -56,10 +66,93 @@ function AdminReportsGrid({
 	// translations
 	const t = useTranslations("modules.admin.grid");
 	const tColumns = useTranslations("modules.admin.columns");
+	const tStatus = useTranslations("enums.reportStatus");
 
 	// grid state
 	const [page, setPage] = useState<number>(1);
-	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+	// Filters live in the URL (nuqs) — the single source of truth. Chips and
+	// the table read the derived columnFilters; every change writes back here.
+	const [filterUrl, setFilterUrl] = useQueryStates({
+		costUnit: parseAsArrayOf(parseAsString).withDefault([]),
+		from: parseAsString.withDefault(""),
+		owner: parseAsString.withDefault(""),
+		status: parseAsArrayOf(parseAsString).withDefault([]),
+		to: parseAsString.withDefault(""),
+	});
+
+	const columnFilters = useMemo<ColumnFiltersState>(() => {
+		const filters: ColumnFiltersState = [];
+		if (filterUrl.status.length > 0) {
+			filters.push({
+				id: "status",
+				value: {
+					filterType: "multiselect",
+					operator: "in",
+					value: filterUrl.status,
+				},
+			});
+		}
+		if (filterUrl.owner) {
+			filters.push({
+				id: "owner",
+				value: { filterType: "select", operator: "is", value: filterUrl.owner },
+			});
+		}
+		if (filterUrl.costUnit.length > 0) {
+			filters.push({
+				id: "costUnit",
+				value: {
+					filterType: "multiselect",
+					operator: "in",
+					value: filterUrl.costUnit,
+				},
+			});
+		}
+		if (filterUrl.from !== "" && filterUrl.to !== "") {
+			filters.push({
+				id: "createdAt",
+				value: {
+					filterType: "date-range",
+					start: new Date(filterUrl.from),
+					end: new Date(filterUrl.to),
+					label: "",
+				},
+			});
+		}
+		return filters;
+	}, [filterUrl]);
+
+	const applyColumnFilters = (next: ColumnFiltersState) => {
+		const status = next.find((f) => f.id === "status");
+		const owner = next.find((f) => f.id === "owner");
+		const costUnit = next.find((f) => f.id === "costUnit");
+		const createdAt = next.find((f) => f.id === "createdAt");
+		setFilterUrl({
+			status:
+				status && isMultiSelectFilter(status.value)
+					? (status.value.value as string[])
+					: null,
+			owner:
+				owner && isSelectFilter(owner.value) ? (owner.value.value as string) : null,
+			costUnit:
+				costUnit && isMultiSelectFilter(costUnit.value)
+					? (costUnit.value.value as string[])
+					: null,
+			from:
+				createdAt && isDateRangeFilter(createdAt.value)
+					? createdAt.value.start.toISOString().slice(0, 10)
+					: null,
+			to:
+				createdAt && isDateRangeFilter(createdAt.value)
+					? createdAt.value.end.toISOString().slice(0, 10)
+					: null,
+		});
+		setPage(1);
+		// Selection decision (documented): CLEARED on filter change — selected
+		// rows may fall out of the filtered view, and a stale bulk action on
+		// invisible money rows is the worse failure.
+		setRowSelection({});
+	};
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -141,8 +234,7 @@ function AdminReportsGrid({
 		onColumnFiltersChange: (updater: Updater<ColumnFiltersState>) => {
 			const next =
 				typeof updater === "function" ? updater(columnFilters) : updater;
-			setColumnFilters(next);
-			setPage(1);
+			applyColumnFilters(next);
 		},
 		onRowSelectionChange: setRowSelection,
 		onSortingChange: (updater: Updater<SortingState>) => {
@@ -205,7 +297,37 @@ function AdminReportsGrid({
 
 	return (
 		<div className={className} data-slot="admin-reports-grid" {...props}>
-			<AdminReportsGridToolbar className="container" table={grid} />
+			<AppFilterChips
+				className="container"
+				costUnitOptions={filterOptions.costUnits.map((option) => ({
+					label: option.label,
+					value: option.value,
+				}))}
+				formatDateRange={(from, to) =>
+					`${format(new Date(from), "dd.MM.yyyy")} – ${format(new Date(to), "dd.MM.yyyy")}`
+				}
+				onPatch={(patch) => {
+					setFilterUrl(patch);
+					setPage(1);
+					setRowSelection({});
+				}}
+				ownerOptions={filterOptions.owners.map((option) => ({
+					label: option.label,
+					value: option.value,
+				}))}
+				statusOptions={Object.values(ReportStatus).map((status) => ({
+					label: tStatus(reportStatusKeys[status]),
+					value: status,
+				}))}
+				values={{
+					costUnit: filterUrl.costUnit,
+					from: filterUrl.from,
+					owner: filterUrl.owner || null,
+					status: filterUrl.status,
+					to: filterUrl.to,
+				}}
+			/>
+			<AdminReportsGridToolbar className="container mt-3" table={grid} />
 			{selectedIds.length > 0 ? (
 				<div className="container mb-3">
 					<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/40 px-4 py-2.5 text-sm">
