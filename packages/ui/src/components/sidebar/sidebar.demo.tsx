@@ -36,9 +36,9 @@ export default function DemoPage1(props: React.ComponentProps<typeof Sidebar>) {
 			<AppSidebar {...props} />
 			<SidebarInset>
 				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-					<SidebarTrigger className="-ml-1" />
+					<SidebarTrigger className="-ms-1" />
 					<Separator
-						className="mr-2 data-[orientation=vertical]:h-4"
+						className="me-2 data-[orientation=vertical]:h-4"
 						orientation="vertical"
 					/>
 				</header>
@@ -277,7 +277,7 @@ export function VersionSwitcher({
 									<span className="font-medium">Documentation</span>
 									<span className="">v{selectedVersion}</span>
 								</div>
-								<ChevronsUpDown className="ml-auto" />
+								<ChevronsUpDown className="ms-auto" />
 							</SidebarMenuButton>
 						}
 					/>
@@ -288,7 +288,7 @@ export function VersionSwitcher({
 								onSelect={() => setSelectedVersion(version)}
 							>
 								v{version}{" "}
-								{version === selectedVersion && <Check className="ml-auto" />}
+								{version === selectedVersion && <Check className="ms-auto" />}
 							</DropdownMenuItem>
 						))}
 					</DropdownMenuContent>

@@ -506,7 +506,7 @@ function ReportExpenseAttachmentRow({
 				</p>
 			</div>
 			<Button
-				className={"ml-auto"}
+				className={"ms-auto"}
 				disabled={downloadMutation.isPending || deleteMutation.isPending}
 				onClick={handleDownload}
 				size={"icon-sm"}

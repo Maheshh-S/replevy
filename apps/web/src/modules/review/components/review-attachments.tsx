@@ -110,7 +110,7 @@ function AttachmentsHeader({
 			)}
 			<AttachmentsDownloadAll
 				attachments={attachments}
-				className={"ml-auto translate-x-2.5"}
+				className={"ms-auto translate-x-2.5"}
 				disabled={loading}
 			/>
 		</div>
@@ -218,7 +218,7 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 						<BoxItemDescription>{fileExtension}</BoxItemDescription>
 					</div>
 				</BoxItemContent>
-				<div className="ml-auto flex items-center justify-center gap-1">
+				<div className="ms-auto flex items-center justify-center gap-1">
 					{isImage && (
 						<Button
 							className="cursor-pointer text-muted-foreground hover:text-foreground"

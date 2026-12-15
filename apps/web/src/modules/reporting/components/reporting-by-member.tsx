@@ -128,7 +128,7 @@ function ReportingByMembersCard({
 									)}
 								/>
 								<span className="truncate text-slate-700">{row.label}</span>
-								<span className="ml-auto shrink-0 font-semibold text-slate-800">
+								<span className="ms-auto shrink-0 font-semibold text-slate-800">
 									₹{row.amount.toFixed(2)}
 								</span>
 							</li>

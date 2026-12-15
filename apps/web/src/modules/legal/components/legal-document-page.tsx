@@ -55,12 +55,12 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 									),
 									p: ({ ...props }) => <p {...props} className="mt-4 first:mt-0" />,
 									ul: ({ ...props }) => (
-										<ul {...props} className="mt-4 ml-6 list-disc space-y-2 first:mt-0" />
+										<ul {...props} className="ms-6 mt-4 list-disc space-y-2 first:mt-0" />
 									),
 									ol: ({ ...props }) => (
 										<ol
 											{...props}
-											className="mt-4 ml-6 list-decimal space-y-2 first:mt-0"
+											className="ms-6 mt-4 list-decimal space-y-2 first:mt-0"
 										/>
 									),
 									li: ({ ...props }) => <li {...props} className="pl-1" />,

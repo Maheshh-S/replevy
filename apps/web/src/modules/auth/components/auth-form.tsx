@@ -213,7 +213,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 								size="lg"
 								type="submit"
 							>
-								<SparklesIcon className="mr-1.5 size-4" />
+								<SparklesIcon className="me-1.5 size-4" />
 								{isSubmitting
 									? authMode === "signup"
 										? "Creating account…"
@@ -287,7 +287,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 							type="submit"
 							variant="outline"
 						>
-							<MailIcon className="mr-1.5 size-4" />
+							<MailIcon className="me-1.5 size-4" />
 							{isSubmitting ? "Sending link…" : t("continueWithEmail")}
 						</Button>
 					)}

@@ -136,16 +136,16 @@ function ReportList({
 			<table className="w-full">
 				<thead>
 					<tr className="bg-zinc-100">
-						<th className="rounded-l-md px-3 py-2 text-left font-medium text-muted-foreground text-xs">
+						<th className="rounded-l-md px-3 py-2 text-start font-medium text-muted-foreground text-xs">
 							{tTable("title")}
 						</th>
-						<th className="px-3 py-2 text-left font-medium text-muted-foreground text-xs">
+						<th className="px-3 py-2 text-start font-medium text-muted-foreground text-xs">
 							{tTable("date")}
 						</th>
-						<th className="px-3 py-2 text-left font-medium text-muted-foreground text-xs">
+						<th className="px-3 py-2 text-start font-medium text-muted-foreground text-xs">
 							{tTable("expenses")}
 						</th>
-						<th className="rounded-r-md px-3 py-2 text-left font-medium text-muted-foreground text-xs">
+						<th className="rounded-r-md px-3 py-2 text-start font-medium text-muted-foreground text-xs">
 							{tTable("status")}
 						</th>
 					</tr>

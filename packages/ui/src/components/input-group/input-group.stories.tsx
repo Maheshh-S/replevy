@@ -71,7 +71,7 @@ export const BlockStart: Story = {
 			<InputGroupAddon align="block-start">
 				<FileCodeIcon className="text-muted-foreground" />
 				<InputGroupText className="font-mono">script.js</InputGroupText>
-				<InputGroupButton className="ml-auto" size="icon-xs">
+				<InputGroupButton className="ms-auto" size="icon-xs">
 					<CopyIcon />
 					<span className="sr-only">Copy</span>
 				</InputGroupButton>
@@ -89,7 +89,7 @@ export const BlockEnd: Story = {
 			/>
 			<InputGroupAddon align="block-end">
 				<InputGroupText>0/280</InputGroupText>
-				<InputGroupButton className="ml-auto" size="sm" variant="default">
+				<InputGroupButton className="ms-auto" size="sm" variant="default">
 					Post
 				</InputGroupButton>
 			</InputGroupAddon>
@@ -122,7 +122,7 @@ export const TextareaInvalid: Story = {
 			/>
 			<InputGroupAddon align="block-end">
 				<InputGroupText>0/280</InputGroupText>
-				<InputGroupButton className="ml-auto" size="sm" variant="default">
+				<InputGroupButton className="ms-auto" size="sm" variant="default">
 					Post
 				</InputGroupButton>
 			</InputGroupAddon>
@@ -155,7 +155,7 @@ export const TextareaDisabled: Story = {
 			/>
 			<InputGroupAddon align="block-end">
 				<InputGroupText>0/280</InputGroupText>
-				<InputGroupButton className="ml-auto" size="sm" variant="default">
+				<InputGroupButton className="ms-auto" size="sm" variant="default">
 					Post
 				</InputGroupButton>
 			</InputGroupAddon>

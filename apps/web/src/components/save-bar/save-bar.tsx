@@ -83,7 +83,7 @@ function SaveBar({ className, ...props }: HTMLMotionProps<"div">) {
 						{...props}
 					>
 						<motion.p
-							className="mr-4 font-semibold text-sm text-white"
+							className="me-4 font-semibold text-sm text-white"
 							layout={layout && "position"}
 							role="status"
 							transition={{ duration: 0.25, ease: EASE_OUT }}

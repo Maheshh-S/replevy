@@ -49,7 +49,7 @@ export function DataGridColumnHeader<TData, TValue>({
 							variant="ghost"
 						>
 							{Icon && <Icon className="size-3.5 shrink-0 text-base-400" />}
-							<span className="mr-auto">{title}</span>
+							<span className="me-auto">{title}</span>
 							{column.getIsSorted() === "desc" ? (
 								<ArrowDown />
 							) : column.getIsSorted() === "asc" ? (

@@ -151,16 +151,16 @@ function ExpensesTable({
 		<table className={cn("w-full", className)} data-slot="component" {...props}>
 			<thead>
 				<tr className="border-b">
-					<th className="py-3 text-left font-medium text-xs text-zinc-500">
+					<th className="py-3 text-start font-medium text-xs text-zinc-500">
 						{t("title")}
 					</th>
-					<th className="py-3 text-left font-medium text-xs text-zinc-500">
+					<th className="py-3 text-start font-medium text-xs text-zinc-500">
 						{t("date")}
 					</th>
-					<th className="py-3 text-right font-medium text-xs text-zinc-500">
+					<th className="py-3 text-end font-medium text-xs text-zinc-500">
 						{t("amount")}
 					</th>
-					<th className="py-3 text-right font-medium text-xs text-zinc-500">
+					<th className="py-3 text-end font-medium text-xs text-zinc-500">
 						{t("actions")}
 					</th>
 				</tr>
@@ -171,12 +171,12 @@ function ExpensesTable({
 				))}
 				<tr className="border-t bg-muted">
 					<td
-						className="rounded-bl-md py-3 text-right font-medium text-muted-foreground text-sm"
+						className="rounded-bl-md py-3 text-end font-medium text-muted-foreground text-sm"
 						colSpan={2}
 					>
 						{t("total")}
 					</td>
-					<td className="border-t py-3 text-right font-medium text-sm tabular-nums">
+					<td className="border-t py-3 text-end font-medium text-sm tabular-nums">
 						<CurrencyAmount amount={totalAmount} />
 					</td>
 					<td className="rounded-br-md" />
@@ -214,10 +214,10 @@ function ExpenseRow({
 					)}
 				</span>
 			</td>
-			<td className="py-3 text-right font-medium text-sm text-zinc-800 tabular-nums">
+			<td className="py-3 text-end font-medium text-sm text-zinc-800 tabular-nums">
 				<CurrencyAmount amount={expense.amount} />
 			</td>
-			<td className="text-right">
+			<td className="text-end">
 				<Button size={"icon-sm"} variant={"ghost"}>
 					<EllipsisIcon />
 				</Button>
@@ -250,7 +250,7 @@ function ExpensesHeader({
 				<Badge variant={"secondary"}>{expenses.length}</Badge>
 			)}
 			<ExportButton
-				className={"ml-auto translate-x-2.5"}
+				className={"ms-auto translate-x-2.5"}
 				disabled={loading}
 				expenses={expenses}
 			/>

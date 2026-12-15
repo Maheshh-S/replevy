@@ -54,7 +54,7 @@ function AdminSettingsOrgs() {
 
 			<Box className="mt-12">
 				<BoxItem>
-					<BoxItemContent className="mr-auto">
+					<BoxItemContent className="me-auto">
 						<BoxItemTitle>{t("newOrgTitle")}</BoxItemTitle>
 						<BoxItemDescription>{t("newOrgDescription")}</BoxItemDescription>
 					</BoxItemContent>

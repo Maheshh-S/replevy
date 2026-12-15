@@ -318,7 +318,7 @@ function UpdateMemberForm({
 						</Button>
 					)
 				) : null}
-				<div className="ml-auto flex gap-2">
+				<div className="ms-auto flex gap-2">
 					<SheetClose
 						render={
 							<Button type="button" variant="outline">

@@ -140,7 +140,7 @@ export default function FxExpenseCalculatorPage() {
 								))}
 							</select>
 						</div>
-						<div className="rounded-lg border bg-muted/30 px-4 py-2 text-right">
+						<div className="rounded-lg border bg-muted/30 px-4 py-2 text-end">
 							<div className="text-muted-foreground text-xs">Converted Ledger</div>
 							<div className="font-bold font-mono text-lg">
 								{conversion

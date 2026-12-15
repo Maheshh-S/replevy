@@ -98,7 +98,7 @@ function SidebarMenuTrigger({
 				</span>
 			)}
 			<span className="truncate font-semibold">{data.name}</span>
-			<ChevronDownIcon className="ml-auto size-4 shrink-0 text-slate-500" />
+			<ChevronDownIcon className="ms-auto size-4 shrink-0 text-slate-500" />
 		</DropdownMenuTrigger>
 	);
 }

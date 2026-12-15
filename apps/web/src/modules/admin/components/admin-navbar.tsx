@@ -30,7 +30,7 @@ function AdminNavbar({
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>
-			<div className="ml-auto">
+			<div className="ms-auto">
 				<CreateReport>
 					<SheetTrigger
 						render={

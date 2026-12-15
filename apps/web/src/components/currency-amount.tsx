@@ -32,7 +32,7 @@ export function CurrencyAmount({
 		<span className={className}>
 			<span>{formatConverted(amount, baseCurrency)}</span>
 			{showOriginal ? (
-				<span className="ml-1.5 text-muted-foreground text-xs">
+				<span className="ms-1.5 text-muted-foreground text-xs">
 					({formatMoney(originalAmount, originalCurrency, locale)}
 					{fxRate != null && fxRate !== 1 ? ` @ ${fxRate.toFixed(2)}` : ""})
 				</span>

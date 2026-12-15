@@ -205,13 +205,13 @@ function AttachmentRow({
 			<div className="flex size-9 items-center justify-center rounded-sm bg-slate-100">
 				<FileIcon className="size-5 text-slate-600" />
 			</div>
-			<div className="ml-4 space-y-0.5">
+			<div className="ms-4 space-y-0.5">
 				<p className="font-medium text-slate-800 text-sm">
 					{attachment.originalName}
 				</p>
 				<p className="text-slate-500 text-xs">{formatBytes(attachment.size)}</p>
 			</div>
-			<div className="ml-8 flex items-center justify-center gap-2">
+			<div className="ms-8 flex items-center justify-center gap-2">
 				<Button
 					aria-label={t("downloadAriaLabel")}
 					className={

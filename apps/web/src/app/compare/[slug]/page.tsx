@@ -150,7 +150,7 @@ export default async function ComparePage({
 				</p>
 
 				<div className="mt-8 overflow-x-auto rounded-xl border">
-					<table className="w-full text-left text-sm">
+					<table className="w-full text-start text-sm">
 						<thead className="border-b bg-muted/40">
 							<tr>
 								<th className="px-4 py-3 font-semibold">Capability</th>

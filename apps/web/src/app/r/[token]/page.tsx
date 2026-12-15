@@ -45,7 +45,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 						{report.costUnit.title}
 					</p>
 				</div>
-				<div className="text-right">
+				<div className="text-end">
 					<span className="inline-block rounded-full border bg-muted px-3 py-1 font-medium text-xs">
 						{report.status}
 					</span>
@@ -93,7 +93,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 										{exp.type} · {new Date(exp.startDate).toISOString().slice(0, 10)}
 									</p>
 								</div>
-								<div className="text-right">
+								<div className="text-end">
 									<p className="font-medium">
 										{formatMoney(Number(exp.amount), baseCurrency)}
 									</p>

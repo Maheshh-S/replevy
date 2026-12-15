@@ -25,7 +25,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 	return (
 		<SelectPrimitive.Value
-			className={cn("flex flex-1 text-left", className)}
+			className={cn("flex flex-1 text-start", className)}
 			data-slot="select-value"
 			{...props}
 		/>

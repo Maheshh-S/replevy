@@ -93,7 +93,7 @@ function ReasoningContent({
 			</p>
 			<div className="flex items-center justify-start">
 				<p className="text-sm text-zinc-500">{t("byLabel")}</p>
-				<Avatar className={"mr-1 ml-2 size-3.5"}>
+				<Avatar className={"ms-2 me-1 size-3.5"}>
 					<AvatarImage src={report.owner.image ?? undefined} />
 					<AvatarFallback>
 						{report.owner.name.charAt(0)?.toUpperCase()}

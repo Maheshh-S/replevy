@@ -81,7 +81,7 @@ function ReportHeader({
 				<ReportHeaderBreadcrumb reportShortId={report.tag} />
 				<HeaderStatusBadge className="flex md:hidden" status={report.status} />
 				<ReportHeaderActions
-					className="mt-1 ml-auto hidden md:flex"
+					className="ms-auto mt-1 hidden md:flex"
 					report={report}
 				/>
 			</div>
@@ -120,7 +120,7 @@ function ReportHeaderBreadcrumb({
 			>
 				{t("breadcrumb")}
 			</Link>
-			<ChevronRightIcon className="me-0 ml-1 size-4 text-slate-400" />
+			<ChevronRightIcon className="ms-1 me-0 size-4 text-slate-400" />
 			<Button
 				className={
 					"flex items-center justify-center gap-2 font-semibold text-sm text-violet-600"

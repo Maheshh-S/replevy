@@ -89,16 +89,16 @@ function ReportExpenses({
 				<table className="w-full">
 					<thead>
 						<tr>
-							<th className="border-slate-200 border-b px-2 py-2 pl-0 text-left font-semibold text-slate-800 text-xs">
+							<th className="border-slate-200 border-b px-2 py-2 pl-0 text-start font-semibold text-slate-800 text-xs">
 								{tExpenses("table.type")}
 							</th>
-							<th className="border-slate-200 border-b px-2 py-2 text-left font-semibold text-slate-800 text-xs">
+							<th className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs">
 								{tExpenses("table.description")}
 							</th>
-							<th className="border-slate-200 border-b px-2 py-2 text-left font-semibold text-slate-800 text-xs">
+							<th className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs">
 								{tExpenses("table.date")}
 							</th>
-							<th className="border-slate-200 border-b px-2 py-2 text-right font-semibold text-slate-800 text-xs">
+							<th className="border-slate-200 border-b px-2 py-2 text-end font-semibold text-slate-800 text-xs">
 								{tExpenses("table.amount")}
 							</th>
 							<th className="w-8 border-slate-200 border-b" />
@@ -107,13 +107,13 @@ function ReportExpenses({
 					<tbody>
 						{expenses.map((expense) => (
 							<tr className="border-slate-200 border-b" key={expense.id}>
-								<td className="px-3 py-2.5 pl-0 text-left font-medium text-slate-800">
+								<td className="px-3 py-2.5 pl-0 text-start font-medium text-slate-800">
 									{t(expenseTypeKeys[expense.type])}
 								</td>
-								<td className="px-3 py-2.5 text-left text-slate-700 text-sm">
+								<td className="px-3 py-2.5 text-start text-slate-700 text-sm">
 									{expense.description}
 								</td>
-								<td className="px-3 py-2.5 text-left text-slate-700 text-sm">
+								<td className="px-3 py-2.5 text-start text-slate-700 text-sm">
 									{isSameDay(expense.startDate, expense.endDate) ? (
 										formatDate(expense.startDate, "dd.MM.yyyy")
 									) : (
@@ -123,7 +123,7 @@ function ReportExpenses({
 										</>
 									)}
 								</td>
-								<td className="whitespace-nowrap px-3 py-2.5 text-right font-semibold text-slate-700 text-sm tabular-nums">
+								<td className="whitespace-nowrap px-3 py-2.5 text-end font-semibold text-slate-700 text-sm tabular-nums">
 									<CurrencyAmount amount={expense.amount} />
 								</td>
 								<td className="pl-2">
@@ -141,10 +141,10 @@ function ReportExpenses({
 						<tr>
 							<td></td>
 							<td></td>
-							<td className="px-2 py-2.5 text-right font-semibold text-slate-800 text-sm">
+							<td className="px-2 py-2.5 text-end font-semibold text-slate-800 text-sm">
 								{tExpenses("table.sum")}
 							</td>
-							<td className="px-2 py-2.5 text-right font-semibold text-slate-800 text-sm tabular-nums">
+							<td className="px-2 py-2.5 text-end font-semibold text-slate-800 text-sm tabular-nums">
 								<CurrencyAmount amount={financialData.totalAmount} />
 							</td>
 						</tr>

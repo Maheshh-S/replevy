@@ -134,7 +134,7 @@ function OnboardingCreateOrganizationForm({
 					{ORG_TYPE_OPTIONS.map((opt) => (
 						<button
 							className={cn(
-								"rounded-lg border px-2.5 py-2 text-left text-xs transition-colors",
+								"rounded-lg border px-2.5 py-2 text-start text-xs transition-colors",
 								orgType === opt.value
 									? "border-primary bg-primary/10 font-semibold text-foreground"
 									: "bg-white text-muted-foreground hover:border-foreground/30",

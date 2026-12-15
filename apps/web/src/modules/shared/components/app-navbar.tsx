@@ -25,13 +25,13 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 			{...props}
 		>
 			<div className="container flex h-16 max-w-7xl items-center justify-start">
-				<SidebarTrigger className={"mr-6"} />
+				<SidebarTrigger className={"me-6"} />
 				<div data-tour="command-search">
 					<AppCommandProvider>
 						<AppCommandTrigger className={"hidden sm:flex"} />
 					</AppCommandProvider>
 				</div>
-				<div className="ml-auto flex flex-nowrap items-center justify-center gap-1">
+				<div className="ms-auto flex flex-nowrap items-center justify-center gap-1">
 					<ProductTourTriggerButton />
 					<div data-tour="locale-switcher">
 						<LocaleSwitcher />

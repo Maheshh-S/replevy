@@ -113,7 +113,7 @@ export function FloatingPitchWidget() {
 				) : (
 					<div className="flex items-center gap-1 rounded-full border border-border/80 bg-background/95 p-1 pr-2 shadow-md backdrop-blur-md transition-all hover:border-foreground/25 hover:shadow-lg">
 						<button
-							className="flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-2 pl-1 text-left"
+							className="flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-2 pl-1 text-start"
 							onClick={() => setOpen(true)}
 							type="button"
 						>

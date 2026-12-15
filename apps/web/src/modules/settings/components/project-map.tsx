@@ -38,12 +38,12 @@ function ProjectMap({ content }: { content: string }) {
 							),
 							p: ({ ...props }) => <p {...props} className="mt-4 first:mt-0" />,
 							ul: ({ ...props }) => (
-								<ul {...props} className="mt-3 ml-6 list-disc space-y-2 first:mt-0" />
+								<ul {...props} className="ms-6 mt-3 list-disc space-y-2 first:mt-0" />
 							),
 							ol: ({ ...props }) => (
 								<ol
 									{...props}
-									className="mt-3 ml-6 list-decimal space-y-2 first:mt-0"
+									className="ms-6 mt-3 list-decimal space-y-2 first:mt-0"
 								/>
 							),
 							li: ({ ...props }) => <li {...props} className="pl-1" />,
@@ -78,7 +78,7 @@ function ProjectMap({ content }: { content: string }) {
 								<div className="mt-4 overflow-x-auto">
 									<table
 										{...props}
-										className="w-full border-collapse text-left text-sm"
+										className="w-full border-collapse text-start text-sm"
 									/>
 								</div>
 							),

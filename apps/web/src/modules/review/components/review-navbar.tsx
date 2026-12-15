@@ -99,7 +99,7 @@ function ReviewNavbar({
 				</BreadcrumbList>
 			</Breadcrumb>
 			<CopyMenu
-				className={"ml-3"}
+				className={"ms-3"}
 				options={[
 					{
 						icon: TagIcon,
@@ -128,7 +128,7 @@ function ReviewNavbar({
 					},
 				]}
 			/>
-			<div className="ml-auto hidden items-center justify-center gap-2 sm:flex">
+			<div className="ms-auto hidden items-center justify-center gap-2 sm:flex">
 				<ReviewActions disableAnimation report={review.report} size="sm">
 					{tHeader("editAction")}
 					<ChevronDownIcon />

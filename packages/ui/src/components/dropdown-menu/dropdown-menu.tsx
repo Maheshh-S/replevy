@@ -139,7 +139,7 @@ function DropdownMenuSubTrigger({
 			{...props}
 		>
 			{children}
-			<ChevronRightIcon className="ml-auto" />
+			<ChevronRightIcon className="ms-auto" />
 		</MenuPrimitive.SubmenuTrigger>
 	);
 }
@@ -305,7 +305,7 @@ function DropdownMenuCheckboxItem({
 				data-slot="dropdown-menu-checkbox-item-indicator"
 			>
 				<MenuPrimitive.CheckboxItemIndicator>
-					<CheckIcon className="ml-6" />
+					<CheckIcon className="ms-6" />
 				</MenuPrimitive.CheckboxItemIndicator>
 			</span>
 			{children}
@@ -366,7 +366,7 @@ function DropdownMenuShortcut({
 	return (
 		<span
 			className={cn(
-				"ml-auto font-mono font-normal text-base-500 text-xs tracking-widest group-focus/dropdown-menu-item:text-accent-foreground",
+				"ms-auto font-mono font-normal text-base-500 text-xs tracking-widest group-focus/dropdown-menu-item:text-accent-foreground",
 				className,
 			)}
 			data-slot="dropdown-menu-shortcut"

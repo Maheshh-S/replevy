@@ -89,7 +89,7 @@ function BoxItemLink({
 	return (
 		<Link
 			className={cn(
-				"ml-auto flex items-center justify-center gap-1.5 font-medium text-sm",
+				"ms-auto flex items-center justify-center gap-1.5 font-medium text-sm",
 				className,
 			)}
 			data-slot={"box-item-link"}
