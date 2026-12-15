@@ -8,7 +8,7 @@ import { cn } from "../../lib/cn";
 const buttonVariants = cva(
 	[
 		"inline-flex shrink-0 items-center justify-center",
-		"font-medium text-sm leading-none",
+		"rounded-full font-medium text-sm leading-none",
 		"cursor-pointer transition-colors",
 		"select-none disabled:pointer-events-none disabled:opacity-60 data-disabled:opacity-60",
 		"outline-transparent focus-visible:outline-2 focus-visible:outline-accent-500 focus-visible:outline-offset-2",
@@ -17,39 +17,39 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
+				// DESIGN.md: the Ink pill is the ONLY filled action color.
 				default: [
-					"bg-accent-600 text-accent-50 [&_svg:not([class*='text-'])]:text-accent-200",
-					"border border-accent-600",
-					"text-indigo-50 text-shadow-2xs text-shadow-indigo-800/50",
-					"inset-shadow-[0_-1px_0_0_var(--color-accent-700)]",
-					"hover:bg-accent-700",
+					"bg-primary text-primary-foreground",
+					"border border-primary",
+					"hover:border-accent-700 hover:bg-accent-700",
 				],
 				outline: [
-					"bg-background shadow-sm ring-1 ring-base-700/10",
-					"text-base-700 [&_svg:not([class*='text-'])]:text-slate-500",
-					"hover:bg-slate-50",
+					"border border-border bg-background",
+					"text-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
+					"hover:bg-surface-hover",
 				],
 				ghost: [
-					"text-base-700 [&_svg:not([class*='text-'])]:text-slate-500",
-					"hover:bg-slate-100",
+					"text-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
+					"hover:bg-surface-hover",
 				],
+				// Destructive is outline + Madder text — never a filled danger color.
 				destructive: [
-					"border border-base-200",
-					"text-base-700 [&_svg:not([class*='text-'])]:text-red-500",
-					"hover:border-red-200 hover:bg-red-50 hover:text-red-600",
-					"focus-visible:outline-red-500",
+					"border border-border bg-background",
+					"text-foreground [&_svg:not([class*='text-'])]:text-destructive",
+					"hover:border-destructive/40 hover:bg-destructive/5 hover:text-destructive",
+					"focus-visible:outline-destructive",
 				],
 			},
 			size: {
-				xs: "h-6 gap-2 rounded-md px-1.5 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 [&_svg:not([class*='size-'])]:size-3",
+				xs: "h-6 gap-2 px-1.5 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 [&_svg:not([class*='size-'])]:size-3",
 				default:
-					"h-8 gap-2 rounded-md px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
-				sm: "h-7 gap-2 rounded-md px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-				lg: "h-9 gap-2 rounded-md px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-4",
-				"icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
-				icon: "size-8 rounded-md [&_svg:not([class*='size-'])]:size-3.5",
-				"icon-sm": "size-7 rounded-md [&_svg:not([class*='size-'])]:size-3.5",
-				"icon-lg": "size-9 rounded-md [&_svg:not([class*='size-'])]:size-4",
+					"h-8 gap-2 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
+				sm: "h-7 gap-2 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+				lg: "h-9 gap-2 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-4",
+				"icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
+				icon: "size-8 [&_svg:not([class*='size-'])]:size-3.5",
+				"icon-sm": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
+				"icon-lg": "size-9 [&_svg:not([class*='size-'])]:size-4",
 			},
 		},
 		defaultVariants: {

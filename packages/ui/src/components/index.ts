@@ -76,6 +76,10 @@ export {
 	useComboboxAnchor,
 } from "./combobox";
 export {
+	CurrencyAmount,
+	type CurrencyAmountProps,
+} from "./currency-amount";
+export {
 	DataGridColumnHeader,
 	Grid,
 	GridBody,
@@ -228,6 +232,11 @@ export {
 	useSidebar,
 } from "./sidebar";
 export { Skeleton } from "./skeleton";
+export {
+	StatusBadge,
+	type StatusBadgeProps,
+	type StatusBadgeState,
+} from "./status-badge";
 export { Switch } from "./switch";
 export {
 	Table,

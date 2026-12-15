@@ -109,4 +109,18 @@
 	--color-sidebar-accent-foreground: var(--ui-color-muted-foreground);
 	--color-sidebar-border: var(--ui-color-border);
 	--color-sidebar-ring: var(--ui-color-ring);
+	--color-surface-hover: var(--surface-hover);
+	--color-surface-2: var(--surface-2);
+	--color-status-draft: var(--status-draft);
+	--color-status-pending: var(--status-pending);
+	--color-status-revision: var(--status-revision);
+	--color-status-accepted: var(--status-accepted);
+	--color-status-rejected: var(--status-rejected);
+	--color-status-paid: var(--status-paid);
+	--color-status-draft-ink: var(--status-draft-ink);
+	--color-status-pending-ink: var(--status-pending-ink);
+	--color-status-revision-ink: var(--status-revision-ink);
+	--color-status-accepted-ink: var(--status-accepted-ink);
+	--color-status-rejected-ink: var(--status-rejected-ink);
+	--color-status-paid-ink: var(--status-paid-ink);
 }
