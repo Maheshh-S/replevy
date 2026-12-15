@@ -241,3 +241,24 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: 7/7 tasks passed cleanly.
   - Committed locally (not pushed, per user instruction).
+
+---
+
+## Entry 13 — Engineering P0: brand rename to Replevy, hydration fix, demo-credential removal, a11y and motion fixes
+
+- **Why**: Pre-launch P0 work order from the design/discovery audit (Unslop baseline ~52/100 + discovery inventory): public demo credentials on production, a live React #418 hydration crash on `/admin/reports`, deprecated brand name, unnamed icon buttons, missing reduced-motion support, missing loading states, and the CTO's locked decisions D1–D6 (demo-auth removal, compare-slug 301s, `replevy.in` cutover for `metadataBase`/`llms.txt`, package scope deferred, CHANGELOG history preserved).
+- **How Implemented**:
+  - **Rollback point**: tag `pre-engineering-p0-20260226`; branch `engineering-p0-20260226` (all work committed locally on it, not pushed).
+  - **Part A (`f83e1f0`)**: Removed public demo credentials + countdown from `auth-form.tsx`, `marketing-landing.tsx`; removed the "Public Demo URL" tab + `demoMcpUrl` prop from the MCP page; gated `FloatingPitchWidget` off all app surfaces via `usePathname()` prefixes (marketing only now); added a global `@media (prefers-reduced-motion: reduce)` block in `globals.css` (biome-ignore-wrapped) plus `<MotionConfig reducedMotion="user">` in `providers.tsx`; added `aria-label` (translated, 7 locales) to the admin grid pagination chevrons; added Skeleton `loading.tsx` for `/reports`, `/pre-spend`, `/settings`; locked `/DESIGN.md` (Duna-derived system: Linen/Espresso ink, pill buttons, hairline elevation, six-status ramp).
+  - **W1 hydration fix (`6d0fbc7`)**: Root cause of React #418 on `/admin/reports` — date-fns local-TZ `format()` inside server-rendered table cells (`create-columns.tsx`), server UTC vs client IST text mismatch. Interim fix: `<time suppressHydrationWarning>` wrappers on `createdAt`/`lastUpdatedAt` cells; user-TZ display is a flagged follow-up (date-fns v4 + no `@date-fns/tz` installed; no installs allowed this pass).
+  - **W2 rename (`87234b0`)**: `Reimburse[xX]` → `Replevy` across 154 content files (431 → 142-file diff incl. renames): UI strings, metadata/OG, email templates + sender name, legal copy, i18n (all 7 locales, parity kept), test names, docs, seed strings; asset files renamed via `git mv` (`replevy-logo-woodmark.png`, `Replevy-icon-*.svg`, …); `compare` slugs → `replevy-vs-*`; browser title template → Replevy. Protected (kept + flagged): `@reimbursex/*` package scope (D5), Stripe metadata keys `reimbursex_tier/_seats/_org/_trial` (functional contract), `x-reimbursex-*` Slack webhook headers (contract with Slack app config), `github.com/Maheshh-S/reimbursex` links (real repo URL), seed slug `reimbursex-india` + seed webhook URL (existing demo DB data).
+  - **W3 (`6cffa03`)**: D1 — removed the `?token=demo` demo-auth path (`DEMO_EMAIL` constant + branch) from `server/mcp/auth.ts`; D2 — 301 redirects added in `next.config.js` for the two old compare slugs. D3/D4 rode in the rename commit: `metadataBase` fallback → `https://replevy.in`, `llms.txt` URLs → `replevy.in` (verified display-only strings). D6 — CHANGELOG history untouched; top note added.
+  - **W4 docs (no commit — `CLAUDE.md`, `CONTEXT.md`, `CHANGELOG.md`, `docs/adr`, `docs/billing-runbook.md`, `docs/mcp-guide.md`, `README.md` partially are gitignored by design)**: corrected the stale "duplicate review UI" claim (canonical = `modules/review`; no duplicate in local main); CHANGELOG rename note; `CONTEXT.md` + ADR-0003 tiers → Starter/Growth/Business/Scale; `docs/mcp-guide.md` + `README.md` demo-token/credentials mentions removed.
+- **Trade-offs**: `suppressHydrationWarning` is an interim for the hydration fix — UTC-fixed server formatting + user-TZ display is the real fix; doc files being gitignored means W4 edits are local-only; marketing tier copy on `marketing-landing.tsx` still shows the old tier names — deferred to the design restyle step per the DESIGN.md lock.
+- **Verification**:
+  - `turbo run typecheck`: 15/15 tasks passed (after every commit).
+  - `turbo run check` (Biome + i18n parity): 9/9 tasks passed (1 pre-existing warning: `review-attachments.tsx` noImgElement, on base commit).
+  - `turbo run test`: 11/11 tasks passed.
+  - `bun run build` (web): compiled + 68/68 static pages, 7/7 tasks passed (network needed for Google Fonts — environmental).
+  - Rename verify grep (excluding `@reimbursex`, protected functional identifiers, CHANGELOG history): 3 matches, all intentional 301-redirect sources in `next.config.js`.
+  - `git status` clean; working tree committed on `engineering-p0-20260226`, not pushed.
