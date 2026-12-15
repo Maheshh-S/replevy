@@ -1,5 +1,4 @@
-import type { Prisma } from "@reimbursex/db";
-import { ReportStatus } from "@reimbursex/db";
+import { ExpenseType, type Prisma, ReportStatus } from "@reimbursex/db";
 import { z } from "zod";
 
 const MAX_FILTER_RULES = 50;
@@ -109,6 +108,31 @@ const lastUpdatedAtRangeFilterSchema = z.object({
 	value: dateRangeSchema,
 });
 
+// Unlike `tag`'s range, an amount range may carry only one bound
+// (min-only / max-only / exact match all filter) — so both bounds are
+// optional here and the value stays in major units, matching the
+// Decimal(12,2) amounts the table displays.
+const amountRangeValueSchema = z
+	.object({
+		max: z.number().int().optional(),
+		min: z.number().int().optional(),
+	})
+	.refine((v) => v.min === undefined || v.max === undefined || v.min <= v.max, {
+		message: "Amount range min must be before or equal to max",
+	});
+
+const amountRangeFilterSchema = z.object({
+	field: z.literal("amount"),
+	op: z.literal("between"),
+	value: amountRangeValueSchema,
+});
+
+const expenseTypeFilterSchema = z.object({
+	field: z.literal("type"),
+	op: z.literal("in"),
+	value: z.array(z.nativeEnum(ExpenseType)),
+});
+
 const reportListFilterRuleSchema = z.union([
 	statusSingleFilterSchema,
 	statusArrayFilterSchema,
@@ -123,6 +147,8 @@ const reportListFilterRuleSchema = z.union([
 	tagRangeFilterSchema,
 	createdAtRangeFilterSchema,
 	lastUpdatedAtRangeFilterSchema,
+	amountRangeFilterSchema,
+	expenseTypeFilterSchema,
 ]);
 
 const reportListSortingSchema = z
@@ -281,6 +307,44 @@ export function buildReportListWhere({
 	};
 }
 
+/**
+ * Pulls the amount range out of a filter group so the service can resolve it
+ * against expense sums (the displayed amount) instead of letting the no-op
+ * compile rule answer it. AND-only: multiple amount rules intersect bounds;
+ * an OR group containing amount rules takes the first range it finds.
+ */
+export function extractAmountRange(
+	filters: ReportListFilterGroup | undefined,
+): { min: number | null; max: number | null } | null {
+	if (!filters) return null;
+
+	let min: number | null = null;
+	let max: number | null = null;
+	let found = false;
+
+	const walk = (group: ReportListFilterGroup): boolean => {
+		for (const rule of group.rules) {
+			if (isFilterGroup(rule)) {
+				if (walk(rule)) return true;
+				continue;
+			}
+			if (rule.field === "amount") {
+				found = true;
+				const nextMin = rule.value.min ?? null;
+				const nextMax = rule.value.max ?? null;
+				min =
+					min === null ? nextMin : nextMin === null ? min : Math.max(min, nextMin);
+				max =
+					max === null ? nextMax : nextMax === null ? max : Math.min(max, nextMax);
+			}
+		}
+		return found;
+	};
+
+	walk(filters);
+	return found ? { min, max } : null;
+}
+
 export function buildReportListOrderBy(
 	sorting: ReportListSorting,
 ): Prisma.ReportOrderByWithRelationInput {
@@ -331,6 +395,17 @@ function compileFilterRule(
 			return compileTagFilter(rule);
 		case "title":
 			return compileStringFilter("title", rule);
+		case "amount":
+			// The report's displayed amount is the SUM of its expense amounts.
+			// Prisma cannot express a HAVING-style sum constraint in a `where`,
+			// so the rule is a no-op here: `report.service.list` extracts the
+			// range, resolves matching report ids in the repository, and ANDs
+			// them into the where. An empty filter object matches everything.
+			return {};
+		case "type":
+			return {
+				expenses: { some: { type: { in: rule.value } } },
+			};
 	}
 }
 

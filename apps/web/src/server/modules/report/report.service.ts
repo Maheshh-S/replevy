@@ -30,6 +30,7 @@ import { reportPolicy } from "./report.policy";
 import {
 	buildReportListOrderBy,
 	buildReportListWhere,
+	extractAmountRange,
 	type ReportListInput,
 } from "./report.query";
 import {
@@ -156,6 +157,22 @@ export function createReportService(deps: {
 			});
 			const orderBy = buildReportListOrderBy(input.sorting);
 			const { skip, take } = offsetPageArgs(input);
+
+			// The amount rule compiles to a no-op (see report.query.ts): the
+			// displayed amount is the SUM of expenses, so the range resolves to
+			// matching report ids here and is ANDed into the where.
+			const amountRange = extractAmountRange(input.filters);
+			if (amountRange) {
+				const ids = await repo.sumInRangeIds(ctx.db, {
+					organizationId: ctx.organizationId,
+					min: amountRange.min,
+					max: amountRange.max,
+				});
+				where.AND = [
+					...(Array.isArray(where.AND) ? where.AND : where.AND ? [where.AND] : []),
+					{ id: { in: ids.map((row) => row.id) } },
+				];
+			}
 
 			const [rows, count] = await Promise.all([
 				repo.listPage(ctx.db, { where, orderBy, take, skip }),

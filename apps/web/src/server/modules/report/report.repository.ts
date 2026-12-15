@@ -174,6 +174,30 @@ export const reportRepository = {
 		});
 	},
 
+	/**
+	 * Report ids whose displayed amount — the SUM of their expense amounts,
+	 * zero for reports without expenses — falls inside the range. This is the
+	 * HAVING-style aggregate Prisma's `where` cannot express; the list service
+	 * ANDs the resolved ids into its where so the filter matches the number
+	 * the table displays.
+	 */
+	sumInRangeIds(
+		db: Db,
+		args: { organizationId: string; min: number | null; max: number | null },
+	): Promise<Array<{ id: string }>> {
+		return db.$queryRaw<Array<{ id: string }>>`
+			SELECT r.id
+			FROM "report" r
+			LEFT JOIN "expense" e ON e."reportId" = r.id
+			WHERE r."organizationId" = ${args.organizationId}
+			GROUP BY r.id
+			HAVING COALESCE(SUM(e."amount"), 0)
+				>= ${args.min ?? -Number.MAX_VALUE}::float8
+				AND COALESCE(SUM(e."amount"), 0)
+				<= ${args.max ?? Number.MAX_VALUE}::float8
+		`;
+	},
+
 	reviewDetail(
 		db: Db,
 		args: { id: string; organizationId: string },

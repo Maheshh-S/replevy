@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
 	buildReportListOrderBy,
 	buildReportListWhere,
+	extractAmountRange,
 	type ReportListFilterGroup,
 	type ReportListFilterGroupInput,
 	reportListInputSchema,
@@ -351,5 +352,79 @@ describe("reportListInputSchema filter-tree limits", () => {
 		const result = reportListInputSchema.safeParse({ ...baseInput, filters });
 
 		expect(result.success).toBe(false);
+	});
+});
+
+describe("extractAmountRange", () => {
+	it("returns null when no amount rule exists", () => {
+		const range = extractAmountRange({
+			logic: "and",
+			rules: [{ field: "status", op: "in", value: ["DRAFT", "ACCEPTED"] }],
+		});
+		expect(range).toBeNull();
+	});
+
+	it("extracts min-only and max-only bounds", () => {
+		const minOnly = extractAmountRange({
+			logic: "and",
+			rules: [{ field: "amount", op: "between", value: { min: 100 } }],
+		});
+		expect(minOnly).toEqual({ min: 100, max: null });
+
+		const maxOnly = extractAmountRange({
+			logic: "and",
+			rules: [{ field: "amount", op: "between", value: { max: 500 } }],
+		});
+		expect(maxOnly).toEqual({ min: null, max: 500 });
+	});
+
+	it("extracts an exact-match bound (min = max)", () => {
+		const range = extractAmountRange({
+			logic: "and",
+			rules: [{ field: "amount", op: "between", value: { min: 250, max: 250 } }],
+		});
+		expect(range).toEqual({ min: 250, max: 250 });
+	});
+
+	it("intersects AND-joined amount rules", () => {
+		const range = extractAmountRange({
+			logic: "and",
+			rules: [
+				{ field: "amount", op: "between", value: { min: 100, max: 900 } },
+				{ field: "amount", op: "between", value: { min: 300, max: 500 } },
+			],
+		});
+		expect(range).toEqual({ min: 300, max: 500 });
+	});
+});
+
+describe("compile amount/type rules", () => {
+	it("compiles the amount rule to a no-op (sum semantics live in the service)", () => {
+		const where = buildReportListWhere({
+			scope: "own",
+			filters: {
+				logic: "and",
+				rules: [{ field: "amount", op: "between", value: { min: 100, max: 500 } }],
+			},
+			organizationId: "org_1",
+			userId: "user_1",
+		});
+		expect(where.AND).toBeDefined();
+	});
+
+	it("compiles the type rule to an expenses.some filter", () => {
+		const where = buildReportListWhere({
+			scope: "own",
+			filters: {
+				logic: "and",
+				rules: [{ field: "type", op: "in", value: ["TRAVEL", "FOOD"] }],
+			},
+			organizationId: "org_1",
+			userId: "user_1",
+		});
+		expect(where.AND).toEqual([
+			{ organizationId: "org_1", ownerId: "user_1" },
+			{ AND: [{ expenses: { some: { type: { in: ["TRAVEL", "FOOD"] } } } }] },
+		]);
 	});
 });
