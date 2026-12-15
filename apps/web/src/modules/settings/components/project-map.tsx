@@ -7,7 +7,7 @@ function ProjectMap({ content }: { content: string }) {
 	const t = useTranslations("modules.settings.nav");
 
 	return (
-		<main className="py-16" data-slot="project-map">
+		<main className="py-16" data-slot="project-map" id="main">
 			<article className="container max-w-4xl">
 				<header className="mb-8">
 					<SettingsTitle>{t("items.projectMap.label")}</SettingsTitle>

@@ -121,7 +121,7 @@ export default function GstinValidatorPage() {
 				type="application/ld+json"
 			/>
 			<MarketingNavbar />
-			<main className="mx-auto max-w-3xl px-6 py-16">
+			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
 				<Badge variant="outline">Free Finance Tool • Mod-36 Checksum</Badge>
 				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
 					Indian GSTIN Validator &amp; State Decoder

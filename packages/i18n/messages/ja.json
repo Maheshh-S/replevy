@@ -8,7 +8,8 @@
 			"discard": "破棄",
 			"saved": "保存されました",
 			"savedMessage": "すべての変更が保存されました"
-		}
+		},
+		"skipToContent": "メインコンテンツへスキップ"
 	},
 	"enums": {
 		"reportStatus": {
@@ -1696,5 +1697,10 @@
 			"cta": "Add payment details",
 			"footer": "You are receiving this email because you own this organization at Replevy."
 		}
+	},
+	"notFound": {
+		"title": "ページが見つかりません",
+		"description": "このページは存在しないか、アクセス権がありません。",
+		"action": "ホームへ戻る"
 	}
 }

@@ -17,7 +17,7 @@ function ReportingContent({
 	return (
 		<div className={cn("", className)} data-slot="reporting-content" {...props}>
 			<ReportingNavbar />
-			<main className="py-12">
+			<div className="py-12">
 				<div className="container mb-12">
 					<ReportingBanner />
 				</div>
@@ -31,7 +31,7 @@ function ReportingContent({
 						<ReportingByCostUnitCard />
 					</div>
 				</section>
-			</main>
+			</div>
 		</div>
 	);
 }

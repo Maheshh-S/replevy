@@ -35,6 +35,7 @@ function OrgSettingsBilling({
 		<main
 			className={cn("py-16", className)}
 			data-slot="org-settings-billing"
+			id="main"
 			{...props}
 		>
 			<div className="container max-w-4xl space-y-1">

@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 import { AdminNavbar } from "./admin-navbar";
 import { AdminReportsGrid } from "./admin-reports-grid";
 
-function AdminContent({ className, ...props }: React.ComponentProps<"main">) {
+function AdminContent({ className, ...props }: React.ComponentProps<"div">) {
 	return (
-		<main className={cn(className)} data-slot="admin-content" {...props}>
+		<div className={cn(className)} data-slot="admin-content" {...props}>
 			<AdminNavbar />
 			<Suspense
 				fallback={
@@ -21,7 +21,7 @@ function AdminContent({ className, ...props }: React.ComponentProps<"main">) {
 			>
 				<AdminReportsGrid className="pt-5 pb-16" />
 			</Suspense>
-		</main>
+		</div>
 	);
 }
 

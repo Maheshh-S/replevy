@@ -41,12 +41,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 			<HydrateClient>
 				<AppSidebar isOrgAdmin={isOrganizationAdminRole(role)} isOwner={isOwner} />
 			</HydrateClient>
-			<div className="min-w-0 flex-1">
+			<main className="min-w-0 flex-1" id="main">
 				<HydrateClient>
 					<BillingBanner className="mx-6 mt-6" isOwner={isOwner} />
 				</HydrateClient>
 				{children}
-			</div>
+			</main>
 			<ProductTour />
 			<CommandPalette isAdmin={isOrganizationAdminRole(role)} />
 		</SidebarProvider>

@@ -19,6 +19,7 @@ function SettingsContent({
 		<main
 			className={cn("py-16", className)}
 			data-slot="settings-content"
+			id="main"
 			{...props}
 		>
 			<div className="space-y-16">

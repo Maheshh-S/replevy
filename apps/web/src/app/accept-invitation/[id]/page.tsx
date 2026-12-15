@@ -37,19 +37,23 @@ export default async function AcceptInvitationPage({
 
 	if (gate !== "ready") {
 		return (
-			<InvitationBlocked
-				currentEmail={session.user.email}
-				invitationId={id}
-				invitedEmail={invitation?.email ?? null}
-				reason={gate}
-			/>
+			<main className="bg-background" id="main">
+				<InvitationBlocked
+					currentEmail={session.user.email}
+					invitationId={id}
+					invitedEmail={invitation?.email ?? null}
+					reason={gate}
+				/>
+			</main>
 		);
 	}
 
 	return (
-		<AcceptInvitationPageContent
-			invitationId={id}
-			organizationName={invitation?.organization.name ?? null}
-		/>
+		<main className="bg-background" id="main">
+			<AcceptInvitationPageContent
+				invitationId={id}
+				organizationName={invitation?.organization.name ?? null}
+			/>
+		</main>
 	);
 }

@@ -8,7 +8,8 @@
 			"discard": "Verwerfen",
 			"saved": "Gespeichert",
 			"savedMessage": "Alle Änderungen gespeichert"
-		}
+		},
+		"skipToContent": "Zum Hauptinhalt springen"
 	},
 	"enums": {
 		"reportStatus": {
@@ -1696,5 +1697,10 @@
 			"cta": "Zahlungsdetails hinzufügen",
 			"footer": "Sie erhalten diese E-Mail, weil Sie Eigentümer dieser Organisation bei Replevy sind."
 		}
+	},
+	"notFound": {
+		"title": "Seite nicht gefunden",
+		"description": "Diese Seite existiert nicht, oder Sie haben keinen Zugriff darauf.",
+		"action": "Zur Startseite"
 	}
 }

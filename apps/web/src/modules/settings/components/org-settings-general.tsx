@@ -26,7 +26,7 @@ function OrgSettingsGeneral() {
 	const t = useTranslations("modules.settings.generalLegacy");
 
 	return (
-		<main>
+		<main id="main">
 			<div className="space-y-1">
 				<h1 className="font-semibold text-lg text-zinc-800">{t("title")}</h1>
 				<p className="text-sm text-zinc-600">{t("description")}</p>

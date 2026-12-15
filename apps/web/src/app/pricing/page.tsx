@@ -14,7 +14,9 @@ export default function PricingPage() {
 	return (
 		<div className="min-h-screen bg-background text-foreground">
 			<MarketingNavbar />
-			<PricingSection />
+			<main id="main">
+				<PricingSection />
+			</main>
 		</div>
 	);
 }

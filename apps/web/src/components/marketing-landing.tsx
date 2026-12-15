@@ -330,122 +330,124 @@ export function MarketingLanding() {
 			/>
 			<MarketingNavbar />
 
-			{/* Hero */}
-			<section className="mx-auto max-w-5xl px-6 pt-20 pb-16 text-center">
-				<Badge className="gap-1.5" variant="outline">
-					<span className="size-2 rounded-full bg-emerald-500" />
-					MCP-Native • 30+ FX Currencies • 7 Languages • UPI QR &amp; GST Ready
-				</Badge>
-				<h1 className="mx-auto mt-5 max-w-3xl font-bold text-4xl tracking-tight sm:text-5xl">
-					Global expense reimbursements that run on Claude, with zero AI inside.
-				</h1>
-				<p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-					Built for startups, companies, universities, and global teams. Prompt
-					Claude or Cursor to file multi-currency claims; finance teams verify
-					receipts, enforce Cost Center budgets, and settle globally or via UPI QR.
-				</p>
-				<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<Link className={buttonVariants({ size: "lg" })} href="/auth">
-						Start Free Workspace
-						<ArrowRightIcon className="size-4" />
-					</Link>
-					<Link
-						className={buttonVariants({ size: "lg", variant: "outline" })}
-						href="/pricing"
-					>
-						View INR Pricing
-					</Link>
-				</div>
-			</section>
+			<main id="main">
+				{/* Hero */}
+				<section className="mx-auto max-w-5xl px-6 pt-20 pb-16 text-center">
+					<Badge className="gap-1.5" variant="outline">
+						<span className="size-2 rounded-full bg-emerald-500" />
+						MCP-Native • 30+ FX Currencies • 7 Languages • UPI QR &amp; GST Ready
+					</Badge>
+					<h1 className="mx-auto mt-5 max-w-3xl font-bold text-4xl tracking-tight sm:text-5xl">
+						Global expense reimbursements that run on Claude, with zero AI inside.
+					</h1>
+					<p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
+						Built for startups, companies, universities, and global teams. Prompt
+						Claude or Cursor to file multi-currency claims; finance teams verify
+						receipts, enforce Cost Center budgets, and settle globally or via UPI QR.
+					</p>
+					<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+						<Link className={buttonVariants({ size: "lg" })} href="/auth">
+							Start Free Workspace
+							<ArrowRightIcon className="size-4" />
+						</Link>
+						<Link
+							className={buttonVariants({ size: "lg", variant: "outline" })}
+							href="/pricing"
+						>
+							View INR Pricing
+						</Link>
+					</div>
+				</section>
 
-			{/* How It Works */}
-			<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
-				<div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
-					<div className="rounded-xl border bg-card p-6">
-						<BotIcon className="size-5 text-foreground" />
-						<h3 className="mt-4 font-semibold text-base">
-							1. Prompt Claude or Cursor
-						</h3>
-						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Connect your remote MCP URL once. Describe an expense or drop a bill in
-							Claude — it matches your Cost Center and submits.
-						</p>
-					</div>
-					<div className="rounded-xl border bg-card p-6">
-						<ShieldCheckIcon className="size-5 text-foreground" />
-						<h3 className="mt-4 font-semibold text-base">
-							2. Automated Finance Guardrails
-						</h3>
-						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Built-in duplicate claim detection, 15-char GSTIN checksum checks, Cost
-							Center budget bars, and inline S3 receipt previews.
-						</p>
-					</div>
-					<div className="rounded-xl border bg-card p-6">
-						<QrCodeIcon className="size-5 text-foreground" />
-						<h3 className="mt-4 font-semibold text-base">
-							3. Instant UPI QR &amp; UTR Settlement
-						</h3>
-						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Approve in one click, scan the generated UPI QR or simulate Razorpay
-							payouts, record UTR numbers, and export clean INR PDFs.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			{/* Security Strip */}
-			<section className="mx-auto max-w-6xl px-6 pt-16">
-				<div className="grid gap-4 rounded-xl border bg-muted/20 p-6 sm:grid-cols-3">
-					<div className="flex items-start gap-3">
-						<LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-						<div>
-							<p className="font-medium text-sm">AES-256-GCM Encrypted Payouts</p>
-							<p className="text-muted-foreground text-xs">
-								UPI IDs &amp; IFSC details encrypted at rest + immutable submission
-								snapshots.
+				{/* How It Works */}
+				<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
+					<div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
+						<div className="rounded-xl border bg-card p-6">
+							<BotIcon className="size-5 text-foreground" />
+							<h3 className="mt-4 font-semibold text-base">
+								1. Prompt Claude or Cursor
+							</h3>
+							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+								Connect your remote MCP URL once. Describe an expense or drop a bill in
+								Claude — it matches your Cost Center and submits.
+							</p>
+						</div>
+						<div className="rounded-xl border bg-card p-6">
+							<ShieldCheckIcon className="size-5 text-foreground" />
+							<h3 className="mt-4 font-semibold text-base">
+								2. Automated Finance Guardrails
+							</h3>
+							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+								Built-in duplicate claim detection, 15-char GSTIN checksum checks, Cost
+								Center budget bars, and inline S3 receipt previews.
+							</p>
+						</div>
+						<div className="rounded-xl border bg-card p-6">
+							<QrCodeIcon className="size-5 text-foreground" />
+							<h3 className="mt-4 font-semibold text-base">
+								3. Instant UPI QR &amp; UTR Settlement
+							</h3>
+							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+								Approve in one click, scan the generated UPI QR or simulate Razorpay
+								payouts, record UTR numbers, and export clean INR PDFs.
 							</p>
 						</div>
 					</div>
-					<div className="flex items-start gap-3">
-						<ReceiptIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-						<div>
-							<p className="font-medium text-sm">S3 Receipt Proxy</p>
-							<p className="text-muted-foreground text-xs">
-								Authenticated inline GST invoice previews with zero CORS failures.
-							</p>
+				</section>
+
+				{/* Security Strip */}
+				<section className="mx-auto max-w-6xl px-6 pt-16">
+					<div className="grid gap-4 rounded-xl border bg-muted/20 p-6 sm:grid-cols-3">
+						<div className="flex items-start gap-3">
+							<LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+							<div>
+								<p className="font-medium text-sm">AES-256-GCM Encrypted Payouts</p>
+								<p className="text-muted-foreground text-xs">
+									UPI IDs &amp; IFSC details encrypted at rest + immutable submission
+									snapshots.
+								</p>
+							</div>
+						</div>
+						<div className="flex items-start gap-3">
+							<ReceiptIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+							<div>
+								<p className="font-medium text-sm">S3 Receipt Proxy</p>
+								<p className="text-muted-foreground text-xs">
+									Authenticated inline GST invoice previews with zero CORS failures.
+								</p>
+							</div>
+						</div>
+						<div className="flex items-start gap-3">
+							<ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+							<div>
+								<p className="font-medium text-sm">Multi-Tenant RBAC</p>
+								<p className="text-muted-foreground text-xs">
+									Strict Owner, Admin, and Member isolation + domain auto-join rules.
+								</p>
+							</div>
 						</div>
 					</div>
-					<div className="flex items-start gap-3">
-						<ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-						<div>
-							<p className="font-medium text-sm">Multi-Tenant RBAC</p>
-							<p className="text-muted-foreground text-xs">
-								Strict Owner, Admin, and Member isolation + domain auto-join rules.
-							</p>
-						</div>
+				</section>
+
+				<PricingSection />
+
+				{/* FAQ for Users & AI Answer Engines */}
+				<section className="mx-auto max-w-4xl px-6 py-16" id="faq">
+					<h2 className="text-center font-bold text-2xl tracking-tight sm:text-3xl">
+						Frequently Asked Questions
+					</h2>
+					<div className="mt-8 grid gap-4 sm:grid-cols-2">
+						{FAQ_ITEMS.map((item) => (
+							<div className="rounded-xl border bg-card p-5" key={item.question}>
+								<h3 className="font-semibold text-sm">{item.question}</h3>
+								<p className="mt-2 text-muted-foreground text-xs leading-relaxed">
+									{item.answer}
+								</p>
+							</div>
+						))}
 					</div>
-				</div>
-			</section>
-
-			<PricingSection />
-
-			{/* FAQ for Users & AI Answer Engines */}
-			<section className="mx-auto max-w-4xl px-6 py-16" id="faq">
-				<h2 className="text-center font-bold text-2xl tracking-tight sm:text-3xl">
-					Frequently Asked Questions
-				</h2>
-				<div className="mt-8 grid gap-4 sm:grid-cols-2">
-					{FAQ_ITEMS.map((item) => (
-						<div className="rounded-xl border bg-card p-5" key={item.question}>
-							<h3 className="font-semibold text-sm">{item.question}</h3>
-							<p className="mt-2 text-muted-foreground text-xs leading-relaxed">
-								{item.answer}
-							</p>
-						</div>
-					))}
-				</div>
-			</section>
+				</section>
+			</main>
 
 			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
 				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">

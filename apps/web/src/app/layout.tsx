@@ -9,6 +9,7 @@ import { getLocale } from "next-intl/server";
 import { CurrencyProvider } from "@/components/currency-provider";
 import { FloatingPitchWidget } from "@/components/floating-pitch-widget";
 import { Providers } from "@/components/providers";
+import { SkipLink } from "@/components/skip-link";
 import { Toaster } from "@/components/ui/sonner";
 import { PublicEnvScript } from "@/lib/runtime-env/public-env-script";
 import { TRPCReactProvider } from "@/trpc/react";
@@ -103,6 +104,7 @@ export default async function RootLayout({
 			</head>
 			<body className="min-h-screen bg-background font-sans antialiased">
 				<NextIntlClientProvider>
+					<SkipLink />
 					<Providers>
 						<TRPCReactProvider>
 							<CurrencyProvider>{children}</CurrencyProvider>

@@ -46,17 +46,20 @@ export default async function McpOAuthAuthorizePage({
 
 	if (!redirectUri || !codeChallenge) {
 		return (
-			<div className="mx-auto max-w-md px-6 py-20 text-center">
+			<main className="mx-auto max-w-md px-6 py-20 text-center" id="main">
 				<h1 className="font-bold text-xl">Invalid OAuth Request</h1>
 				<p className="mt-2 text-muted-foreground text-sm">
 					Missing <code>redirect_uri</code> or PKCE <code>code_challenge</code>.
 				</p>
-			</div>
+			</main>
 		);
 	}
 
 	return (
-		<div className="flex min-h-screen items-center justify-center bg-muted/30 p-6">
+		<main
+			className="flex min-h-screen items-center justify-center bg-muted/30 p-6"
+			id="main"
+		>
 			<div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm">
 				<div className="text-muted-foreground text-xs uppercase tracking-wider">
 					Replevy MCP Authorization
@@ -107,6 +110,6 @@ export default async function McpOAuthAuthorizePage({
 					</a>
 				</form>
 			</div>
-		</div>
+		</main>
 	);
 }

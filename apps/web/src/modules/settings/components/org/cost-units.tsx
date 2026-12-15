@@ -93,6 +93,7 @@ function OrgSettingsCostUnits({
 		<main
 			className={cn("py-16", className)}
 			data-slot="org-settings-cost-units"
+			id="main"
 			{...props}
 		>
 			<div className="container flex max-w-4xl flex-wrap items-start justify-between gap-6">

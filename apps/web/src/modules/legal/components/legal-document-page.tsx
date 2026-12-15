@@ -18,7 +18,7 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 	const t = useTranslations("modules.legal");
 
 	return (
-		<main className="min-h-svh bg-stone-50">
+		<main className="min-h-svh bg-stone-50" id="main">
 			<div className="mx-auto w-full max-w-5xl md:px-8">
 				<div className="flex flex-col gap-8 border-zinc-200 border-x px-6 py-12 md:px-12">
 					<div className="flex shrink-0 flex-wrap items-center justify-between gap-4">

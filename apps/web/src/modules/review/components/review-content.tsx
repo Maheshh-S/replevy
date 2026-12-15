@@ -16,7 +16,7 @@ function ReviewContent({
 	className,
 	reportId,
 	...props
-}: React.ComponentProps<"main"> & { reportId: string }) {
+}: React.ComponentProps<"div"> & { reportId: string }) {
 	const {
 		data: review,
 		error,
@@ -27,7 +27,7 @@ function ReviewContent({
 	const errorMessage = error?.message;
 
 	return (
-		<main className={cn("pb-32", className)} {...props}>
+		<div className={cn("pb-32", className)} {...props}>
 			<ReviewNavbar reportId={reportId} />
 			<div className="flex flex-col xl:flex-row">
 				<div className="mx-auto mt-12 w-full max-w-5xl grow px-8">
@@ -52,7 +52,7 @@ function ReviewContent({
 				</div>
 				<ReviewSidebar className="sm:shrink-0" reportId={reportId} />
 			</div>
-		</main>
+		</div>
 	);
 }
 

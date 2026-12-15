@@ -13,7 +13,7 @@ function DashboardContent({
 	return (
 		<div className={cn("", className)} data-slot="dashboard-content" {...props}>
 			<DashboardNavbar />
-			<main className="py-12">
+			<div className="py-12">
 				<section className="container">
 					<DashboardStats />
 				</section>
@@ -23,7 +23,7 @@ function DashboardContent({
 				<section className="container mt-20">
 					<DashboardReportList />
 				</section>
-			</main>
+			</div>
 		</div>
 	);
 }

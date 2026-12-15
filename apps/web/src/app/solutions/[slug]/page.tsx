@@ -99,7 +99,7 @@ export default async function SolutionPage({
 	return (
 		<div className="min-h-screen bg-background text-foreground">
 			<MarketingNavbar />
-			<main className="mx-auto max-w-3xl px-6 py-16">
+			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
 				<Badge variant="outline">{data.badge}</Badge>
 				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
 					{data.title}

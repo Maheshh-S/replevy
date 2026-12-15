@@ -140,7 +140,7 @@ export default async function ComparePage({
 				type="application/ld+json"
 			/>
 			<MarketingNavbar />
-			<main className="mx-auto max-w-4xl px-6 py-16">
+			<main className="mx-auto max-w-4xl px-6 py-16" id="main">
 				<Badge variant="outline">Comparison • Updated 2026</Badge>
 				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
 					{data.title}

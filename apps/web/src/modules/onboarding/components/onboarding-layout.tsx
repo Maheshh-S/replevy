@@ -18,6 +18,7 @@ async function OnboardingLayout({
 				className,
 			)}
 			data-slot="onboarding-layout"
+			id="main"
 			{...props}
 		>
 			<OnboardingTopBar className="absolute top-8 left-0" email={email} />

@@ -8,7 +8,8 @@
 			"discard": "Desechar",
 			"saved": "Guardado",
 			"savedMessage": "Todos los cambios guardados"
-		}
+		},
+		"skipToContent": "Saltar al contenido principal"
 	},
 	"enums": {
 		"reportStatus": {
@@ -1696,5 +1697,10 @@
 			"cta": "Agregar detalles de pago",
 			"footer": "Está recibiendo este correo electrónico porque es propietario de esta organización en Replevy."
 		}
+	},
+	"notFound": {
+		"title": "Página no encontrada",
+		"description": "Esta página no existe o no tienes acceso a ella.",
+		"action": "Ir al inicio"
 	}
 }

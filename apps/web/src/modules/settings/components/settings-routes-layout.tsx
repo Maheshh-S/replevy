@@ -8,7 +8,7 @@ function SettingsRoutesLayout({ children }: React.PropsWithChildren) {
 	const t = useTranslations("modules.settings.actions");
 
 	return (
-		<main className="min-h-svh py-12">
+		<main className="min-h-svh py-12" id="main">
 			<div className="container mb-4">
 				<Link
 					className="flex w-fit items-center justify-center gap-1.5 font-semibold text-sm text-violet-600 transition-colors hover:text-violet-400"

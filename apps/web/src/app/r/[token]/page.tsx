@@ -33,7 +33,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 	const total = report.expenses.reduce((s, e) => s + Number(e.amount), 0);
 
 	return (
-		<main className="mx-auto max-w-3xl space-y-8 px-6 py-12">
+		<main className="mx-auto max-w-3xl space-y-8 px-6 py-12" id="main">
 			<header className="flex flex-wrap items-start justify-between gap-4 border-b pb-6">
 				<div>
 					<p className="font-mono text-muted-foreground text-xs uppercase">

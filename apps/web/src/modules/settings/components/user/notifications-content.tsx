@@ -34,7 +34,7 @@ function UserSettingsNotifications({
 	const t = useTranslations("modules.settings.preferences.notifications");
 
 	return (
-		<main className={cn("py-16", className)} {...props}>
+		<main className={cn("py-16", className)} id="main" {...props}>
 			<div className="container max-w-4xl space-y-1">
 				<SettingsTitle>{t("title")}</SettingsTitle>
 				<SettingsSubtitle>{t("description")}</SettingsSubtitle>

@@ -13,6 +13,7 @@ async function AuthLayout({
 				className,
 			)}
 			data-slot="auth-layout"
+			id="main"
 			{...props}
 		>
 			{children}

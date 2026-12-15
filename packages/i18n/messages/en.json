@@ -8,7 +8,8 @@
 			"discard": "Discard",
 			"saved": "Saved",
 			"savedMessage": "All changes saved"
-		}
+		},
+		"skipToContent": "Skip to main content"
 	},
 	"enums": {
 		"reportStatus": {
@@ -1696,5 +1697,10 @@
 			"cta": "Add payment details",
 			"footer": "You are receiving this email because you own this organization at Replevy."
 		}
+	},
+	"notFound": {
+		"title": "Page not found",
+		"description": "This page doesn't exist, or you don't have access to it.",
+		"action": "Go to home"
 	}
 }

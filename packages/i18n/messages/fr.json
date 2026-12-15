@@ -8,7 +8,8 @@
 			"discard": "Jeter",
 			"saved": "Enregistré",
 			"savedMessage": "Toutes les modifications enregistrées"
-		}
+		},
+		"skipToContent": "Aller au contenu principal"
 	},
 	"enums": {
 		"reportStatus": {
@@ -1696,5 +1697,10 @@
 			"cta": "Ajouter les détails du paiement",
 			"footer": "Vous recevez cet e-mail car vous êtes propriétaire de cette organisation chez Replevy."
 		}
+	},
+	"notFound": {
+		"title": "Page introuvable",
+		"description": "Cette page n'existe pas, ou vous n'y avez pas accès.",
+		"action": "Retour à l'accueil"
 	}
 }

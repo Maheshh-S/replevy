@@ -52,7 +52,12 @@ function UserSettingsBankDetails({
 	const t = useTranslations("modules.settings.banking");
 
 	return (
-		<main className={cn("py-16", className)} data-slot="component" {...props}>
+		<main
+			className={cn("py-16", className)}
+			data-slot="component"
+			id="main"
+			{...props}
+		>
 			<div className="container flex max-w-4xl flex-wrap items-start justify-between gap-6">
 				<div className="space-y-1">
 					<SettingsTitle>{t("title")}</SettingsTitle>

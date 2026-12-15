@@ -13,7 +13,7 @@ export default function AboutPage() {
 	return (
 		<div className="min-h-screen bg-background text-foreground">
 			<MarketingNavbar />
-			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16">
+			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16" id="main">
 				<header className="space-y-4">
 					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
 						About Replevy

@@ -42,6 +42,7 @@ function OrgSettingsAllowances({
 		<main
 			className={cn("py-16", className)}
 			data-slot="org-settings-allowances"
+			id="main"
 			{...props}
 		>
 			<div className="container max-w-4xl space-y-1">
