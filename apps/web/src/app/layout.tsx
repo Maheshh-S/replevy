@@ -7,7 +7,6 @@ import { Geist_Mono, Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { CurrencyProvider } from "@/components/currency-provider";
-import { FloatingPitchWidget } from "@/components/floating-pitch-widget";
 import { Providers } from "@/components/providers";
 import { SkipLink } from "@/components/skip-link";
 import { Toaster } from "@/components/ui/sonner";
@@ -107,7 +106,6 @@ export default async function RootLayout({
 							{process.env.NODE_ENV === "development" ? <ReactQueryDevtools /> : null}
 						</TRPCReactProvider>
 						<Toaster />
-						<FloatingPitchWidget />
 					</Providers>
 				</NextIntlClientProvider>
 			</body>

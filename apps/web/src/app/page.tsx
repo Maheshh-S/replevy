@@ -7,7 +7,7 @@ import { getCurrentSession } from "@/server/better-auth/session";
 export const metadata: Metadata = {
 	title: "Replevy — Expense reimbursement for finance teams",
 	description:
-		"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
+		"An expense and reimbursement record for finance teams: employees file receipts, managers approve, finance marks paid — multi-currency, seven languages, every step attributed.",
 	alternates: {
 		canonical: "/",
 	},

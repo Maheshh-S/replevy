@@ -185,13 +185,13 @@ function CreateCostUnitForm({ onSubmit, groups }: CreateCostUnitFormProps) {
 									return (
 										<Field data-invalid={isInvalid}>
 											<FieldLabel
-												className="mb-1 font-semibold text-base text-slate-800"
+												className="mb-1 font-medium text-base text-foreground"
 												htmlFor={field.name}
 											>
 												{t("tagLabel")}
 												<Tooltip>
 													<TooltipTrigger
-														render={<InfoIcon className="size-3.5 text-slate-500" />}
+														render={<InfoIcon className="size-3.5 text-muted-foreground" />}
 													/>
 													<TooltipContent>{t("tagTooltip")}</TooltipContent>
 												</Tooltip>
@@ -217,7 +217,7 @@ function CreateCostUnitForm({ onSubmit, groups }: CreateCostUnitFormProps) {
 									return (
 										<Field className="col-span-2" data-invalid={isInvalid}>
 											<FieldLabel
-												className="mb-1 font-semibold text-base text-slate-800"
+												className="mb-1 font-medium text-base text-foreground"
 												htmlFor={field.name}
 											>
 												{t("titleLabel")}
@@ -257,7 +257,7 @@ function CreateCostUnitForm({ onSubmit, groups }: CreateCostUnitFormProps) {
 								return (
 									<Field data-invalid={isInvalid}>
 										<FieldLabel
-											className="mb-1 font-semibold text-base text-slate-800"
+											className="mb-1 font-medium text-base text-foreground"
 											htmlFor={field.name}
 										>
 											{t("groupLabel")}
@@ -307,7 +307,7 @@ function CreateCostUnitForm({ onSubmit, groups }: CreateCostUnitFormProps) {
 								return (
 									<Field data-invalid={isInvalid}>
 										<FieldLabel
-											className="mb-1 font-semibold text-base text-slate-800"
+											className="mb-1 font-medium text-base text-foreground"
 											htmlFor={field.name}
 										>
 											{t("colorLabel")}
@@ -329,7 +329,7 @@ function CreateCostUnitForm({ onSubmit, groups }: CreateCostUnitFormProps) {
 														}}
 														value={key}
 													>
-														<Radio.Indicator className="flex h-full w-full items-center justify-center before:size-2 before:rounded-full before:bg-white data-unchecked:hidden" />
+														<Radio.Indicator className="flex h-full w-full items-center justify-center before:size-2 before:rounded-full before:bg-background data-unchecked:hidden" />
 													</Radio.Root>
 												);
 											})}
@@ -346,7 +346,7 @@ function CreateCostUnitForm({ onSubmit, groups }: CreateCostUnitFormProps) {
 								return (
 									<Field data-invalid={isInvalid}>
 										<FieldLabel
-											className="mb-1 font-semibold text-base text-slate-800"
+											className="mb-1 font-medium text-base text-foreground"
 											htmlFor={field.name}
 										>
 											{t("examplesLabel")}

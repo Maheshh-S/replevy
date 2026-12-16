@@ -2,7 +2,7 @@
 
 import { Button, Field, FieldContent, FieldError, Input } from "@reimbursex/ui";
 import { useForm } from "@tanstack/react-form";
-import { MailIcon, SparklesIcon } from "lucide-react";
+import { ArrowRightIcon, MailIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -213,7 +213,6 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 								size="lg"
 								type="submit"
 							>
-								<SparklesIcon className="me-1.5 size-4" />
 								{isSubmitting
 									? authMode === "signup"
 										? "Creating account…"
@@ -221,6 +220,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 									: authMode === "signup"
 										? "Sign Up with Email"
 										: "Sign In with Password"}
+								<ArrowRightIcon className="ms-1.5 size-4" />
 							</Button>
 						)}
 					</emailPasswordForm.Subscribe>

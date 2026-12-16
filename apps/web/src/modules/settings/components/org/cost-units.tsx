@@ -264,7 +264,7 @@ function createCostUnitsGridColumns(
 			enableColumnFilter: false,
 			cell: ({ row }) => {
 				return (
-					<span className="flex items-center justify-start gap-2 font-semibold text-slate-800">
+					<span className="flex items-center justify-start gap-2 font-medium text-foreground">
 						<span
 							className="block size-2 rounded-xs"
 							style={{
@@ -342,7 +342,7 @@ function createCostUnitsGridColumns(
 				if (row.original.status === "ARCHIVED") {
 					return (
 						<Badge className="pl-1.25" variant={"outline"}>
-							<CircleIcon className="text-white **:fill-orange-500" />
+							<CircleIcon className="text-muted-foreground **:fill-status-revision" />
 							{t("table.statusArchived")}
 						</Badge>
 					);
@@ -350,7 +350,7 @@ function createCostUnitsGridColumns(
 
 				return (
 					<Badge className="pl-1.25" variant={"outline"}>
-						<CircleIcon className="text-white **:fill-green-500" />
+						<CircleIcon className="text-muted-foreground **:fill-status-accepted" />
 						{t("table.statusActive")}
 					</Badge>
 				);
@@ -626,14 +626,14 @@ function CostUnitsGrid({ className, ...props }: React.ComponentProps<"div">) {
 					<GridFooter>
 						<GridRow>
 							<GridCell colSpan={columns.length}>
-								<div className="flex flex-wrap justify-between gap-4 border-slate-200">
-									<span className="text-slate-500 text-sm">
+								<div className="flex flex-wrap justify-between gap-4 border-border">
+									<span className="text-muted-foreground text-sm">
 										{t("table.unitsCount", {
 											count: data?.pagination.totalCount ?? 0,
 										})}
 									</span>
 									<div className="flex items-center justify-center gap-2">
-										<span className="me-2 text-slate-500 text-sm">
+										<span className="me-2 text-muted-foreground text-sm">
 											{t("table.pageIndicator", {
 												current: pagination.pageIndex + 1,
 												total: data?.pagination.pageCount ?? 0,

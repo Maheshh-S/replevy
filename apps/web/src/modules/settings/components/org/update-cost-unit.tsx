@@ -239,7 +239,7 @@ function UpdateCostUnitForm({
 												{t("tagLabel")}
 												<Tooltip>
 													<TooltipTrigger
-														render={<InfoIcon className="size-3.5 text-slate-500" />}
+														render={<InfoIcon className="size-3.5 text-muted-foreground" />}
 													/>
 													<TooltipContent>{t("tagTooltip")}</TooltipContent>
 												</Tooltip>
@@ -307,8 +307,8 @@ function UpdateCostUnitForm({
 														>
 															<CircleIcon
 																className={cn(
-																	"size-2.5 text-white **:fill-green-500",
-																	status === "ARCHIVED" && "**:fill-orange-500",
+																	"size-2.5 text-muted-foreground **:fill-status-accepted",
+																	status === "ARCHIVED" && "**:fill-status-revision",
 																)}
 															/>
 															{status === "ARCHIVED" ? t("statusArchived") : t("statusActive")}
@@ -320,22 +320,22 @@ function UpdateCostUnitForm({
 												<SelectGroup>
 													<SelectItem
 														className={cn(
-															"focus:bg-slate-100 focus:text-slate-800 not-data-[variant=destructive]:focus:**:text-slate-800",
+															"focus:bg-surface-hover focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground",
 															"**:data-[slot='item-text']:items-center",
 														)}
 														value={"ACTIVE"}
 													>
-														<CircleIcon className="size-2.5 text-white **:fill-green-500 group-focus/item:**:text-slate-100!" />
+														<CircleIcon className="size-2.5 text-muted-foreground **:fill-status-accepted" />
 														{t("statusActive")}
 													</SelectItem>
 													<SelectItem
 														className={cn(
-															"focus:bg-slate-100 focus:text-slate-800 not-data-[variant=destructive]:focus:**:text-slate-800",
+															"focus:bg-surface-hover focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground",
 															"**:data-[slot='item-text']:items-center",
 														)}
 														value={"ARCHIVED"}
 													>
-														<CircleIcon className="size-2.5 text-white **:fill-orange-500 group-focus/item:**:text-slate-100!" />
+														<CircleIcon className="size-2.5 text-muted-foreground **:fill-status-revision" />
 														{t("statusArchived")}
 													</SelectItem>
 												</SelectGroup>
@@ -369,7 +369,7 @@ function UpdateCostUnitForm({
 														}}
 														value={key}
 													>
-														<Radio.Indicator className="flex h-full w-full items-center justify-center before:size-3 before:rounded-full before:bg-white data-unchecked:hidden" />
+														<Radio.Indicator className="flex h-full w-full items-center justify-center before:size-3 before:rounded-full before:bg-background data-unchecked:hidden" />
 													</Radio.Root>
 												);
 											})}

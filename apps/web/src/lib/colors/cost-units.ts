@@ -2,23 +2,29 @@ import type { CostUnitColor } from "@reimbursex/db";
 
 type CostUnitColors = Record<CostUnitColor, { fill: string; text: string }>;
 
+/**
+ * Cost-unit markers are a neutral ink ramp, not a hue picker (DESIGN.md §2:
+ * one accent, no chromatic accents). The enum keys are stored in the database
+ * and keep their names; only what each one draws with changed. Dark means the
+ * first half of the ramp, light the second, and the label carries the meaning.
+ */
 export const COST_UNIT_COLORS: CostUnitColors = {
-	RED: { fill: "#ef4444", text: "#dc2626" },
-	ORANGE: { fill: "#f97316", text: "#f97316" },
-	AMBER: { fill: "#f59e0b", text: "#f59e0b" },
-	YELLOW: { fill: "#eab308", text: "#eab308" },
-	LIME: { fill: "#84cc16", text: "#84cc16" },
-	GREEN: { fill: "#22c55e", text: "#22c55e" },
-	EMERALD: { fill: "#10b981", text: "#10b981" },
-	TEAL: { fill: "#14b8a6", text: "#14b8a6" },
-	CYAN: { fill: "#06b6d4", text: "#06b6d4" },
-	SKY: { fill: "#0ea5e9", text: "#0ea5e9" },
-	BLUE: { fill: "#3b82f6", text: "#3b82f6" },
-	INDIGO: { fill: "#6366f1", text: "#6366f1" },
-	VIOLET: { fill: "#8b5cf6", text: "#8b5cf6" },
-	PURPLE: { fill: "#a855f7", text: "#a855f7" },
-	FUCHSIA: { fill: "#d946ef", text: "#d946ef" },
-	PINK: { fill: "#ec4899", text: "#ec4899" },
-	ROSE: { fill: "#f43f5e", text: "#f43f5e" },
-	BASE: { fill: "#64748b", text: "#64748b" },
+	RED: { fill: "#160f0c", text: "#160f0c" },
+	ORANGE: { fill: "#221b17", text: "#160f0c" },
+	AMBER: { fill: "#2d2622", text: "#160f0c" },
+	YELLOW: { fill: "#39322d", text: "#160f0c" },
+	LIME: { fill: "#453e38", text: "#160f0c" },
+	GREEN: { fill: "#514a44", text: "#160f0c" },
+	EMERALD: { fill: "#5c554f", text: "#160f0c" },
+	TEAL: { fill: "#68615a", text: "#160f0c" },
+	CYAN: { fill: "#746d65", text: "#160f0c" },
+	SKY: { fill: "#7f7870", text: "#160f0c" },
+	BLUE: { fill: "#8b847b", text: "#160f0c" },
+	INDIGO: { fill: "#979086", text: "#160f0c" },
+	VIOLET: { fill: "#a29b91", text: "#160f0c" },
+	PURPLE: { fill: "#aea79d", text: "#160f0c" },
+	FUCHSIA: { fill: "#bab3a8", text: "#160f0c" },
+	PINK: { fill: "#c6bfb3", text: "#160f0c" },
+	ROSE: { fill: "#d1cabe", text: "#160f0c" },
+	BASE: { fill: "#ddd6c9", text: "#160f0c" },
 };
