@@ -52,6 +52,12 @@ export type StatusBadgeProps = React.ComponentProps<"span"> & {
 	/** Optional explanatory icon (lucide), rendered instead of the dot. */
 	icon?: LucideIcon;
 	size?: keyof typeof sizeClasses;
+	/**
+	 * Additive (DESIGN-DIRECTION-v2): "on-dark" renders the same dot+label
+	 * pairing on a dark surface for marketing hero previews. Default keeps
+	 * the light treatment byte-identical for every app screen.
+	 */
+	tone?: "default" | "on-dark";
 };
 
 function StatusBadge({
@@ -59,19 +65,27 @@ function StatusBadge({
 	label,
 	icon: Icon,
 	size = "md",
+	tone = "default",
 	className,
 	...props
 }: StatusBadgeProps) {
 	const paid = state === "PAID";
 	const tokens = STATE_TOKENS[state];
+	const onDark = tone === "on-dark";
 
 	return (
 		<span
 			className={cn(
 				"inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap font-medium",
 				sizeClasses[size],
-				paid ? "bg-primary text-primary-foreground" : "bg-surface-2",
-				!paid && tokens?.label,
+				paid
+					? onDark
+						? "bg-cloud text-obsidian"
+						: "bg-primary text-primary-foreground"
+					: onDark
+						? "bg-white/10 text-cloud"
+						: "bg-surface-2",
+				!paid && !onDark && tokens?.label,
 				className,
 			)}
 			data-slot="status-badge"
@@ -86,7 +100,7 @@ function StatusBadge({
 					className={cn(
 						"shrink-0 rounded-full",
 						!paid && tokens?.dot,
-						paid && "bg-primary-foreground",
+						paid && (onDark ? "bg-obsidian" : "bg-primary-foreground"),
 					)}
 					data-dot=""
 				/>

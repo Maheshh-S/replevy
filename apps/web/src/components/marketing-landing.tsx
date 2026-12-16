@@ -2,14 +2,18 @@
 
 import { buttonVariants } from "@reimbursex/ui";
 import {
+	ArrowRightIcon,
 	CheckIcon,
 	LockIcon,
 	ReceiptIcon,
 	ShieldCheckIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { MarketingHero } from "@/components/marketing-hero";
+import { cn } from "@/lib/utils";
 
 const PRICING_TIERS = [
 	{
@@ -78,44 +82,65 @@ const PRICING_TIERS = [
 	},
 ];
 
-export function MarketingNavbar() {
+export function MarketingNavbar({
+	tone = "default",
+}: {
+	/** Additive (DESIGN-DIRECTION-v2): dark glass chrome for the landing only. */
+	tone?: "default" | "on-dark";
+}) {
+	const dark = tone === "on-dark";
+	const linkClass = dark
+		? "text-ash-text transition-colors hover:text-cloud"
+		: "text-muted-foreground transition-colors hover:text-foreground";
 	return (
-		<header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md">
+		<header
+			className={`sticky top-0 z-30 backdrop-blur-md ${
+				dark
+					? "border-white/10 border-b bg-obsidian/80 text-cloud"
+					: "bg-background/90"
+			}`}
+		>
 			<div className="mx-auto flex h-16 max-w-page items-center justify-between px-6">
 				<Link
-					className="font-medium text-base text-foreground tracking-tight"
+					className={`font-medium text-base tracking-tight ${
+						dark ? "text-cloud" : "text-foreground"
+					}`}
 					href="/welcome"
 				>
 					Replevy
 				</Link>
 				<nav className="flex items-center gap-4 text-sm sm:gap-6">
 					<Link
-						className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline"
+						className={`hidden sm:inline ${linkClass}`}
 						href="/welcome#how-it-works"
 					>
 						How it works
 					</Link>
-					<Link
-						className="text-muted-foreground transition-colors hover:text-foreground"
-						href="/docs"
-					>
+					<Link className={linkClass} href="/docs">
 						Docs
 					</Link>
 					<Link
-						className="hidden text-muted-foreground transition-colors hover:text-foreground md:inline"
+						className={`hidden md:inline ${linkClass}`}
 						href="/tools/gstin-validator"
 					>
 						Free Tools
 					</Link>
-					<Link
-						className="text-muted-foreground transition-colors hover:text-foreground"
-						href="/pricing"
-					>
+					<Link className={linkClass} href="/pricing">
 						Pricing
 					</Link>
-					<LocaleSwitcher className="hidden sm:inline-flex" />
+					<LocaleSwitcher
+						className="hidden sm:inline-flex"
+						tone={dark ? "on-dark" : "default"}
+					/>
 					<Link
-						className={buttonVariants({ size: "sm", variant: "outline" })}
+						className={
+							dark
+								? cn(
+										buttonVariants({ size: "sm" }),
+										"border-white bg-white text-obsidian hover:border-white/80 hover:bg-white/85 hover:text-obsidian",
+									)
+								: buttonVariants({ size: "sm", variant: "outline" })
+						}
 						href="/auth"
 					>
 						Sign in
@@ -321,175 +346,443 @@ const STRUCTURED_DATA = {
 	],
 };
 
+const HOW_IT_WORKS = [
+	{
+		step: "01",
+		title: "File a report with receipts",
+		body:
+			"Employees add expenses, attach bills, and pick a cost centre. Reports stay editable until they are submitted.",
+		tileClass: "bg-iris-gleam",
+		featured: true,
+	},
+	{
+		step: "02",
+		title: "Managers review",
+		body:
+			"Approvers see the claim, the receipts and the whole history of who touched it — then accept, reject, or ask for changes.",
+		tileClass: "bg-orchid-bloom",
+		featured: false,
+	},
+	{
+		step: "03",
+		title: "Your books stay exact",
+		body:
+			"Finance marks the claim paid and records the reference. Replevy keeps the record; your team moves the money.",
+		tileClass: "bg-periwinkle",
+		featured: false,
+	},
+];
+
+const AUDIT_ROWS = [
+	{ actor: "ANANYA R", action: "SUBMITTED", ref: "#128", when: "09:41" },
+	{ actor: "ROHAN K", action: "ACCEPTED", ref: "#127", when: "11:02" },
+	{ actor: "MEERA S", action: "MARKED PAID", ref: "#126", when: "16:20" },
+];
+
 export function MarketingLanding() {
+	// Scroll reveals (DESIGN-DIRECTION-v2 §5): 600ms, fire once. Reduced
+	// motion collapses these via the global CSS override in globals.css.
+	useEffect(() => {
+		const elements = document.querySelectorAll(".scroll-reveal");
+		if (!("IntersectionObserver" in window)) {
+			elements.forEach((el) => {
+				el.classList.add("is-visible");
+			});
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					}
+				}
+			},
+			{ threshold: 0.15 },
+		);
+		elements.forEach((el) => {
+			observer.observe(el);
+		});
+		return () => observer.disconnect();
+	}, []);
+
 	return (
 		// The marketing copy is written in English and is not routed through the
 		// message catalogue yet: naming that keeps the page's language honest
 		// under a locale like Arabic (WCAG 3.1.1), whichever way the page is read.
-		<div className="min-h-screen bg-background text-foreground" lang="en">
+		<div className="min-h-screen bg-obsidian text-cloud" lang="en">
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD schema
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
 				type="application/ld+json"
 			/>
-			<MarketingNavbar />
+			<MarketingNavbar tone="on-dark" />
 
 			<main id="main">
 				<MarketingHero />
 
-				{/* How It Works */}
-				<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
-					<h2 className="mx-auto max-w-page font-normal text-subheading sm:text-heading">
-						How it works
-					</h2>
-					<div className="mx-auto mt-8 grid max-w-page gap-6 md:grid-cols-3">
-						<div className="rounded-xl border bg-card p-6">
-							<ReceiptIcon className="size-5 text-foreground" />
-							<h3 className="mt-4 font-medium text-base">
-								1. File a report with receipts
+				{/* How It Works — Origin chromatic category tiles (one chroma per
+				    step; near-black text on chroma for AA at body sizes). */}
+				<section className="px-6 py-24" id="how-it-works">
+					<div className="mx-auto max-w-page">
+						<p className="scroll-reveal font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+							<bdi dir="ltr">How it works</bdi>
+						</p>
+						<h2 className="scroll-reveal mt-4 font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-6xl">
+							Three steps. <span className="italic">One record.</span>
+						</h2>
+						<div className="mt-12 grid gap-4 md:grid-cols-3">
+							{HOW_IT_WORKS.map((step) => (
+								<div
+									className={`scroll-reveal rounded-[30px] p-8 text-obsidian ${step.tileClass} ${step.featured ? "border-turn" : ""}`}
+									key={step.step}
+								>
+									<p className="font-medium font-mono text-[11px] uppercase tracking-[0.08em]">
+										<bdi dir="ltr">{step.step}</bdi>
+									</p>
+									<h3 className="mt-16 font-display-serif text-4xl leading-[1.05]">
+										{step.title}
+									</h3>
+									<p className="mt-4 text-base leading-relaxed">{step.body}</p>
+								</div>
+							))}
+						</div>
+					</div>
+				</section>
+
+				{/* Feature A — left text, right visual: sealed banking snapshot. */}
+				<section className="mx-auto max-w-page px-6 py-16">
+					<div className="grid items-center gap-10 lg:grid-cols-2">
+						<div className="scroll-reveal">
+							<p className="font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+								<bdi dir="ltr">Banking</bdi>
+							</p>
+							<h3 className="mt-4 font-display-serif font-light text-4xl text-cloud leading-[1.05] sm:text-5xl">
+								Sealed at <span className="italic">submission.</span>
 							</h3>
-							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-								Employees add expenses, attach bills, and pick a cost centre. Reports
-								stay editable until they are submitted.
+							<p className="mt-5 max-w-md text-ash-text leading-relaxed">
+								Bank details are encrypted at rest, then frozen into the report the
+								moment it is submitted — so an approved figure can never change
+								afterward. Receipts preview beside the expense they belong to, visible
+								only to people in your workspace.
+							</p>
+							<p className="mt-6 flex items-center gap-2 text-cloud text-sm">
+								<LockIcon aria-hidden="true" className="size-4 text-silver" />
+								<Link
+									className="underline underline-offset-4 hover:text-ash-text"
+									href="/legal/privacy-policy"
+								>
+									How your data is handled
+								</Link>
 							</p>
 						</div>
-						<div className="rounded-xl border bg-card p-6">
-							<ShieldCheckIcon className="size-5 text-foreground" />
-							<h3 className="mt-4 font-medium text-base">2. Managers review</h3>
-							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-								Approvers see the claim, the receipts and the whole history of who
-								touched it — then accept, reject, or ask for changes.
+						<div
+							className="scroll-reveal rounded-[30px] p-8"
+							style={{
+								background:
+									"linear-gradient(135deg, rgb(43,43,44) 0%, rgb(19,19,19) 100%)",
+							}}
+						>
+							<p className="font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+								<bdi dir="ltr">Report #128 — Banking snapshot</bdi>
+							</p>
+							<dl className="mt-6 space-y-4 font-mono text-cloud text-sm">
+								<div className="flex items-baseline justify-between gap-4 border-white/10 border-b pb-3">
+									<dt className="text-[11px] text-ash-text uppercase tracking-[0.08em]">
+										Account holder
+									</dt>
+									<dd>
+										<bdi dir="ltr">A. Rao</bdi>
+									</dd>
+								</div>
+								<div className="flex items-baseline justify-between gap-4 border-white/10 border-b pb-3">
+									<dt className="text-[11px] text-ash-text uppercase tracking-[0.08em]">
+										Status
+									</dt>
+									<dd>
+										<bdi dir="ltr">Sealed</bdi>
+									</dd>
+								</div>
+								<div className="flex items-baseline justify-between gap-4">
+									<dt className="text-[11px] text-ash-text uppercase tracking-[0.08em]">
+										Sealed at
+									</dt>
+									<dd>
+										<bdi dir="ltr">Submission · 09:41 IST</bdi>
+									</dd>
+								</div>
+							</dl>
+						</div>
+					</div>
+				</section>
+
+				{/* Feature B — right text, left visual: the audit trail. */}
+				<section className="mx-auto max-w-page px-6 py-16">
+					<div className="grid items-center gap-10 lg:grid-cols-2">
+						<div className="scroll-reveal order-2 rounded-[30px] border border-white/10 bg-abyss p-8 lg:order-1">
+							<p className="font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+								<bdi dir="ltr">Audit trail — Report #128</bdi>
+							</p>
+							<ul className="mt-6 divide-y divide-white/10 font-mono text-cloud text-sm">
+								{AUDIT_ROWS.map((row) => (
+									<li
+										className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3"
+										key={`${row.ref}-${row.action}`}
+									>
+										<bdi dir="ltr">
+											<span className="text-silver">{row.actor}</span>
+											<span className="text-ash-text"> · </span>
+											<span>{row.action}</span>
+											<span className="text-ash-text"> · </span>
+											<span>{row.ref}</span>
+											<span className="text-ash-text"> · </span>
+											<span className="tabular-nums">{row.when}</span>
+										</bdi>
+									</li>
+								))}
+							</ul>
+							<p className="mt-4 flex items-center gap-2 text-ash-text text-sm">
+								<ShieldCheckIcon aria-hidden="true" className="size-4 text-silver" />
+								Every action on the record, attributed.
 							</p>
 						</div>
-						<div className="rounded-xl border bg-card p-6">
-							<LockIcon className="size-5 text-foreground" />
-							<h3 className="mt-4 font-medium text-base">3. Your books stay exact</h3>
-							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-								Finance marks the claim paid and records the reference. Replevy keeps
-								the record; your team moves the money.
+						<div className="scroll-reveal order-1 lg:order-2">
+							<p className="font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+								<bdi dir="ltr">Accountability</bdi>
+							</p>
+							<h3 className="mt-4 font-display-serif font-light text-4xl text-cloud leading-[1.05] sm:text-5xl">
+								Who touched it, <span className="italic">and when.</span>
+							</h3>
+							<p className="mt-5 max-w-md text-ash-text leading-relaxed">
+								Submitted, approved, revised, paid — each step is named with who did it
+								and when. Approvers see the claim, the receipts and the whole history
+								before they decide; finance keeps one exact record.
+							</p>
+							<p className="mt-6 flex items-center gap-2 text-cloud text-sm">
+								<ReceiptIcon aria-hidden="true" className="size-4 text-silver" />
+								Receipts that open in place, beside their expense.
 							</p>
 						</div>
 					</div>
 				</section>
 
-				{/* What the record gives you */}
-				<section className="mx-auto max-w-page px-6 pt-16">
-					<div className="grid gap-4 rounded-xl border bg-muted/20 p-6 sm:grid-cols-3">
-						<div className="flex items-start gap-3">
-							<LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+				{/* Pricing preview — teaser only; the full tier detail lives on
+				    /pricing (PricingSection, untouched). Orange is the pricing
+				    family's accent per DESIGN-DIRECTION-v2. */}
+				<section
+					className="border-white/10 border-y bg-abyss px-6 py-24"
+					id="pricing-preview"
+				>
+					<div className="mx-auto max-w-page">
+						<div className="scroll-reveal flex flex-wrap items-end justify-between gap-6">
 							<div>
-								<p className="font-medium text-sm">Bank details sealed on submit</p>
-								<p className="text-muted-foreground text-xs">
-									Encrypted at rest, then frozen into the report so a figure can never
-									change after approval.
+								<p className="font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+									<bdi dir="ltr">Pricing</bdi>
 								</p>
+								<h2 className="mt-4 font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-6xl">
+									Pay for seats. <span className="italic">Nothing else.</span>
+								</h2>
 							</div>
+							<Link
+								className="inline-flex items-center gap-2 font-medium text-signal-orange text-sm underline underline-offset-4 hover:text-cloud"
+								href="/pricing"
+							>
+								See pricing
+								<ArrowRightIcon aria-hidden="true" className="size-4" />
+							</Link>
 						</div>
-						<div className="flex items-start gap-3">
-							<ReceiptIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-							<div>
-								<p className="font-medium text-sm">Receipts that open in place</p>
-								<p className="text-muted-foreground text-xs">
-									Bills preview beside the expense they belong to, visible only to people
-									in your workspace.
-								</p>
-							</div>
-						</div>
-						<div className="flex items-start gap-3">
-							<ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-							<div>
-								<p className="font-medium text-sm">Every action on the record</p>
-								<p className="text-muted-foreground text-xs">
-									Submitted, approved, revised, paid — each step named with who did it
-									and when.
-								</p>
-							</div>
-						</div>
+						<ul className="mt-12 divide-y divide-white/10 border-white/10 border-y">
+							{PRICING_TIERS.map((tier) => (
+								<li
+									className="scroll-reveal flex flex-wrap items-baseline gap-x-8 gap-y-2 py-5"
+									key={tier.name}
+								>
+									<span
+										className={`font-display-serif text-3xl ${
+											tier.highlighted ? "text-signal-orange" : "text-cloud"
+										}`}
+									>
+										{tier.name}
+									</span>
+									<span className="max-w-md flex-1 text-ash-text text-sm leading-relaxed">
+										{tier.description}
+									</span>
+									<bdi className="font-mono text-cloud text-sm tabular-nums" dir="ltr">
+										{tier.price}
+										<span className="text-ash-text">{tier.period}</span>
+									</bdi>
+								</li>
+							))}
+						</ul>
+						<p className="scroll-reveal mt-6 font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+							<bdi dir="ltr">
+								Every tier has the same features — only the seat count changes
+							</bdi>
+						</p>
 					</div>
 				</section>
 
-				<PricingSection />
-
-				{/* FAQ for Users & AI Answer Engines */}
-				<section className="mx-auto max-w-4xl px-6 py-16" id="faq">
-					<h2 className="text-center font-normal text-subheading sm:text-heading">
-						Frequently Asked Questions
+				{/* FAQ — hairline accordion, serif questions. */}
+				<section className="mx-auto max-w-4xl px-6 py-24" id="faq">
+					<h2 className="scroll-reveal text-center font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-6xl">
+						Questions, <span className="italic">answered.</span>
 					</h2>
-					<div className="mt-8 grid gap-4 sm:grid-cols-2">
+					<div className="scroll-reveal mt-12 divide-y divide-white/10 border-white/10 border-y">
 						{FAQ_ITEMS.map((item) => (
-							<div className="rounded-xl border bg-card p-5" key={item.question}>
-								<h3 className="font-medium text-sm">{item.question}</h3>
-								<p className="mt-2 text-muted-foreground text-xs leading-relaxed">
+							<details className="group py-6" key={item.question}>
+								<summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 [&::-webkit-details-marker]:hidden">
+									<span className="font-display-serif text-2xl text-cloud leading-snug">
+										{item.question}
+									</span>
+									<span
+										aria-hidden="true"
+										className="font-mono text-ash-text text-lg transition-transform group-open:rotate-45"
+									>
+										+
+									</span>
+								</summary>
+								<p className="mt-4 max-w-2xl text-ash-text leading-relaxed">
 									{item.answer}
 								</p>
-							</div>
+							</details>
 						))}
+					</div>
+				</section>
+
+				{/* Closing CTA band — Obsidian bookend, one Orange moment
+				    (second Unsplash atmosphere, Vita Leonis, at low opacity). */}
+				<section className="relative overflow-hidden border-white/10 border-t px-6 py-28">
+					<Image
+						alt=""
+						aria-hidden="true"
+						className="pointer-events-none object-cover opacity-15"
+						fill
+						sizes="100vw"
+						src="/images/hero-atmosphere-2.jpg"
+					/>
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/70 to-obsidian"
+					/>
+					<div className="scroll-reveal relative mx-auto max-w-3xl text-center">
+						<h2 className="font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-7xl">
+							Keep the record. <span className="italic">Leave the chasing.</span>
+						</h2>
+						<p className="mx-auto mt-6 max-w-xl text-ash-text leading-relaxed">
+							Start free — your first workspace takes minutes, and every step your team
+							takes is attributed and kept.
+						</p>
+						<Link
+							className={cn(
+								buttonVariants({ size: "hero" }),
+								"mt-10 border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
+							)}
+							href="/auth"
+						>
+							Start free workspace
+							<ArrowRightIcon className="size-4" />
+						</Link>
 					</div>
 				</section>
 			</main>
 
-			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
-				<div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
-					<span>Replevy • Built for Global Teams, Startups &amp; Campuses</span>
-					<Link className="underline hover:text-foreground" href="/about">
-						About
-					</Link>
-					<Link className="underline hover:text-foreground" href="/docs">
-						API &amp; MCP Docs
-					</Link>
-					<Link className="underline hover:text-foreground" href="/pricing">
-						Pricing
-					</Link>
-					<Link
-						className="underline hover:text-foreground"
-						href="/tools/gstin-validator"
-					>
-						GSTIN Validator
-					</Link>
-					<Link
-						className="underline hover:text-foreground"
-						href="/tools/fx-expense-calculator"
-					>
-						FX Calculator
-					</Link>
-					<Link
-						className="underline hover:text-foreground"
-						href="/compare/replevy-vs-expensify"
-					>
-						vs Expensify
-					</Link>
-					<Link
-						className="underline hover:text-foreground"
-						href="/solutions/startups"
-					>
-						For Startups
-					</Link>
-					<Link className="underline hover:text-foreground" href="/contact">
-						Contact
-					</Link>
-					<a className="underline hover:text-foreground" href="/llms.txt">
-						llms.txt
-					</a>
-					<a
-						className="underline hover:text-foreground"
-						href="https://github.com/Maheshh-S/reimbursex"
-						rel="noopener noreferrer"
-						target="_blank"
-					>
-						GitHub
-					</a>
-					<Link
-						className="underline hover:text-foreground"
-						href="/legal/privacy-policy"
-					>
-						Privacy
-					</Link>
-					<Link
-						className="underline hover:text-foreground"
-						href="/legal/terms-of-use"
-					>
-						Terms
-					</Link>
+			<footer className="border-white/10 border-t bg-abyss py-12 text-xs">
+				<div className="mx-auto max-w-page px-6">
+					<div className="flex flex-wrap items-baseline justify-between gap-6">
+						<div>
+							<p className="font-medium text-base text-cloud tracking-tight">
+								Replevy
+							</p>
+							<p className="mt-2 font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+								<bdi dir="ltr">The reimbursement record — kept exact</bdi>
+							</p>
+						</div>
+						<nav
+							aria-label="Footer"
+							className="flex flex-wrap gap-x-5 gap-y-2 text-ash-text"
+						>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/about"
+							>
+								About
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/docs"
+							>
+								API &amp; MCP Docs
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/pricing"
+							>
+								Pricing
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/tools/gstin-validator"
+							>
+								GSTIN Validator
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/tools/fx-expense-calculator"
+							>
+								FX Calculator
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/compare/replevy-vs-expensify"
+							>
+								vs Expensify
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/solutions/startups"
+							>
+								For Startups
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/contact"
+							>
+								Contact
+							</Link>
+							<a
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/llms.txt"
+							>
+								llms.txt
+							</a>
+							<a
+								className="underline underline-offset-4 hover:text-cloud"
+								href="https://github.com/Maheshh-S/reimbursex"
+								rel="noopener noreferrer"
+								target="_blank"
+							>
+								GitHub
+							</a>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/legal/privacy-policy"
+							>
+								Privacy
+							</Link>
+							<Link
+								className="underline underline-offset-4 hover:text-cloud"
+								href="/legal/terms-of-use"
+							>
+								Terms
+							</Link>
+						</nav>
+					</div>
+					<p className="mt-8 border-white/10 border-t pt-6 font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+						<bdi dir="ltr">
+							Replevy records expenses and approvals — your organisation pays
+						</bdi>
+					</p>
 				</div>
 			</footer>
 		</div>

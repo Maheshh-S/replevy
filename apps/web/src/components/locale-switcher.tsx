@@ -25,7 +25,14 @@ const LOCALE_NAMES: Record<string, string> = {
 	ar: "العربية",
 };
 
-export function LocaleSwitcher({ className }: { className?: string }) {
+export function LocaleSwitcher({
+	className,
+	tone = "default",
+}: {
+	className?: string;
+	/** Additive (DESIGN-DIRECTION-v2): dark chrome for the Obsidian landing nav. */
+	tone?: "default" | "on-dark";
+}) {
 	const locale = useLocale();
 	const router = useRouter();
 	const [saving, setSaving] = useState(false);
@@ -47,10 +54,16 @@ export function LocaleSwitcher({ className }: { className?: string }) {
 
 	return (
 		<label
-			className={`inline-flex items-center gap-1 rounded-inputs border border-stone bg-mist px-2 py-1 text-xs ${className ?? ""}`}
+			className={`inline-flex items-center gap-1 rounded-inputs border px-2 py-1 text-xs ${
+				tone === "on-dark"
+					? "border-white/25 bg-white/10 text-cloud"
+					: "border-stone bg-mist"
+			} ${className ?? ""}`}
 			title="Switch language"
 		>
-			<GlobeIcon className="size-3.5 text-muted-foreground" />
+			<GlobeIcon
+				className={`size-3.5 ${tone === "on-dark" ? "text-silver" : "text-muted-foreground"}`}
+			/>
 			<select
 				aria-label="Language"
 				className="bg-transparent font-medium text-xs outline-none"
