@@ -57,7 +57,7 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 									size={"icon-lg"}
 									variant={"ghost"}
 								>
-									<CirclePlusIcon className="size-5.5 fill-violet-600 text-violet-600 [&_path]:text-white" />
+									<CirclePlusIcon className="size-5.5 fill-foreground text-foreground [&_path]:text-background" />
 								</Button>
 							}
 						/>

@@ -109,11 +109,11 @@ function ReportListHeader({
 			<Link
 				className={cn(
 					buttonVariants({ variant: "ghost", size: "sm" }),
-					"translate-x-2.5 text-violet-600 hover:text-violet-600",
+					"text-muted-foreground hover:text-foreground",
 				)}
 				href={ROUTES.USER_REPORTS_LIST()}
 			>
-				{t("viewAll")} <ArrowRightIcon className="text-violet-600" />
+				{t("viewAll")} <ArrowRightIcon className="size-3.5" />
 			</Link>
 		</div>
 	);

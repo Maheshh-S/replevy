@@ -60,12 +60,10 @@ export default async function McpOAuthAuthorizePage({
 			className="flex min-h-screen items-center justify-center bg-muted/30 p-6"
 			id="main"
 		>
-			<div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm">
-				<div className="text-muted-foreground text-xs uppercase tracking-wider">
-					Replevy MCP Authorization
-				</div>
-				<h1 className="mt-2 font-bold text-xl tracking-tight">
-					Authorize AI Agent Access
+			<div className="w-full max-w-md rounded-xl border bg-card p-6">
+				<div className="text-muted-foreground text-xs">Replevy</div>
+				<h1 className="mt-2 font-medium text-xl tracking-[-0.01em]">
+					Authorize an agent to connect
 				</h1>
 				<p className="mt-2 text-muted-foreground text-sm">
 					An external AI client (<strong>{clientId}</strong>) is requesting

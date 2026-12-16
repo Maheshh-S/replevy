@@ -62,7 +62,7 @@ function DashboardChart({ className, ...props }: React.ComponentProps<"div">) {
 	const chartConfig = {
 		amount: {
 			label: t("amount"),
-			color: "var(--color-violet-600)",
+			color: "var(--color-chart-1)",
 		},
 	} satisfies ChartConfig;
 

@@ -123,7 +123,7 @@ function ReportHeaderBreadcrumb({
 			<ChevronRightIcon className="ms-1 me-0 size-4 text-slate-400" />
 			<Button
 				className={
-					"flex items-center justify-center gap-2 font-semibold text-sm text-violet-600"
+					"flex items-center justify-center gap-2 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground"
 				}
 				onClick={handleCopy}
 				size={"xs"}
@@ -248,7 +248,7 @@ function ReportSubtitle({
 				<p className="text-slate-500">
 					{t.rich("submittedBy", {
 						bold: (chunks) => (
-							<span className="font-semibold text-violet-600">{chunks}</span>
+							<span className="font-medium text-foreground">{chunks}</span>
 						),
 						ownerName: reportOwnerName,
 					})}

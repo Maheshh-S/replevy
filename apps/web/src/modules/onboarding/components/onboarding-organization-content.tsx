@@ -43,7 +43,7 @@ async function OnboardingOrganizationContent({
 
 			<div className="my-4 flex items-center justify-center gap-2">
 				<div className="h-px grow bg-base-200" />
-				<span className="shrink-0 text-base-500 text-xs uppercase">{t("or")}</span>
+				<span className="shrink-0 text-base-500 text-xs">{t("or")}</span>
 				<div className="h-px grow bg-base-200" />
 			</div>
 

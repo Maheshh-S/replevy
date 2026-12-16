@@ -151,7 +151,7 @@ function createMembersGridColumns(
 				if (roles.includes("owner")) {
 					return (
 						<Badge className="pl-1.25" variant={"outline"}>
-							<CircleIcon className="text-white **:fill-violet-600" />
+							<CircleIcon className="text-background **:fill-foreground" />
 							{t("roles.owner")}
 						</Badge>
 					);

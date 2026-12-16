@@ -102,10 +102,10 @@ export function McpConnectConsentClient({
 
 			<div className="space-y-2">
 				<label
-					className="block font-medium text-muted-foreground text-xs uppercase tracking-wider"
+					className="block font-medium text-muted-foreground text-xs"
 					htmlFor="mcp-workspace-select"
 				>
-					Select Workspace to Authorize
+					Workspace to authorize
 				</label>
 				<select
 					className="h-9 w-full rounded-md border bg-background px-3 text-sm"

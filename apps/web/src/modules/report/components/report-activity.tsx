@@ -58,7 +58,7 @@ function ReportCreatedEvent({
 	return (
 		<EventItem {...props}>
 			<EventIconColumn>
-				<PlusIcon className="text-violet-600" />
+				<PlusIcon className="text-muted-foreground" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
@@ -189,7 +189,7 @@ function ReportSubmittedEvent({
 	return (
 		<EventItem data-slot="report-submitted-event" {...props}>
 			<EventIconColumn>
-				<SendIcon className="text-violet-600" />
+				<SendIcon className="text-muted-foreground" />
 				{resubmitted && (
 					<div className="absolute right-1/8 bottom-1/8 flex size-3.5 translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full bg-white">
 						<RefreshCcwIcon className="size-2.5 text-slate-700" />

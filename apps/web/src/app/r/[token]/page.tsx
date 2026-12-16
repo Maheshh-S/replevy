@@ -36,10 +36,12 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 		<main className="mx-auto max-w-3xl space-y-8 px-6 py-12" id="main">
 			<header className="flex flex-wrap items-start justify-between gap-4 border-b pb-6">
 				<div>
-					<p className="font-mono text-muted-foreground text-xs uppercase">
-						Verified Audit Receipt • #{report.tag}
+					<p className="font-mono text-muted-foreground text-xs">
+						Shared report · #{report.tag}
 					</p>
-					<h1 className="mt-1 font-bold text-2xl">{report.title}</h1>
+					<h1 className="mt-1 font-normal text-2xl tracking-[-0.01em]">
+						{report.title}
+					</h1>
 					<p className="mt-1 text-muted-foreground text-sm">
 						{report.organization.name} · {report.costUnit.tag} ·{" "}
 						{report.costUnit.title}

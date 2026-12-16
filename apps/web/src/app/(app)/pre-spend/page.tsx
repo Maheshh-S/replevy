@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button } from "@reimbursex/ui";
+import { Badge, Button, SegmentedControl } from "@reimbursex/ui";
 import { ArrowRightIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -61,13 +61,12 @@ export default function PreSpendPage() {
 	return (
 		<div className="mx-auto max-w-5xl space-y-8 p-6">
 			<div>
-				<h1 className="font-bold text-2xl tracking-tight">
-					Pre-Spend &amp; Travel Approvals
+				<h1 className="font-normal text-2xl tracking-[-0.01em]">
+					Pre-spend approvals
 				</h1>
 				<p className="mt-1 text-muted-foreground text-sm">
-					Request budget sign-off before booking travel, software, or club purchases
-					— or let Claude submit via{" "}
-					<code className="font-mono text-xs">request_pre_spend</code>.
+					Ask for sign-off before booking travel, software or a club purchase, so the
+					spend is agreed before it happens.
 				</p>
 			</div>
 
@@ -193,22 +192,19 @@ export default function PreSpendPage() {
 
 			<div className="space-y-3" data-tour="prespend-list">
 				<div className="flex flex-wrap items-center justify-between gap-2">
-					<h2 className="font-semibold text-base">Requests</h2>
-					<div className="flex flex-wrap gap-1.5">
-						{(["ALL", "PENDING", "APPROVED", "CONVERTED", "REJECTED"] as const).map(
-							(st) => (
-								<Button
-									key={st}
-									onClick={() => setStatusFilter(st)}
-									size="sm"
-									type="button"
-									variant={statusFilter === st ? "default" : "outline"}
-								>
-									{st}
-								</Button>
-							),
-						)}
-					</div>
+					<h2 className="font-medium text-base">Requests</h2>
+					<SegmentedControl
+						aria-label="Filter requests by status"
+						onValueChange={setStatusFilter}
+						options={[
+							{ value: "ALL", label: "All" },
+							{ value: "PENDING", label: "Pending" },
+							{ value: "APPROVED", label: "Approved" },
+							{ value: "CONVERTED", label: "Converted" },
+							{ value: "REJECTED", label: "Rejected" },
+						]}
+						value={statusFilter}
+					/>
 				</div>
 				{isLoading ? (
 					<p className="text-muted-foreground text-sm">Loading requests…</p>

@@ -230,7 +230,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 			{/* ── Divider ────────────────────────────────────────────── */}
 			<div className="flex items-center justify-center gap-2">
 				<div className="h-px grow bg-base-200" />
-				<span className="shrink-0 text-base-500 text-xs uppercase">
+				<span className="shrink-0 text-base-500 text-xs">
 					or sign in with magic link
 				</span>
 				<div className="h-px grow bg-base-200" />

@@ -135,11 +135,9 @@ const TOOLS = [
 ] as const;
 
 const CATEGORY_STYLE: Record<string, string> = {
-	READ: "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400",
-	WRITE:
-		"border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400",
-	ADMIN:
-		"border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+	READ: "border-border bg-surface-2 text-muted-foreground",
+	WRITE: "border-border bg-surface-2 text-foreground",
+	ADMIN: "border-foreground/20 bg-surface-2 text-foreground",
 };
 
 function CopyButton({ value, label }: { value: string; label: string }) {
@@ -162,7 +160,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 			variant="outline"
 		>
 			{copied ? (
-				<CheckIcon className="size-3.5 text-emerald-600" />
+				<CheckIcon className="size-3.5 text-foreground" />
 			) : (
 				<CopyIcon className="size-3.5" />
 			)}
@@ -326,27 +324,27 @@ export function McpConnectView({
 		<div className="flex flex-1 flex-col">
 			<header className="flex h-11 items-center justify-between border-b px-6">
 				<div className="flex items-center gap-2">
-					<SparklesIcon className="size-4 text-violet-600" />
+					<SparklesIcon className="size-4 text-muted-foreground" />
 					<h1 className="font-semibold text-sm">Connect AI (MCP)</h1>
 				</div>
 				<Badge className="gap-1.5" variant="outline">
-					<span className="size-2 rounded-full bg-emerald-500" />
-					Streamable HTTP • Zero AI Inside
+					<span className="size-2 rounded-full bg-foreground" />
+					Model Context Protocol
 				</Badge>
 			</header>
 
 			<div className="container max-w-5xl space-y-6 py-8">
 				{/* Hero Card */}
-				<div className="relative overflow-hidden rounded-xl border bg-gradient-to-br from-violet-500/10 via-background to-sky-500/10 p-6">
+				<div className="relative overflow-hidden rounded-xl border bg-card p-6">
 					<div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
 						<div className="space-y-2">
 							<div className="inline-flex items-center gap-1.5 rounded-full border bg-background/80 px-2.5 py-0.5 font-medium text-xs">
-								<BotIcon className="size-3.5 text-violet-600" />
+								<BotIcon className="size-3.5 text-muted-foreground" />
 								<span>Active Workspace: {organizationName}</span>
 								<span className="text-muted-foreground">•</span>
 								<span className="text-muted-foreground">{userEmail}</span>
 							</div>
-							<h2 className="font-bold text-2xl tracking-tight">
+							<h2 className="font-medium text-2xl tracking-[-0.01em]">
 								Run Replevy from Claude, ChatGPT, or Cursor
 							</h2>
 							<p className="max-w-2xl text-muted-foreground text-sm">
@@ -393,7 +391,7 @@ export function McpConnectView({
 								browser to authorize)
 							</p>
 							{pingResult?.ok && (
-								<span className="inline-flex items-center gap-1 font-medium text-emerald-600 text-xs dark:text-emerald-400">
+								<span className="inline-flex items-center gap-1 font-medium text-foreground text-xs">
 									<CheckCircle2Icon className="size-3.5" />
 									{pingResult.toolCount} tools verified ({pingResult.latencyMs}ms)
 								</span>
@@ -405,8 +403,8 @@ export function McpConnectView({
 				{/* 3-Step Quick Connect Highlights */}
 				<div className="grid gap-3 sm:grid-cols-3">
 					<div className="rounded-lg border bg-card p-4">
-						<p className="font-semibold text-violet-600 text-xs uppercase tracking-wider">
-							Step 1 • Copy URL
+						<p className="font-medium text-muted-foreground text-xs">
+							Step 1 · Copy URL
 						</p>
 						<p className="mt-1 font-medium text-sm">Add Remote MCP Connector</p>
 						<p className="mt-0.5 text-muted-foreground text-xs">
@@ -414,8 +412,8 @@ export function McpConnectView({
 						</p>
 					</div>
 					<div className="rounded-lg border bg-card p-4">
-						<p className="font-semibold text-sky-600 text-xs uppercase tracking-wider">
-							Step 2 • Prompt in English
+						<p className="font-medium text-muted-foreground text-xs">
+							Step 2 · Prompt in English
 						</p>
 						<p className="mt-1 font-medium text-sm">Upload Bill or Describe Spend</p>
 						<p className="mt-0.5 text-muted-foreground text-xs">
@@ -423,12 +421,15 @@ export function McpConnectView({
 						</p>
 					</div>
 					<div className="rounded-lg border bg-card p-4">
-						<p className="font-semibold text-emerald-600 text-xs uppercase tracking-wider">
-							Step 3 • Instant Payout
+						<p className="font-medium text-muted-foreground text-xs">
+							Step 3 · Mark paid
 						</p>
-						<p className="mt-1 font-medium text-sm">Approve & Pay via UPI QR</p>
+						<p className="mt-1 font-medium text-sm">
+							Approve, then record the payment
+						</p>
 						<p className="mt-0.5 text-muted-foreground text-xs">
-							Chairman & Treasurer review claims in Replevy and settle via UPI.
+							Chairman and Treasurer review claims in Replevy and keep the reference
+							their bank used.
 						</p>
 					</div>
 				</div>

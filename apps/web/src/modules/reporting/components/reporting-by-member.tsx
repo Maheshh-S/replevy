@@ -101,7 +101,9 @@ function ReportingByMembersCard({
 					tooltip={t.rich("tooltip", {
 						count: data.length,
 						amount: `₹${sum.toFixed(2)}`,
-						highlight: (chunks) => <span className="text-violet-600">{chunks}</span>,
+						highlight: (chunks) => (
+							<span className="font-medium text-foreground">{chunks}</span>
+						),
 					})}
 				>
 					₹{sum.toFixed(2)}
@@ -119,7 +121,7 @@ function ReportingByMembersCard({
 							>
 								<div
 									className={cn(
-										"size-2.5 rounded-sm bg-violet-500",
+										"size-2.5 rounded-sm bg-chart-1",
 										index === 0 && "bg-red-500",
 										index === 1 && "bg-orange-500",
 										index === 2 && "bg-amber-500",

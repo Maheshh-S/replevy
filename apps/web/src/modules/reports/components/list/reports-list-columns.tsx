@@ -253,7 +253,7 @@ const createCostUnitColumn = (
 	cell: ({ row }) => {
 		return (
 			<Badge variant="outline">
-				<TagIcon className="me-0.5 text-purple-500" />
+				<TagIcon className="me-0.5 text-muted-foreground" />
 				{row.original.costUnit.tag}
 			</Badge>
 		);
