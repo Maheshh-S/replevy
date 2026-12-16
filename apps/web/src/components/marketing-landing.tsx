@@ -1,64 +1,62 @@
 "use client";
 
-import { Badge, buttonVariants } from "@reimbursex/ui";
+import { buttonVariants } from "@reimbursex/ui";
 import {
-	ArrowRightIcon,
-	BotIcon,
 	CheckIcon,
 	LockIcon,
-	QrCodeIcon,
 	ReceiptIcon,
 	ShieldCheckIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { MarketingHero } from "@/components/marketing-hero";
 
 const PRICING_TIERS = [
 	{
-		name: "Campus / Beta",
+		name: "Starter",
 		price: "₹0",
 		period: "/month",
 		seats: "Up to 10 members",
-		description: "For college clubs, student fests, and early beta teams.",
+		description: "For student clubs, fests, and teams finding their footing.",
 		features: [
 			"Unlimited INR expense reports",
-			"S3 receipt storage & inline preview",
-			"Instant UPI QR settlement",
-			"Remote Streamable HTTP MCP (/api/mcp)",
+			"Receipt uploads and previews",
+			"Cost centre tracking",
+			"Full report history",
 		],
-		cta: "Start Free",
+		cta: "Start free",
 		href: "/auth",
 		highlighted: false,
 	},
 	{
-		name: "Starter",
+		name: "Growth",
 		price: "₹999",
 		period: "/month",
-		seats: "Up to 10 seats",
-		description: "For fast-moving Indian startups & lean finance teams.",
+		seats: "Up to 25 seats",
+		description: "For small finance teams that review claims every week.",
 		features: [
-			"Everything in Campus / Beta",
-			"Cost Center budget caps & alerts",
-			"Duplicate & 15-char GSTIN guard",
-			"Slack & Discord webhook alerts",
+			"Everything in Starter",
+			"Cost centre budgets with caps",
+			"Duplicate claim and GSTIN checks",
+			"Slack and Discord alerts",
 		],
-		cta: "Start 14-Day Free Trial",
+		cta: "Start 14-day trial",
 		href: "/auth",
 		highlighted: true,
 	},
 	{
-		name: "Growth",
+		name: "Business",
 		price: "₹2,499",
 		period: "/month",
-		seats: "Up to 25 seats",
-		description: "For scaling teams automating onboarding and payouts.",
+		seats: "Up to 50 seats",
+		description: "For organizations with several departments and approvers.",
 		features: [
-			"Everything in Starter",
-			"Domain Auto-Join rules (@company.in)",
-			"UTR & Razorpay payout tracking",
-			"Hono PDFKit & CSV audit exports",
+			"Everything in Growth",
+			"Domain auto-join for your team",
+			"Reimbursement tracking to paid",
+			"CSV and PDF audit exports",
 		],
-		cta: "Start 14-Day Free Trial",
+		cta: "Start 14-day trial",
 		href: "/auth",
 		highlighted: false,
 	},
@@ -67,15 +65,15 @@ const PRICING_TIERS = [
 		price: "₹6,999",
 		period: "/month",
 		seats: "Up to 100 seats",
-		description: "For multi-club campuses & multi-department organizations.",
+		description: "For multi-club campuses and multi-department organizations.",
 		features: [
-			"Everything in Growth",
-			"Upstash Redis rate-limited MCP",
-			"AES-256-GCM banking snapshots",
-			"Priority onboarding & SLA",
+			"Everything in Business",
+			"Higher API and integration limits",
+			"Sealed submission snapshots",
+			"Priority onboarding",
 		],
-		cta: "Get Started",
-		href: "/auth",
+		cta: "Talk to us",
+		href: "/contact",
 		highlighted: false,
 	},
 ];
@@ -135,13 +133,12 @@ export function PricingSection() {
 	return (
 		<section className="mx-auto max-w-6xl px-6 py-20" id="pricing">
 			<div className="mx-auto max-w-2xl text-center">
-				<Badge variant="secondary">Transparent INR Pricing</Badge>
-				<h2 className="mt-3 font-bold text-3xl tracking-tight sm:text-4xl">
-					Zero AI markup. Pay only for seats.
+				<h2 className="font-normal text-3xl tracking-[-0.01em] sm:text-4xl">
+					Pay for seats. Nothing else.
 				</h2>
 				<p className="mt-3 text-muted-foreground text-sm sm:text-base">
-					Because your team brings its own Claude, Cursor, or ChatGPT subscription
-					via MCP, we never charge token markups.
+					Every tier has the same features. The only difference is how many people
+					can work in the workspace.
 				</p>
 			</div>
 
@@ -151,24 +148,23 @@ export function PricingSection() {
 			<div className="mt-12 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
 				{PRICING_TIERS.map((tier) => (
 					<div
-						className={`flex flex-col justify-between rounded-xl border p-6 ${
-							tier.highlighted
-								? "border-foreground bg-card shadow-md ring-1 ring-foreground/10"
-								: "bg-card"
-						}`}
+						className="flex flex-col justify-between rounded-xl border bg-card p-6"
 						key={tier.name}
 					>
 						<div>
-							<div className="flex items-center justify-between">
-								<h3 className="font-semibold text-base">{tier.name}</h3>
-								{tier.highlighted && (
-									<Badge className="text-[11px]" variant="default">
-										Popular
-									</Badge>
+							<div className="border-b pb-3">
+								{tier.highlighted ? (
+									<h3 className="-mx-6 -mt-6 mb-3 rounded-t-xl bg-primary px-6 py-2 font-medium text-[13px] text-primary-foreground">
+										{tier.name}
+									</h3>
+								) : (
+									<h3 className="font-medium text-base">{tier.name}</h3>
 								)}
 							</div>
 							<div className="mt-4 flex items-baseline gap-1">
-								<span className="font-bold text-3xl tracking-tight">{tier.price}</span>
+								<span className="font-mono text-3xl tabular-nums tracking-tight">
+									{tier.price}
+								</span>
 								<span className="text-muted-foreground text-xs">{tier.period}</span>
 							</div>
 							<p className="mt-1 font-medium text-muted-foreground text-xs">
@@ -177,10 +173,13 @@ export function PricingSection() {
 							<p className="mt-3 text-muted-foreground text-xs leading-relaxed">
 								{tier.description}
 							</p>
-							<ul className="mt-5 space-y-2.5 text-xs">
+							<ul className="mt-5 flex flex-col gap-2.5 text-xs">
 								{tier.features.map((feat) => (
 									<li className="flex items-start gap-2" key={feat}>
-										<CheckIcon className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
+										<CheckIcon
+											aria-hidden="true"
+											className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
+										/>
 										<span>{feat}</span>
 									</li>
 								))}
@@ -207,22 +206,27 @@ const FAQ_ITEMS = [
 	{
 		question: "What is Replevy?",
 		answer:
-			"Replevy is a multi-tenant, multi-currency expense and reimbursement SaaS that connects directly to Claude, Cursor, and ChatGPT via Streamable HTTP MCP with zero server-side AI inference cost.",
+			"Replevy is an expense and reimbursement record for teams. Employees file claims with receipts, managers approve them, and finance marks them paid — with every step attributed and kept.",
 	},
 	{
-		question: "How does multi-currency conversion work?",
+		question: "Who moves the money?",
 		answer:
-			"Employees can submit claims in 30+ foreign currencies (USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, and more). Replevy fetches live ECB/FX rates cached in Upstash Redis and locks the converted ledger amount in your workspace base currency.",
+			"Your team does. Replevy records the reimbursement and the reference your treasurer used; it does not hold funds or send payments.",
 	},
 	{
-		question: "Which languages and regions are supported?",
+		question: "How does multi-currency work?",
 		answer:
-			"Replevy ships full 1,136-key localization across 7 languages — English, Hindi, German, Spanish, French, Japanese, and Arabic (with full RTL layout) — plus native Indian GSTIN Mod-36 validation and instant UPI QR payouts.",
+			"Employees can file a claim in a foreign currency. Replevy converts it at a rate captured at submission time and keeps that figure fixed for the record.",
 	},
 	{
-		question: "How are bank accounts and receipts secured?",
+		question: "Which languages are supported?",
 		answer:
-			"UPI IDs and bank/IFSC details are encrypted at rest with AES-256-GCM, locked via immutable submission-time banking snapshots, and receipts are served through an authenticated S3 proxy. Auditors can review claims via HMAC-signed shareable links (/r/[token]).",
+			"Seven: English, Hindi, German, Spanish, French, Japanese and Arabic, including a right-to-left layout for Arabic.",
+	},
+	{
+		question: "How are bank details and receipts protected?",
+		answer:
+			"Bank details are encrypted at rest and sealed into the report when it is submitted, so approved figures cannot change. Receipts are visible only to people in your workspace, and a shared report is a read-only link that can be revoked.",
 	},
 ];
 
@@ -232,42 +236,42 @@ const STRUCTURED_DATA = {
 		{
 			"@type": "WebSite",
 			name: "Replevy",
-			url: "https://replevy.maheshs.tech",
+			url: "https://replevy.in",
 		},
 		{
 			"@type": "SoftwareApplication",
 			name: "Replevy",
 			applicationCategory: "BusinessApplication",
 			operatingSystem: "Web",
-			url: "https://replevy.maheshs.tech",
+			url: "https://replevy.in",
 			description:
-				"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
+				"An expense and reimbursement record for finance teams: employees file receipts, managers approve, finance marks paid. Multi-currency, seven languages, every step attributed.",
 			keywords:
-				"expense management SaaS, multi-currency reimbursement, Claude MCP server, UPI QR payout, GSTIN verification",
+				"expense management, reimbursement record, multi-currency expense reports, cost centre budgets, GSTIN verification",
 			featureList: [
-				"11-tool Streamable HTTP MCP Server (/api/mcp)",
-				"30+ Currency Live FX Conversion (ECB + Upstash Redis)",
-				"7-Language Localization including Arabic RTL",
-				"Cost Center Budgets & Duplicate / GSTIN Checksum Guardrails",
-				"AES-256-GCM Encrypted Payouts & UPI QR Settlement",
-				"HMAC-Signed Shareable Audit Links (/r/[token])",
+				"Report and expense history with receipts",
+				"Multi-currency conversion fixed at submission",
+				"Seven languages including Arabic RTL",
+				"Cost centre budgets and duplicate / GSTIN checks",
+				"Encrypted bank details sealed at submission",
+				"Read-only shareable audit links",
 			],
 			offers: [
 				{
 					"@type": "Offer",
-					name: "Campus / Beta",
+					name: "Starter",
 					price: "0",
 					priceCurrency: "INR",
 				},
 				{
 					"@type": "Offer",
-					name: "Starter",
+					name: "Growth",
 					price: "999",
 					priceCurrency: "INR",
 				},
 				{
 					"@type": "Offer",
-					name: "Growth",
+					name: "Business",
 					price: "2499",
 					priceCurrency: "INR",
 				},
@@ -282,7 +286,7 @@ const STRUCTURED_DATA = {
 		{
 			"@type": "Organization",
 			name: "Replevy",
-			url: "https://replevy.maheshs.tech",
+			url: "https://replevy.in",
 			email: "maheshdotwork@gmail.com",
 			sameAs: ["https://github.com/Maheshh-S/reimbursex"],
 			contactPoint: {
@@ -334,101 +338,73 @@ export function MarketingLanding() {
 			<MarketingNavbar />
 
 			<main id="main">
-				{/* Hero */}
-				<section className="mx-auto max-w-5xl px-6 pt-20 pb-16 text-center">
-					<Badge className="gap-1.5" variant="outline">
-						<span className="size-2 rounded-full bg-emerald-500" />
-						MCP-Native • 30+ FX Currencies • 7 Languages • UPI QR &amp; GST Ready
-					</Badge>
-					<h1 className="mx-auto mt-5 max-w-3xl font-bold text-4xl tracking-tight sm:text-5xl">
-						Global expense reimbursements that run on Claude, with zero AI inside.
-					</h1>
-					<p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-						Built for startups, companies, universities, and global teams. Prompt
-						Claude or Cursor to file multi-currency claims; finance teams verify
-						receipts, enforce Cost Center budgets, and settle globally or via UPI QR.
-					</p>
-					<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-						<Link className={buttonVariants({ size: "lg" })} href="/auth">
-							Start Free Workspace
-							<ArrowRightIcon className="size-4" />
-						</Link>
-						<Link
-							className={buttonVariants({ size: "lg", variant: "outline" })}
-							href="/pricing"
-						>
-							View INR Pricing
-						</Link>
-					</div>
-				</section>
+				<MarketingHero />
 
 				{/* How It Works */}
 				<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
-					<h2 className="mx-auto max-w-6xl font-bold text-2xl tracking-tight sm:text-3xl">
+					<h2 className="mx-auto max-w-6xl font-normal text-2xl tracking-[-0.01em] sm:text-3xl">
 						How it works
 					</h2>
 					<div className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-3">
 						<div className="rounded-xl border bg-card p-6">
-							<BotIcon className="size-5 text-foreground" />
-							<h3 className="mt-4 font-semibold text-base">
-								1. Prompt Claude or Cursor
+							<ReceiptIcon className="size-5 text-foreground" />
+							<h3 className="mt-4 font-medium text-base">
+								1. File a report with receipts
 							</h3>
 							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-								Connect your remote MCP URL once. Describe an expense or drop a bill in
-								Claude — it matches your Cost Center and submits.
+								Employees add expenses, attach bills, and pick a cost centre. Reports
+								stay editable until they are submitted.
 							</p>
 						</div>
 						<div className="rounded-xl border bg-card p-6">
 							<ShieldCheckIcon className="size-5 text-foreground" />
-							<h3 className="mt-4 font-semibold text-base">
-								2. Automated Finance Guardrails
-							</h3>
+							<h3 className="mt-4 font-medium text-base">2. Managers review</h3>
 							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-								Built-in duplicate claim detection, 15-char GSTIN checksum checks, Cost
-								Center budget bars, and inline S3 receipt previews.
+								Approvers see the claim, the receipts and the whole history of who
+								touched it — then accept, reject, or ask for changes.
 							</p>
 						</div>
 						<div className="rounded-xl border bg-card p-6">
-							<QrCodeIcon className="size-5 text-foreground" />
-							<h3 className="mt-4 font-semibold text-base">
-								3. Instant UPI QR &amp; UTR Settlement
-							</h3>
+							<LockIcon className="size-5 text-foreground" />
+							<h3 className="mt-4 font-medium text-base">3. Your books stay exact</h3>
 							<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-								Approve in one click, scan the generated UPI QR or simulate Razorpay
-								payouts, record UTR numbers, and export clean INR PDFs.
+								Finance marks the claim paid and records the reference. Replevy keeps
+								the record; your team moves the money.
 							</p>
 						</div>
 					</div>
 				</section>
 
-				{/* Security Strip */}
+				{/* What the record gives you */}
 				<section className="mx-auto max-w-6xl px-6 pt-16">
 					<div className="grid gap-4 rounded-xl border bg-muted/20 p-6 sm:grid-cols-3">
 						<div className="flex items-start gap-3">
 							<LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
 							<div>
-								<p className="font-medium text-sm">AES-256-GCM Encrypted Payouts</p>
+								<p className="font-medium text-sm">Bank details sealed on submit</p>
 								<p className="text-muted-foreground text-xs">
-									UPI IDs &amp; IFSC details encrypted at rest + immutable submission
-									snapshots.
+									Encrypted at rest, then frozen into the report so a figure can never
+									change after approval.
 								</p>
 							</div>
 						</div>
 						<div className="flex items-start gap-3">
 							<ReceiptIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
 							<div>
-								<p className="font-medium text-sm">S3 Receipt Proxy</p>
+								<p className="font-medium text-sm">Receipts that open in place</p>
 								<p className="text-muted-foreground text-xs">
-									Authenticated inline GST invoice previews with zero CORS failures.
+									Bills preview beside the expense they belong to, visible only to people
+									in your workspace.
 								</p>
 							</div>
 						</div>
 						<div className="flex items-start gap-3">
 							<ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
 							<div>
-								<p className="font-medium text-sm">Multi-Tenant RBAC</p>
+								<p className="font-medium text-sm">Every action on the record</p>
 								<p className="text-muted-foreground text-xs">
-									Strict Owner, Admin, and Member isolation + domain auto-join rules.
+									Submitted, approved, revised, paid — each step named with who did it
+									and when.
 								</p>
 							</div>
 						</div>
@@ -439,13 +415,13 @@ export function MarketingLanding() {
 
 				{/* FAQ for Users & AI Answer Engines */}
 				<section className="mx-auto max-w-4xl px-6 py-16" id="faq">
-					<h2 className="text-center font-bold text-2xl tracking-tight sm:text-3xl">
+					<h2 className="text-center font-normal text-2xl tracking-[-0.01em] sm:text-3xl">
 						Frequently Asked Questions
 					</h2>
 					<div className="mt-8 grid gap-4 sm:grid-cols-2">
 						{FAQ_ITEMS.map((item) => (
 							<div className="rounded-xl border bg-card p-5" key={item.question}>
-								<h3 className="font-semibold text-sm">{item.question}</h3>
+								<h3 className="font-medium text-sm">{item.question}</h3>
 								<p className="mt-2 text-muted-foreground text-xs leading-relaxed">
 									{item.answer}
 								</p>
@@ -561,7 +537,7 @@ function PricingStack({ tiers }: { tiers: PricingTier[] }) {
 							<summary className="cursor-pointer font-medium text-[13px] text-foreground underline underline-offset-4">
 								All features
 							</summary>
-							<ul className="mt-3 space-y-2.5 text-[13px]">
+							<ul className="mt-3 flex flex-col gap-2.5 text-[13px]">
 								{tier.features.map((feature) => (
 									<li className="flex items-start gap-2" key={feature}>
 										<CheckIcon
