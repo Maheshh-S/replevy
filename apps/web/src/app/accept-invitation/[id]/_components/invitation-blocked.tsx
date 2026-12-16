@@ -46,10 +46,10 @@ export function InvitationBlocked({
 
 	return (
 		<div className="container flex min-h-svh max-w-md items-center">
-			<div className="w-full rounded-2xl border bg-card p-8 shadow-sm">
+			<div className="w-full rounded-2xl border bg-card p-8">
 				{reason === "wrong_account" && invitedEmail && (
 					<>
-						<h1 className="font-semibold text-2xl">{t("wrongAccountTitle")}</h1>
+						<h1 className="font-medium text-subheading">{t("wrongAccountTitle")}</h1>
 						<p className="mt-2 text-muted-foreground text-sm">
 							{t("wrongAccountBody", {
 								invited: invitedEmail,
@@ -70,7 +70,9 @@ export function InvitationBlocked({
 
 				{reason === "needs_verification" && (
 					<>
-						<h1 className="font-semibold text-2xl">{t("needsVerificationTitle")}</h1>
+						<h1 className="font-medium text-subheading">
+							{t("needsVerificationTitle")}
+						</h1>
 						<p className="mt-2 text-muted-foreground text-sm">
 							{t("needsVerificationBody", { email: currentEmail })}
 						</p>
@@ -89,7 +91,7 @@ export function InvitationBlocked({
 				{(reason === "unavailable" ||
 					(reason === "wrong_account" && !invitedEmail)) && (
 					<>
-						<h1 className="font-semibold text-2xl">{t("unavailableTitle")}</h1>
+						<h1 className="font-medium text-subheading">{t("unavailableTitle")}</h1>
 						<p className="mt-2 text-muted-foreground text-sm">
 							{t("unavailableBody")}
 						</p>

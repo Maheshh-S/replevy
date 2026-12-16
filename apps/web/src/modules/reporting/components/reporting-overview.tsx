@@ -55,7 +55,7 @@ function ReportingOverviewCard({
 				data-slot="reporting-cost-units"
 				{...props}
 			>
-				<p className="mb-3 font-semibold text-foreground text-xs">{t("title")}</p>
+				<p className="mb-3 font-medium text-foreground text-xs">{t("title")}</p>
 
 				<div className="mt-4 grid grid-cols-2 gap-4">
 					{[1, 2, 3, 4, 5, 6].map((row) => (
@@ -88,7 +88,7 @@ function ReportingOverviewCard({
 						{acceptedLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
-						<span className={cn("block size-2.5 rounded-sm bg-green-500")} />
+						<span className={cn("block size-2.5 rounded-sm bg-status-accepted")} />
 						{data.reportCounts.accepted}
 					</ReportingCardTitle>
 				</div>
@@ -98,7 +98,7 @@ function ReportingOverviewCard({
 						{rejectedLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
-						<span className={cn("block size-2.5 rounded-sm bg-red-500")} />
+						<span className={cn("block size-2.5 rounded-sm bg-destructive")} />
 						{data.reportCounts.rejected}
 					</ReportingCardTitle>
 				</div>
@@ -108,7 +108,7 @@ function ReportingOverviewCard({
 						{pendingApprovalLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
-						<span className={cn("block size-2.5 rounded-sm bg-yellow-500")} />
+						<span className={cn("block size-2.5 rounded-sm bg-status-pending")} />
 						{data.reportCounts.pendingApproval}
 					</ReportingCardTitle>
 				</div>
@@ -118,7 +118,7 @@ function ReportingOverviewCard({
 						{needsRevisionLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
-						<span className={cn("block size-2.5 rounded-sm bg-orange-500")} />
+						<span className={cn("block size-2.5 rounded-sm bg-status-revision")} />
 						{data.reportCounts.needsRevision}
 					</ReportingCardTitle>
 				</div>
@@ -128,7 +128,7 @@ function ReportingOverviewCard({
 						{draftLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
-						<span className={cn("block size-2.5 rounded-sm bg-slate-500")} />
+						<span className={cn("block size-2.5 rounded-sm bg-muted-foreground")} />
 						{data.reportCounts.draft}
 					</ReportingCardTitle>
 				</div>
@@ -138,7 +138,7 @@ function ReportingOverviewCard({
 						{paidLabel}
 					</p>
 					<ReportingCardTitle className="**:data-[slot='card-title-content']:flex **:data-[slot='card-title-content']:items-center **:data-[slot='card-title-content']:gap-4">
-						<span className={cn("block size-2.5 rounded-sm bg-green-500")} />
+						<span className={cn("block size-2.5 rounded-sm bg-status-paid")} />
 						{data.reportCounts.paid}
 					</ReportingCardTitle>
 				</div>

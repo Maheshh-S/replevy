@@ -104,7 +104,7 @@ export function OrgPolicyGuardrailsCard() {
 				<div>
 					<div className="flex items-center gap-2">
 						<ShieldCheckIcon className="size-4 text-primary" />
-						<h3 className="font-semibold text-base">Finance Policy Guardrails</h3>
+						<h3 className="font-medium text-base">Finance Policy Guardrails</h3>
 					</div>
 					<p className="mt-1 text-muted-foreground text-xs">
 						Enforced automatically across both the web workspace and Claude / Cursor

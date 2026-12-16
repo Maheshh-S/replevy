@@ -47,7 +47,7 @@ export default async function McpOAuthAuthorizePage({
 	if (!redirectUri || !codeChallenge) {
 		return (
 			<main className="mx-auto max-w-md px-6 py-20 text-center" id="main">
-				<h1 className="font-bold text-xl">Invalid OAuth Request</h1>
+				<h1 className="font-medium text-xl">Invalid OAuth Request</h1>
 				<p className="mt-2 text-muted-foreground text-sm">
 					Missing <code>redirect_uri</code> or PKCE <code>code_challenge</code>.
 				</p>

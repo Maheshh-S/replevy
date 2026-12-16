@@ -58,7 +58,7 @@ export default function FxExpenseCalculatorPage() {
 			/>
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
-				<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
+				<h1 className="font-normal text-heading sm:text-heading-lg">
 					Multi-currency expense calculator
 				</h1>
 				<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
@@ -77,7 +77,7 @@ export default function FxExpenseCalculatorPage() {
 								Receipt Amount
 							</label>
 							<input
-								className="mt-1.5 w-full rounded-lg border bg-background px-3 py-2 font-mono text-sm"
+								className="mt-1.5 w-full rounded-inputs border border-stone bg-mist px-3 py-2 font-mono text-foreground text-sm"
 								id="fx-amount"
 								min="0"
 								onChange={(e) => setAmount(e.target.value)}
@@ -94,7 +94,7 @@ export default function FxExpenseCalculatorPage() {
 								From
 							</label>
 							<select
-								className="mt-1.5 rounded-lg border bg-background px-3 py-2 text-sm"
+								className="mt-1.5 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 								id="fx-from"
 								onChange={(e) => setFrom(e.target.value)}
 								value={from}
@@ -127,7 +127,7 @@ export default function FxExpenseCalculatorPage() {
 								Workspace Base
 							</label>
 							<select
-								className="mt-1.5 rounded-lg border bg-background px-3 py-2 text-sm"
+								className="mt-1.5 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 								id="fx-to"
 								onChange={(e) => setTo(e.target.value)}
 								value={to}
@@ -141,7 +141,7 @@ export default function FxExpenseCalculatorPage() {
 						</div>
 						<div className="rounded-lg border bg-muted/30 px-4 py-2 text-end">
 							<div className="text-muted-foreground text-xs">Converted Ledger</div>
-							<div className="font-bold font-mono text-lg">
+							<div className="font-medium font-mono text-lg">
 								{conversion
 									? `${to} ${conversion.converted.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
 									: "—"}
@@ -157,7 +157,7 @@ export default function FxExpenseCalculatorPage() {
 				</div>
 
 				<div className="mt-10 rounded-xl border bg-muted/20 p-6">
-					<h2 className="font-semibold text-base">
+					<h2 className="font-medium text-base">
 						Submit foreign-currency receipts straight from Claude
 					</h2>
 					<p className="mt-1 text-muted-foreground text-sm">

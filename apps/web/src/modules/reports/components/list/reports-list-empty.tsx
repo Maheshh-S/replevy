@@ -15,7 +15,7 @@ function ReportsListEmpty({
 	return (
 		<div className={cn("", className)} data-slot="reports-list-empty" {...props}>
 			<div className="container max-w-md">
-				<div className="mb-8 flex w-fit items-center justify-center rounded-sm bg-zinc-100 p-2">
+				<div className="mb-8 flex w-fit items-center justify-center rounded-sm bg-surface-2 p-2">
 					<TrafficConeIcon className="size-5" />
 				</div>
 				<p className="font-medium text-sm">{t("title")}</p>
@@ -52,7 +52,7 @@ function ReportsListNoResults({
 			{...props}
 		>
 			<div className="container max-w-md">
-				<div className="mb-8 flex w-fit items-center justify-center rounded-sm bg-zinc-100 p-2">
+				<div className="mb-8 flex w-fit items-center justify-center rounded-sm bg-surface-2 p-2">
 					<FilterIcon className="size-5" />
 				</div>
 				<p className="font-medium text-sm">{t("title")}</p>

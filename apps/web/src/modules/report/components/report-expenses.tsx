@@ -89,44 +89,44 @@ function ReportExpenses({
 			<div className="mt-6">
 				<table aria-label={tCommon("table.expenses")} className="w-full">
 					<thead>
-						<tr>
+						<tr className="bg-surface-2">
 							<th
-								className="border-slate-200 border-b px-2 py-2 pl-0 text-start font-semibold text-slate-800 text-xs"
+								className="border-border border-b px-2 py-2 pl-0 text-start font-medium text-foreground text-xs"
 								scope="col"
 							>
 								{tExpenses("table.type")}
 							</th>
 							<th
-								className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs"
+								className="border-border border-b px-2 py-2 text-start font-medium text-foreground text-xs"
 								scope="col"
 							>
 								{tExpenses("table.description")}
 							</th>
 							<th
-								className="border-slate-200 border-b px-2 py-2 text-start font-semibold text-slate-800 text-xs"
+								className="border-border border-b px-2 py-2 text-start font-medium text-foreground text-xs"
 								scope="col"
 							>
 								{tExpenses("table.date")}
 							</th>
 							<th
-								className="border-slate-200 border-b px-2 py-2 text-end font-semibold text-slate-800 text-xs"
+								className="border-border border-b px-2 py-2 text-end font-medium text-foreground text-xs"
 								scope="col"
 							>
 								{tExpenses("table.amount")}
 							</th>
-							<th className="w-8 border-slate-200 border-b" scope="col" />
+							<th className="w-8 border-border border-b" scope="col" />
 						</tr>
 					</thead>
 					<tbody>
 						{expenses.map((expense) => (
-							<tr className="border-slate-200 border-b" key={expense.id}>
-								<td className="px-3 py-2.5 pl-0 text-start font-medium text-slate-800">
+							<tr className="border-border border-b" key={expense.id}>
+								<td className="px-3 py-2.5 pl-0 text-start font-medium text-foreground">
 									{t(expenseTypeKeys[expense.type])}
 								</td>
-								<td className="px-3 py-2.5 text-start text-slate-700 text-sm">
+								<td className="px-3 py-2.5 text-start text-foreground text-sm">
 									{expense.description}
 								</td>
-								<td className="px-3 py-2.5 text-start text-slate-700 text-sm">
+								<td className="px-3 py-2.5 text-start text-foreground text-sm">
 									{isSameDay(expense.startDate, expense.endDate) ? (
 										formatDate(expense.startDate, "dd.MM.yyyy")
 									) : (
@@ -136,7 +136,7 @@ function ReportExpenses({
 										</>
 									)}
 								</td>
-								<td className="whitespace-nowrap px-3 py-2.5 text-end font-semibold text-slate-700 text-sm tabular-nums">
+								<td className="whitespace-nowrap px-3 py-2.5 text-end font-medium text-foreground text-sm tabular-nums">
 									<CurrencyAmount amount={expense.amount} />
 								</td>
 								<td className="pl-2">
@@ -154,10 +154,10 @@ function ReportExpenses({
 						<tr>
 							<td></td>
 							<td></td>
-							<td className="px-2 py-2.5 text-end font-semibold text-slate-800 text-sm">
+							<td className="px-2 py-2.5 text-end font-medium text-foreground text-sm">
 								{tExpenses("table.sum")}
 							</td>
-							<td className="px-2 py-2.5 text-end font-semibold text-slate-800 text-sm tabular-nums">
+							<td className="px-2 py-2.5 text-end font-medium text-foreground text-sm tabular-nums">
 								<CurrencyAmount amount={financialData.totalAmount} />
 							</td>
 						</tr>
@@ -188,7 +188,7 @@ function ReportExpensesHeader({
 			data-slot="report-expenses-header"
 			{...props}
 		>
-			<h3 className="font-semibold text-lg text-slate-800">{t("header")}</h3>
+			<h3 className="font-medium text-foreground text-lg">{t("header")}</h3>
 			<CreateExpense
 				disabled={disabled}
 				reportId={reportId}
@@ -243,13 +243,15 @@ function ReportExpensesEmpty({
 			<ReportExpensesHeader reportId={reportId} />
 			<div className="mt-12 flex w-full flex-col items-center justify-center rounded-lg">
 				<div className="max-w-xs">
-					<div className="w-fit rounded-sm bg-slate-100 p-2">
-						<ReceiptIcon className="size-5 text-slate-500" />
+					<div className="w-fit rounded-sm bg-surface-2 p-2">
+						<ReceiptIcon className="size-5 text-muted-foreground" />
 					</div>
-					<p className="mt-6 font-medium text-slate-800 text-sm">
+					<p className="mt-6 font-medium text-foreground text-sm">
 						{t("emptyTitle")}
 					</p>
-					<p className="mt-1 text-slate-500 text-sm">{t("emptyDescription")}</p>
+					<p className="mt-1 text-muted-foreground text-sm">
+						{t("emptyDescription")}
+					</p>
 				</div>
 			</div>
 		</section>

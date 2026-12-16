@@ -178,7 +178,7 @@ function CodeBlock({
 }) {
 	return (
 		<pre
-			className={`overflow-x-auto whitespace-pre-wrap break-all rounded-lg border bg-foreground p-4 font-mono text-xs text-zinc-100 ${className}`}
+			className={`overflow-x-auto whitespace-pre-wrap break-all rounded-lg border bg-foreground p-4 font-mono text-primary-foreground text-xs ${className}`}
 		>
 			{children}
 		</pre>
@@ -197,9 +197,9 @@ function ConnectionCard({
 	action?: React.ReactNode;
 }) {
 	return (
-		<Card className="border-border/60 shadow-xs">
+		<Card className="border-border/60">
 			<CardHeader className="pb-3">
-				<CardTitle className="font-semibold text-base">{title}</CardTitle>
+				<CardTitle className="font-medium text-base">{title}</CardTitle>
 				{description && (
 					<CardDescription className="text-sm">{description}</CardDescription>
 				)}
@@ -325,7 +325,7 @@ export function McpConnectView({
 			<header className="flex h-11 items-center justify-between border-b px-6">
 				<div className="flex items-center gap-2">
 					<SparklesIcon className="size-4 text-muted-foreground" />
-					<h1 className="font-semibold text-sm">Connect AI (MCP)</h1>
+					<h1 className="font-medium text-sm">Connect AI (MCP)</h1>
 				</div>
 				<Badge className="gap-1.5" variant="outline">
 					<span className="size-2 rounded-full bg-foreground" />
@@ -344,7 +344,7 @@ export function McpConnectView({
 								<span className="text-muted-foreground">•</span>
 								<span className="text-muted-foreground">{userEmail}</span>
 							</div>
-							<h2 className="font-medium text-2xl tracking-[-0.01em]">
+							<h2 className="font-medium text-subheading tracking-[-0.01em]">
 								Run Replevy from Claude, ChatGPT, or Cursor
 							</h2>
 							<p className="max-w-2xl text-muted-foreground text-sm">
@@ -542,11 +542,11 @@ export function McpConnectView({
 									>
 										<div>
 											<div className="flex items-center justify-between gap-2">
-												<code className="font-semibold text-primary text-xs">
+												<code className="font-medium text-primary text-xs">
 													{tool.name}
 												</code>
 												<span
-													className={`rounded border px-1.5 py-0.5 font-semibold text-[10px] ${CATEGORY_STYLE[tool.category]}`}
+													className={`rounded-badges border px-1.5 py-0.5 font-medium text-[10px] ${CATEGORY_STYLE[tool.category]}`}
 												>
 													{tool.category}
 												</span>

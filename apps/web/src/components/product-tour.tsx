@@ -634,7 +634,7 @@ function ProductTourInner() {
 					</button>
 				</div>
 
-				<h3 className="mt-3 text-balance font-semibold text-base text-foreground tracking-tight">
+				<h3 className="mt-3 text-balance font-medium text-base text-foreground tracking-tight">
 					{currentStep.title}
 				</h3>
 				<p className="mt-1.5 text-pretty text-muted-foreground text-sm leading-relaxed">

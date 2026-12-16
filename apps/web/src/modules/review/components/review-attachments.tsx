@@ -103,7 +103,7 @@ function AttachmentsHeader({
 			data-slot="attachments-header"
 			{...props}
 		>
-			<p className="font-semibold text-foreground">{t("title")}</p>
+			<p className="font-medium text-foreground">{t("title")}</p>
 			{loading ? (
 				<Skeleton className="h-5 w-7 rounded-full" />
 			) : (
@@ -164,7 +164,7 @@ function AttachmentsDownloadAll({
 
 	return (
 		<Button
-			className={cn("text-blue-500 hover:text-foreground", className)}
+			className={cn("text-muted-foreground hover:text-foreground", className)}
 			data-slot="attachments-download-all"
 			disabled={disabled || attachments.length === 0}
 			onClick={handleDownloadAll}
@@ -237,7 +237,7 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 						</Button>
 					)}
 					<Button
-						className={"cursor-pointer text-blue-500 hover:text-foreground"}
+						className={"cursor-pointer text-muted-foreground hover:text-foreground"}
 						onClick={handleDownload}
 						size={"sm"}
 						variant={"ghost"}
@@ -258,7 +258,7 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 						<div className="relative flex max-h-[75vh] min-h-[200px] items-center justify-center overflow-auto rounded-lg border bg-muted/30 p-2">
 							<Image
 								alt={attachment.originalName}
-								className="max-h-[70vh] w-auto rounded object-contain"
+								className="max-h-[70vh] w-auto rounded-images object-contain"
 								fill
 								src={`/api/attachments/${attachment.id}`}
 								unoptimized

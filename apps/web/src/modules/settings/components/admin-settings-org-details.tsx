@@ -121,11 +121,11 @@ function OrganizationDetailsHeader({
 			className={cn("flex items-start justify-start gap-4", className)}
 			{...props}
 		>
-			<div className="mt-1 flex size-8 items-center justify-center rounded-md bg-foreground font-medium text-white">
+			<div className="mt-1 flex size-8 items-center justify-center rounded-md bg-foreground font-medium text-primary-foreground">
 				{name.charAt(0).toUpperCase()}
 			</div>
 			<div className="space-y-1">
-				<h1 className="font-semibold text-foreground text-lg">{name}</h1>
+				<h1 className="font-medium text-foreground text-lg">{name}</h1>
 				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 		</header>
@@ -151,21 +151,21 @@ function OrganizationDetailsMetrics({
 		<div className={cn("grid grid-cols-4 gap-6", className)} {...props}>
 			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
 				<p className="font-medium text-muted-foreground text-xs">{t("members")}</p>
-				<p className="font-semibold text-2xl text-foreground">{memberCount}</p>
+				<p className="font-medium text-foreground text-subheading">{memberCount}</p>
 			</div>
 			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
 				<p className="font-medium text-muted-foreground text-xs">{t("reports")}</p>
-				<p className="font-semibold text-2xl text-foreground">{reportCount}</p>
+				<p className="font-medium text-foreground text-subheading">{reportCount}</p>
 			</div>
 			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
 				<p className="font-medium text-muted-foreground text-xs">{t("admins")}</p>
-				<p className="font-semibold text-2xl text-foreground">{adminCount}</p>
+				<p className="font-medium text-foreground text-subheading">{adminCount}</p>
 			</div>
 			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
 				<p className="font-medium text-muted-foreground text-xs">
 					{t("invitations")}
 				</p>
-				<p className="font-semibold text-2xl text-foreground">{inviteCount}</p>
+				<p className="font-medium text-foreground text-subheading">{inviteCount}</p>
 			</div>
 		</div>
 	);
@@ -267,7 +267,7 @@ function OrganizationDetailsGeneralForm({
 										>
 											{t("nameLabel")}
 										</FieldLabel>
-										<FieldDescription className="mt-0.5 text-stone-500 text-xs">
+										<FieldDescription className="mt-0.5 text-muted-foreground text-xs">
 											{t("nameDescription")}
 										</FieldDescription>
 									</div>
@@ -302,7 +302,7 @@ function OrganizationDetailsGeneralForm({
 										>
 											{t("slugLabel")}
 										</FieldLabel>
-										<FieldDescription className="mt-0.5 text-stone-500 text-xs">
+										<FieldDescription className="mt-0.5 text-muted-foreground text-xs">
 											{t("slugDescription")}
 										</FieldDescription>
 									</div>
@@ -337,7 +337,7 @@ function OrganizationDetailsGeneralForm({
 										>
 											{t("tenantIdLabel")}
 										</FieldLabel>
-										<FieldDescription className="mt-0.5 text-stone-500 text-xs">
+										<FieldDescription className="mt-0.5 text-muted-foreground text-xs">
 											{t("tenantIdDescription")}
 										</FieldDescription>
 									</div>
@@ -372,7 +372,7 @@ function OrganizationDetailsGeneralForm({
 										>
 											{t("logoUrlLabel")}
 										</FieldLabel>
-										<FieldDescription className="mt-0.5 text-stone-500 text-xs">
+										<FieldDescription className="mt-0.5 text-muted-foreground text-xs">
 											{t("logoUrlDescription")}
 										</FieldDescription>
 									</div>
@@ -436,7 +436,7 @@ function OrganizationDetailsAdmins({
 			{admins.map((admin) => (
 				<div className="group/list-item px-5" key={admin.id}>
 					<div className="flex items-center justify-start gap-4 border-b py-5 group-last/list-item:border-b-0">
-						<div className="flex size-6 items-center justify-center rounded-md bg-foreground font-medium text-white text-xs">
+						<div className="flex size-6 items-center justify-center rounded-md bg-foreground font-medium text-primary-foreground text-xs">
 							{admin.name.charAt(0).toUpperCase()}
 						</div>
 						<div className="flex items-center justify-start gap-3">

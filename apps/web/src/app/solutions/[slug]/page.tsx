@@ -94,7 +94,7 @@ export default async function SolutionPage({
 		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
-				<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
+				<h1 className="font-normal text-heading sm:text-heading-lg">
 					{data.title}
 				</h1>
 				<p className="mt-3 text-base text-muted-foreground leading-relaxed">

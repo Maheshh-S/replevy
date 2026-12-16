@@ -11,7 +11,6 @@ import Link from "next/link";
 import { BetaFeedbackButton } from "@/components/beta-feedback-button";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ProductTourTriggerButton } from "@/components/product-tour";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { CreateReport } from "@/modules/report";
@@ -24,7 +23,7 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 			data-slot="app-navbar"
 			{...props}
 		>
-			<div className="container flex h-16 max-w-7xl items-center justify-start">
+			<div className="container flex h-16 max-w-page items-center justify-start">
 				<SidebarTrigger className={"me-6"} />
 				<div data-tour="command-search">
 					<AppCommandProvider>
@@ -37,7 +36,6 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 						<LocaleSwitcher />
 					</div>
 					<BetaFeedbackButton />
-					<ThemeToggle className={"rounded-full"} />
 					<Link
 						className={buttonVariants({
 							size: "icon-lg",

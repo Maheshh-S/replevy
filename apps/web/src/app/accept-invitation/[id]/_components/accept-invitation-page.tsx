@@ -35,8 +35,8 @@ export function AcceptInvitationPageContent({
 
 	return (
 		<div className="container flex min-h-svh max-w-md items-center">
-			<div className="w-full rounded-2xl border bg-card p-8 shadow-sm">
-				<h1 className="font-semibold text-2xl">{t("title")}</h1>
+			<div className="w-full rounded-2xl border bg-card p-8">
+				<h1 className="font-medium text-subheading">{t("title")}</h1>
 				<p className="mt-2 text-muted-foreground text-sm">
 					{organizationName
 						? t("invitedTo", { organization: organizationName })

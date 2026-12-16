@@ -80,16 +80,13 @@ const PRICING_TIERS = [
 
 export function MarketingNavbar() {
 	return (
-		<header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-			<div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+		<header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md">
+			<div className="mx-auto flex h-16 max-w-page items-center justify-between px-6">
 				<Link
-					className="flex items-center gap-2 font-semibold text-base tracking-tight"
+					className="font-medium text-base text-foreground tracking-tight"
 					href="/welcome"
 				>
-					<span className="flex size-7 items-center justify-center rounded-md bg-foreground font-bold text-background text-xs">
-						R
-					</span>
-					<span>Replevy</span>
+					Replevy
 				</Link>
 				<nav className="flex items-center gap-4 text-sm sm:gap-6">
 					<Link
@@ -131,12 +128,12 @@ export function MarketingNavbar() {
 
 export function PricingSection() {
 	return (
-		<section className="mx-auto max-w-6xl px-6 py-20" id="pricing">
+		<section className="mx-auto max-w-page px-6 py-20" id="pricing">
 			<div className="mx-auto max-w-2xl text-center">
-				<h2 className="font-normal text-3xl tracking-[-0.01em] sm:text-4xl">
+				<h2 className="font-normal text-heading sm:text-heading-lg">
 					Pay for seats. Nothing else.
 				</h2>
-				<p className="mt-3 text-muted-foreground text-sm sm:text-base">
+				<p className="mt-3 text-body-sm text-muted-foreground sm:text-body">
 					Every tier has the same features. The only difference is how many people
 					can work in the workspace.
 				</p>
@@ -162,7 +159,7 @@ export function PricingSection() {
 								)}
 							</div>
 							<div className="mt-4 flex items-baseline gap-1">
-								<span className="font-mono text-3xl tabular-nums tracking-tight">
+								<span className="font-mono text-heading tabular-nums">
 									{tier.price}
 								</span>
 								<span className="text-muted-foreground text-xs">{tier.period}</span>
@@ -342,10 +339,10 @@ export function MarketingLanding() {
 
 				{/* How It Works */}
 				<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
-					<h2 className="mx-auto max-w-6xl font-normal text-2xl tracking-[-0.01em] sm:text-3xl">
+					<h2 className="mx-auto max-w-page font-normal text-subheading sm:text-heading">
 						How it works
 					</h2>
-					<div className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-3">
+					<div className="mx-auto mt-8 grid max-w-page gap-6 md:grid-cols-3">
 						<div className="rounded-xl border bg-card p-6">
 							<ReceiptIcon className="size-5 text-foreground" />
 							<h3 className="mt-4 font-medium text-base">
@@ -376,7 +373,7 @@ export function MarketingLanding() {
 				</section>
 
 				{/* What the record gives you */}
-				<section className="mx-auto max-w-6xl px-6 pt-16">
+				<section className="mx-auto max-w-page px-6 pt-16">
 					<div className="grid gap-4 rounded-xl border bg-muted/20 p-6 sm:grid-cols-3">
 						<div className="flex items-start gap-3">
 							<LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
@@ -415,7 +412,7 @@ export function MarketingLanding() {
 
 				{/* FAQ for Users & AI Answer Engines */}
 				<section className="mx-auto max-w-4xl px-6 py-16" id="faq">
-					<h2 className="text-center font-normal text-2xl tracking-[-0.01em] sm:text-3xl">
+					<h2 className="text-center font-normal text-subheading sm:text-heading">
 						Frequently Asked Questions
 					</h2>
 					<div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -432,7 +429,7 @@ export function MarketingLanding() {
 			</main>
 
 			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
-				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
+				<div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
 					<span>Replevy • Built for Global Teams, Startups &amp; Campuses</span>
 					<Link className="underline hover:text-foreground" href="/about">
 						About
@@ -522,7 +519,7 @@ function PricingStack({ tiers }: { tiers: PricingTier[] }) {
 							{tier.highlighted ? null : tier.name}
 						</h3>
 						<p className="mt-2 flex items-baseline gap-1">
-							<span className="font-medium font-mono text-4xl tracking-tight">
+							<span className="font-medium font-mono text-heading-lg tabular-nums">
 								{tier.price}
 							</span>
 							<span className="text-muted-foreground text-xs">{tier.period}</span>

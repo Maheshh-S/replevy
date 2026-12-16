@@ -72,18 +72,18 @@ const SAMPLE_REPORTS: SampleReport[] = [
 
 export function MarketingHero() {
 	return (
-		<section className="mx-auto max-w-[1200px] px-6 pt-16 pb-14 lg:pt-24 lg:pb-20">
+		<section className="mx-auto max-w-page px-6 pt-16 pb-14 lg:pt-24 lg:pb-20">
 			<div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
 				{/* The argument. */}
 				<div className="fade-in slide-in-from-bottom-1 animate-in duration-200 lg:col-span-5">
-					<h1 className="font-normal text-4xl text-foreground leading-[1.05] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
+					<h1 className="font-normal text-foreground text-heading sm:text-heading-lg lg:text-display">
 						The reimbursement record your finance team trusts.
 					</h1>
-					<p className="mt-5 max-w-md text-base text-muted-foreground leading-relaxed sm:text-lg">
+					<p className="mt-5 max-w-md text-body-sm text-muted-foreground sm:text-body-lg">
 						Employees file receipts. Managers approve. Your ledger stays exact.
 					</p>
 					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-						<Link className={buttonVariants({ size: "lg" })} href="/auth">
+						<Link className={buttonVariants({ size: "hero" })} href="/auth">
 							Start free workspace
 							<ArrowRightIcon className="size-4" />
 						</Link>

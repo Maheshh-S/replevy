@@ -99,7 +99,7 @@ function AppSidebar({
 				className="flex h-11 items-center justify-center border-base-200 border-b p-0"
 				data-tour="org-switcher"
 			>
-				<AppSidebarMenu triggerClassName="h-11 hover:bg-base-100 px-4  rounded-none w-full" />
+				<AppSidebarMenu triggerClassName="h-11 hover:bg-base-100 px-4 rounded-none w-full" />
 			</SidebarHeader>
 			<SidebarContent>
 				<SidebarGroup>

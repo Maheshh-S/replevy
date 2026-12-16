@@ -104,7 +104,7 @@ function createAdminReportsColumns({
 			),
 			cell: ({ row }) => (
 				<Link
-					className="font-semibold text-base-800"
+					className="font-medium text-base-800"
 					href={ROUTES.ADMIN_REVIEW_REPORT(row.original.id)}
 				>
 					{row.original.title}
@@ -180,11 +180,11 @@ function createAdminReportsColumns({
 						className={cn(
 							"flex items-center justify-start gap-1.5",
 							row.original.status === "DRAFT" && "text-muted-foreground",
-							row.original.status === "PENDING_APPROVAL" && "text-yellow-600",
-							row.original.status === "NEEDS_REVISION" && "text-orange-600",
-							row.original.status === "ACCEPTED" && "text-lime-600",
-							row.original.status === "PAID" && "text-green-600",
-							row.original.status === "REJECTED" && "text-red-600",
+							row.original.status === "PENDING_APPROVAL" && "text-status-pending-ink",
+							row.original.status === "NEEDS_REVISION" && "text-status-revision",
+							row.original.status === "ACCEPTED" && "text-status-accepted-ink",
+							row.original.status === "PAID" && "text-foreground",
+							row.original.status === "REJECTED" && "text-destructive",
 						)}
 					>
 						<Icon className={cn("size-3.5 opacity-80")} />

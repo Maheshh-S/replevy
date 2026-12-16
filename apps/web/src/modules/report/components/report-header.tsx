@@ -115,12 +115,12 @@ function ReportHeaderBreadcrumb({
 			{...props}
 		>
 			<Link
-				className="font-medium text-slate-500 text-sm"
+				className="font-medium text-muted-foreground text-sm"
 				href={ROUTES.USER_REPORTS_LIST()}
 			>
 				{t("breadcrumb")}
 			</Link>
-			<ChevronRightIcon className="ms-1 me-0 size-4 text-slate-400" />
+			<ChevronRightIcon className="ms-1 me-0 size-4 text-foreground-faint" />
 			<Button
 				className={
 					"flex items-center justify-center gap-2 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground"
@@ -181,7 +181,9 @@ function ReportHeaderTitle({
 			data-slot="report-header-title"
 			{...props}
 		>
-			<h1 className="font-semibold text-2xl text-slate-800">{reportTitle}</h1>
+			<h1 className="font-medium text-foreground text-subheading">
+				{reportTitle}
+			</h1>
 			<HeaderStatusBadge className="mt-1 hidden md:flex" status={reportStatus} />
 		</div>
 	);
@@ -192,12 +194,15 @@ const statusBadgeVariants = cva(
 	{
 		variants: {
 			status: {
-				DRAFT: "border-slate-300 bg-slate-100 text-slate-700",
-				PENDING_APPROVAL: "border-yellow-300 bg-yellow-50 text-yellow-700",
-				NEEDS_REVISION: "border-orange-300 bg-orange-50 text-orange-700",
-				REJECTED: "border-red-300 bg-red-50 text-red-700",
-				ACCEPTED: "border-green-300 bg-green-50 text-green-700",
-				PAID: "border-green-300 bg-green-50 text-green-700",
+				DRAFT: "border-border bg-surface-2 text-foreground",
+				PENDING_APPROVAL:
+					"border-status-pending/40 bg-status-pending/10 text-status-pending-ink",
+				NEEDS_REVISION:
+					"border-status-revision/40 bg-status-revision/10 text-status-revision-ink",
+				REJECTED: "border-destructive/40 bg-destructive/10 text-destructive",
+				ACCEPTED:
+					"border-status-accepted/40 bg-status-accepted/10 text-status-accepted-ink",
+				PAID: "border-status-paid bg-status-paid text-status-paid-ink",
 			},
 		},
 	},
@@ -243,9 +248,9 @@ function ReportSubtitle({
 			data-slot="report-subtitle"
 			{...props}
 		>
-			<CornerDownRightIcon className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
+			<CornerDownRightIcon className="mt-0.5 size-3.5 shrink-0 text-foreground-faint" />
 			<div className="flex flex-col items-start justify-start gap-x-2 gap-y-1 sm:flex-row">
-				<p className="text-slate-500">
+				<p className="text-muted-foreground">
 					{t.rich("submittedBy", {
 						bold: (chunks) => (
 							<span className="font-medium text-foreground">{chunks}</span>
@@ -253,8 +258,8 @@ function ReportSubtitle({
 						ownerName: reportOwnerName,
 					})}
 				</p>
-				<p className="hidden shrink-0 text-slate-400 sm:block">•</p>
-				<p className="shrink-0 text-slate-500">
+				<p className="hidden shrink-0 text-foreground-faint sm:block">•</p>
+				<p className="shrink-0 text-muted-foreground">
 					{t("createdAgo", {
 						timeAgo: formatDistanceToNow(reportCreatedAt, {
 							addSuffix: true,
@@ -509,7 +514,7 @@ function ReportHeaderEditTitle({
 									field.state.meta.isTouched && !field.state.meta.isValid;
 								return (
 									<Field data-invalid={isInvalid}>
-										<FieldLabel className="text-slate-800" htmlFor={field.name}>
+										<FieldLabel className="text-foreground" htmlFor={field.name}>
 											{t("fieldLabel")}
 										</FieldLabel>
 										<Input

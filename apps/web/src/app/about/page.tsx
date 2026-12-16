@@ -15,7 +15,7 @@ export default function AboutPage() {
 			<MarketingNavbar />
 			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16" id="main">
 				<header className="flex flex-col gap-4">
-					<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
+					<h1 className="font-normal text-heading sm:text-heading-lg">
 						About Replevy
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">

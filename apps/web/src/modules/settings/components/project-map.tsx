@@ -21,13 +21,13 @@ function ProjectMap({ content }: { content: string }) {
 							h1: ({ ...props }) => (
 								<h2
 									{...props}
-									className="mt-8 font-semibold text-base-800 text-xl first:mt-0"
+									className="mt-8 font-medium text-base-800 text-xl first:mt-0"
 								/>
 							),
 							h2: ({ ...props }) => (
 								<h3
 									{...props}
-									className="mt-7 font-semibold text-base-800 text-lg first:mt-0"
+									className="mt-7 font-medium text-base-800 text-lg first:mt-0"
 								/>
 							),
 							h3: ({ ...props }) => (
@@ -48,7 +48,7 @@ function ProjectMap({ content }: { content: string }) {
 							),
 							li: ({ ...props }) => <li {...props} className="pl-1" />,
 							strong: ({ ...props }) => (
-								<strong {...props} className="font-semibold text-base-800" />
+								<strong {...props} className="font-medium text-base-800" />
 							),
 							a: ({ ...props }) => (
 								<a
@@ -71,7 +71,7 @@ function ProjectMap({ content }: { content: string }) {
 							code: ({ ...props }) => (
 								<code
 									{...props}
-									className="rounded bg-base-100 px-1 py-0.5 font-mono text-xs"
+									className="rounded-inputs bg-base-100 px-1 py-0.5 font-mono text-xs"
 								/>
 							),
 							table: ({ ...props }) => (
@@ -85,7 +85,7 @@ function ProjectMap({ content }: { content: string }) {
 							th: ({ ...props }) => (
 								<th
 									{...props}
-									className="border-base-300 border-b px-3 py-2 font-semibold"
+									className="border-base-300 border-b px-3 py-2 font-medium"
 								/>
 							),
 							td: ({ ...props }) => (

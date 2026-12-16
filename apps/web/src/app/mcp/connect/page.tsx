@@ -54,13 +54,13 @@ export default async function McpConnectPage({
 			className="flex min-h-screen items-center justify-center bg-background px-4 py-12"
 			id="main"
 		>
-			<div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm">
+			<div className="w-full max-w-md rounded-2xl border bg-card p-6">
 				<div className="mb-5 flex items-center gap-2.5">
 					<div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
 						<SparklesIcon className="size-5" />
 					</div>
 					<div>
-						<h1 className="font-semibold text-base">Connect AI Agent to Replevy</h1>
+						<h1 className="font-medium text-base">Connect AI Agent to Replevy</h1>
 						<p className="text-muted-foreground text-xs">
 							Universal Browser Device Authorization
 						</p>
@@ -69,8 +69,8 @@ export default async function McpConnectPage({
 
 				{!pairCode || isExpiredOrInvalid ? (
 					<div className="space-y-4">
-						<div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-sm">
-							<AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+						<div className="flex items-start gap-2.5 rounded-lg border border-status-pending/40 bg-status-pending/10 p-3.5 text-sm">
+							<AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-status-pending" />
 							<div className="space-y-1">
 								<p className="font-medium text-foreground">
 									{!pairCode
@@ -88,7 +88,7 @@ export default async function McpConnectPage({
 							</div>
 						</div>
 						<Link
-							className="inline-flex h-9 w-full items-center justify-center rounded-md border bg-background px-4 font-medium text-sm hover:bg-muted"
+							className="inline-flex h-10 w-full items-center justify-center rounded-buttons border border-stone bg-transparent px-5 font-medium text-sm hover:bg-surface-hover"
 							href="/mcp"
 						>
 							Go to Connect AI (MCP)
@@ -98,13 +98,13 @@ export default async function McpConnectPage({
 					<div className="space-y-4">
 						<p className="text-muted-foreground text-sm">
 							Sign in to Replevy to authorize pairing code{" "}
-							<span className="rounded bg-muted px-1.5 py-0.5 font-mono font-semibold text-foreground text-xs">
+							<span className="rounded-inputs bg-muted px-1.5 py-0.5 font-medium font-mono text-foreground text-xs">
 								{pairCode}
 							</span>
 							.
 						</p>
 						<Link
-							className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 font-medium text-primary-foreground text-sm hover:bg-primary/90"
+							className="inline-flex h-10 w-full items-center justify-center rounded-buttons bg-primary px-5 font-medium text-primary-foreground text-sm hover:bg-primary/90"
 							href="/auth"
 						>
 							Sign in to Continue
@@ -120,7 +120,7 @@ export default async function McpConnectPage({
 							organization first.
 						</p>
 						<Link
-							className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 font-medium text-primary-foreground text-sm hover:bg-primary/90"
+							className="inline-flex h-10 w-full items-center justify-center rounded-buttons bg-primary px-5 font-medium text-primary-foreground text-sm hover:bg-primary/90"
 							href="/onboarding"
 						>
 							Create Workspace

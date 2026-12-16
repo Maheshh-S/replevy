@@ -136,7 +136,7 @@ function OnboardingCreateOrganizationForm({
 							className={cn(
 								"rounded-lg border px-2.5 py-2 text-start text-xs transition-colors",
 								orgType === opt.value
-									? "border-primary bg-primary/10 font-semibold text-foreground"
+									? "border-primary bg-primary/10 font-medium text-foreground"
 									: "bg-white text-muted-foreground hover:border-foreground/30",
 							)}
 							key={opt.value}
@@ -155,7 +155,7 @@ function OnboardingCreateOrganizationForm({
 						Base Settlement Currency
 					</span>
 					<select
-						className="h-9 w-full rounded-md border bg-white px-2.5 text-sm"
+						className="h-10 w-full rounded-inputs border border-stone bg-mist px-2.5 text-foreground text-sm"
 						onChange={(e) => setBaseCurrency(e.target.value)}
 						value={baseCurrency}
 					>
@@ -172,7 +172,7 @@ function OnboardingCreateOrganizationForm({
 						Workspace Language
 					</span>
 					<select
-						className="h-9 w-full rounded-md border bg-white px-2.5 text-sm"
+						className="h-10 w-full rounded-inputs border border-stone bg-mist px-2.5 text-foreground text-sm"
 						onChange={(e) => setDefaultLocale(e.target.value as LocaleValue)}
 						value={defaultLocale}
 					>

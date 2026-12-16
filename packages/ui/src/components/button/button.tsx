@@ -24,7 +24,8 @@ const buttonVariants = cva(
 					"hover:border-accent-700 hover:bg-accent-700",
 				],
 				outline: [
-					"border border-border bg-background",
+					// Duna secondary: transparent fill, 1px Stone hairline, pill radius.
+					"border border-stone bg-transparent",
 					"text-foreground [&_svg:not([class*='text-'])]:text-muted-foreground",
 					"hover:bg-surface-hover",
 				],
@@ -41,15 +42,20 @@ const buttonVariants = cva(
 				],
 			},
 			size: {
-				xs: "h-6 gap-2 px-1.5 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 [&_svg:not([class*='size-'])]:size-3",
+				// Duna: primary pill, 10-12px vertical / 18-24px horizontal padding,
+				// 14-16px label. Default lands on the 40px touch target.
+				xs: "h-7 gap-2 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
 				default:
-					"h-8 gap-2 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
-				sm: "h-7 gap-2 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-				lg: "h-9 gap-2 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-4",
+					"h-10 gap-2 px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4",
+				sm: "h-8 gap-2 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
+				lg: "h-11 gap-2 px-6 has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5 [&_svg:not([class*='size-'])]:size-4",
+				// Duna large pill: 60px radius, hero-scale vertical padding.
+				hero:
+					"h-auto gap-2 rounded-large-buttons px-7 py-5 text-base has-data-[icon=inline-end]:pr-6 has-data-[icon=inline-start]:pl-6 [&_svg:not([class*='size-'])]:size-5",
 				"icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
-				icon: "size-8 [&_svg:not([class*='size-'])]:size-3.5",
-				"icon-sm": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
-				"icon-lg": "size-9 [&_svg:not([class*='size-'])]:size-4",
+				icon: "size-10 [&_svg:not([class*='size-'])]:size-4",
+				"icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-3.5",
+				"icon-lg": "size-11 [&_svg:not([class*='size-'])]:size-5",
 			},
 		},
 		defaultVariants: {

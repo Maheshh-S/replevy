@@ -429,7 +429,7 @@ function UpdateCostUnitForm({
 				</form>
 				<div className="mt-12 flex flex-nowrap items-start justify-between gap-8">
 					<div className="space-y-2">
-						<Label className="text-red-600" htmlFor={"delete-cost-unit"}>
+						<Label className="text-destructive" htmlFor={"delete-cost-unit"}>
 							{t("deleteSectionLabel")}
 						</Label>
 						<FieldDescription>

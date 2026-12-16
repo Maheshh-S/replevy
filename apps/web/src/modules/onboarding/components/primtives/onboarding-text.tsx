@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 function OnboardingTitle({ className, ...props }: React.ComponentProps<"h1">) {
 	return (
 		<h1
-			className={cn("font-semibold text-base-800 text-lg", className)}
+			className={cn("font-medium text-base-800 text-lg", className)}
 			data-slot="onboarding-title"
 			{...props}
 		/>

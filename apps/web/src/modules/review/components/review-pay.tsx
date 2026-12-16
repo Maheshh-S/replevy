@@ -98,7 +98,7 @@ function ReviewPay({
 						<Suspense fallback={<ReportEPCCodeLoading />}>
 							<ErrorBoundary fallbackRender={(_error) => <ReportEPCCodeError />}>
 								<div>
-									<p className="mb-2 font-semibold text-slate-800">
+									<p className="mb-2 font-medium text-foreground">
 										{tHeader("giroCodeLabel")}
 									</p>
 									<div className="w-full max-w-32">
@@ -288,7 +288,7 @@ function ReportEPCCodeError({
 			data-slot="epc-code-error"
 			{...props}
 		>
-			<TriangleAlertIcon className="mb-4 size-5 text-amber-500" />
+			<TriangleAlertIcon className="mb-4 size-5 text-status-pending" />
 			<p className="text-center font-medium text-foreground text-sm">
 				{tHeader("epcCodeErrorTitle")}
 			</p>

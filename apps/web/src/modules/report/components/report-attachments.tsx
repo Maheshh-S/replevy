@@ -68,7 +68,7 @@ function AttachmentsHeader({
 			data-slot="report-expenses-header"
 			{...props}
 		>
-			<h3 className="font-semibold text-lg text-slate-800">{t("header")}</h3>
+			<h3 className="font-medium text-foreground text-lg">{t("header")}</h3>
 		</div>
 	);
 }
@@ -88,13 +88,15 @@ function AttachmentsEmpty({
 			<AttachmentsHeader />
 			<div className="mt-12 flex w-full flex-col items-center justify-center rounded-lg">
 				<div className="max-w-xs">
-					<div className="w-fit rounded-sm bg-slate-100 p-2">
-						<FileIcon className="size-5 text-slate-500" />
+					<div className="w-fit rounded-sm bg-surface-2 p-2">
+						<FileIcon className="size-5 text-muted-foreground" />
 					</div>
-					<p className="mt-6 font-medium text-slate-800 text-sm">
+					<p className="mt-6 font-medium text-foreground text-sm">
 						{t("emptyTitle")}
 					</p>
-					<p className="mt-1 text-slate-500 text-sm">{t("emptyDescription")}</p>
+					<p className="mt-1 text-muted-foreground text-sm">
+						{t("emptyDescription")}
+					</p>
 				</div>
 			</div>
 		</section>
@@ -202,14 +204,16 @@ function AttachmentRow({
 			data-slot="attachment-row"
 			{...props}
 		>
-			<div className="flex size-9 items-center justify-center rounded-sm bg-slate-100">
-				<FileIcon className="size-5 text-slate-600" />
+			<div className="flex size-9 items-center justify-center rounded-sm bg-surface-2">
+				<FileIcon className="size-5 text-muted-foreground" />
 			</div>
 			<div className="ms-4 space-y-0.5">
-				<p className="font-medium text-slate-800 text-sm">
+				<p className="font-medium text-foreground text-sm">
 					{attachment.originalName}
 				</p>
-				<p className="text-slate-500 text-xs">{formatBytes(attachment.size)}</p>
+				<p className="text-muted-foreground text-xs">
+					{formatBytes(attachment.size)}
+				</p>
 			</div>
 			<div className="ms-8 flex items-center justify-center gap-2">
 				<Button

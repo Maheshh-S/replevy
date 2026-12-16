@@ -109,7 +109,7 @@ function createMembersGridColumns(
 			),
 			cell: ({ row }) => {
 				return (
-					<span className="flex items-center justify-start gap-2.5 font-semibold text-slate-800">
+					<span className="flex items-center justify-start gap-2.5 font-medium text-foreground">
 						<Avatar size="sm">
 							<AvatarImage src={row.original.user.image ?? undefined} />
 							<AvatarFallback>
@@ -160,7 +160,7 @@ function createMembersGridColumns(
 				if (roles.includes("admin")) {
 					return (
 						<Badge className="pl-1.25" variant={"outline"}>
-							<CircleIcon className="text-muted-foreground **:fill-status-accepted" />
+							<CircleIcon className="text-muted-foreground **:fill-foreground" />
 							{t("roles.admin")}
 						</Badge>
 					);
@@ -168,7 +168,7 @@ function createMembersGridColumns(
 
 				return (
 					<Badge className="pl-1.25" variant={"outline"}>
-						<CircleIcon className="text-white **:fill-orange-500" />
+						<CircleIcon className="text-muted-foreground **:fill-muted-foreground" />
 						{t("roles.member")}
 					</Badge>
 				);
@@ -198,9 +198,7 @@ function createMembersGridColumns(
 					}}
 					render={
 						<Button
-							className={
-								"shadow-none ring-0 group-hover/row:shadow-sm group-hover/row:ring-1"
-							}
+							className={"ring-0 group-hover/row:ring-1"}
 							size={"icon-sm"}
 							variant={"outline"}
 						>
@@ -317,12 +315,12 @@ function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 					<GridFooter>
 						<GridRow>
 							<GridCell colSpan={columns.length}>
-								<div className="flex flex-wrap justify-between gap-4 border-slate-200">
-									<span className="text-slate-500 text-sm">
+								<div className="flex flex-wrap justify-between gap-4 border-border">
+									<span className="text-muted-foreground text-sm">
 										{t("table.unitsCount", { count: data.pagination.totalCount })}
 									</span>
 									<div className="flex items-center justify-center gap-2">
-										<span className="me-2 text-slate-500 text-sm">
+										<span className="me-2 text-muted-foreground text-sm">
 											{t("table.pageIndicator", {
 												current: pagination.pageIndex + 1,
 												total: data.pagination.pageCount,
@@ -382,7 +380,7 @@ function DomainAutoJoinCard() {
 	return (
 		<div className="space-y-4 rounded-lg border bg-card p-6">
 			<div className="space-y-1">
-				<h3 className="font-semibold text-base">Domain Auto-Join Rules</h3>
+				<h3 className="font-medium text-base">Domain Auto-Join Rules</h3>
 				<p className="text-muted-foreground text-sm">
 					Users with a verified email matching these domains automatically join this
 					organization on sign-in.
@@ -416,7 +414,7 @@ function DomainAutoJoinCard() {
 							@{rule.value}
 							<button
 								aria-label={`Remove ${rule.value}`}
-								className="cursor-pointer rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-destructive"
+								className="cursor-pointer rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-destructive"
 								onClick={() => removeRule.mutate({ id: rule.id })}
 								type="button"
 							>

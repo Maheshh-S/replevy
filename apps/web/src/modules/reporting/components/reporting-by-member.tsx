@@ -68,7 +68,7 @@ function ReportingByMembersCard({
 				data-slot="reporting-expense-types"
 				{...props}
 			>
-				<p className="mb-3 font-semibold text-foreground text-xs">
+				<p className="mb-3 font-medium text-foreground text-xs">
 					{t("loadingTitle")}
 				</p>
 				<Skeleton className="h-8 w-16" />
@@ -122,15 +122,14 @@ function ReportingByMembersCard({
 								<div
 									className={cn(
 										"size-2.5 rounded-sm bg-chart-1",
-										index === 0 && "bg-red-500",
-										index === 1 && "bg-orange-500",
-										index === 2 && "bg-amber-500",
-										index === 3 && "bg-yellow-500",
-										index === 4 && "bg-yellow-400",
+										index === 0 && "bg-chart-5",
+										index === 1 && "bg-chart-4",
+										index === 2 && "bg-chart-3",
+										index === 3 && "bg-chart-2",
 									)}
 								/>
 								<span className="truncate text-foreground">{row.label}</span>
-								<span className="ms-auto shrink-0 font-semibold text-foreground">
+								<span className="ms-auto shrink-0 font-medium text-foreground">
 									₹{row.amount.toFixed(2)}
 								</span>
 							</li>

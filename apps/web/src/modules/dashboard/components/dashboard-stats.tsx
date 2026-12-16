@@ -118,7 +118,7 @@ function DashboardChart({ className, ...props }: React.ComponentProps<"div">) {
 				/>
 			</div>
 			<div className="mt-2">
-				<p className="font-medium text-slate-800 text-xl tabular-nums">
+				<p className="font-medium text-body-lg text-foreground tabular-nums">
 					<CurrencyAmount amount={total} />
 				</p>
 			</div>
@@ -219,11 +219,11 @@ function DashboardCreatedReports({
 			data-slot="dashboard-created-reports"
 			{...props}
 		>
-			<p className="font-medium text-slate-800 text-xs">
+			<p className="font-medium text-foreground text-xs">
 				{t("createdReportsLabel")}
 			</p>
-			<p className="mt-4 font-medium text-3xl text-slate-800">{data.count}</p>
-			<p className="mt-2 text-slate-500 text-xs">{t("last365Days")}</p>
+			<p className="mt-4 font-medium text-foreground text-heading">{data.count}</p>
+			<p className="mt-2 text-muted-foreground text-xs">{t("last365Days")}</p>
 		</div>
 	);
 }
@@ -259,11 +259,11 @@ function DashboardAcceptedReports({
 			data-slot="dashboard-accepted-reports"
 			{...props}
 		>
-			<p className="font-medium text-slate-800 text-xs">
+			<p className="font-medium text-foreground text-xs">
 				{t("acceptedReportsLabel")}
 			</p>
-			<p className="mt-4 font-medium text-3xl text-slate-800">{data.count}</p>
-			<p className="mt-2 text-slate-500 text-xs">{t("last365Days")}</p>
+			<p className="mt-4 font-medium text-foreground text-heading">{data.count}</p>
+			<p className="mt-2 text-muted-foreground text-xs">{t("last365Days")}</p>
 		</div>
 	);
 }

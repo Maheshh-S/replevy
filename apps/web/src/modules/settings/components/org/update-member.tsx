@@ -267,22 +267,22 @@ function UpdateMemberForm({
 												<SelectGroup>
 													<SelectItem
 														className={cn(
-															"focus:bg-slate-100 focus:text-slate-800 not-data-[variant=destructive]:focus:**:text-slate-800",
+															"focus:bg-surface-hover focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground",
 															"**:data-[slot='item-text']:items-center",
 														)}
 														value={"admin"}
 													>
-														<CircleIcon className="size-2.5 text-muted-foreground **:fill-status-accepted" />
+														<CircleIcon className="size-2.5 text-muted-foreground **:fill-foreground" />
 														{t("roleOptions.admin")}
 													</SelectItem>
 													<SelectItem
 														className={cn(
-															"focus:bg-slate-100 focus:text-slate-800 not-data-[variant=destructive]:focus:**:text-slate-800",
+															"focus:bg-surface-hover focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground",
 															"**:data-[slot='item-text']:items-center",
 														)}
 														value={"member"}
 													>
-														<CircleIcon className="size-2.5 text-white **:fill-orange-500 group-focus/item:**:text-slate-100!" />
+														<CircleIcon className="size-2.5 text-muted-foreground **:fill-muted-foreground group-focus/item:**:text-foreground!" />
 														{t("roleOptions.member")}
 													</SelectItem>
 												</SelectGroup>

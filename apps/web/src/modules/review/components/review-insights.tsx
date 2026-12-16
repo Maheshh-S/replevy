@@ -52,18 +52,18 @@ export function ReviewInsights({ reportId }: { reportId: string }) {
 	const budget = insights.budget;
 	const pct = Math.min(budget?.utilizationPct ?? 0, 100);
 	const barColor = budget?.overBudget
-		? "bg-red-500"
+		? "bg-destructive"
 		: (budget?.utilizationPct ?? 0) >= 80
-			? "bg-amber-500"
-			: "bg-emerald-500";
+			? "bg-status-pending"
+			: "bg-status-accepted";
 
 	return (
 		<section className="mt-8 space-y-3 rounded-lg border bg-muted/20 p-4">
 			<div className="flex items-center justify-between">
-				<h3 className="font-semibold text-sm">Finance &amp; Compliance Checks</h3>
+				<h3 className="font-medium text-sm">Finance &amp; Compliance Checks</h3>
 				{insights.duplicates.length === 0 ? (
 					<Badge className="gap-1" variant="secondary">
-						<CheckCircle2Icon className="size-3 text-emerald-600" />
+						<CheckCircle2Icon className="size-3 text-status-accepted" />
 						No duplicates detected
 					</Badge>
 				) : (
@@ -85,7 +85,7 @@ export function ReviewInsights({ reportId }: { reportId: string }) {
 						<span
 							className={
 								budget.overBudget
-									? "font-semibold text-red-600"
+									? "font-medium text-destructive"
 									: "text-muted-foreground"
 							}
 						>
@@ -100,8 +100,8 @@ export function ReviewInsights({ reportId }: { reportId: string }) {
 			)}
 
 			{insights.duplicates.length > 0 && (
-				<div className="space-y-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
-					<p className="flex items-center gap-1.5 font-semibold text-amber-700 dark:text-amber-400">
+				<div className="space-y-1.5 rounded-md border border-status-pending/40 bg-status-pending/10 p-3 text-xs">
+					<p className="flex items-center gap-1.5 font-medium text-status-pending-ink">
 						<ShieldAlertIcon className="size-3.5" />
 						Potential Duplicate Claims Detected
 					</p>

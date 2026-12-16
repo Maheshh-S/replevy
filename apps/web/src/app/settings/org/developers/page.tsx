@@ -75,7 +75,7 @@ export default function OrgDevelopersPage() {
 	return (
 		<main className="mx-auto max-w-4xl space-y-8 p-6" id="main">
 			<div>
-				<h1 className="font-bold text-2xl tracking-tight">
+				<h1 className="font-medium text-subheading">
 					Developer API &amp; Webhooks v2
 				</h1>
 				<p className="mt-1 text-muted-foreground text-sm">
@@ -90,13 +90,13 @@ export default function OrgDevelopersPage() {
 				className="space-y-4 rounded-xl border bg-card p-5"
 				data-tour="org-dev-apikeys"
 			>
-				<div className="flex items-center gap-2 font-semibold text-base">
+				<div className="flex items-center gap-2 font-medium text-base">
 					<KeyIcon className="size-4" />
 					Organization API Keys
 				</div>
 
 				{revealedKey ? (
-					<div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs">
+					<div className="rounded-lg border border-status-accepted/40 bg-status-accepted/10 p-3 text-xs">
 						<p className="font-medium">
 							Copy your new API key now (shown only once):
 						</p>
@@ -113,7 +113,7 @@ export default function OrgDevelopersPage() {
 					}}
 				>
 					<input
-						className="flex-1 rounded-lg border bg-background px-3 py-2 text-sm"
+						className="flex-1 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 						onChange={(e) => setKeyName(e.target.value)}
 						placeholder="e.g. Zapier Production Sync"
 						value={keyName}
@@ -163,13 +163,13 @@ export default function OrgDevelopersPage() {
 
 			{/* Webhooks v2 */}
 			<section className="space-y-4 rounded-xl border bg-card p-5">
-				<div className="flex items-center gap-2 font-semibold text-base">
+				<div className="flex items-center gap-2 font-medium text-base">
 					<WebhookIcon className="size-4" />
 					Signed Outbound Webhooks
 				</div>
 
 				{revealedSecret ? (
-					<div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs">
+					<div className="rounded-lg border border-status-accepted/40 bg-status-accepted/10 p-3 text-xs">
 						<p className="font-medium">Webhook HMAC Signing Secret (copy now):</p>
 						<code className="mt-1 block break-all font-mono">{revealedSecret}</code>
 					</div>
@@ -187,7 +187,7 @@ export default function OrgDevelopersPage() {
 					}}
 				>
 					<input
-						className="flex-1 rounded-lg border bg-background px-3 py-2 text-sm"
+						className="flex-1 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 						onChange={(e) => setWebhookUrl(e.target.value)}
 						placeholder="https://hooks.yourapp.com/replevy"
 						type="url"
@@ -246,7 +246,7 @@ export default function OrgDevelopersPage() {
 
 			<section className="space-y-3 rounded-xl border bg-card p-5">
 				<div className="flex items-center justify-between gap-2">
-					<h2 className="font-semibold text-sm">REST API v1 Quick Start</h2>
+					<h2 className="font-medium text-sm">REST API v1 Quick Start</h2>
 					<Button
 						onClick={async () => {
 							await navigator.clipboard.writeText(

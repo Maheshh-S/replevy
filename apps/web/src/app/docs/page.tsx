@@ -80,7 +80,7 @@ export default function DocsPage() {
 			<MarketingNavbar />
 			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16" id="main">
 				<header className="space-y-3">
-					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
+					<h1 className="font-medium text-heading sm:text-heading-lg">
 						Replevy API &amp; MCP Server Documentation
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">
@@ -90,7 +90,7 @@ export default function DocsPage() {
 				</header>
 
 				<section className="space-y-3 rounded-xl border bg-card p-6">
-					<h2 className="font-semibold text-lg">Endpoint &amp; Authentication</h2>
+					<h2 className="font-medium text-lg">Endpoint &amp; Authentication</h2>
 					<ul className="space-y-1.5 text-muted-foreground text-sm">
 						<li>
 							<strong className="text-foreground">MCP Endpoint:</strong>{" "}
@@ -143,11 +143,11 @@ export default function DocsPage() {
 				</section>
 
 				<section className="space-y-4">
-					<h2 className="font-semibold text-xl">Available MCP Tools (13)</h2>
+					<h2 className="font-medium text-xl">Available MCP Tools (13)</h2>
 					<div className="grid gap-3 sm:grid-cols-2">
 						{MCP_TOOLS.map((tool) => (
 							<div className="rounded-xl border bg-card p-4" key={tool.name}>
-								<code className="font-mono font-semibold text-foreground text-xs">
+								<code className="font-medium font-mono text-foreground text-xs">
 									{tool.name}
 								</code>
 								<p className="mt-1 text-muted-foreground text-xs leading-relaxed">

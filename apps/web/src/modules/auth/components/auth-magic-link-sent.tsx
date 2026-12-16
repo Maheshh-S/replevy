@@ -1,11 +1,9 @@
 "use client";
 
 import { ArrowLeftIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import ReplevyIcon from "public/assets/replevy-icon-light.svg";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -23,8 +21,7 @@ function AuthMagicLinkSent({
 
 	return (
 		<div className={cn("relative z-20 w-full max-w-sm", className)} {...props}>
-			<Image alt="" className="size-8" src={ReplevyIcon} />
-			<p className="mt-10 font-semibold text-base-800 text-lg">{t("title")}</p>
+			<p className="font-medium text-base-800 text-lg">{t("title")}</p>
 			<p className="mt-0.5 text-base-500 text-sm">
 				{email
 					? t.rich("body", {

@@ -57,7 +57,7 @@ function ReportDetails({
 	if (reportQuery.error || financialQuery.error) {
 		return (
 			<aside className={cn("", className)} data-slot="report-details" {...props}>
-				<h3 className="font-semibold text-lg text-slate-800">{t("title")}</h3>
+				<h3 className="font-medium text-foreground text-lg">{t("title")}</h3>
 				<p className="mt-6 text-center font-medium text-destructive text-sm">
 					{t("loadError")}
 				</p>
@@ -69,7 +69,7 @@ function ReportDetails({
 
 	return (
 		<aside className={cn("", className)} data-slot="report-details" {...props}>
-			<h3 className="font-semibold text-lg text-slate-800">{t("title")}</h3>
+			<h3 className="font-medium text-foreground text-lg">{t("title")}</h3>
 			<div className="mt-6 space-y-6">
 				<ReportDetail
 					icon={<IndianRupeeIcon />}
@@ -236,10 +236,10 @@ function ReportDetail<T extends string | number | Date>({
 			data-slot="report-detail"
 			{...props}
 		>
-			<p className="font-medium text-slate-800 text-sm">{title}</p>
+			<p className="font-medium text-foreground text-sm">{title}</p>
 			<div>
 				{disableCopy ? (
-					<span className="flex -translate-x-1.5 items-start justify-start gap-2 rounded-sm px-1.5 py-1 text-slate-700 text-sm *:text-start [&_svg:not([class*='mt-'])]:mt-0.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-slate-500 [&_svg]:shrink-0">
+					<span className="flex -translate-x-1.5 items-start justify-start gap-2 rounded-sm px-1.5 py-1 text-foreground text-sm *:text-start [&_svg:not([class*='mt-'])]:mt-0.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:shrink-0">
 						{icon}
 						{render?.(value) || formatValue(value)}
 					</span>
@@ -249,7 +249,7 @@ function ReportDetail<T extends string | number | Date>({
 						onClick={handleCopy}
 						type="button"
 					>
-						<span className="flex items-start justify-start gap-2 rounded-sm px-1.5 py-1 text-start text-slate-700 text-sm transition-colors group-hover/button:bg-slate-100 [&_svg:not([class*='mt-'])]:mt-0.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-slate-500 [&_svg]:shrink-0">
+						<span className="flex items-start justify-start gap-2 rounded-sm px-1.5 py-1 text-start text-foreground text-sm transition-colors group-hover/button:bg-surface-2 [&_svg:not([class*='mt-'])]:mt-0.5 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:shrink-0">
 							{icon}
 							{render?.(value) || formatValue(value)}
 						</span>
@@ -263,14 +263,14 @@ function ReportDetail<T extends string | number | Date>({
 									key="check"
 									transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
 								>
-									<CheckIcon className="size-4 text-slate-500" />
+									<CheckIcon className="size-4 text-muted-foreground" />
 								</motion.span>
 							) : (
 								<motion.span
 									className="mt-1.25 flex size-4 shrink-0 items-center justify-center opacity-0 transition-opacity group-hover/button:opacity-100"
 									key="copy"
 								>
-									<CopyIcon className="size-4 text-slate-500" />
+									<CopyIcon className="size-4 text-muted-foreground" />
 								</motion.span>
 							)}
 						</AnimatePresence>

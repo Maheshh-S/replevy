@@ -50,7 +50,7 @@ function DialogContent({
 			>
 				<DialogPrimitive.Popup
 					className={cn(
-						"group/dialog-content data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-full min-h-0 w-full flex-col rounded-2xl bg-card text-foreground outline-none ring-1 ring-border duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in data-[size=default]:sm:max-w-md",
+						"group/dialog-content data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-full min-h-0 w-full flex-col rounded-cards bg-card text-foreground outline-none ring-1 ring-border duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in data-[size=default]:sm:max-w-md",
 						className,
 					)}
 					data-size={size}
@@ -75,7 +75,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<ScrollArea
-			className="min-h-0 flex-auto border-base-200 border-t"
+			className="min-h-0 flex-auto border-border border-t"
 			data-slot="dialog-body"
 		>
 			<div className={cn("px-6 py-8", className)} {...props} />
@@ -87,7 +87,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			className={cn(
-				"flex shrink-0 flex-col-reverse gap-2 rounded-b-xl border-base-300 border-t bg-base-50 px-6 py-5 sm:flex-row sm:justify-end",
+				"flex shrink-0 flex-col-reverse gap-2 rounded-b-cards border-border border-t bg-surface-2 px-6 py-5 sm:flex-row sm:justify-end",
 				className,
 			)}
 			data-slot="dialog-footer"
@@ -102,7 +102,7 @@ function DialogTitle({
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
 	return (
 		<DialogPrimitive.Title
-			className={cn("font-semibold text-base-800 text-lg/6", className)}
+			className={cn("font-medium text-foreground text-lg/6", className)}
 			data-slot="dialog-title"
 			{...props}
 		/>
@@ -116,7 +116,7 @@ function DialogDescription({
 	return (
 		<DialogPrimitive.Description
 			className={cn(
-				"text-balance text-base-500 text-sm/5 md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+				"text-balance text-muted-foreground text-sm/5 md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
 				className,
 			)}
 			data-slot="dialog-description"

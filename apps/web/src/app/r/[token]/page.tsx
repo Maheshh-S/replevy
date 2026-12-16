@@ -39,9 +39,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 					<p className="font-mono text-muted-foreground text-xs">
 						Shared report · #{report.tag}
 					</p>
-					<h1 className="mt-1 font-normal text-2xl tracking-[-0.01em]">
-						{report.title}
-					</h1>
+					<h1 className="mt-1 font-normal text-subheading">{report.title}</h1>
 					<p className="mt-1 text-muted-foreground text-sm">
 						{report.organization.name} · {report.costUnit.tag} ·{" "}
 						{report.costUnit.title}
@@ -51,7 +49,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 					<span className="inline-block rounded-full border bg-muted px-3 py-1 font-medium text-xs">
 						{report.status}
 					</span>
-					<p className="mt-2 font-bold text-xl">
+					<p className="mt-2 font-medium text-xl">
 						{formatMoney(total, baseCurrency)}
 					</p>
 				</div>
@@ -75,7 +73,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 			</section>
 
 			<section className="space-y-3">
-				<h2 className="font-semibold text-base">Itemized Expenses</h2>
+				<h2 className="font-medium text-base">Itemized Expenses</h2>
 				<div className="divide-y rounded-xl border">
 					{report.expenses.map((exp) => {
 						const origCurrency = exp.originalCurrency ?? baseCurrency;

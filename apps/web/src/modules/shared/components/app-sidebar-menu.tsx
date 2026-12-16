@@ -76,7 +76,7 @@ function SidebarMenuTrigger({
 	return (
 		<DropdownMenuTrigger
 			className={cn(
-				"flex h-8 w-full items-center justify-center gap-3 rounded-md px-2 py-1.5 pr-2.5 font-medium text-slate-800 text-sm transition-colors hover:bg-slate-100",
+				"flex h-8 w-full items-center justify-center gap-3 rounded-md px-2 py-1.5 pr-2.5 font-medium text-foreground text-sm transition-colors hover:bg-surface-2",
 				className,
 			)}
 			data-slot="app-sidebar-menu-trigger"
@@ -97,8 +97,8 @@ function SidebarMenuTrigger({
 					{data.name.charAt(0).toUpperCase()}
 				</span>
 			)}
-			<span className="truncate font-semibold">{data.name}</span>
-			<ChevronDownIcon className="ms-auto size-4 shrink-0 text-slate-500" />
+			<span className="truncate font-medium">{data.name}</span>
+			<ChevronDownIcon className="ms-auto size-4 shrink-0 text-muted-foreground" />
 		</DropdownMenuTrigger>
 	);
 }
@@ -244,7 +244,7 @@ function SidebarMenuOrgsButton({
 								key={org.id}
 								onClick={() => handleOrgChange(org.id)}
 							>
-								<span className="flex size-6 items-center justify-center rounded-xs bg-slate-100 font-medium text-slate-600 text-xs leading-none">
+								<span className="flex size-6 items-center justify-center rounded-xs bg-surface-2 font-medium text-muted-foreground text-xs leading-none">
 									{org.name.charAt(0).toUpperCase()}
 								</span>
 								<span className="truncate">{org.name}</span>

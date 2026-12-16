@@ -5,7 +5,7 @@ export default function AppLoading() {
 		<div
 			aria-busy="true"
 			aria-label="Loading workspace"
-			className="fade-in container max-w-7xl animate-in space-y-6 py-8 duration-150"
+			className="fade-in container max-w-page animate-in space-y-6 py-8 duration-150"
 			role="status"
 		>
 			<div className="flex items-center justify-between gap-4">

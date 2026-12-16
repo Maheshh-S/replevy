@@ -61,7 +61,7 @@ function ExpensesHeader({
 		<header className={cn("", className)} data-slot="review-header" {...props}>
 			<HeaderStatusIcon status={report.status} />
 			<div className="mt-8">
-				<h1 className="font-semibold text-2xl text-base-800">
+				<h1 className="font-medium text-base-800 text-subheading">
 					<span className="me-2 text-base-500">#{report.tag} </span>
 					{report.title}
 				</h1>
@@ -109,12 +109,13 @@ function HeaderStatusIcon({
 		<div
 			className={cn(
 				"flex size-10 items-center justify-center rounded-sm",
-				status === "DRAFT" && "bg-base-500",
-				status === "PENDING_APPROVAL" && "bg-yellow-500 text-yellow-50",
-				status === "NEEDS_REVISION" && "bg-orange-500 text-orange-50",
-				status === "REJECTED" && "bg-red-500 text-red-50",
-				status === "ACCEPTED" && "bg-green-500 text-green-50",
-				status === "PAID" && "bg-lime-500 text-lime-50",
+				status === "DRAFT" && "bg-status-draft text-primary-foreground",
+				status === "PENDING_APPROVAL" &&
+					"bg-status-pending text-primary-foreground",
+				status === "NEEDS_REVISION" && "bg-status-revision text-primary-foreground",
+				status === "REJECTED" && "bg-status-rejected text-primary-foreground",
+				status === "ACCEPTED" && "bg-status-accepted text-primary-foreground",
+				status === "PAID" && "bg-status-paid text-status-paid-ink",
 				className,
 			)}
 			data-slot="component"

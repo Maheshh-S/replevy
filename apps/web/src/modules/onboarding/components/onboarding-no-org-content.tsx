@@ -41,7 +41,7 @@ async function OnboardingNoOrgContent({
 			data-slot="onboarding-no-org-content"
 			{...props}
 		>
-			<div className="mb-8 w-fit rounded-md bg-muted p-2 shadow-sm ring-1 ring-zinc-700/10">
+			<div className="mb-8 w-fit rounded-md bg-muted p-2 ring-1 ring-border">
 				<BuildingIcon className="size-5 text-muted-foreground" />
 			</div>
 			<OnboardingTitle className="mt-10">{t("title")}</OnboardingTitle>
@@ -78,8 +78,8 @@ async function OnboardingNoOrgContent({
 				{emailVerified ? (
 					<OnboardingCreateOrganizationForm className="mt-3" userEmail={userEmail} />
 				) : (
-					<div className="mt-3 rounded-md bg-amber-50 px-3 py-2">
-						<p className="text-amber-900 text-sm">
+					<div className="mt-3 rounded-md bg-status-pending/10 px-3 py-2">
+						<p className="text-sm text-status-pending-ink">
 							{t("needsVerification", { email: userEmail })}
 						</p>
 						{/* The ask appears where it matters, with the action that

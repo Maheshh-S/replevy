@@ -62,11 +62,11 @@ export function McpConnectConsentClient({
 	if (authorizedOrg) {
 		return (
 			<div className="space-y-4 text-center">
-				<div className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+				<div className="mx-auto flex size-12 items-center justify-center rounded-full bg-status-accepted/10 text-status-accepted">
 					<CheckCircle2Icon className="size-6" />
 				</div>
 				<div className="space-y-1">
-					<h2 className="font-semibold text-lg">AI Agent Connected</h2>
+					<h2 className="font-medium text-lg">AI Agent Connected</h2>
 					<p className="text-muted-foreground text-sm">
 						Authorized access to <strong>{authorizedOrg}</strong> for{" "}
 						<span className="font-mono">{userEmail}</span>.
@@ -94,7 +94,7 @@ export function McpConnectConsentClient({
 				</div>
 				<div className="flex items-center justify-between">
 					<span className="text-muted-foreground text-xs">Pairing Code</span>
-					<span className="rounded bg-primary/10 px-2 py-0.5 font-mono font-semibold text-primary text-xs">
+					<span className="rounded-inputs bg-primary/10 px-2 py-0.5 font-medium font-mono text-primary text-xs">
 						{pairCode}
 					</span>
 				</div>
@@ -108,7 +108,7 @@ export function McpConnectConsentClient({
 					Workspace to authorize
 				</label>
 				<select
-					className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+					className="h-10 w-full rounded-inputs border border-stone bg-mist px-3 text-foreground text-sm"
 					id="mcp-workspace-select"
 					onChange={(e) => setSelectedOrgId(e.target.value)}
 					value={selectedOrgId}

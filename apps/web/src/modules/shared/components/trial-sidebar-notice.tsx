@@ -50,16 +50,13 @@ function TrialSidebarNotice({
 
 	return (
 		<div
-			className={cn(
-				"rounded-lg bg-white p-3 shadow-xs ring-1 ring-base-700/10",
-				className,
-			)}
+			className={cn("rounded-lg bg-white p-3 ring-1 ring-base-700/10", className)}
 			data-slot="trial-sidebar-notice"
 			{...props}
 		>
 			<div className="flex items-center gap-2">
 				<InfoIcon className="size-4 shrink-0 text-accent-500" />
-				<p className="font-semibold text-accent-700 text-sm">{t("trial.title")}</p>
+				<p className="font-medium text-accent-700 text-sm">{t("trial.title")}</p>
 			</div>
 			<p className="mt-1.5 text-base-500 text-xs">{description}</p>
 			{isOwner ? (

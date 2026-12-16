@@ -61,9 +61,7 @@ export default function PreSpendPage() {
 	return (
 		<div className="mx-auto max-w-5xl space-y-8 p-6">
 			<div>
-				<h1 className="font-normal text-2xl tracking-[-0.01em]">
-					Pre-spend approvals
-				</h1>
+				<h1 className="font-normal text-subheading">Pre-spend approvals</h1>
 				<p className="mt-1 text-muted-foreground text-sm">
 					Ask for sign-off before booking travel, software or a club purchase, so the
 					spend is agreed before it happens.
@@ -94,7 +92,7 @@ export default function PreSpendPage() {
 						Title
 					</label>
 					<input
-						className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+						className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 						id="ps-title"
 						onChange={(e) => setTitle(e.target.value)}
 						placeholder="Bengaluru DevConf Travel & Stay"
@@ -108,7 +106,7 @@ export default function PreSpendPage() {
 							Estimated Amount
 						</label>
 						<input
-							className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+							className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 							id="ps-amount"
 							min="1"
 							onChange={(e) => setEstimatedAmount(e.target.value)}
@@ -124,7 +122,7 @@ export default function PreSpendPage() {
 							Currency
 						</label>
 						<select
-							className="mt-1 w-full rounded-lg border bg-background px-2 py-2 text-sm"
+							className="mt-1 w-full rounded-inputs border border-stone bg-mist px-2 py-2 text-foreground text-sm"
 							id="ps-currency"
 							onChange={(e) => setCurrency(e.target.value)}
 							value={currency}
@@ -142,7 +140,7 @@ export default function PreSpendPage() {
 						Cost Center (optional)
 					</label>
 					<select
-						className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+						className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 						id="ps-cc"
 						onChange={(e) => setCostCenterId(e.target.value)}
 						value={costCenterId}
@@ -160,7 +158,7 @@ export default function PreSpendPage() {
 						Purpose / Notes
 					</label>
 					<input
-						className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+						className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
 						id="ps-purpose"
 						onChange={(e) => setPurpose(e.target.value)}
 						placeholder="Train tickets + 1 night hotel"
@@ -178,15 +176,15 @@ export default function PreSpendPage() {
 			<div className="grid gap-3 sm:grid-cols-3">
 				<div className="rounded-xl border bg-card p-4">
 					<p className="text-muted-foreground text-xs">Pending Review</p>
-					<p className="mt-1 font-bold text-2xl">{pendingCount}</p>
+					<p className="mt-1 font-medium text-subheading">{pendingCount}</p>
 				</div>
 				<div className="rounded-xl border bg-card p-4">
 					<p className="text-muted-foreground text-xs">Approved &amp; Ready</p>
-					<p className="mt-1 font-bold text-2xl">{approvedCount}</p>
+					<p className="mt-1 font-medium text-subheading">{approvedCount}</p>
 				</div>
 				<div className="rounded-xl border bg-card p-4">
 					<p className="text-muted-foreground text-xs">Converted to Claims</p>
-					<p className="mt-1 font-bold text-2xl">{convertedCount}</p>
+					<p className="mt-1 font-medium text-subheading">{convertedCount}</p>
 				</div>
 			</div>
 
@@ -220,7 +218,7 @@ export default function PreSpendPage() {
 						>
 							<div>
 								<div className="flex items-center gap-2">
-									<span className="font-semibold text-sm">{req.title}</span>
+									<span className="font-medium text-sm">{req.title}</span>
 									<Badge variant="outline">{req.status}</Badge>
 								</div>
 								<p className="mt-1 text-muted-foreground text-xs">

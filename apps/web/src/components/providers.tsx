@@ -3,38 +3,27 @@
 import { FieldErrorFormatProvider, TooltipProvider } from "@reimbursex/ui";
 import { MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import type * as React from "react";
 import { useCallback } from "react";
 import { NavigationProgress } from "./navigation-progress";
 
-export function Providers({
-	children,
-	...props
-}: React.ComponentProps<typeof NextThemesProvider>) {
+export function Providers({ children }: { children: React.ReactNode }) {
 	return (
 		<NuqsAdapter>
-			<NextThemesProvider
-				attribute="class"
-				defaultTheme="light"
-				disableTransitionOnChange
-				forcedTheme="light"
-				{...props}
-			>
-				{/* reducedMotion="user" makes every `motion` component follow the
-				    OS prefers-reduced-motion setting; the CSS media query in
-				    globals.css covers plain CSS transitions/animations. */}
-				<MotionConfig reducedMotion="user">
-					<NavigationProgress />
-					{/* One provider for every tooltip: they open without delay, and once
-					    one is open its neighbours open instantly too. */}
-					<TooltipProvider>
-						<ValidationMessages>{children}</ValidationMessages>
-					</TooltipProvider>
-				</MotionConfig>
-			</NextThemesProvider>
+			{/* Duna is a light-only system (DESIGN.md §2): no theme provider. */}
+			{/* reducedMotion="user" makes every `motion` component follow the
+			    OS prefers-reduced-motion setting; the CSS media query in
+			    globals.css covers plain CSS transitions/animations. */}
+			<MotionConfig reducedMotion="user">
+				<NavigationProgress />
+				{/* One provider for every tooltip: they open without delay, and once
+				    one is open its neighbours open instantly too. */}
+				<TooltipProvider>
+					<ValidationMessages>{children}</ValidationMessages>
+				</TooltipProvider>
+			</MotionConfig>
 		</NuqsAdapter>
 	);
 }

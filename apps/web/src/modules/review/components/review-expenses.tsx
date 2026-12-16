@@ -156,7 +156,7 @@ function ExpensesTable({
 			{...props}
 		>
 			<thead>
-				<tr className="border-b">
+				<tr className="border-b bg-surface-2">
 					<th
 						className="py-3 text-start font-medium text-muted-foreground text-xs"
 						scope="col"
@@ -261,7 +261,7 @@ function ExpensesHeader({
 			data-slot="expenses-header"
 			{...props}
 		>
-			<p className="font-semibold text-foreground">{t("title")}</p>
+			<p className="font-medium text-foreground">{t("title")}</p>
 			{loading ? (
 				<Skeleton className="h-5 w-7 rounded-full" />
 			) : (
@@ -302,7 +302,7 @@ function ExportButton({
 
 	return (
 		<Button
-			className={cn("text-blue-500 hover:text-foreground", className)}
+			className={cn("text-muted-foreground hover:text-foreground", className)}
 			data-slot="attachments-download-all"
 			disabled={disabled || expenses.length === 0}
 			onClick={handleExport}

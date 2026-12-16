@@ -36,7 +36,7 @@ function OrgSettingsAllowances() {
 	return (
 		<main id="main">
 			<div className="space-y-1">
-				<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+				<h1 className="font-medium text-foreground text-lg">{t("title")}</h1>
 				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 			<div className="mt-12">

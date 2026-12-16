@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import ReplevyLogo from "public/assets/replevy-logo.svg";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -18,16 +16,18 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 	const t = useTranslations("modules.legal");
 
 	return (
-		<main className="min-h-svh bg-stone-50" id="main">
+		<main className="min-h-svh bg-background" id="main">
 			<div className="mx-auto w-full max-w-5xl md:px-8">
 				<div className="flex flex-col gap-8 border-border border-x px-6 py-12 md:px-12">
 					<div className="flex shrink-0 flex-wrap items-center justify-between gap-4">
 						<Link href="/">
-							<Image alt="Replevy Logo" className="h-5 w-fit" src={ReplevyLogo} />
+							<span className="font-medium text-base text-foreground tracking-tight">
+								Replevy
+							</span>
 						</Link>
 					</div>
 					<article className="w-full max-w-3xl">
-						<h1 className="font-semibold text-2xl text-foreground">
+						<h1 className="font-medium text-foreground text-subheading">
 							{document.title}
 						</h1>
 						<p className="mt-1 text-muted-foreground text-sm">
@@ -40,13 +40,13 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 									h1: ({ ...props }) => (
 										<h2
 											{...props}
-											className="mt-6 font-semibold text-foreground text-lg first:mt-0"
+											className="mt-6 font-medium text-foreground text-lg first:mt-0"
 										/>
 									),
 									h2: ({ ...props }) => (
 										<h3
 											{...props}
-											className="mt-6 font-semibold text-base text-foreground first:mt-0"
+											className="mt-6 font-medium text-base text-foreground first:mt-0"
 										/>
 									),
 									h3: ({ ...props }) => (
@@ -67,12 +67,12 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 									),
 									li: ({ ...props }) => <li {...props} className="pl-1" />,
 									strong: ({ ...props }) => (
-										<strong {...props} className="font-semibold text-foreground" />
+										<strong {...props} className="font-medium text-foreground" />
 									),
 									a: ({ ...props }) => (
 										<a
 											{...props}
-											className="font-medium text-blue-700 underline underline-offset-4"
+											className="font-medium text-info underline underline-offset-4"
 										/>
 									),
 								}}

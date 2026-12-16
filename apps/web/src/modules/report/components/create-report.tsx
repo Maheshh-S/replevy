@@ -153,7 +153,7 @@ function CreateReportBody({
 					<p className="mt-1 text-base-500 text-xs">
 						{t("noBankingDetails.textPrefix")}{" "}
 						<Link
-							className="no-underline! font-semibold text-accent-600 transition-colors hover:text-accent-400"
+							className="no-underline! font-medium text-accent-600 transition-colors hover:text-accent-400"
 							href={ROUTES.SETTINGS_USER_BANK_DETAILS()}
 						>
 							{t("noBankingDetails.linkText")}
@@ -296,7 +296,7 @@ function CreateReportForm({
 						return (
 							<Field data-invalid={isInvalid}>
 								<FieldLabel
-									className="mb-1 font-semibold text-base text-base-800"
+									className="mb-1 font-medium text-base text-base-800"
 									htmlFor={field.name}
 								>
 									{t("fields.title")}
@@ -323,7 +323,7 @@ function CreateReportForm({
 						return (
 							<Field data-invalid={isInvalid}>
 								<FieldLabel
-									className="mb-1 font-semibold text-base text-base-800"
+									className="mb-1 font-medium text-base text-base-800"
 									htmlFor={field.name}
 								>
 									{t("fields.description")}
@@ -352,7 +352,7 @@ function CreateReportForm({
 						return (
 							<Field data-invalid={isInvalid}>
 								<FieldLabel
-									className="mb-1 font-semibold text-base text-base-800"
+									className="mb-1 font-medium text-base text-base-800"
 									htmlFor={field.name}
 								>
 									{t("fields.bankingDetails")}
@@ -379,7 +379,7 @@ function CreateReportForm({
 								<FieldDescription className="max-w-prose font-normal text-base-500 text-sm/relaxed">
 									{t("fields.bankingDetailsHelperPrefix")}{" "}
 									<Link
-										className="no-underline! font-semibold text-accent-600 transition-colors hover:text-accent-400"
+										className="no-underline! font-medium text-accent-600 transition-colors hover:text-accent-400"
 										href={ROUTES.SETTINGS_USER_BANK_DETAILS()}
 									>
 										{t("fields.bankingDetailsHelperLink")}
@@ -405,7 +405,7 @@ function CreateReportForm({
 						return (
 							<Field className="gap-3" data-invalid={isInvalid}>
 								<FieldLabel
-									className="font-semibold text-base text-base-800"
+									className="font-medium text-base text-base-800"
 									htmlFor={field.name}
 								>
 									{t("fields.costUnit")}

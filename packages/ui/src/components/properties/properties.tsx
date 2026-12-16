@@ -128,14 +128,14 @@ function PropertyValue<T extends string | Date | number>({
 							key="check"
 							transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
 						>
-							<CheckIcon className="size-3.5 text-slate-500" />
+							<CheckIcon className="size-3.5 text-muted-foreground" />
 						</motion.span>
 					) : (
 						<motion.span
 							className="absolute -right-4 flex size-3.5 shrink-0 translate-x-full items-center justify-center opacity-0 transition-opacity group-hover/property-value:opacity-100"
 							key="copy"
 						>
-							<CopyIcon className="size-4 text-slate-500" />
+							<CopyIcon className="size-4 text-muted-foreground" />
 						</motion.span>
 					)}
 				</AnimatePresence>

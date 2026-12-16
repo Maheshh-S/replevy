@@ -8,7 +8,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
 	return (
 		<CheckboxPrimitive.Root
 			className={cn(
-				"peer sm relative flex size-4 shrink-0 items-center justify-center rounded-xs shadow-sm outline-none outline-transparent outline-offset-3 ring-1 ring-base-700/10 transition-colors",
+				"peer sm relative flex size-4 shrink-0 items-center justify-center rounded-xs outline-none outline-transparent outline-offset-3 ring-1 ring-stone transition-colors",
 				// after
 				"after:absolute after:-inset-x-3 after:-inset-y-2",
 				// focus
@@ -16,10 +16,10 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
 				// disabled
 				"group-has-disabled/field:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
 				// invalid
-				"aria-invalid:outline-2 aria-invalid:outline-red-500 aria-invalid:outline-solid",
+				"aria-invalid:outline-2 aria-invalid:outline-destructive aria-invalid:outline-solid",
 				// checked
-				"data-checked:bg-accent-600 data-checked:text-white data-checked:shadow-accent-600/30 data-checked:ring-accent-600",
-				"data-indeterminate:bg-accent-600 data-indeterminate:text-white data-indeterminate:shadow-accent-600/30 data-indeterminate:ring-accent-600",
+				"data-checked:bg-accent-600 data-checked:text-primary-foreground data-checked:ring-accent-600",
+				"data-indeterminate:bg-accent-600 data-indeterminate:text-primary-foreground data-indeterminate:ring-accent-600",
 				className,
 			)}
 			data-slot="checkbox"

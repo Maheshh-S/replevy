@@ -42,9 +42,9 @@ type BaseEventProps = {
 function EventMeta({ actor, createdAt }: BaseEventProps) {
 	return (
 		<div className="flex items-center gap-1.5 text-sm">
-			<span className="font-medium text-slate-900">{actor.name}</span>
-			<span className="text-slate-400">·</span>
-			<span className="text-slate-500">{formatTimeElapsed(createdAt)}</span>
+			<span className="font-medium text-foreground">{actor.name}</span>
+			<span className="text-foreground-faint">·</span>
+			<span className="text-muted-foreground">{formatTimeElapsed(createdAt)}</span>
 		</div>
 	);
 }
@@ -64,7 +64,7 @@ function ReportCreatedEvent({
 				<p>
 					<InlineActor actor={event.actor} /> {t("created")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -95,14 +95,14 @@ function ReportUpdatedEvent({
 	return (
 		<EventItem data-slot="report-updated-event" {...props}>
 			<EventIconColumn>
-				<PencilIcon className="text-slate-500" />
+				<PencilIcon className="text-muted-foreground" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					<InlineActor actor={event.actor} />{" "}
 					{t.rich("updated", {
 						bold: (chunks) => (
-							<span className="font-semibold text-slate-800">{chunks}</span>
+							<span className="font-medium text-foreground">{chunks}</span>
 						),
 						labels,
 					})}
@@ -122,13 +122,13 @@ function ReportDeletedEvent({
 	return (
 		<EventItem data-slot="report-deleted-event" {...props}>
 			<EventIconColumn>
-				<FileXIcon className="text-red-500" />
+				<FileXIcon className="text-destructive" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					<InlineActor actor={event.actor} /> {t("deleted")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -192,7 +192,7 @@ function ReportSubmittedEvent({
 				<SendIcon className="text-muted-foreground" />
 				{resubmitted && (
 					<div className="absolute right-1/8 bottom-1/8 flex size-3.5 translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full bg-white">
-						<RefreshCcwIcon className="size-2.5 text-slate-700" />
+						<RefreshCcwIcon className="size-2.5 text-foreground" />
 					</div>
 				)}
 			</EventIconColumn>
@@ -204,7 +204,7 @@ function ReportSubmittedEvent({
 					)}{" "}
 					{t("submittedSuffix")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -224,13 +224,13 @@ function ReportRevisionRequestedEvent({
 	return (
 		<EventItem data-slot="report-revision-event" {...props}>
 			<EventIconColumn>
-				<RefreshCcwIcon className="text-orange-500" />
+				<RefreshCcwIcon className="text-status-revision" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					{t("revisionRequestedPrefix")} <InlineActor actor={event.actor} />
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -250,14 +250,14 @@ function ReportAcceptedEvent({
 	return (
 		<EventItem data-slot="report-accepted-event" {...props}>
 			<EventIconColumn>
-				<BadgeCheckIcon className="text-green-500" />
+				<BadgeCheckIcon className="text-status-accepted" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					{t("acceptedPrefix")} <InlineActor actor={event.actor} />{" "}
 					{t("acceptedSuffix")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -277,13 +277,13 @@ function ReportPaidEvent({
 	return (
 		<EventItem data-slot="report-paid-event" {...props}>
 			<EventIconColumn>
-				<StatusIcons.PAID className="text-green-500" />
+				<StatusIcons.PAID className="text-foreground" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					{t("paidPrefix")} <InlineActor actor={event.actor} /> {t("paidSuffix")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -303,14 +303,14 @@ function ReportRejectedEvent({
 	return (
 		<EventItem data-slot="report-rejected-event" {...props}>
 			<EventIconColumn>
-				<BadgeXIcon className="text-red-500" />
+				<BadgeXIcon className="text-destructive" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					{t("rejectedPrefix")} <InlineActor actor={event.actor} />{" "}
 					{t("rejectedSuffix")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -328,17 +328,17 @@ function ReportCommentAddedEvent({
 	return (
 		<EventItem data-slot="report-comment-event" {...props}>
 			<EventIconColumn>
-				<MessageSquareIcon className="text-slate-500" />
+				<MessageSquareIcon className="text-muted-foreground" />
 			</EventIconColumn>
 			<EventContent className="grow flex-col gap-y-2">
 				<div className="flex flex-wrap gap-x-1 gap-y-0.5">
 					<p>
 						<InlineActor actor={event.actor} /> {t("commented")}
 					</p>
-					<span className="block text-slate-500">•</span>
+					<span className="block text-muted-foreground">•</span>
 					<EventDate date={event.createdAt} />
 				</div>
-				<div className="w-full max-w-xl rounded-lg rounded-tl-none border border-slate-200 p-4 text-slate-600 text-sm">
+				<div className="w-full max-w-xl rounded-lg rounded-tl-none border border-border p-4 text-muted-foreground text-sm">
 					<p>{event.text}</p>
 				</div>
 			</EventContent>
@@ -360,15 +360,15 @@ function ExpenseAddedEvent({
 	return (
 		<EventItem data-slot="expense-added-event" {...props}>
 			<EventIconColumn>
-				<FilePlusIcon className="text-blue-500" />
+				<FilePlusIcon className="text-muted-foreground" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					<InlineActor actor={event.actor} /> {t("expenseAddedPrefix")}{" "}
-					<span className="font-semibold text-slate-800">{expenseTypeLabel}</span>{" "}
+					<span className="font-medium text-foreground">{expenseTypeLabel}</span>{" "}
 					{t("expenseAddedSuffix")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -386,13 +386,13 @@ function ExpenseUpdatedEvent({
 	return (
 		<EventItem data-slot="expense-updated-event" {...props}>
 			<EventIconColumn>
-				<FilePenIcon className="text-blue-500" />
+				<FilePenIcon className="text-muted-foreground" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					<InlineActor actor={event.actor} /> {t("expenseUpdated")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -412,13 +412,13 @@ function ExpenseDeletedEvent({
 	return (
 		<EventItem data-slot="expense-deleted-event" {...props}>
 			<EventIconColumn>
-				<FileXIcon className="text-red-500" />
+				<FileXIcon className="text-destructive" />
 			</EventIconColumn>
 			<EventContent>
 				<p>
 					<InlineActor actor={event.actor} /> {t("expenseDeleted")}
 				</p>
-				<span className="block text-slate-500">•</span>
+				<span className="block text-muted-foreground">•</span>
 				<EventDate date={event.createdAt} />
 			</EventContent>
 		</EventItem>
@@ -435,7 +435,7 @@ function AttachmentAddedEvent({
 	return (
 		<div>
 			<EventMeta actor={actor} createdAt={createdAt} />
-			<p className="text-slate-700 text-sm">
+			<p className="text-foreground text-sm">
 				{t("attachmentAdded")} <span className="font-medium">{fileName}</span>
 			</p>
 		</div>
@@ -452,7 +452,7 @@ function AttachmentDeletedEvent({
 	return (
 		<div>
 			<EventMeta actor={actor} createdAt={createdAt} />
-			<p className="text-slate-700 text-sm">
+			<p className="text-foreground text-sm">
 				{t("attachmentDeleted")} <span className="font-medium">{fileName}</span>
 			</p>
 		</div>
@@ -467,7 +467,7 @@ function UnknownEvent({
 	return (
 		<div>
 			<EventMeta actor={actor} createdAt={createdAt} />
-			<p className="text-slate-500 text-sm">{action}</p>
+			<p className="text-muted-foreground text-sm">{action}</p>
 		</div>
 	);
 }
@@ -507,7 +507,7 @@ function EventDate({
 	return (
 		<Tooltip data-slot="event-date">
 			<TooltipTrigger
-				className={cn("block text-slate-500 text-xs", className)}
+				className={cn("block text-muted-foreground text-xs", className)}
 				{...props}
 			>
 				{formatDistanceToNow(date, {
@@ -535,7 +535,7 @@ function EventIconColumn({
 			{...props}
 		>
 			<div className="relative size-3.5 shrink-0">{children}</div>
-			<div className="w-px flex-1 border-slate-200 border-r group-last/item:hidden" />
+			<div className="w-px flex-1 border-border border-r group-last/item:hidden" />
 		</div>
 	);
 }
@@ -553,7 +553,7 @@ function InlineActor({
 	return (
 		<Tooltip>
 			<TooltipTrigger>
-				<span className={cn("font-semibold text-slate-800", className)} {...props}>
+				<span className={cn("font-medium text-foreground", className)} {...props}>
 					<span>{actor.name.split(" ")[0]}</span>
 				</span>
 			</TooltipTrigger>
@@ -739,7 +739,7 @@ function ReportActivityHeader({
 			data-slot="report-activity-header"
 			{...props}
 		>
-			<h3 className="font-semibold text-lg text-slate-800">{t("header")}</h3>
+			<h3 className="font-medium text-foreground text-lg">{t("header")}</h3>
 		</div>
 	);
 }

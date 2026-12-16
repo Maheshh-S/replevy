@@ -45,7 +45,7 @@ export function ListItem({ className, ...props }: React.ComponentProps<"li">) {
 	return (
 		<li
 			className={cn(
-				"group/list-item flex items-center justify-start gap-2 py-(--list-py) ps-1 pe-8 text-sm hover:bg-muted/60 data-selected:bg-primary/10 dark:data-selected:bg-primary/20",
+				"group/list-item flex items-center justify-start gap-2 py-(--list-py) ps-1 pe-8 text-sm hover:bg-muted/60 data-selected:bg-primary/10",
 				'group-data-[layout="compact"]/list:h-8.5 group-data-[layout="default"]/list:h-10 group-data-[layout="loose"]/list:h-12',
 				"[&:hover_[role='checkbox']]:opacity-100 [&_[role='checkbox']:hover]:border-foreground/70 [&_[role='checkbox'][data-checked]]:border-primary [&_[role='checkbox'][data-checked]]:opacity-100 **:[[role='checkbox']]:border-foreground/40 **:[[role='checkbox']]:opacity-0",
 				"[&:not(:has([data-slot=list-action-slot]))]:pl-11",

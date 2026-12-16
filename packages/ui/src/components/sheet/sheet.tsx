@@ -53,13 +53,13 @@ function SheetContent({
 				className={cn(
 					"fixed z-50 flex max-h-full min-h-0 flex-col overflow-hidden bg-card bg-clip-padding text-foreground text-sm ring-1 ring-border transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0",
 					// top
-					"data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10 data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-lg",
+					"data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10 data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-cards",
 					// right
-					"data-[side=right]:data-ending-style:translate-x-10 data-[side=right]:data-starting-style:translate-x-10 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-[90%] data-[side=right]:rounded-l-lg data-[side=right]:sm:max-w-lg data-[side=right]:xl:max-w-2xl",
+					"data-[side=right]:data-ending-style:translate-x-10 data-[side=right]:data-starting-style:translate-x-10 data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-[90%] data-[side=right]:rounded-l-cards data-[side=right]:sm:max-w-lg data-[side=right]:xl:max-w-2xl",
 					// bottom
-					"data-[side=bottom]:data-ending-style:translate-y-10 data-[side=bottom]:data-starting-style:translate-y-10 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:rounded-t-lg",
+					"data-[side=bottom]:data-ending-style:translate-y-10 data-[side=bottom]:data-starting-style:translate-y-10 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:rounded-t-cards",
 					// left
-					"data-[side=left]:data-ending-style:-translate-x-10 data-[side=left]:data-starting-style:-translate-x-10 data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-[90%] data-[side=left]:rounded-r-lg data-[side=left]:sm:max-w-lg data-[side=left]:xl:max-w-2xl",
+					"data-[side=left]:data-ending-style:-translate-x-10 data-[side=left]:data-starting-style:-translate-x-10 data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-[90%] data-[side=left]:rounded-r-cards data-[side=left]:sm:max-w-lg data-[side=left]:xl:max-w-2xl",
 					className,
 				)}
 				data-side={side}
@@ -91,7 +91,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			className={cn(
-				"flex shrink-0 flex-col gap-2 border-base-200 border-b px-6 py-5",
+				"flex shrink-0 flex-col gap-2 border-border border-b px-6 py-5",
 				className,
 			)}
 			data-slot="sheet-header"
@@ -104,7 +104,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			className={cn(
-				"mt-auto flex shrink-0 flex-col gap-2 border-base-300 border-t bg-base-50 p-6 py-5",
+				"mt-auto flex shrink-0 flex-col gap-2 border-border border-t bg-surface-2 p-6 py-5",
 				className,
 			)}
 			data-slot="sheet-footer"
@@ -124,7 +124,7 @@ function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
 	return (
 		<SheetPrimitive.Title
-			className={cn("font-semibold text-base-800 text-lg/6", className)}
+			className={cn("font-medium text-foreground text-lg/6", className)}
 			data-slot="sheet-title"
 			{...props}
 		/>
@@ -137,7 +137,7 @@ function SheetDescription({
 }: SheetPrimitive.Description.Props) {
 	return (
 		<SheetPrimitive.Description
-			className={cn("text-base-500 text-sm/5", className)}
+			className={cn("text-muted-foreground text-sm/5", className)}
 			data-slot="sheet-description"
 			{...props}
 		/>

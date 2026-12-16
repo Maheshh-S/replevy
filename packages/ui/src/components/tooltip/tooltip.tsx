@@ -54,7 +54,7 @@ function TooltipContent({
 			>
 				<TooltipPrimitive.Popup
 					className={cn(
-						"group/tooltip z-50 inline-flex w-fit max-w-sm origin-(--transform-origin) items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-[13px] text-primary-foreground",
+						"group/tooltip z-50 inline-flex w-fit max-w-sm origin-(--transform-origin) items-center gap-1.5 rounded-inputs bg-popover px-3 py-2 text-[13px] text-popover-foreground shadow-subtle",
 						// kbd
 						"has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
 						// top
@@ -81,7 +81,7 @@ function TooltipContent({
 					<TooltipPrimitive.Arrow
 						className={cn(
 							disableArrow && "hidden",
-							"z-50 size-3.5 rounded-xs fill-primary text-primary",
+							"z-50 size-3.5 rounded-xs fill-popover text-popover-foreground",
 							// top
 							"data-[side=top]:-bottom-3.5",
 							// right

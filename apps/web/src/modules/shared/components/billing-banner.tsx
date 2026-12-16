@@ -17,24 +17,24 @@ import { api } from "@/trpc/react";
 const TONE = {
 	read_only: {
 		Icon: TriangleAlertIcon,
-		container: "bg-red-50",
-		icon: "text-red-600",
-		title: "text-red-800",
-		body: "text-red-700",
+		container: "bg-destructive/10",
+		icon: "text-destructive",
+		title: "text-destructive",
+		body: "text-foreground",
 	},
 	payment_failing: {
 		Icon: TriangleAlertIcon,
-		container: "bg-amber-50",
-		icon: "text-amber-600",
-		title: "text-amber-800",
-		body: "text-amber-700",
+		container: "bg-status-pending/10",
+		icon: "text-status-pending",
+		title: "text-status-pending-ink",
+		body: "text-foreground",
 	},
 	over_seat_limit: {
 		Icon: InfoIcon,
-		container: "bg-blue-50",
-		icon: "text-blue-600",
-		title: "text-blue-800",
-		body: "text-blue-700",
+		container: "bg-surface-2",
+		icon: "text-muted-foreground",
+		title: "text-foreground",
+		body: "text-muted-foreground",
 	},
 } as const satisfies Record<Exclude<BillingBannerKind, "trial">, unknown>;
 
@@ -118,7 +118,7 @@ function BillingBanner({
 		>
 			<tone.Icon className={cn("mt-0.5 size-4 shrink-0", tone.icon)} />
 			<div className="min-w-0 flex-1">
-				<p className={cn("font-semibold text-sm", tone.title)}>{title}</p>
+				<p className={cn("font-medium text-sm", tone.title)}>{title}</p>
 				<p className={cn("mt-1 max-w-4xl text-sm", tone.body)}>{description}</p>
 				{!isOwner && (
 					<p className={cn("mt-1 max-w-4xl text-sm", tone.body)}>

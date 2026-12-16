@@ -142,7 +142,7 @@ export default async function ComparePage({
 			/>
 			<MarketingNavbar />
 			<main className="mx-auto max-w-4xl px-6 py-16" id="main">
-				<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
+				<h1 className="font-normal text-heading sm:text-heading-lg">
 					{data.title}
 				</h1>
 				<p className="mt-3 text-base text-muted-foreground leading-relaxed">
@@ -153,9 +153,9 @@ export default async function ComparePage({
 					<table className="w-full text-start text-sm">
 						<thead className="border-b bg-muted/40">
 							<tr>
-								<th className="px-4 py-3 font-semibold">Capability</th>
-								<th className="px-4 py-3 font-semibold">Replevy</th>
-								<th className="px-4 py-3 font-semibold">{data.competitor}</th>
+								<th className="px-4 py-3 font-medium">Capability</th>
+								<th className="px-4 py-3 font-medium">Replevy</th>
+								<th className="px-4 py-3 font-medium">{data.competitor}</th>
 							</tr>
 						</thead>
 						<tbody className="divide-y">

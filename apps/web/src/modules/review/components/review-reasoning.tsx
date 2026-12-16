@@ -68,7 +68,7 @@ function ReasoningHeader({ className, ...props }: React.ComponentProps<"div">) {
 			data-slot="component"
 			{...props}
 		>
-			<p className="font-semibold text-foreground">{t("title")}</p>
+			<p className="font-medium text-foreground">{t("title")}</p>
 		</div>
 	);
 }
@@ -88,7 +88,7 @@ function ReasoningContent({
 			data-slot="reasoning-content"
 			{...props}
 		>
-			<p className="max-w-prose rounded-lg rounded-bl-none bg-background px-4 py-3 text-foreground leading-7 shadow-sm ring-1 ring-zinc-700/15">
+			<p className="max-w-prose rounded-lg rounded-bl-none bg-background px-4 py-3 text-foreground leading-7 ring-1 ring-border">
 				{report.description}
 			</p>
 			<div className="flex items-center justify-start">

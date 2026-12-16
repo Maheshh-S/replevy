@@ -54,10 +54,10 @@ function SelectTrigger({
 	return (
 		<SelectPrimitive.Trigger
 			className={cn(
-				"flex h-7.5 w-fit select-none items-center justify-between gap-1.5 whitespace-nowrap rounded-md bg-white py-2 pr-2 pl-2.5 font-medium text-sm shadow-sm outline-none outline-transparent ring-1 ring-zinc-700/15 transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-base-500 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				"flex h-7.5 w-fit select-none items-center justify-between gap-1.5 whitespace-nowrap rounded-inputs bg-mist py-2 pr-2 pl-2.5 font-medium text-foreground text-sm outline-none outline-transparent ring-1 ring-stone transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-foreground-faint *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 				// "aria-invalid:border aria-invalid:border-base-200 aria-invalid:ring-2 aria-invalid:ring-red-500 aria-invalid:ring-offset-2 aria-invalid:ring-offset-background",
-				"aria-invalid:outline-2 aria-invalid:outline-red-500 aria-invalid:outline-solid aria-invalid:outline-offset-3",
-				"focus-visible:outline-2 focus-visible:outline-accent-500 focus-visible:outline-solid focus-visible:outline-offset-3",
+				"aria-invalid:ring-1 aria-invalid:ring-destructive",
+				"focus-visible:ring-1 focus-visible:ring-ring",
 				className,
 			)}
 			data-slot="select-trigger"
@@ -66,7 +66,7 @@ function SelectTrigger({
 			{children}
 			<SelectPrimitive.Icon
 				render={
-					<ChevronsUpDownIcon className="pointer-events-none size-4 text-slate-500" />
+					<ChevronsUpDownIcon className="pointer-events-none size-4 text-muted-foreground" />
 				}
 			/>
 		</SelectPrimitive.Trigger>
@@ -100,7 +100,7 @@ function SelectContent({
 				<SelectPrimitive.Popup
 					className={cn(
 						"data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2",
-						"relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-md bg-background text-base-700 shadow-sm ring-1 ring-base-700/10 duration-100 data-[align-trigger=true]:animate-none data-closed:animate-out data-open:animate-in",
+						"relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-lg bg-popover text-popover-foreground ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-closed:animate-out data-open:animate-in",
 						className,
 					)}
 					data-align-trigger={alignItemWithTrigger}
@@ -137,7 +137,7 @@ function SelectItem({
 	return (
 		<SelectPrimitive.Item
 			className={cn(
-				"group/item relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1 pr-8 pl-1.5 font-medium text-sm outline-hidden focus:bg-base-100 focus:text-base-800 not-data-[variant=destructive]:focus:**:text-base-800 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+				"group/item relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1 pr-8 pl-1.5 font-medium text-sm outline-hidden focus:bg-surface-hover focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
 				className,
 			)}
 			data-slot="select-item"

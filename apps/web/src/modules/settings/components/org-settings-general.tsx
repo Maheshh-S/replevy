@@ -28,7 +28,7 @@ function OrgSettingsGeneral() {
 	return (
 		<main id="main">
 			<div className="space-y-1">
-				<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+				<h1 className="font-medium text-foreground text-lg">{t("title")}</h1>
 				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 
@@ -182,7 +182,7 @@ function ReviewerEMail() {
 						value={emailInput}
 					/>
 					{showError && (
-						<p className="text-red-500 text-xs">{t("reviewerEmail.invalid")}</p>
+						<p className="text-destructive text-xs">{t("reviewerEmail.invalid")}</p>
 					)}
 				</div>
 			</BoxItem>

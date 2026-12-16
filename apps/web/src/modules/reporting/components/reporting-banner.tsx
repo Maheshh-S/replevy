@@ -10,16 +10,18 @@ function ReportingBanner({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			className={cn(
-				"flex flex-nowrap items-start justify-start gap-3 rounded-xl bg-amber-50 px-5 py-4",
+				"flex flex-nowrap items-start justify-start gap-3 rounded-xl bg-status-pending/10 px-5 py-4",
 				className,
 			)}
 			data-slot="reporting-banner"
 			{...props}
 		>
-			<TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-600" />
+			<TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-status-pending" />
 			<div>
-				<p className="font-semibold text-amber-800 text-sm">{t("title")}</p>
-				<p className="mt-1 max-w-4xl text-amber-700 text-sm">{t("description")}</p>
+				<p className="font-medium text-sm text-status-pending-ink">{t("title")}</p>
+				<p className="mt-1 max-w-4xl text-sm text-status-pending-ink">
+					{t("description")}
+				</p>
 			</div>
 		</div>
 	);

@@ -227,7 +227,7 @@ function ReceiptExpense({
 									return (
 										<Field className="col-span-2" data-invalid={isInvalid}>
 											<FieldLabel
-												className="mb-1 font-semibold text-base text-slate-800"
+												className="mb-1 font-medium text-base text-foreground"
 												htmlFor={field.name}
 											>
 												{tCommon("fields.description")}
@@ -256,7 +256,7 @@ function ReceiptExpense({
 									return (
 										<Field data-invalid={isInvalid}>
 											<FieldLabel
-												className="mb-1 font-semibold text-base text-slate-800"
+												className="mb-1 font-medium text-base text-foreground"
 												htmlFor={field.name}
 											>
 												{tCommon("fields.startDate")}
@@ -283,7 +283,7 @@ function ReceiptExpense({
 									return (
 										<Field data-invalid={isInvalid}>
 											<FieldLabel
-												className="mb-1 font-semibold text-base text-slate-800"
+												className="mb-1 font-medium text-base text-foreground"
 												htmlFor={field.name}
 											>
 												{tCommon("fields.endDate")}

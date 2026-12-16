@@ -47,7 +47,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
 
 	return (
 		<label
-			className={`inline-flex items-center gap-1 rounded-md border bg-background px-2 py-1 text-xs ${className ?? ""}`}
+			className={`inline-flex items-center gap-1 rounded-inputs border border-stone bg-mist px-2 py-1 text-xs ${className ?? ""}`}
 			title="Switch language"
 		>
 			<GlobeIcon className="size-3.5 text-muted-foreground" />

@@ -123,7 +123,7 @@ export default function GstinValidatorPage() {
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
 				<Badge variant="outline">Free Finance Tool • Mod-36 Checksum</Badge>
-				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
+				<h1 className="mt-4 font-medium text-heading sm:text-heading-lg">
 					Indian GSTIN Validator &amp; State Decoder
 				</h1>
 				<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
@@ -137,7 +137,7 @@ export default function GstinValidatorPage() {
 						Enter 15-character GSTIN
 					</label>
 					<input
-						className="mt-2 w-full rounded-lg border bg-background px-4 py-2.5 font-mono text-base uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary"
+						className="mt-2 w-full rounded-inputs border border-stone bg-mist px-4 py-2.5 font-mono text-base uppercase focus:outline-none focus:ring-1 focus:ring-ring"
 						id="gstin-input"
 						maxLength={15}
 						onChange={(e) => setInput(e.target.value)}
@@ -146,21 +146,21 @@ export default function GstinValidatorPage() {
 					/>
 					<div className="mt-3 flex flex-wrap gap-2 text-xs">
 						<button
-							className="rounded border px-2.5 py-1 hover:bg-muted"
+							className="rounded-buttons border border-stone px-3 py-1 hover:bg-surface-hover"
 							onClick={() => setInput("29AABCU9603R1ZM")}
 							type="button"
 						>
 							Valid Karnataka Example
 						</button>
 						<button
-							className="rounded border px-2.5 py-1 hover:bg-muted"
+							className="rounded-buttons border border-stone px-3 py-1 hover:bg-surface-hover"
 							onClick={() => setInput("27AAACR5055K1Z7")}
 							type="button"
 						>
 							Valid Maharashtra Example
 						</button>
 						<button
-							className="rounded border px-2.5 py-1 hover:bg-muted"
+							className="rounded-buttons border border-stone px-3 py-1 hover:bg-surface-hover"
 							onClick={() => setInput("29AABCU9603R1ZZ")}
 							type="button"
 						>
@@ -172,13 +172,13 @@ export default function GstinValidatorPage() {
 						<div
 							className={`mt-6 rounded-lg border p-4 ${
 								result.valid
-									? "border-emerald-500/40 bg-emerald-500/5"
+									? "border-status-accepted/40 bg-status-accepted/5"
 									: "border-destructive/40 bg-destructive/5"
 							}`}
 						>
 							<div className="flex items-center gap-2 font-medium text-sm">
 								{result.valid ? (
-									<CheckCircle2Icon className="size-4 text-emerald-600" />
+									<CheckCircle2Icon className="size-4 text-status-accepted" />
 								) : (
 									<XCircleIcon className="size-4 text-destructive" />
 								)}
@@ -209,7 +209,7 @@ export default function GstinValidatorPage() {
 				</div>
 
 				<div className="mt-10 rounded-xl border bg-muted/20 p-6">
-					<h2 className="font-semibold text-base">
+					<h2 className="font-medium text-base">
 						Automate GSTIN checks on every employee claim
 					</h2>
 					<p className="mt-1 text-muted-foreground text-sm">

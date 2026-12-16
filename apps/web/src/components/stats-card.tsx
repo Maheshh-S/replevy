@@ -24,7 +24,7 @@ export function StatsCardValue({
 }: React.ComponentProps<typeof CardTitle>) {
 	return (
 		<CardTitle
-			className={cn("font-semibold text-2xl", className)}
+			className={cn("font-medium text-subheading", className)}
 			data-slot="stats-card-value"
 			{...props}
 		/>

@@ -54,7 +54,7 @@ function AppCommandTrigger({
 	return (
 		<ButtonPrimitive
 			className={cn(
-				"flex h-8 w-full max-w-72 items-center justify-between gap-6 rounded-sm bg-slate-100 px-2 py-2.5 pl-3",
+				"flex h-8 w-full max-w-72 items-center justify-between gap-6 rounded-sm bg-surface-2 px-2 py-2.5 pl-3",
 				className,
 			)}
 			data-slot="app-command-trigger"
@@ -62,10 +62,10 @@ function AppCommandTrigger({
 			onClick={() => setOpen(true)}
 			{...props}
 		>
-			<span className="block font-medium text-slate-700 text-sm">
+			<span className="block font-medium text-foreground text-sm">
 				{resolvedPlaceholder}
 			</span>
-			<span className="block rounded-xs bg-slate-200 px-1 py-0.5 font-medium text-slate-700 text-xs leading-none">
+			<span className="block rounded-xs bg-surface-hover px-1 py-0.5 font-medium text-foreground text-xs leading-none">
 				⌘K
 			</span>
 		</ButtonPrimitive>

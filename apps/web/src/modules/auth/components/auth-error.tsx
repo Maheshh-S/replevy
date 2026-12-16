@@ -33,7 +33,7 @@ function AuthError({ className, ...props }: React.ComponentProps<"p">) {
 	return (
 		<p
 			className={cn(
-				"rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700 text-sm",
+				"rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-destructive text-sm",
 				className,
 			)}
 			data-slot="auth-error"

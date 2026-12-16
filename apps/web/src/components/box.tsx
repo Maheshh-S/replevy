@@ -108,7 +108,7 @@ function BoxItemIcon({
 	return (
 		<div
 			className={cn(
-				"flex shrink-0 items-center justify-center rounded-md bg-foreground [&_svg:not([class*='text-'])]:text-white",
+				"flex shrink-0 items-center justify-center rounded-md bg-foreground [&_svg:not([class*='text-'])]:text-primary-foreground",
 				"p-2 [&_svg:not([class*='size-'])]:size-4",
 				"data-[size='sm']:p-1.5 data-[size='sm']:[&_svg:not([class*='size-'])]:size-3",
 				className,

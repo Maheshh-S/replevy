@@ -97,11 +97,11 @@ const statusColumn: ColumnDef<ListReport> = {
 								className={cn(
 									"size-4",
 									row.original.status === "DRAFT" && "text-muted-foreground",
-									row.original.status === "PENDING_APPROVAL" && "text-yellow-500",
-									row.original.status === "NEEDS_REVISION" && "text-orange-500",
-									row.original.status === "ACCEPTED" && "text-green-500",
-									row.original.status === "PAID" && "text-green-500",
-									row.original.status === "REJECTED" && "text-red-500",
+									row.original.status === "PENDING_APPROVAL" && "text-status-pending",
+									row.original.status === "NEEDS_REVISION" && "text-status-revision",
+									row.original.status === "ACCEPTED" && "text-status-accepted",
+									row.original.status === "PAID" && "text-foreground",
+									row.original.status === "REJECTED" && "text-destructive",
 								)}
 							/>
 							<span className="sr-only">{translatedStatus}</span>

@@ -408,9 +408,7 @@ function createCostUnitsGridColumns(
 					}}
 					render={
 						<Button
-							className={
-								"shadow-none ring-0 group-hover/row:shadow-sm group-hover/row:ring-1"
-							}
+							className={"ring-0 group-hover/row:ring-1"}
 							size={"icon-sm"}
 							variant={"outline"}
 						>

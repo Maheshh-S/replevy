@@ -40,7 +40,7 @@ function ReportingCardDescription({
 }: React.ComponentProps<"p">) {
 	return (
 		<p
-			className={cn("font-semibold text-foreground text-xs", className)}
+			className={cn("font-medium text-foreground text-xs", className)}
 			data-slot="reporting-card-description"
 			{...props}
 		/>
@@ -56,7 +56,7 @@ function ReportingCardTitle({
 	return (
 		<div
 			className={cn(
-				"flex items-center justify-start gap-2 font-semibold text-foreground text-xl",
+				"flex items-center justify-start gap-2 font-medium text-foreground text-xl",
 				className,
 			)}
 			data-slot="reporting-card-title"
@@ -70,7 +70,7 @@ function ReportingCardTitle({
 					/>
 					<TooltipContent
 						className={
-							"bg-card p-4 text-muted-foreground text-sm shadow-xs ring-1 ring-border **:data-[slot='tooltip-arrow']:hidden"
+							"bg-card p-4 text-muted-foreground text-sm ring-1 ring-border **:data-[slot='tooltip-arrow']:hidden"
 						}
 					>
 						{tooltip}

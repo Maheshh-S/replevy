@@ -27,10 +27,10 @@ async function OnboardingConfirmEmail({
 			data-slot="onboarding-confirm-email"
 			{...props}
 		>
-			<div className="mb-8 w-fit rounded-md bg-muted p-2 shadow-sm ring-1 ring-zinc-700/10">
+			<div className="mb-8 w-fit rounded-md bg-muted p-2 ring-1 ring-border">
 				<MailIcon className="size-5 text-muted-foreground" />
 			</div>
-			<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+			<h1 className="font-medium text-foreground text-lg">{t("title")}</h1>
 			<p className="mt-1.5 max-w-prose text-muted-foreground text-sm">
 				{t("subtitle", { email })}
 			</p>

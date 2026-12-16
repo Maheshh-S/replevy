@@ -135,7 +135,7 @@ function ReportList({
 		>
 			<table className="w-full">
 				<thead>
-					<tr className="bg-zinc-100">
+					<tr className="bg-surface-2">
 						<th className="rounded-l-md px-3 py-2 text-start font-medium text-muted-foreground text-xs">
 							{tTable("title")}
 						</th>
@@ -175,15 +175,15 @@ function ReportList({
 										className={cn(
 											"flex items-center justify-start gap-1.5 font-medium text-sm",
 											report.status === "DRAFT" && "text-muted-foreground",
-											report.status === "PENDING_APPROVAL" && "text-yellow-500",
-											report.status === "NEEDS_REVISION" && "text-orange-500",
-											report.status === "ACCEPTED" && "text-green-600",
-											report.status === "PAID" && "text-green-600",
-											report.status === "REJECTED" && "text-red-600",
+											report.status === "PENDING_APPROVAL" && "text-status-pending",
+											report.status === "NEEDS_REVISION" && "text-status-revision",
+											report.status === "ACCEPTED" && "text-status-accepted-ink",
+											report.status === "PAID" && "text-foreground",
+											report.status === "REJECTED" && "text-destructive",
 										)}
 									>
 										<Icon className="size-3.5 shrink-0" />
-										<span className="block shrink-0 text-slate-600">
+										<span className="block shrink-0 text-muted-foreground">
 											{tStatus(reportStatusKeys[report.status])}
 										</span>
 									</span>

@@ -51,7 +51,7 @@ function DropdownMenuContent({
 				<MenuPrimitive.Popup
 					className={cn(
 						"data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-						"z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-md bg-background text-base-700 shadow-md outline-none ring-1 ring-base-700/10 duration-100",
+						"z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-lg bg-popover text-popover-foreground outline-none ring-1 ring-foreground/10 duration-100",
 						"data-closed:animate-out data-open:animate-in data-closed:overflow-hidden",
 						className,
 					)}
@@ -105,7 +105,7 @@ function DropdownMenuItem({
 	return (
 		<MenuPrimitive.Item
 			className={cn(
-				"group/dropdown-menu-item relative flex cursor-default select-none items-center gap-2 whitespace-nowrap rounded-sm px-2 py-1 font-medium text-sm outline-hidden data-highlighted:data-[variant=destructive]:bg-red-100 data-highlighted:data-[variant=destructive]:text-red-700 data-disabled:pointer-events-none data-highlighted:bg-base-100 data-inset:pl-8 data-highlighted:text-base-800 data-disabled:opacity-50 not-data-[variant=destructive]:data-highlighted:**:text-base-800 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-500 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-[variant=destructive]:[&_svg]:text-red-500 data-[variant=destructive]:*:[svg]:text-red-500",
+				"group/dropdown-menu-item relative flex cursor-default select-none items-center gap-2 whitespace-nowrap rounded-sm px-2 py-1 font-medium text-sm outline-hidden data-highlighted:data-[variant=destructive]:bg-destructive/10 data-highlighted:data-[variant=destructive]:text-destructive data-disabled:pointer-events-none data-highlighted:bg-surface-hover data-inset:pl-8 data-highlighted:text-foreground data-disabled:opacity-50 not-data-[variant=destructive]:data-highlighted:**:text-foreground [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-500 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-[variant=destructive]:[&_svg]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive",
 				className,
 			)}
 			data-inset={inset}
@@ -131,7 +131,7 @@ function DropdownMenuSubTrigger({
 	return (
 		<MenuPrimitive.SubmenuTrigger
 			className={cn(
-				"flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1 font-medium text-sm outline-hidden data-highlighted:bg-base-100 data-open:bg-base-100 data-inset:pl-8 data-highlighted:text-base-800 data-open:text-base-800 not-data-[variant=destructive]:data-highlighted:**:text-base-700 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-500 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				"flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1 font-medium text-sm outline-hidden data-highlighted:bg-surface-hover data-open:bg-surface-hover data-inset:pl-8 data-highlighted:text-foreground data-open:text-foreground not-data-[variant=destructive]:data-highlighted:**:text-foreground [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-500 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 				className,
 			)}
 			data-inset={inset}
@@ -158,7 +158,7 @@ function DropdownMenuSubContent({
 			alignOffset={alignOffset}
 			className={cn(
 				"data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-				"max-h-(--available-height) w-auto min-w-24 overflow-y-auto rounded-md bg-background text-base-700 shadow-lg ring-1 ring-base-700/10 duration-100",
+				"max-h-(--available-height) w-auto min-w-24 overflow-y-auto rounded-lg bg-popover text-popover-foreground ring-1 ring-foreground/10 duration-100",
 				"data-closed:animate-out data-open:animate-in",
 				className,
 			)}
@@ -196,7 +196,7 @@ function DropdownMenuSubSearchInput({
 			<ComboboxPrimitive.Input
 				autoFocus
 				className={cn(
-					"w-full shrink-0 rounded-sm border border-base-200 bg-transparent px-2 py-1 text-sm outline-hidden placeholder:text-base-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-accent-500",
+					"w-full shrink-0 rounded-inputs border border-stone bg-mist px-2 py-1 text-foreground text-sm outline-hidden placeholder:text-foreground-faint focus:outline-none focus:ring-1 focus:ring-ring",
 					className,
 				)}
 				data-slot="dropdown-menu-sub-search-input"
@@ -293,7 +293,7 @@ function DropdownMenuCheckboxItem({
 		<MenuPrimitive.CheckboxItem
 			checked={checked}
 			className={cn(
-				"group/dropdown-menu-item relative flex cursor-default select-none items-center gap-2 whitespace-nowrap rounded-sm px-2 py-1 pr-8 font-medium text-sm outline-hidden data-highlighted:data-[variant=destructive]:bg-red-100 data-highlighted:data-[variant=destructive]:text-red-700 data-disabled:pointer-events-none data-highlighted:bg-base-100 data-inset:pl-8 data-highlighted:text-base-800 data-disabled:opacity-50 not-data-[variant=destructive]:data-highlighted:**:text-base-800 [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-500 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-[variant=destructive]:[&_svg]:text-red-500 data-[variant=destructive]:*:[svg]:text-red-500",
+				"group/dropdown-menu-item relative flex cursor-default select-none items-center gap-2 whitespace-nowrap rounded-sm px-2 py-1 pr-8 font-medium text-sm outline-hidden data-highlighted:data-[variant=destructive]:bg-destructive/10 data-highlighted:data-[variant=destructive]:text-destructive data-disabled:pointer-events-none data-highlighted:bg-surface-hover data-inset:pl-8 data-highlighted:text-foreground data-disabled:opacity-50 not-data-[variant=destructive]:data-highlighted:**:text-foreground [&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-base-500 [&_svg]:pointer-events-none [&_svg]:shrink-0 data-[variant=destructive]:[&_svg]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive",
 				className,
 			)}
 			data-slot="dropdown-menu-checkbox-item"

@@ -111,14 +111,14 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div className={cn("flex flex-col gap-5", className)} {...props}>
 			{/* ── Email/Password Box ─────────────────────────────────── */}
-			<div className="rounded-xl border border-border bg-card p-4 shadow-xs">
+			<div className="rounded-xl border border-border bg-card p-4">
 				<div className="mb-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
 					<button
 						className={cn(
-							"rounded-md py-1.5 font-semibold text-xs transition-colors",
+							"rounded-md py-1.5 font-medium text-xs transition-colors",
 							authMode === "signin"
 								? "bg-card text-foreground"
-								: "text-muted-foreground hover:text-foreground dark:text-muted-foreground",
+								: "text-muted-foreground hover:text-foreground",
 						)}
 						onClick={() => switchMode("signin")}
 						type="button"
@@ -127,10 +127,10 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 					</button>
 					<button
 						className={cn(
-							"rounded-md py-1.5 font-semibold text-xs transition-colors",
+							"rounded-md py-1.5 font-medium text-xs transition-colors",
 							authMode === "signup"
 								? "bg-card text-foreground"
-								: "text-muted-foreground hover:text-foreground dark:text-muted-foreground",
+								: "text-muted-foreground hover:text-foreground",
 						)}
 						onClick={() => switchMode("signup")}
 						type="button"

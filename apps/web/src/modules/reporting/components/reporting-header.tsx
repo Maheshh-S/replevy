@@ -141,7 +141,9 @@ function ReportingHeader({
 			{...props}
 		>
 			<div className="flex flex-wrap justify-between gap-4">
-				<h1 className="font-semibold text-2xl text-foreground">{t("title")}</h1>
+				<h1 className="font-medium text-foreground text-subheading">
+					{t("title")}
+				</h1>
 				<div className="flex flex-wrap items-center justify-center gap-2">
 					<DatePickerWithRange />
 					<Button

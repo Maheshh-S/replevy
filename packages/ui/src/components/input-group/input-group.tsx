@@ -12,9 +12,9 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
 		// biome-ignore lint/a11y/useSemanticElements: not an interactive element
 		<div
 			className={cn(
-				"group/input-group relative flex h-7.5 w-full min-w-0 items-center rounded-md shadow-sm outline-solid outline-transparent ring-1 ring-base-700/10 transition-colors",
+				"group/input-group relative flex h-7.5 w-full min-w-0 items-center rounded-inputs outline-solid outline-transparent ring-1 ring-stone transition-colors",
 				// invalid
-				"has-[[data-slot][aria-invalid=true]]:outline-2 has-[[data-slot][aria-invalid=true]]:outline-red-500 has-[[data-slot][aria-invalid=true]]:outline-offset-3",
+				"has-[[data-slot][aria-invalid=true]]:outline-2 has-[[data-slot][aria-invalid=true]]:outline-destructive has-[[data-slot][aria-invalid=true]]:outline-offset-3",
 				// focus
 				"has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-accent-500 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-3",
 				// combobox
@@ -138,7 +138,7 @@ function InputGroupInput({
 	return (
 		<Input
 			className={cn(
-				"flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:outline-none focus-visible:ring-0 disabled:bg-transparent aria-invalid:outline-none dark:bg-transparent",
+				"flex-1 rounded-none border-0 bg-transparent ring-0 focus-visible:outline-none focus-visible:ring-0 disabled:bg-transparent aria-invalid:outline-none",
 				className,
 			)}
 			data-slot="input-group-control"
@@ -154,7 +154,7 @@ function InputGroupTextarea({
 	return (
 		<Textarea
 			className={cn(
-				"flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:outline-none disabled:bg-transparent aria-invalid:outline-none dark:bg-transparent dark:disabled:bg-transparent",
+				"flex-1 resize-none rounded-none border-0 bg-transparent py-2 ring-0 focus-visible:outline-none disabled:bg-transparent aria-invalid:outline-none",
 				className,
 			)}
 			data-slot="input-group-control"

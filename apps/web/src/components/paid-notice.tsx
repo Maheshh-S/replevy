@@ -21,9 +21,9 @@ function PaidNotice({
 			data-slot={dataSlot}
 			{...props}
 		>
-			<StatusIcons.PAID className="mt-0.5 size-4 shrink-0 text-green-500" />
+			<StatusIcons.PAID className="mt-0.5 size-4 shrink-0 text-foreground" />
 			<div>
-				<p className="font-semibold text-foreground text-sm">{title}</p>
+				<p className="font-medium text-foreground text-sm">{title}</p>
 				<p className="mt-1 max-w-lg text-muted-foreground text-sm">{description}</p>
 			</div>
 		</div>

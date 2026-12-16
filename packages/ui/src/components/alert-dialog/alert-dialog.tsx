@@ -54,7 +54,7 @@ function AlertDialogContent({
 			>
 				<AlertDialogPrimitive.Popup
 					className={cn(
-						"group/alert-dialog-content data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-full min-h-0 w-full flex-col rounded-lg bg-background text-base-600 shadow-lg outline-none ring-1 ring-base-700/10 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in data-[size=default]:sm:max-w-md",
+						"group/alert-dialog-content data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 relative flex max-h-full min-h-0 w-full flex-col rounded-cards bg-card text-foreground outline-none ring-1 ring-border duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in data-[size=default]:sm:max-w-md",
 						className,
 					)}
 					data-size={size}
@@ -82,7 +82,7 @@ function AlertDialogHeader({
 function AlertDialogBody({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<ScrollArea
-			className="min-h-0 flex-auto border-base-200 border-t"
+			className="min-h-0 flex-auto border-border border-t"
 			data-slot="alert-dialog-body"
 		>
 			<div className={cn("px-6 py-8", className)} {...props} />
@@ -97,7 +97,7 @@ function AlertDialogFooter({
 	return (
 		<div
 			className={cn(
-				"flex shrink-0 flex-col-reverse gap-2 rounded-b-xl border-base-300 border-t bg-base-50 px-6 py-5 sm:flex-row sm:justify-end",
+				"flex shrink-0 flex-col-reverse gap-2 rounded-b-cards border-border border-t bg-surface-2 px-6 py-5 sm:flex-row sm:justify-end",
 				className,
 			)}
 			data-slot="alert-dialog-footer"
@@ -112,7 +112,7 @@ function AlertDialogTitle({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
 	return (
 		<AlertDialogPrimitive.Title
-			className={cn("font-semibold text-base-800 text-lg/6", className)}
+			className={cn("font-medium text-foreground text-lg/6", className)}
 			data-slot="alert-dialog-title"
 			{...props}
 		/>
@@ -126,7 +126,7 @@ function AlertDialogDescription({
 	return (
 		<AlertDialogPrimitive.Description
 			className={cn(
-				"text-balance text-base-500 text-sm/5 md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+				"text-balance text-muted-foreground text-sm/5 md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
 				className,
 			)}
 			data-slot="alert-dialog-description"

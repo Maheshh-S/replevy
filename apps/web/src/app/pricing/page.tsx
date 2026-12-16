@@ -16,9 +16,7 @@ export default function PricingPage() {
 			<MarketingNavbar />
 			<main id="main">
 				<header className="mx-auto max-w-6xl px-6 pt-16 text-center">
-					<h1 className="font-normal text-4xl tracking-[-0.02em] sm:text-5xl">
-						Pricing
-					</h1>
+					<h1 className="font-normal text-heading-lg lg:text-display">Pricing</h1>
 				</header>
 				<PricingSection />
 			</main>

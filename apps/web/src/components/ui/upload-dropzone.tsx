@@ -60,10 +60,10 @@ export function UploadDropzone({
 				{...getRootProps()}
 				aria-disabled={isPending}
 				className={cn(
-					"flex w-full min-w-72 cursor-pointer flex-col items-center justify-center rounded-lg bg-transparent px-2 py-6 transition-colors dark:bg-input/10",
+					"flex w-full min-w-72 cursor-pointer flex-col items-center justify-center rounded-lg bg-transparent px-2 py-6 transition-colors",
 					{
 						"cursor-not-allowed text-muted-foreground": isPending,
-						"hover:bg-accent dark:hover:bg-accent/40": !isPending,
+						"hover:bg-accent": !isPending,
 						"opacity-0": isDragActive,
 					},
 				)}
@@ -78,7 +78,7 @@ export function UploadDropzone({
 				</div>
 
 				<div className="mt-3 space-y-1 text-center">
-					<p className="font-semibold text-sm">Drag and drop files here</p>
+					<p className="font-medium text-sm">Drag and drop files here</p>
 
 					<p className="max-w-64 text-muted-foreground text-xs">
 						{typeof description === "string" ? (
@@ -110,12 +110,12 @@ export function UploadDropzone({
 					aria-live="polite"
 					className="pointer-events-none absolute inset-0 rounded-lg"
 				>
-					<div className="flex size-full flex-col items-center justify-center rounded-lg bg-accent dark:bg-accent/40">
+					<div className="flex size-full flex-col items-center justify-center rounded-lg bg-accent">
 						<div className="my-2">
 							<Upload className="size-6" />
 						</div>
 
-						<p className="mt-3 font-semibold text-sm">Drop files here</p>
+						<p className="mt-3 font-medium text-sm">Drop files here</p>
 					</div>
 				</output>
 			)}

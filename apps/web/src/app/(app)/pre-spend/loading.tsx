@@ -5,7 +5,7 @@ export default function PreSpendLoading() {
 		<div
 			aria-busy="true"
 			aria-label="Loading pre-spend requests"
-			className="container max-w-7xl space-y-6 py-8"
+			className="container max-w-page space-y-6 py-8"
 			role="status"
 		>
 			<div className="space-y-2">

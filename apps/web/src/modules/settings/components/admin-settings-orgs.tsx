@@ -48,7 +48,7 @@ function AdminSettingsOrgs() {
 	return (
 		<div>
 			<div className="space-y-1">
-				<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+				<h1 className="font-medium text-foreground text-lg">{t("title")}</h1>
 				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 
@@ -110,7 +110,7 @@ function OrgsList() {
 			{organizations.map((org) => (
 				<BoxItem key={org.id} variant="clickable">
 					<BoxItemIcon size="sm">
-						<span className="flex size-3 items-center justify-center font-medium text-white text-xs">
+						<span className="flex size-3 items-center justify-center font-medium text-primary-foreground text-xs">
 							{org.name.charAt(0)?.toUpperCase() ?? "X"}
 						</span>
 					</BoxItemIcon>

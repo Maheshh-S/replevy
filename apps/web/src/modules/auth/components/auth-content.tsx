@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import ReplevyIcon from "public/assets/replevy-icon-light.svg";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { AuthError } from "./auth-error";
@@ -12,11 +10,10 @@ function AuthContent({ className, ...props }: React.ComponentProps<"div">) {
 
 	return (
 		<div className={cn("relative z-20 w-full max-w-sm", className)} {...props}>
-			<Image alt="" className="size-8" src={ReplevyIcon} />
 			{/* The product name is a name rather than copy — the sentence under it
 			    is the part that has a language. The page's heading says what the
 			    page is for; the name stays a label beside it. */}
-			<p className="mt-10 font-semibold text-base-800 text-lg">Replevy</p>
+			<p className="font-medium text-base-800 text-lg">Replevy</p>
 			<h1 className="sr-only">{t("heading")}</h1>
 			<p className="mt-0.5 text-base-500 text-sm">{t("subtitle")}</p>
 
@@ -25,7 +22,7 @@ function AuthContent({ className, ...props }: React.ComponentProps<"div">) {
 
 			<p
 				className={cn(
-					"mt-6 block text-slate-500 text-xs/4.5",
+					"mt-6 block text-muted-foreground text-xs/4.5",
 					"[&_a]:font-medium [&_a]:text-base-600 [&_a]:transition-colors [&_a]:hover:text-accent-800",
 				)}
 			>

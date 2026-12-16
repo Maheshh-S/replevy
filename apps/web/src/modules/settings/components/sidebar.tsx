@@ -23,7 +23,7 @@ function SettingsSidebar({
 		>
 			<div className="px-4 pt-6 pb-2">
 				<Link
-					className="group/link flex w-fit items-center justify-center gap-1.5 font-semibold text-base-500 text-sm transition-colors hover:text-accent-600"
+					className="group/link flex w-fit items-center justify-center gap-1.5 font-medium text-base-500 text-sm transition-colors hover:text-accent-600"
 					href={ROUTES.USER_DASHBOARD()}
 				>
 					<ChevronLeftIcon className="size-3.5 shrink-0 text-base-500 transition-colors group-hover/link:text-accent-400" />
@@ -63,7 +63,7 @@ function SettingsGroup({
 
 	return (
 		<div className={cn("", className)} data-slot="settings-group" {...props}>
-			<span className="block px-2 font-semibold text-base-500 text-xs">
+			<span className="block px-2 font-medium text-base-500 text-xs">
 				{group.label}
 			</span>
 			<ul className="mt-2 space-y-0.5">

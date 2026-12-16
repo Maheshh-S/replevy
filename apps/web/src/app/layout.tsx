@@ -38,18 +38,8 @@ export const metadata: Metadata = {
 		follow: true,
 	},
 	icons: {
-		icon: [
-			{
-				url: "/icons/Replevy-icon-light-filled.svg",
-				type: "image/svg+xml",
-				media: "(prefers-color-scheme: light)",
-			},
-			{
-				url: "/icons/Replevy-icon-dark-filled.svg",
-				type: "image/svg+xml",
-				media: "(prefers-color-scheme: dark)",
-			},
-		],
+		// Light only (DESIGN.md §2) — no prefers-color-scheme dark icon.
+		icon: "/icons/Replevy-icon-light-filled.svg",
 		apple: "/icons/Replevy-icon-light-filled.svg",
 	},
 	openGraph: {

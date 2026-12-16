@@ -89,7 +89,7 @@ function DetailCard({
 	return (
 		<div
 			className={cn(
-				"space-y-4 rounded-lg bg-background p-4 shadow-sm ring-1 ring-zinc-700/15",
+				"space-y-4 rounded-lg bg-background p-4 ring-1 ring-border",
 				className,
 			)}
 			data-slot="detail-card"
@@ -106,7 +106,7 @@ function DetailCard({
 					<CopyIcon />
 				</Button>
 			</div>
-			<p className="truncate font-semibold text-foreground text-lg">{value}</p>
+			<p className="truncate font-medium text-foreground text-lg">{value}</p>
 		</div>
 	);
 }

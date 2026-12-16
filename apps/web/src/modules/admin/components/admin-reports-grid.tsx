@@ -473,16 +473,16 @@ function AdminReportsGrid({
 							{/* The first render has no server response yet — there is no
 							    meaningful page count to show or paginate against. */}
 							{data === undefined ? null : (
-								<div className="flex flex-wrap justify-between gap-4 border-slate-200">
+								<div className="flex flex-wrap justify-between gap-4 border-border">
 									<span
 										aria-live="polite"
-										className="text-slate-500 text-sm"
+										className="text-muted-foreground text-sm"
 										role="status"
 									>
 										{t("reportsCount", { count: data.pagination.totalCount })}
 									</span>
 									<div className="flex items-center justify-center gap-2">
-										<span className="me-2 text-slate-500 text-sm">
+										<span className="me-2 text-muted-foreground text-sm">
 											{t("pageIndicator", {
 												current: page,
 												total: data.pagination.pageCount,

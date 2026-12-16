@@ -16,8 +16,12 @@
  * existing component are defined here; extend as components are added.
  *
  * Values follow /DESIGN.md (Linen/Paper/Bone surfaces, Espresso Ink action,
- * warm-neutral ramps). The `accent-*` scale is the Ink action ramp, not a
- * chromatic brand color; `base-*` is the warm neutral ramp.
+ * warm-neutral ramps) and the Duna style reference's raw tokens (palette,
+ * type scale, radii, hairline shadow). The `accent-*` scale is the Ink action
+ * ramp, not a chromatic brand color; `base-*` is the warm neutral ramp.
+ *
+ * Light theme only — the reference ships no dark tokens, so there is no
+ * `.dark` block here.
  */
 :root {
 	/* DESIGN.md §2 locked palette: Linen canvas, Paper surfaces, Ink action */
@@ -40,23 +44,65 @@
 	--ui-radius: 0.5rem;
 }
 
-.dark {
-	--ui-color-canvas: oklch(0.21 0.006 285.885);
-	--ui-color-canvas-foreground: oklch(0.985 0 0);
+/*
+ * Duna style reference tokens. GT America is represented by Inter
+ * (DESIGN.md §3 — no license); Geist Mono stays the data voice.
+ *
+ * These emit Tailwind utilities directly: `bg-linen`, `text-aubergine-ink`,
+ * `text-display`, `text-heading`, `rounded-cards`, `rounded-inputs`,
+ * `rounded-buttons`, `shadow-subtle`, `max-w-page`.
+ */
+@theme {
+	--color-aubergine-ink: #1b0624;
+	--color-espresso: #160f0c;
+	--color-warm-ash: #766a7c;
+	--color-graphite: #444444;
+	--color-stone: #898683;
+	--color-onyx: #0d0d0d;
+	--color-smoke: #1a1816;
+	--color-charcoal: #292421;
+	--color-paper-white: #ffffff;
+	--color-linen: #f7f7f5;
+	--color-bone: #edece7;
+	--color-mist: #eeeeee;
 
-	--ui-color-accent: oklch(0.673 0.238 293.009);
-	--ui-color-accent-foreground: oklch(0.141 0.005 285.823);
+	--text-micro: 12px;
+	--text-micro--line-height: 1.2;
+	--text-caption: 14px;
+	--text-caption--line-height: 1.5;
+	--text-body-sm: 16px;
+	--text-body-sm--line-height: 1.6;
+	--text-body: 18px;
+	--text-body--line-height: 1.5;
+	--text-body-lg: 20px;
+	--text-body-lg--line-height: 1.4;
+	--text-body-lg--letter-spacing: -0.2px;
+	--text-subheading: 24px;
+	--text-subheading--line-height: 1.3;
+	--text-subheading--letter-spacing: -0.48px;
+	--text-heading: 32px;
+	--text-heading--line-height: 1.2;
+	--text-heading--letter-spacing: -0.96px;
+	--text-heading-lg: 44px;
+	--text-heading-lg--line-height: 1.1;
+	--text-heading-lg--letter-spacing: -2.2px;
+	--text-display: 72px;
+	--text-display--line-height: 1;
+	--text-display--letter-spacing: -4.32px;
 
-	--ui-color-muted: oklch(0.274 0.006 286.033);
-	--ui-color-muted-foreground: oklch(0.705 0.015 286.067);
+	--radius-cards: 16px;
+	--radius-images: 24px;
+	--radius-inputs: 8px;
+	--radius-buttons: 999px;
+	--radius-badges: 999px;
+	--radius-large-buttons: 60px;
 
-	--ui-color-danger: oklch(0.704 0.191 22.216);
-	--ui-color-danger-foreground: oklch(0.141 0.005 285.823);
+	--shadow-subtle: rgba(0, 0, 0, 0.05) 0 0 0 1px inset;
 
-	--ui-color-border: oklch(1 0 0 / 0.1);
-	--ui-color-ring: oklch(0.673 0.238 293.009 / 0.5);
+	--container-page: 1200px;
 
-	--ui-color-background: oklch(0.21 0.006 285.885);
+	/* Spacing: Tailwind's 4px base unit is Duna's base unit, and its numeric
+	   scale covers Duna's 4–80 steps plus 128/140/240 (32/35/60). */
 }
 
 @theme inline {

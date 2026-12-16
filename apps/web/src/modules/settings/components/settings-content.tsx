@@ -71,18 +71,18 @@ function SettingsGroup({
 					<div
 						className={cn(
 							"group/item relative isolate flex items-start justify-start gap-6",
-							// "after:absolute after:inset-0 after:top-1/2 after:left-1/2 after:z-[-1] after:h-[calc(100%+1.5rem)] after:w-[calc(100%+1.5rem)] after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-md after:bg-slate-100 after:opacity-0 after:transition-opacity after:content-[''] hover:after:opacity-100",
+							// "after:absolute after:inset-0 after:top-1/2 after:left-1/2 after:z-[-1] after:h-[calc(100%+1.5rem)] after:w-[calc(100%+1.5rem)] after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-md after:bg-surface-2 after:opacity-0 after:transition-opacity after:content-[''] hover:after:opacity-100",
 						)}
 						key={item.label}
 					>
-						<div className="relative mt-1 flex size-7 shrink-0 items-center justify-center rounded-md bg-background text-base-600 shadow-sm ring-1 ring-base-700/10">
+						<div className="relative mt-1 flex size-7 shrink-0 items-center justify-center rounded-md bg-background text-base-600 ring-1 ring-base-700/10">
 							<div className="absolute top-1/2 left-0 -z-10 size-7 -translate-x-2 -translate-y-1/2 -rotate-2 scale-90 rounded-md border border-base-200 transition-transform group-hover/item:-translate-x-2.5 group-hover/item:-rotate-6" />
 							<div className="absolute top-1/2 right-0 -z-10 size-7 translate-x-2 -translate-y-1/2 rotate-2 scale-90 rounded-md border border-base-200 transition-transform group-hover/item:translate-x-2.5 group-hover/item:rotate-6" />
 							<Icon className="size-4 transition-colors group-hover/item:text-accent-600" />
 						</div>
 						<div>
 							<Link
-								className="font-semibold text-base-800 text-sm transition-colors group-hover/item:text-accent-600"
+								className="font-medium text-base-800 text-sm transition-colors group-hover/item:text-accent-600"
 								href={item.href}
 							>
 								{item.label}
