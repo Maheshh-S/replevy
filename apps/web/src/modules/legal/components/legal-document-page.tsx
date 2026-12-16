@@ -20,37 +20,39 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 	return (
 		<main className="min-h-svh bg-stone-50" id="main">
 			<div className="mx-auto w-full max-w-5xl md:px-8">
-				<div className="flex flex-col gap-8 border-zinc-200 border-x px-6 py-12 md:px-12">
+				<div className="flex flex-col gap-8 border-border border-x px-6 py-12 md:px-12">
 					<div className="flex shrink-0 flex-wrap items-center justify-between gap-4">
 						<Link href="/">
 							<Image alt="Replevy Logo" className="h-5 w-fit" src={ReplevyLogo} />
 						</Link>
 					</div>
 					<article className="w-full max-w-3xl">
-						<h1 className="font-semibold text-2xl text-zinc-900">{document.title}</h1>
-						<p className="mt-1 text-sm text-zinc-500">
+						<h1 className="font-semibold text-2xl text-foreground">
+							{document.title}
+						</h1>
+						<p className="mt-1 text-muted-foreground text-sm">
 							{t("document.version", { version: document.version })}
 						</p>
-						<p className="mt-3 text-zinc-600">{document.summary}</p>
-						<div className="mt-8 text-sm text-zinc-700 leading-6">
+						<p className="mt-3 text-muted-foreground">{document.summary}</p>
+						<div className="mt-8 text-foreground text-sm leading-6">
 							<ReactMarkdown
 								components={{
 									h1: ({ ...props }) => (
 										<h2
 											{...props}
-											className="mt-6 font-semibold text-lg text-zinc-900 first:mt-0"
+											className="mt-6 font-semibold text-foreground text-lg first:mt-0"
 										/>
 									),
 									h2: ({ ...props }) => (
 										<h3
 											{...props}
-											className="mt-6 font-semibold text-base text-zinc-900 first:mt-0"
+											className="mt-6 font-semibold text-base text-foreground first:mt-0"
 										/>
 									),
 									h3: ({ ...props }) => (
 										<h4
 											{...props}
-											className="mt-5 font-medium text-base text-zinc-900 first:mt-0"
+											className="mt-5 font-medium text-base text-foreground first:mt-0"
 										/>
 									),
 									p: ({ ...props }) => <p {...props} className="mt-4 first:mt-0" />,
@@ -65,7 +67,7 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 									),
 									li: ({ ...props }) => <li {...props} className="pl-1" />,
 									strong: ({ ...props }) => (
-										<strong {...props} className="font-semibold text-zinc-900" />
+										<strong {...props} className="font-semibold text-foreground" />
 									),
 									a: ({ ...props }) => (
 										<a

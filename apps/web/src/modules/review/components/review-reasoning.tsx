@@ -68,7 +68,7 @@ function ReasoningHeader({ className, ...props }: React.ComponentProps<"div">) {
 			data-slot="component"
 			{...props}
 		>
-			<p className="font-semibold text-zinc-800">{t("title")}</p>
+			<p className="font-semibold text-foreground">{t("title")}</p>
 		</div>
 	);
 }
@@ -88,18 +88,20 @@ function ReasoningContent({
 			data-slot="reasoning-content"
 			{...props}
 		>
-			<p className="max-w-prose rounded-lg rounded-bl-none bg-background px-4 py-3 text-zinc-700 leading-7 shadow-sm ring-1 ring-zinc-700/15">
+			<p className="max-w-prose rounded-lg rounded-bl-none bg-background px-4 py-3 text-foreground leading-7 shadow-sm ring-1 ring-zinc-700/15">
 				{report.description}
 			</p>
 			<div className="flex items-center justify-start">
-				<p className="text-sm text-zinc-500">{t("byLabel")}</p>
+				<p className="text-muted-foreground text-sm">{t("byLabel")}</p>
 				<Avatar className={"ms-2 me-1 size-3.5"}>
 					<AvatarImage src={report.owner.image ?? undefined} />
 					<AvatarFallback>
 						{report.owner.name.charAt(0)?.toUpperCase()}
 					</AvatarFallback>
 				</Avatar>
-				<p className="font-medium text-sm text-zinc-600">{report.owner.name}</p>
+				<p className="font-medium text-muted-foreground text-sm">
+					{report.owner.name}
+				</p>
 			</div>
 		</div>
 	);

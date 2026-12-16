@@ -11,10 +11,7 @@ function Box({
 }) {
 	return (
 		<ul
-			className={cn(
-				"group/box rounded-lg bg-white shadow-sm ring-1 ring-zinc-700/15",
-				className,
-			)}
+			className={cn("group/box rounded-lg bg-card ring-1 ring-border", className)}
 			data-size={size}
 			data-slot={"box"}
 			{...props}
@@ -34,7 +31,7 @@ function BoxItem({
 		<li
 			className={cn(
 				"group/item relative isolate flex items-center justify-start gap-4 px-5 py-4",
-				"before:absolute before:top-1 before:left-1 before:-z-30 before:hidden before:h-[calc(100%-0.5rem)] before:w-[calc(100%-0.5rem)] before:rounded-md before:bg-zinc-100 before:opacity-0 before:transition-opacity hover:before:opacity-100 data-[variant=clickable]:before:block before:['']",
+				"before:absolute before:top-1 before:left-1 before:-z-30 before:hidden before:h-[calc(100%-0.5rem)] before:w-[calc(100%-0.5rem)] before:rounded-md before:bg-muted before:opacity-0 before:transition-opacity hover:before:opacity-100 data-[variant=clickable]:before:block before:['']",
 				"after:absolute after:bottom-0 after:left-5 after:block after:h-px after:w-[calc(100%-2.5rem)] after:bg-border last:after:hidden after:['']",
 				"data-[variant='grid']:grid data-[variant='grid']:grid-cols-1 data-[variant='grid']:gap-6 sm:data-[variant='grid']:grid-cols-2",
 				className,
@@ -61,7 +58,7 @@ function BoxItemContent({ className, ...props }: React.ComponentProps<"div">) {
 function BoxItemTitle({ className, ...props }: React.ComponentProps<"p">) {
 	return (
 		<p
-			className={cn("font-medium text-sm text-zinc-800", className)}
+			className={cn("font-medium text-foreground text-sm", className)}
 			data-slot={"box-item-title"}
 			{...props}
 		/>
@@ -74,7 +71,7 @@ function BoxItemDescription({
 }: React.ComponentProps<"p">) {
 	return (
 		<p
-			className={cn("text-xs text-zinc-500", className)}
+			className={cn("text-muted-foreground text-xs", className)}
 			data-slot={"box-item-desc"}
 			{...props}
 		/>
@@ -111,7 +108,7 @@ function BoxItemIcon({
 	return (
 		<div
 			className={cn(
-				"flex shrink-0 items-center justify-center rounded-md bg-zinc-800 [&_svg:not([class*='text-'])]:text-white",
+				"flex shrink-0 items-center justify-center rounded-md bg-foreground [&_svg:not([class*='text-'])]:text-white",
 				"p-2 [&_svg:not([class*='size-'])]:size-4",
 				"data-[size='sm']:p-1.5 data-[size='sm']:[&_svg:not([class*='size-'])]:size-3",
 				className,

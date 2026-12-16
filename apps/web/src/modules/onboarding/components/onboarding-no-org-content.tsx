@@ -41,8 +41,8 @@ async function OnboardingNoOrgContent({
 			data-slot="onboarding-no-org-content"
 			{...props}
 		>
-			<div className="mb-8 w-fit rounded-md bg-zinc-50 p-2 shadow-sm ring-1 ring-zinc-700/10">
-				<BuildingIcon className="size-5 text-zinc-600" />
+			<div className="mb-8 w-fit rounded-md bg-muted p-2 shadow-sm ring-1 ring-zinc-700/10">
+				<BuildingIcon className="size-5 text-muted-foreground" />
 			</div>
 			<OnboardingTitle className="mt-10">{t("title")}</OnboardingTitle>
 			<p className="mt-0.5 text-base-500 text-sm">
@@ -64,15 +64,17 @@ async function OnboardingNoOrgContent({
 
 			{invitations.length > 0 && (
 				<div className="mt-8">
-					<h2 className="font-medium text-sm text-zinc-800">
+					<h2 className="font-medium text-foreground text-sm">
 						{t("invitationsTitle")}
 					</h2>
-					<p className="mt-1 text-sm text-zinc-500">{t("invitationsHint")}</p>
+					<p className="mt-1 text-muted-foreground text-sm">
+						{t("invitationsHint")}
+					</p>
 					<OnboardingInvitationList className="mt-3" invitations={invitations} />
 				</div>
 			)}
 
-			<div className="mt-8 border-zinc-200 border-t">
+			<div className="mt-8 border-border border-t">
 				{emailVerified ? (
 					<OnboardingCreateOrganizationForm className="mt-3" userEmail={userEmail} />
 				) : (

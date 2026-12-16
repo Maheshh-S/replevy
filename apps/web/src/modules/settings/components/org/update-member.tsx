@@ -272,7 +272,7 @@ function UpdateMemberForm({
 														)}
 														value={"admin"}
 													>
-														<CircleIcon className="size-2.5 text-white **:fill-blue-500 group-focus/item:**:text-slate-100!" />
+														<CircleIcon className="size-2.5 text-muted-foreground **:fill-status-accepted" />
 														{t("roleOptions.admin")}
 													</SelectItem>
 													<SelectItem

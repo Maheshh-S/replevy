@@ -178,7 +178,7 @@ function CodeBlock({
 }) {
 	return (
 		<pre
-			className={`overflow-x-auto whitespace-pre-wrap break-all rounded-lg border bg-zinc-950 p-4 font-mono text-xs text-zinc-100 ${className}`}
+			className={`overflow-x-auto whitespace-pre-wrap break-all rounded-lg border bg-foreground p-4 font-mono text-xs text-zinc-100 ${className}`}
 		>
 			{children}
 		</pre>

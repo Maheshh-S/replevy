@@ -23,8 +23,8 @@ function PaidNotice({
 		>
 			<StatusIcons.PAID className="mt-0.5 size-4 shrink-0 text-green-500" />
 			<div>
-				<p className="font-semibold text-sm text-zinc-800">{title}</p>
-				<p className="mt-1 max-w-lg text-sm text-zinc-500">{description}</p>
+				<p className="font-semibold text-foreground text-sm">{title}</p>
+				<p className="mt-1 max-w-lg text-muted-foreground text-sm">{description}</p>
 			</div>
 		</div>
 	);

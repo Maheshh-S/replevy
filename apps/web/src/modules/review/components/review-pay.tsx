@@ -282,14 +282,14 @@ function ReportEPCCodeError({
 	return (
 		<div
 			className={cn(
-				"flex flex-col items-center justify-center rounded-sm bg-zinc-50 px-4 py-6",
+				"flex flex-col items-center justify-center rounded-sm bg-muted px-4 py-6",
 				className,
 			)}
 			data-slot="epc-code-error"
 			{...props}
 		>
 			<TriangleAlertIcon className="mb-4 size-5 text-amber-500" />
-			<p className="text-center font-medium text-sm text-zinc-800">
+			<p className="text-center font-medium text-foreground text-sm">
 				{tHeader("epcCodeErrorTitle")}
 			</p>
 			<p className="mt-0.5 text-center text-muted-foreground text-xs">

@@ -96,7 +96,7 @@ function DetailCard({
 			{...props}
 		>
 			<div className="flex items-start justify-between">
-				<p className="font-medium text-xs text-zinc-500">{title}</p>
+				<p className="font-medium text-muted-foreground text-xs">{title}</p>
 				<Button
 					className={"text-muted-foreground"}
 					onClick={handleCopy}
@@ -106,7 +106,7 @@ function DetailCard({
 					<CopyIcon />
 				</Button>
 			</div>
-			<p className="truncate font-semibold text-lg text-zinc-800">{value}</p>
+			<p className="truncate font-semibold text-foreground text-lg">{value}</p>
 		</div>
 	);
 }

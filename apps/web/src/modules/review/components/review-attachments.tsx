@@ -103,7 +103,7 @@ function AttachmentsHeader({
 			data-slot="attachments-header"
 			{...props}
 		>
-			<p className="font-semibold text-zinc-800">{t("title")}</p>
+			<p className="font-semibold text-foreground">{t("title")}</p>
 			{loading ? (
 				<Skeleton className="h-5 w-7 rounded-full" />
 			) : (
@@ -164,7 +164,7 @@ function AttachmentsDownloadAll({
 
 	return (
 		<Button
-			className={cn("text-blue-500 hover:text-blue-500", className)}
+			className={cn("text-blue-500 hover:text-foreground", className)}
 			data-slot="attachments-download-all"
 			disabled={disabled || attachments.length === 0}
 			onClick={handleDownloadAll}
@@ -215,7 +215,9 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 						<BoxItemDescription>
 							{formatBytes(Number(attachment.size))}
 						</BoxItemDescription>
-						<BoxItemDescription className="text-zinc-600">•</BoxItemDescription>
+						<BoxItemDescription className="text-muted-foreground">
+							•
+						</BoxItemDescription>
 						<BoxItemDescription>{fileExtension}</BoxItemDescription>
 					</div>
 				</BoxItemContent>
@@ -235,7 +237,7 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 						</Button>
 					)}
 					<Button
-						className={"cursor-pointer text-blue-500 hover:text-blue-500"}
+						className={"cursor-pointer text-blue-500 hover:text-foreground"}
 						onClick={handleDownload}
 						size={"sm"}
 						variant={"ghost"}

@@ -414,7 +414,11 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 
 			{reportsQuery.data && reportsQuery.data.pagination.pageCount > 1 && (
 				<div className="container flex max-w-none items-center justify-end gap-2 py-4">
-					<span aria-live="polite" className="text-xs text-zinc-500" role="status">
+					<span
+						aria-live="polite"
+						className="text-muted-foreground text-xs"
+						role="status"
+					>
 						{t("indicator", {
 							page,
 							pageCount: reportsQuery.data.pagination.pageCount,

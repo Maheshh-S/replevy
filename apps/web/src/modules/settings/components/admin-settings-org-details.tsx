@@ -62,7 +62,7 @@ function AdminOrgDetails({ organizationId }: { organizationId: string }) {
 		<div>
 			<div>
 				<Link
-					className="inline-flex items-center gap-2 font-medium text-sm text-zinc-600 transition-colors hover:text-zinc-900"
+					className="inline-flex items-center gap-2 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground"
 					href={ROUTES.SETTINGS_ADMIN_ORGS()}
 				>
 					<ArrowLeftIcon className="size-4" />
@@ -90,7 +90,7 @@ function AdminOrgDetails({ organizationId }: { organizationId: string }) {
 					}}
 				/>
 
-				<p className="mt-12 font-medium text-xs text-zinc-600">
+				<p className="mt-12 font-medium text-muted-foreground text-xs">
 					{t("adminsSectionTitle")}
 				</p>
 				<OrganizationDetailsAdmins
@@ -121,12 +121,12 @@ function OrganizationDetailsHeader({
 			className={cn("flex items-start justify-start gap-4", className)}
 			{...props}
 		>
-			<div className="mt-1 flex size-8 items-center justify-center rounded-md bg-zinc-800 font-medium text-white">
+			<div className="mt-1 flex size-8 items-center justify-center rounded-md bg-foreground font-medium text-white">
 				{name.charAt(0).toUpperCase()}
 			</div>
 			<div className="space-y-1">
-				<h1 className="font-semibold text-lg text-zinc-800">{name}</h1>
-				<p className="text-sm text-zinc-500">{t("description")}</p>
+				<h1 className="font-semibold text-foreground text-lg">{name}</h1>
+				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 		</header>
 	);
@@ -149,21 +149,23 @@ function OrganizationDetailsMetrics({
 
 	return (
 		<div className={cn("grid grid-cols-4 gap-6", className)} {...props}>
-			<div className="space-y-2 rounded-lg border border-zinc-200 p-4 pb-3">
-				<p className="font-medium text-xs text-zinc-500">{t("members")}</p>
-				<p className="font-semibold text-2xl text-zinc-800">{memberCount}</p>
+			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
+				<p className="font-medium text-muted-foreground text-xs">{t("members")}</p>
+				<p className="font-semibold text-2xl text-foreground">{memberCount}</p>
 			</div>
-			<div className="space-y-2 rounded-lg border border-zinc-200 p-4 pb-3">
-				<p className="font-medium text-xs text-zinc-500">{t("reports")}</p>
-				<p className="font-semibold text-2xl text-zinc-800">{reportCount}</p>
+			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
+				<p className="font-medium text-muted-foreground text-xs">{t("reports")}</p>
+				<p className="font-semibold text-2xl text-foreground">{reportCount}</p>
 			</div>
-			<div className="space-y-2 rounded-lg border border-zinc-200 p-4 pb-3">
-				<p className="font-medium text-xs text-zinc-500">{t("admins")}</p>
-				<p className="font-semibold text-2xl text-zinc-800">{adminCount}</p>
+			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
+				<p className="font-medium text-muted-foreground text-xs">{t("admins")}</p>
+				<p className="font-semibold text-2xl text-foreground">{adminCount}</p>
 			</div>
-			<div className="space-y-2 rounded-lg border border-zinc-200 p-4 pb-3">
-				<p className="font-medium text-xs text-zinc-500">{t("invitations")}</p>
-				<p className="font-semibold text-2xl text-zinc-800">{inviteCount}</p>
+			<div className="space-y-2 rounded-lg border border-border p-4 pb-3">
+				<p className="font-medium text-muted-foreground text-xs">
+					{t("invitations")}
+				</p>
+				<p className="font-semibold text-2xl text-foreground">{inviteCount}</p>
 			</div>
 		</div>
 	);
@@ -248,19 +250,19 @@ function OrganizationDetailsGeneralForm({
 			}}
 			{...props}
 		>
-			<p className="font-medium text-xs text-zinc-600">
+			<p className="font-medium text-muted-foreground text-xs">
 				{tDetails("generalSectionTitle")}
 			</p>
-			<div className="rounded-lg bg-white shadow-xs ring-1 ring-zinc-700/10">
+			<div className="rounded-lg bg-card ring-1 ring-border">
 				<form.Field name="name">
 					{({ state, ...field }) => {
 						const isInvalid = state.meta.isTouched && !state.meta.isValid;
 						return (
 							<div className="px-5" data-invalid={isInvalid} data-slot="field">
-								<div className="grid grid-cols-2 gap-8 border-zinc-200 border-b py-5">
+								<div className="grid grid-cols-2 gap-8 border-border border-b py-5">
 									<div className="space-y-0.5">
 										<FieldLabel
-											className="font-medium text-sm text-zinc-800"
+											className="font-medium text-foreground text-sm"
 											htmlFor={field.name}
 										>
 											{t("nameLabel")}
@@ -292,10 +294,10 @@ function OrganizationDetailsGeneralForm({
 						const isInvalid = state.meta.isTouched && !state.meta.isValid;
 						return (
 							<div className="px-5" data-invalid={isInvalid} data-slot="field">
-								<div className="grid grid-cols-2 gap-8 border-zinc-200 border-b py-5">
+								<div className="grid grid-cols-2 gap-8 border-border border-b py-5">
 									<div className="space-y-0.5">
 										<FieldLabel
-											className="font-medium text-sm text-zinc-800"
+											className="font-medium text-foreground text-sm"
 											htmlFor={field.name}
 										>
 											{t("slugLabel")}
@@ -327,10 +329,10 @@ function OrganizationDetailsGeneralForm({
 						const isInvalid = state.meta.isTouched && !state.meta.isValid;
 						return (
 							<div className="px-5" data-invalid={isInvalid} data-slot="field">
-								<div className="grid grid-cols-2 gap-8 border-zinc-200 border-b py-5">
+								<div className="grid grid-cols-2 gap-8 border-border border-b py-5">
 									<div className="space-y-0.5">
 										<FieldLabel
-											className="font-medium text-sm text-zinc-800"
+											className="font-medium text-foreground text-sm"
 											htmlFor={field.name}
 										>
 											{t("tenantIdLabel")}
@@ -365,7 +367,7 @@ function OrganizationDetailsGeneralForm({
 								<div className="grid grid-cols-2 gap-8 py-5">
 									<div className="space-y-0.5">
 										<FieldLabel
-											className="font-medium text-sm text-zinc-800"
+											className="font-medium text-foreground text-sm"
 											htmlFor={field.name}
 										>
 											{t("logoUrlLabel")}
@@ -418,29 +420,28 @@ function OrganizationDetailsAdmins({
 
 	return (
 		<div
-			className={cn(
-				"rounded-lg bg-white shadow-xs ring-1 ring-zinc-700/10",
-				className,
-			)}
+			className={cn("rounded-lg bg-card ring-1 ring-border", className)}
 			{...props}
 		>
 			{admins.length === 0 && (
 				<div className="flex w-full flex-col items-center justify-center p-5 text-center">
-					<p className="font-medium text-sm text-zinc-800">
+					<p className="font-medium text-foreground text-sm">
 						{t("adminsEmptyTitle")}
 					</p>
-					<p className="text-xs text-zinc-500">{t("adminsEmptyDescription")}</p>
+					<p className="text-muted-foreground text-xs">
+						{t("adminsEmptyDescription")}
+					</p>
 				</div>
 			)}
 			{admins.map((admin) => (
 				<div className="group/list-item px-5" key={admin.id}>
 					<div className="flex items-center justify-start gap-4 border-b py-5 group-last/list-item:border-b-0">
-						<div className="flex size-6 items-center justify-center rounded-md bg-zinc-800 font-medium text-white text-xs">
+						<div className="flex size-6 items-center justify-center rounded-md bg-foreground font-medium text-white text-xs">
 							{admin.name.charAt(0).toUpperCase()}
 						</div>
 						<div className="flex items-center justify-start gap-3">
-							<p className="font-medium text-sm text-zinc-800">{admin.name}</p>
-							<p className="text-xs text-zinc-500">{admin.email}</p>
+							<p className="font-medium text-foreground text-sm">{admin.name}</p>
+							<p className="text-muted-foreground text-xs">{admin.email}</p>
 						</div>
 					</div>
 				</div>

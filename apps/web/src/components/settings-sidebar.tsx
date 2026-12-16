@@ -39,7 +39,7 @@ function SettingsSidebarMenuItem({
 	return (
 		<Link
 			className={cn(
-				"flex h-8 items-center justify-start gap-1.5 rounded-md px-2.5 font-medium text-sm text-zinc-800 data-active:bg-zinc-200/60 [&_svg]:size-3.5 [&_svg]:text-zinc-500",
+				"flex h-8 items-center justify-start gap-1.5 rounded-md px-2.5 font-medium text-foreground text-sm data-active:bg-surface-hover [&_svg]:size-3.5 [&_svg]:text-muted-foreground",
 				className,
 			)}
 			{...(pathname.startsWith(href.toString()) ? { "data-active": true } : {})}

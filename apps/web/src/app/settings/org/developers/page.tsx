@@ -261,7 +261,7 @@ export default function OrgDevelopersPage() {
 						Copy cURL
 					</Button>
 				</div>
-				<pre className="overflow-x-auto rounded-lg bg-zinc-950 p-3 font-mono text-xs text-zinc-100">
+				<pre className="overflow-x-auto rounded-lg bg-foreground p-3 font-mono text-background text-xs">
 					{`curl -H "Authorization: Bearer ${revealedKey ?? "<your_rx_live_key>"}" \\\n  "https://replevy.maheshs.tech/api/v1/reports?limit=25"`}
 				</pre>
 			</section>

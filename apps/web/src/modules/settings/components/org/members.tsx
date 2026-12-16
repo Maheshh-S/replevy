@@ -160,7 +160,7 @@ function createMembersGridColumns(
 				if (roles.includes("admin")) {
 					return (
 						<Badge className="pl-1.25" variant={"outline"}>
-							<CircleIcon className="text-white **:fill-blue-500" />
+							<CircleIcon className="text-muted-foreground **:fill-status-accepted" />
 							{t("roles.admin")}
 						</Badge>
 					);

@@ -488,7 +488,7 @@ function EventContent({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			className={cn(
-				"flex flex-wrap gap-x-1 gap-y-0.5 pb-3 text-xs group-last/item:pb-0 [&_p:not([class*='text-'])]:text-zinc-600",
+				"flex flex-wrap gap-x-1 gap-y-0.5 pb-3 text-xs group-last/item:pb-0 [&_p:not([class*='text-'])]:text-muted-foreground",
 				className,
 			)}
 			data-slot="event-content"

@@ -27,11 +27,11 @@ async function OnboardingConfirmEmail({
 			data-slot="onboarding-confirm-email"
 			{...props}
 		>
-			<div className="mb-8 w-fit rounded-md bg-zinc-50 p-2 shadow-sm ring-1 ring-zinc-700/10">
-				<MailIcon className="size-5 text-zinc-600" />
+			<div className="mb-8 w-fit rounded-md bg-muted p-2 shadow-sm ring-1 ring-zinc-700/10">
+				<MailIcon className="size-5 text-muted-foreground" />
 			</div>
-			<h1 className="font-semibold text-lg text-zinc-800">{t("title")}</h1>
-			<p className="mt-1.5 max-w-prose text-sm text-zinc-500">
+			<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+			<p className="mt-1.5 max-w-prose text-muted-foreground text-sm">
 				{t("subtitle", { email })}
 			</p>
 
@@ -41,7 +41,9 @@ async function OnboardingConfirmEmail({
 				email={email}
 			/>
 
-			<p className="mt-3 text-center text-xs text-zinc-500">{t("afterHint")}</p>
+			<p className="mt-3 text-center text-muted-foreground text-xs">
+				{t("afterHint")}
+			</p>
 		</div>
 	);
 }

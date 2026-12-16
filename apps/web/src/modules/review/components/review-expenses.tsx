@@ -158,25 +158,25 @@ function ExpensesTable({
 			<thead>
 				<tr className="border-b">
 					<th
-						className="py-3 text-start font-medium text-xs text-zinc-500"
+						className="py-3 text-start font-medium text-muted-foreground text-xs"
 						scope="col"
 					>
 						{t("title")}
 					</th>
 					<th
-						className="py-3 text-start font-medium text-xs text-zinc-500"
+						className="py-3 text-start font-medium text-muted-foreground text-xs"
 						scope="col"
 					>
 						{t("date")}
 					</th>
 					<th
-						className="py-3 text-end font-medium text-xs text-zinc-500"
+						className="py-3 text-end font-medium text-muted-foreground text-xs"
 						scope="col"
 					>
 						{t("amount")}
 					</th>
 					<th
-						className="py-3 text-end font-medium text-xs text-zinc-500"
+						className="py-3 text-end font-medium text-muted-foreground text-xs"
 						scope="col"
 					>
 						{t("actions")}
@@ -216,12 +216,12 @@ function ExpenseRow({
 	return (
 		<tr className={cn("", className)} data-slot="component" {...props}>
 			<td className="py-3">
-				<span className="font-medium text-sm text-zinc-800">
+				<span className="font-medium text-foreground text-sm">
 					{expenseTypeLabelText}
 				</span>
 			</td>
 			<td className="py-3">
-				<span className="text-sm text-zinc-500">
+				<span className="text-muted-foreground text-sm">
 					{isSameDay(expense.endDate, expense.startDate) ? (
 						<span>{format(expense.endDate, "dd.MM.yyyy")}</span>
 					) : (
@@ -232,7 +232,7 @@ function ExpenseRow({
 					)}
 				</span>
 			</td>
-			<td className="py-3 text-end font-medium text-sm text-zinc-800 tabular-nums">
+			<td className="py-3 text-end font-medium text-foreground text-sm tabular-nums">
 				<CurrencyAmount amount={expense.amount} />
 			</td>
 			<td className="text-end">
@@ -261,7 +261,7 @@ function ExpensesHeader({
 			data-slot="expenses-header"
 			{...props}
 		>
-			<p className="font-semibold text-zinc-800">{t("title")}</p>
+			<p className="font-semibold text-foreground">{t("title")}</p>
 			{loading ? (
 				<Skeleton className="h-5 w-7 rounded-full" />
 			) : (
@@ -302,7 +302,7 @@ function ExportButton({
 
 	return (
 		<Button
-			className={cn("text-blue-500 hover:text-blue-500", className)}
+			className={cn("text-blue-500 hover:text-foreground", className)}
 			data-slot="attachments-download-all"
 			disabled={disabled || expenses.length === 0}
 			onClick={handleExport}

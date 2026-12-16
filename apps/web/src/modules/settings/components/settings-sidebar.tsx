@@ -53,7 +53,7 @@ function SidebarBackLink() {
 
 	return (
 		<Link
-			className="flex w-fit items-center justify-center gap-1.5 font-medium text-sm text-zinc-600 transition-colors hover:text-blue-500"
+			className="flex w-fit items-center justify-center gap-1.5 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground"
 			href={"/"}
 		>
 			<ArrowLeftIcon className="size-3.5" /> {t("back")}
@@ -85,10 +85,12 @@ function SidebarProfile({ className, ...props }: React.ComponentProps<"div">) {
 				</AvatarFallback>
 			</Avatar>
 			<div className="grow space-y-0.25">
-				<p className="line-clamp-1 font-medium text-sm text-zinc-800">
+				<p className="line-clamp-1 font-medium text-foreground text-sm">
 					{data.user.name}
 				</p>
-				<p className="line-clamp-1 text-xs text-zinc-500">{data.user.email}</p>
+				<p className="line-clamp-1 text-muted-foreground text-xs">
+					{data.user.email}
+				</p>
 			</div>
 		</div>
 	);
@@ -187,7 +189,7 @@ function SidebarOrganizationMenu({ ...props }: React.ComponentProps<"div">) {
 	return (
 		<div {...props}>
 			<div className="mb-2 flex items-center justify-start gap-3 px-2.5">
-				<span className="font-medium text-xs text-zinc-600">
+				<span className="font-medium text-muted-foreground text-xs">
 					{t("sidebarOrgHeading")}
 				</span>
 				<Separator className={"h-px grow bg-border"} />
@@ -241,7 +243,7 @@ function SidebarAdminMenu({ ...props }: React.ComponentProps<"div">) {
 	return (
 		<div {...props}>
 			<div className="mb-2 flex items-center justify-start gap-3 px-2.5">
-				<span className="font-medium text-xs text-zinc-600">
+				<span className="font-medium text-muted-foreground text-xs">
 					{t("sidebarAdminHeading")}
 				</span>
 				<Separator className={"h-px grow bg-border"} />

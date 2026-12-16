@@ -300,7 +300,7 @@ function UpdateExpenseAttachments({
 				data-slot="update-expense-attachments"
 				{...props}
 			>
-				<p className="font-semibold text-base text-zinc-800">{t("header")}</p>
+				<p className="font-semibold text-base text-foreground">{t("header")}</p>
 				<div className="mt-4">
 					<Skeleton className="h-20 w-full" />
 				</div>
@@ -315,7 +315,7 @@ function UpdateExpenseAttachments({
 				data-slot="update-expense-attachments"
 				{...props}
 			>
-				<p className="font-semibold text-base text-zinc-800">{t("header")}</p>
+				<p className="font-semibold text-base text-foreground">{t("header")}</p>
 				<div className="mt-4 flex flex-col items-center justify-center rounded-md border border-dashed px-4 py-8">
 					<p className="font-medium text-destructive text-sm">{t("loadError")}</p>
 				</div>
@@ -331,7 +331,7 @@ function UpdateExpenseAttachments({
 			data-slot="update-expense-attachments"
 			{...props}
 		>
-			<p className="font-semibold text-base text-zinc-800">{t("header")}</p>
+			<p className="font-semibold text-base text-foreground">{t("header")}</p>
 
 			{data.length > 0 ? (
 				<div className="mt-4 space-y-3">
@@ -427,7 +427,7 @@ function AttachmentUploadSection({
 
 	return (
 		<div className="mt-6">
-			<p className="mb-3 font-semibold text-base text-zinc-800">
+			<p className="mb-3 font-semibold text-base text-foreground">
 				{t("addHeader")}
 			</p>
 			<UploadDropzone
@@ -494,11 +494,11 @@ function ReportExpenseAttachmentRow({
 			data-slot="report-expense-attachment-row"
 			{...props}
 		>
-			<div className="w-fit rounded-md bg-zinc-100 p-2">
-				<ImageIcon className="size-4 text-zinc-600" />
+			<div className="w-fit rounded-md bg-muted p-2">
+				<ImageIcon className="size-4 text-muted-foreground" />
 			</div>
 			<div>
-				<p className="font-medium text-sm text-zinc-800">
+				<p className="font-medium text-foreground text-sm">
 					{attachment.originalName}
 				</p>
 				<p className="text-muted-foreground text-xs">

@@ -117,8 +117,8 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 						className={cn(
 							"rounded-md py-1.5 font-semibold text-xs transition-colors",
 							authMode === "signin"
-								? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100"
-								: "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400",
+								? "bg-card text-foreground"
+								: "text-muted-foreground hover:text-foreground dark:text-muted-foreground",
 						)}
 						onClick={() => switchMode("signin")}
 						type="button"
@@ -129,8 +129,8 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 						className={cn(
 							"rounded-md py-1.5 font-semibold text-xs transition-colors",
 							authMode === "signup"
-								? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100"
-								: "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400",
+								? "bg-card text-foreground"
+								: "text-muted-foreground hover:text-foreground dark:text-muted-foreground",
 						)}
 						onClick={() => switchMode("signup")}
 						type="button"
@@ -153,7 +153,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 								<Input
 									aria-label="Full Name"
 									autoComplete="name"
-									className="bg-white dark:bg-zinc-900"
+									className="bg-card"
 									id={field.name}
 									name={field.name}
 									onBlur={field.handleBlur}
@@ -171,7 +171,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 							<Input
 								aria-label="Email"
 								autoComplete="email"
-								className="bg-white dark:bg-zinc-900"
+								className="bg-card"
 								id={field.name}
 								name={field.name}
 								onBlur={field.handleBlur}
@@ -190,7 +190,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 								autoComplete={
 									authMode === "signup" ? "new-password" : "current-password"
 								}
-								className="bg-white dark:bg-zinc-900"
+								className="bg-card"
 								id={field.name}
 								name={field.name}
 								onBlur={field.handleBlur}
@@ -256,7 +256,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 										aria-invalid={isInvalid}
 										aria-label={t("emailLabel")}
 										autoComplete="email"
-										className="bg-white dark:bg-zinc-900"
+										className="bg-card"
 										id={`magic-${field.name}`}
 										name={field.name}
 										onBlur={field.handleBlur}

@@ -28,13 +28,13 @@ function OrgSettingsGeneral() {
 	return (
 		<main id="main">
 			<div className="space-y-1">
-				<h1 className="font-semibold text-lg text-zinc-800">{t("title")}</h1>
-				<p className="text-sm text-zinc-600">{t("description")}</p>
+				<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 
 			<div className="mt-12">
 				<div className="mb-3 flex flex-wrap items-end justify-between gap-4">
-					<p className="font-medium text-xs text-zinc-600">
+					<p className="font-medium text-muted-foreground text-xs">
 						{t("sections.general")}
 					</p>
 				</div>
@@ -43,7 +43,7 @@ function OrgSettingsGeneral() {
 
 			<div className="mt-12">
 				<div className="mb-3 flex flex-wrap items-end justify-between gap-4">
-					<p className="font-medium text-xs text-zinc-600">
+					<p className="font-medium text-muted-foreground text-xs">
 						{t("sections.reviewer")}
 					</p>
 				</div>
@@ -52,7 +52,7 @@ function OrgSettingsGeneral() {
 
 			<div className="mt-12">
 				<div className="mb-3 flex flex-wrap items-end justify-between gap-4">
-					<p className="font-medium text-xs text-zinc-600">
+					<p className="font-medium text-muted-foreground text-xs">
 						Slack / Discord Webhook Notifications
 					</p>
 				</div>

@@ -48,8 +48,8 @@ function AdminSettingsOrgs() {
 	return (
 		<div>
 			<div className="space-y-1">
-				<h1 className="font-semibold text-lg text-zinc-800">{t("title")}</h1>
-				<p className="text-sm text-zinc-600">{t("description")}</p>
+				<h1 className="font-semibold text-foreground text-lg">{t("title")}</h1>
+				<p className="text-muted-foreground text-sm">{t("description")}</p>
 			</div>
 
 			<Box className="mt-12">
@@ -64,7 +64,9 @@ function AdminSettingsOrgs() {
 
 			<div className="mt-12">
 				<div className="flex flex-wrap items-end justify-between gap-4">
-					<p className="font-medium text-xs text-zinc-600">{t("listHeading")}</p>
+					<p className="font-medium text-muted-foreground text-xs">
+						{t("listHeading")}
+					</p>
 				</div>
 				<div className="mt-3">
 					<OrgsList />
