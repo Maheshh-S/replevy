@@ -7,7 +7,7 @@ import {
 export const metadata: Metadata = {
 	title: "Pricing",
 	description:
-		"Simple INR seat-based pricing with zero AI markup for Indian startups, SMBs, and college clubs.",
+		"Flat INR pricing per seat for teams and campuses. Every tier includes the same features; only the seat count differs.",
 };
 
 export default function PricingPage() {
@@ -16,7 +16,9 @@ export default function PricingPage() {
 			<MarketingNavbar />
 			<main id="main">
 				<header className="mx-auto max-w-6xl px-6 pt-16 text-center">
-					<h1 className="font-bold text-4xl tracking-tight sm:text-5xl">Pricing</h1>
+					<h1 className="font-normal text-4xl tracking-[-0.02em] sm:text-5xl">
+						Pricing
+					</h1>
 				</header>
 				<PricingSection />
 			</main>

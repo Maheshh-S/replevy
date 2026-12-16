@@ -1,5 +1,4 @@
-import { Badge } from "@reimbursex/ui";
-import { ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +6,6 @@ import { MarketingNavbar } from "@/components/marketing-landing";
 
 interface SolutionData {
 	slug: string;
-	badge: string;
 	title: string;
 	subtitle: string;
 	highlights: string[];
@@ -16,54 +14,50 @@ interface SolutionData {
 const SOLUTIONS: Record<string, SolutionData> = {
 	startups: {
 		slug: "startups",
-		badge: "For Startups & Scaleups",
-		title: "AI-Native Expense Management for Fast-Moving Startups",
+		title: "Expense records for fast-moving startups",
 		subtitle:
-			"Let engineers and founders file AWS, travel, and client meal receipts straight from Claude or Cursor without paying per-seat AI add-ons.",
+			"Engineers and founders file travel, software and client expenses without a spreadsheet, and finance approves them from one place.",
 		highlights: [
-			"Zero server-side AI cost via Streamable HTTP MCP (/api/mcp)",
-			"Automated duplicate claim detection & Cost Center burn bars",
-			"Multi-currency FX conversion across USD, INR, EUR, GBP, SGD, AED",
-			"One-click Tally XML, Zoho Books, QuickBooks, and CSV exports",
+			"Duplicate claim detection before a second payment goes out",
+			"Cost centre budgets with caps that update themselves",
+			"Multi-currency claims in USD, INR, EUR, GBP, SGD and AED",
+			"CSV, PDF and Tally XML exports your accountant can read",
 		],
 	},
 	universities: {
 		slug: "universities",
-		badge: "For Universities & Campus Clubs",
-		title: "Transparent Club & Fest Reimbursements for Colleges",
+		title: "Club and fest reimbursements for colleges",
 		subtitle:
-			"Replace WhatsApp bill screenshots with Cost Center budgets per club, faculty/treasurer approvals, and instant UPI QR student payouts.",
+			"Replace WhatsApp bill screenshots with cost centres per club, a faculty or treasurer approval step, and a record that survives the year.",
 		highlights: [
-			"Free Campus tier for up to 10 club leads & treasurers",
-			"Separate Cost Centers for tech fests, cultural clubs, and hackathons",
-			"15-character Indian GSTIN validation + S3 receipt proofs",
-			"HMAC-signed shareable audit links (/r/[token]) for faculty sign-off",
+			"A free ten-seat tier for club leads and treasurers",
+			"A cost centre for each fest, club and hackathon",
+			"Indian GSTIN validation on every claim, with receipts attached",
+			"Read-only report links for faculty sign-off, revocable any time",
 		],
 	},
 	nonprofits: {
 		slug: "nonprofits",
-		badge: "For Nonprofits & Grants",
-		title: "Grant-Ready Expense Tracking & Immutable Audit Trails",
+		title: "Grant-ready expense records",
 		subtitle:
-			"Track every rupee or dollar against restricted grant Cost Centers and export board-ready audit packages in seconds.",
+			"Track every rupee or dollar against a restricted grant, and hand a reviewer the record instead of a folder of receipts.",
 		highlights: [
-			"Prevent self-approval & enforce receipt-above thresholds",
-			"Immutable submission-time banking snapshots & AuditEvent logs",
-			"7-language UI (English, Hindi, German, Spanish, French, Japanese, Arabic RTL)",
-			"Read-only shareable audit links for external grant reviewers",
+			"Approval separated from submission, so nobody approves their own claim",
+			"Every step kept: who submitted, who revised, who paid, and when",
+			"Seven languages, including a right-to-left Arabic layout",
+			"Read-only report links for external grant reviewers",
 		],
 	},
 	"remote-teams": {
 		slug: "remote-teams",
-		badge: "For Distributed & Remote Teams",
-		title: "Multi-Currency Reimbursements Across 30+ Currencies",
+		title: "Multi-currency reimbursements for distributed teams",
 		subtitle:
-			"Employees submit receipts in local currencies while finance settles from one unified base-currency ledger with live ECB FX rates.",
+			"People file in their own currency; finance reads one ledger in its base currency, with the rate fixed at submission.",
 		highlights: [
-			"Upstash-cached ECB/FX conversion locked at submission time",
-			"Full RTL Arabic + 6 global languages out of the box",
-			"Domain Auto-Join rules so teammates onboard in one click",
-			"Slack & Discord approval webhooks for async distributed teams",
+			"Foreign-currency claims converted once and fixed for the record",
+			"Seven languages, including a right-to-left Arabic layout",
+			"Domain auto-join so teammates appear in your workspace on first sign-in",
+			"Slack and Discord alerts when a claim needs a decision",
 		],
 	},
 };
@@ -100,18 +94,20 @@ export default async function SolutionPage({
 		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
-				<Badge variant="outline">{data.badge}</Badge>
-				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
+				<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
 					{data.title}
 				</h1>
 				<p className="mt-3 text-base text-muted-foreground leading-relaxed">
 					{data.subtitle}
 				</p>
 
-				<ul className="mt-8 space-y-3 rounded-xl border bg-card p-6">
+				<ul className="mt-8 flex flex-col gap-3 rounded-xl border bg-card p-6">
 					{data.highlights.map((item) => (
 						<li className="flex items-start gap-3 text-sm" key={item}>
-							<CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+							<CheckIcon
+								aria-hidden="true"
+								className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+							/>
 							<span>{item}</span>
 						</li>
 					))}
@@ -122,14 +118,14 @@ export default async function SolutionPage({
 						className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-medium text-primary-foreground text-sm hover:bg-primary/90"
 						href="/auth"
 					>
-						Launch Free Workspace
+						Start free workspace
 						<ArrowRightIcon className="size-4" />
 					</Link>
 					<Link
 						className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 font-medium text-sm hover:bg-muted"
-						href="/docs"
+						href="/pricing"
 					>
-						Read MCP Docs
+						See pricing
 					</Link>
 				</div>
 			</main>

@@ -5,7 +5,7 @@ import { MarketingNavbar } from "@/components/marketing-landing";
 export const metadata: Metadata = {
 	title: "About Replevy",
 	description:
-		"Learn how Replevy brings MCP-native expense filing, Indian GSTIN validation, Cost Center budgeting, and instant UPI QR payouts to startups and campus organizations.",
+		"How Replevy records reimbursements: employees file receipts, managers approve, finance marks paid — with cost centre budgets, GSTIN checks and every step attributed.",
 	alternates: { canonical: "/about" },
 };
 
@@ -14,8 +14,8 @@ export default function AboutPage() {
 		<div className="min-h-screen bg-background text-foreground" lang="en">
 			<MarketingNavbar />
 			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16" id="main">
-				<header className="space-y-4">
-					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
+				<header className="flex flex-col gap-4">
+					<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
 						About Replevy
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">
@@ -27,32 +27,30 @@ export default function AboutPage() {
 
 				<section className="grid gap-6 sm:grid-cols-2">
 					<div className="rounded-xl border bg-card p-6">
-						<h2 className="font-semibold text-lg">Zero Server-Side AI Cost</h2>
+						<h2 className="font-medium text-lg">Built for Indian finance teams</h2>
 						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Instead of charging inflated AI markups, Replevy exposes a Streamable
-							HTTP Model Context Protocol (MCP) server at{" "}
-							<code className="font-mono text-xs">/api/mcp</code>. Employees and
-							students connect their own Claude, Cursor, or ChatGPT client to file and
-							audit claims naturally.
+							Replevy works in INR first: GSTIN checksum validation, duplicate claim
+							detection, cost centre budgets with caps, and CSV and PDF exports your
+							accountant can read.
 						</p>
 					</div>
 					<div className="rounded-xl border bg-card p-6">
-						<h2 className="font-semibold text-lg">Built for Indian Compliance</h2>
+						<h2 className="font-medium text-lg">A record, not a payment rail</h2>
 						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Every workflow is native to INR (₹): 15-character GSTIN Mod-36 checksum
-							verification, duplicate claim detection, Cost Center budget caps, instant
-							UPI QR settlement, and Tally/Zoho-ready CSV and PDF exports.
+							Replevy keeps the reimbursement record — who claimed what, who approved
+							it, and what reference closed it out. Your team moves the money through
+							its own bank.
 						</p>
 					</div>
 				</section>
 
-				<section className="space-y-3 rounded-xl border bg-muted/20 p-6">
-					<h2 className="font-semibold text-lg">Security &amp; Multi-Tenancy</h2>
+				<section className="flex flex-col gap-3 rounded-xl border bg-muted/20 p-6">
+					<h2 className="font-medium text-lg">Security and separation</h2>
 					<p className="text-muted-foreground text-sm leading-relaxed">
-						UPI IDs and IFSC payout details are encrypted at rest with AES-256-GCM,
-						submitted reports lock an immutable banking snapshot, MCP tokens use
-						HMAC-SHA256 verification, and receipt attachments stream through an
-						authenticated S3 proxy.
+						Bank details are encrypted at rest and sealed into a report the moment it
+						is submitted, so an approved figure cannot change afterwards. Receipts are
+						readable only by people in your workspace, and a shared report is a
+						read-only link you can revoke.
 					</p>
 					<div className="flex flex-wrap gap-4 pt-2 text-sm">
 						<Link className="underline" href="/docs">

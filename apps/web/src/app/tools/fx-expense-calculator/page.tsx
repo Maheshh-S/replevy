@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, buttonVariants } from "@reimbursex/ui";
+import { buttonVariants } from "@reimbursex/ui";
 import { ArrowRightIcon, ArrowRightLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -58,14 +58,13 @@ export default function FxExpenseCalculatorPage() {
 			/>
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl px-6 py-16" id="main">
-				<Badge variant="outline">Free Global Tool • 30+ FX Currencies in App</Badge>
-				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
-					Multi-Currency Expense &amp; Reimbursement Calculator
+				<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
+					Multi-currency expense calculator
 				</h1>
 				<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
-					Estimate cross-border employee travel, SaaS, and meal reimbursements across
-					INR, USD, EUR, GBP, AED, SGD, JPY, AUD, and CAD. Inside Replevy, live ECB
-					rates are cached in Upstash Redis and locked per report at submission time.
+					Estimate cross-border travel, software and meal reimbursements across INR,
+					USD, EUR, GBP, AED, SGD, JPY, AUD and CAD. Inside Replevy the rate is
+					captured at submission and fixed for the record.
 				</p>
 
 				<div className="mt-8 rounded-xl border bg-card p-6">

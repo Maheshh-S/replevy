@@ -43,10 +43,10 @@ export function GET() {
 						"Detect duplicate claims, missing receipts, budget overruns, and invalid 15-character Indian GSTIN checksums.",
 				},
 				{
-					id: "claim-settlement",
-					name: "Approve & Settle Reimbursements",
+					id: "claim-review",
+					name: "Review and record reimbursements",
 					description:
-						"Accept, reject, request revision, or settle approved claims with UTR / UPI QR payout references.",
+						"Accept, reject, request revision, or mark an approved claim paid with the reference finance used.",
 				},
 			],
 		},

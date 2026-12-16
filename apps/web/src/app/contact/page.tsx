@@ -5,7 +5,7 @@ import { MarketingNavbar } from "@/components/marketing-landing";
 export const metadata: Metadata = {
 	title: "Contact Replevy",
 	description:
-		"Get in touch with the Replevy team for onboarding, enterprise Indian INR expense management, MCP integrations, or support.",
+		"Get in touch with the Replevy team for onboarding, workspace setup, or support.",
 	alternates: { canonical: "/contact" },
 };
 
@@ -15,21 +15,21 @@ export default function ContactPage() {
 			<MarketingNavbar />
 			<main className="mx-auto max-w-3xl space-y-8 px-6 py-16" id="main">
 				<header className="space-y-3">
-					<h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
+					<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
 						Contact Replevy
 					</h1>
 					<p className="text-base text-muted-foreground leading-relaxed">
-						Questions about setting up your organization, configuring Streamable HTTP
-						MCP for your team, or upgrading to Starter or Growth? Reach out directly.
+						Questions about setting up your workspace, bringing your team on, or
+						moving to a larger plan? Reach out directly.
 					</p>
 				</header>
 
 				<section className="grid gap-6 sm:grid-cols-2">
 					<div className="rounded-xl border bg-card p-6">
-						<h2 className="font-semibold text-base">Support &amp; Onboarding</h2>
+						<h2 className="font-medium text-base">Support and onboarding</h2>
 						<p className="mt-2 text-muted-foreground text-sm">
-							Email us anytime for workspace onboarding, GST/Tally export setup, or
-							custom SSO inquiries.
+							Email us anytime for workspace onboarding, export setup, or custom
+							identity inquiries.
 						</p>
 						<a
 							className="mt-3 inline-block font-medium text-sm underline"
@@ -40,7 +40,7 @@ export default function ContactPage() {
 					</div>
 
 					<div className="rounded-xl border bg-card p-6">
-						<h2 className="font-semibold text-base">Location &amp; Source</h2>
+						<h2 className="font-medium text-base">Location and source</h2>
 						<p className="mt-2 text-muted-foreground text-sm">
 							Mysuru, Karnataka, India
 						</p>
@@ -59,7 +59,7 @@ export default function ContactPage() {
 					<p>
 						Looking for technical setup instructions? Visit our{" "}
 						<Link className="text-foreground underline" href="/docs">
-							API &amp; MCP Documentation
+							API and MCP documentation
 						</Link>{" "}
 						or inspect{" "}
 						<a className="text-foreground underline" href="/llms.txt">

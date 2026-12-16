@@ -21,16 +21,15 @@ export const metadata: Metadata = {
 		template: "%s | Replevy",
 	},
 	description:
-		"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
+		"An expense and reimbursement record for finance teams: employees file receipts, managers approve, finance marks paid — multi-currency, seven languages, every step attributed.",
 	keywords: [
 		"Replevy",
-		"expense management SaaS",
-		"multi-currency reimbursement",
-		"MCP expense server",
-		"Claude MCP finance",
-		"UPI QR reimbursement",
+		"expense management",
+		"reimbursement record",
+		"multi-currency expense reports",
+		"cost centre budgets",
 		"GSTIN validation",
-		"startup expense software",
+		"expense software for startups",
 	],
 	alternates: {
 		canonical: "/",
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: "Replevy — Expense reimbursement for finance teams",
 		description:
-			"Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
+			"Employees file receipts, managers approve, finance marks paid — one exact record of every reimbursement, in seven languages.",
 		images: ["/assets/replevy-logo-woodmark.png"],
 		type: "website",
 		siteName: "Replevy",
@@ -66,7 +65,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: "Replevy — Expense reimbursement for finance teams",
 		description:
-			"Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
+			"Employees file receipts, managers approve, finance marks paid — one exact record of every reimbursement, in seven languages.",
 		images: ["/assets/replevy-logo-woodmark.png"],
 	},
 };

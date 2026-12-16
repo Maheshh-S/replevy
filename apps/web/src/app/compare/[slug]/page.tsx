@@ -1,4 +1,3 @@
-import { Badge } from "@reimbursex/ui";
 import { ArrowRightIcon, CheckIcon, MinusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -20,72 +19,74 @@ const COMPARISONS: Record<string, ComparisonData> = {
 		competitor: "Expensify",
 		title: "Replevy vs Expensify (2026 Comparison)",
 		summary:
-			"Compare Replevy and Expensify on AI filing via MCP, server-side AI pricing markup, multi-currency FX, Indian UPI QR + GSTIN compliance, and shareable audit links.",
+			"Compare Replevy and Expensify on multi-currency claims, cost centre budgets, GSTIN checks, approval history and read-only auditor links.",
 		rows: [
 			{
-				feature: "Claude / Cursor / ChatGPT MCP Filing",
-				replevy: "Native 11-tool Streamable HTTP MCP (/api/mcp)",
-				competitor: "Closed proprietary chat; no remote MCP",
+				feature: "File a claim without opening a spreadsheet",
+				replevy: "Structured reports with receipts attached to each expense",
+				competitor: "Receipt-led entry, same as any expense app",
 			},
 			{
-				feature: "AI Token / Seat Markup",
-				replevy: "₹0 AI markup (bring your own AI subscription)",
-				competitor: "Bundled per-user subscription tiers",
+				feature: "Pricing model",
+				replevy: "Flat INR per seat; every feature on every tier",
+				competitor: "Per-user tiers with feature gating",
 			},
 			{
-				feature: "Indian UPI QR & GSTIN Mod-36",
-				replevy: "Built-in Mod-36 checksum & one-scan UPI QR",
-				competitor: "US/card-centric; no native UPI QR",
+				feature: "Indian GSTIN validation",
+				replevy: "Built-in GSTIN checksum validation on every claim",
+				competitor: "Requires a separate compliance step",
 			},
 			{
-				feature: "Multi-Currency & 7-Language RTL",
-				replevy: "30+ ECB FX currencies + 7 languages (incl. Arabic RTL)",
-				competitor: "Multi-currency supported on higher tiers",
+				feature: "Multi-currency and languages",
+				replevy:
+					"Foreign-currency claims at a rate fixed on submission, 7 languages incl. Arabic RTL",
+				competitor: "Multi-currency on higher tiers; fewer languages",
 			},
 			{
-				feature: "External Auditor Share Links",
-				replevy: "HMAC-SHA256 signed read-only links (/r/[token])",
-				competitor: "Requires workspace seat or PDF export",
+				feature: "Sharing a claim with an auditor",
+				replevy: "Read-only link to a single report, revocable at any time",
+				competitor: "Requires a workspace seat or a PDF export",
 			},
 		],
 		verdict:
-			"Choose Replevy if your team already uses Claude or Cursor and wants zero AI markup, fast multi-currency claims, or native Indian UPI QR & GSTIN compliance.",
+			"Choose Replevy if you want one exact record of every reimbursement — multi-currency, GSTIN-checked, and readable by an auditor through a link you control.",
 	},
 	"replevy-vs-zoho-expense": {
 		slug: "replevy-vs-zoho-expense",
 		competitor: "Zoho Expense",
 		title: "Replevy vs Zoho Expense (2026 Comparison)",
 		summary:
-			"Compare Replevy and Zoho Expense on AI-native MCP workflows, campus/startup onboarding speed, Cost Center budgets, and transparent open-protocol integrations.",
+			"Compare Replevy and Zoho Expense on setup time, cost centre budgets, approval history and how quickly a small team can start filing.",
 		rows: [
 			{
-				feature: "AI-First Submission via MCP",
-				replevy: "File, audit, and approve directly from Claude/Cursor",
-				competitor: "Zia OCR inside Zoho UI only",
+				feature: "Getting started",
+				replevy: "Preset workspace, invited members, filing within minutes",
+				competitor: "ERP-style configuration before the first claim",
 			},
 			{
-				feature: "Setup Time for Startups & Clubs",
-				replevy: "60-second preset onboarding + Interactive Tour",
-				competitor: "Heavy ERP-style configuration",
+				feature: "Approval history",
+				replevy: "Every submission, revision and payment attributed to a person",
+				competitor: "Status changes without a visible trail",
 			},
 			{
-				feature: "Security & Banking Snapshots",
-				replevy: "AES-256-GCM encrypted + immutable submission snapshots",
+				feature: "Bank details at submission",
+				replevy:
+					"Encrypted at rest, then sealed so an approved figure cannot change",
 				competitor: "Standard account-level storage",
 			},
 			{
-				feature: "Instant UPI QR & Tally XML",
-				replevy: "Instant UPI QR payouts + Tally Prime XML export",
-				competitor: "Zoho Books native; manual bank batching",
+				feature: "Exports",
+				replevy: "CSV and PDF your accountant can read; Tally Prime XML",
+				competitor: "Native to the Zoho Books ecosystem",
 			},
 			{
-				feature: "Free Campus / Beta Tier",
-				replevy: "Up to 10 members free with full MCP access",
-				competitor: "Limited to 3 users on free plan",
+				feature: "Entry tier",
+				replevy: "Up to 10 members free, every feature included",
+				competitor: "Limited seats on the free plan",
 			},
 		],
 		verdict:
-			"Choose Replevy for AI-native expense filing via MCP, 10-seat free campus/startup tier, and instant UPI QR + multi-currency FX without Zoho suite lock-in.",
+			"Choose Replevy if you want a small team filing claims this week — a free ten-seat tier, multi-currency records, and no suite lock-in.",
 	},
 };
 
@@ -141,8 +142,7 @@ export default async function ComparePage({
 			/>
 			<MarketingNavbar />
 			<main className="mx-auto max-w-4xl px-6 py-16" id="main">
-				<Badge variant="outline">Comparison • Updated 2026</Badge>
-				<h1 className="mt-4 font-bold text-3xl tracking-tight sm:text-4xl">
+				<h1 className="font-normal text-3xl tracking-[-0.02em] sm:text-4xl">
 					{data.title}
 				</h1>
 				<p className="mt-3 text-base text-muted-foreground leading-relaxed">
@@ -163,7 +163,7 @@ export default async function ComparePage({
 								<tr key={row.feature}>
 									<td className="px-4 py-3 font-medium">{row.feature}</td>
 									<td className="px-4 py-3">
-										<span className="inline-flex items-start gap-1.5 text-emerald-700 dark:text-emerald-400">
+										<span className="inline-flex items-start gap-1.5 text-foreground">
 											<CheckIcon className="mt-0.5 size-4 shrink-0" />
 											{row.replevy}
 										</span>
@@ -181,21 +181,21 @@ export default async function ComparePage({
 				</div>
 
 				<div className="mt-8 rounded-xl border bg-muted/20 p-6">
-					<h2 className="font-semibold text-base">Bottom Line</h2>
+					<h2 className="font-medium text-base">Bottom line</h2>
 					<p className="mt-1 text-muted-foreground text-sm">{data.verdict}</p>
 					<div className="mt-4 flex flex-wrap gap-3">
 						<Link
 							className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground text-sm hover:bg-primary/90"
 							href="/auth"
 						>
-							Start Free Workspace
+							Start free workspace
 							<ArrowRightIcon className="size-4" />
 						</Link>
 						<Link
 							className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-medium text-sm hover:bg-muted"
 							href="/pricing"
 						>
-							View Transparent Pricing
+							See pricing
 						</Link>
 					</div>
 				</div>
