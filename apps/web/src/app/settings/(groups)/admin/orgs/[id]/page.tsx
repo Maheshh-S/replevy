@@ -9,8 +9,10 @@ export default async function ServerPage(
 	await Promise.all([api.platformAdmin.organizations.byId.prefetch({ id })]);
 
 	return (
-		<HydrateClient>
-			<AdminOrgDetails organizationId={id} />
-		</HydrateClient>
+		<main id="main">
+			<HydrateClient>
+				<AdminOrgDetails organizationId={id} />
+			</HydrateClient>
+		</main>
 	);
 }

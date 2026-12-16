@@ -100,6 +100,15 @@ replevy/
 
 ## Running Locally
 
+> **File-watcher limit.** The dev server watches the whole workspace. On macOS
+> the default open-file limit is low enough that Watchpack starts logging
+> `EMFILE` and the hot reload stops picking up edits. Raise it in the shell you
+> run `bun dev` from:
+>
+> ```bash
+> ulimit -n 4096
+> ```
+
 ```bash
 # 1. Install dependencies
 bun install

@@ -73,7 +73,7 @@ export default function OrgDevelopersPage() {
 	});
 
 	return (
-		<div className="mx-auto max-w-4xl space-y-8 p-6">
+		<main className="mx-auto max-w-4xl space-y-8 p-6" id="main">
 			<div>
 				<h1 className="font-bold text-2xl tracking-tight">
 					Developer API &amp; Webhooks v2
@@ -265,6 +265,6 @@ export default function OrgDevelopersPage() {
 					{`curl -H "Authorization: Bearer ${revealedKey ?? "<your_rx_live_key>"}" \\\n  "https://replevy.maheshs.tech/api/v1/reports?limit=25"`}
 				</pre>
 			</section>
-		</div>
+		</main>
 	);
 }

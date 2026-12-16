@@ -5,8 +5,10 @@ export default async function ServerPage() {
 	await Promise.all([api.platformAdmin.organizations.list.prefetch()]);
 
 	return (
-		<HydrateClient>
-			<AdminSettingsOrgs />
-		</HydrateClient>
+		<main id="main">
+			<HydrateClient>
+				<AdminSettingsOrgs />
+			</HydrateClient>
+		</main>
 	);
 }

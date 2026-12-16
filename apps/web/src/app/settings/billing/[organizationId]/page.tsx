@@ -25,5 +25,9 @@ export default async function ServerPage(
 		redirect(ROUTES.SETTINGS_ORG_BILLING());
 	}
 
-	return <OrgSettingsBillingOpen organizationId={organizationId} />;
+	return (
+		<main id="main">
+			<OrgSettingsBillingOpen organizationId={organizationId} />
+		</main>
+	);
 }
