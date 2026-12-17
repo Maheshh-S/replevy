@@ -41,10 +41,12 @@ type BaseEventProps = {
 
 function EventMeta({ actor, createdAt }: BaseEventProps) {
 	return (
-		<div className="flex items-center gap-1.5 text-sm">
+		<div className="flex items-center gap-1.5 font-mono text-xs">
 			<span className="font-medium text-foreground">{actor.name}</span>
-			<span className="text-foreground-faint">·</span>
-			<span className="text-muted-foreground">{formatTimeElapsed(createdAt)}</span>
+			<span className="text-muted-foreground">·</span>
+			<span className="text-muted-foreground tabular-nums">
+				<bdi dir="ltr">{formatTimeElapsed(createdAt)}</bdi>
+			</span>
 		</div>
 	);
 }
@@ -507,7 +509,10 @@ function EventDate({
 	return (
 		<Tooltip data-slot="event-date">
 			<TooltipTrigger
-				className={cn("block text-muted-foreground text-xs", className)}
+				className={cn(
+					"block font-mono text-muted-foreground text-xs tabular-nums",
+					className,
+				)}
 				{...props}
 			>
 				{formatDistanceToNow(date, {

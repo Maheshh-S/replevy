@@ -13,6 +13,7 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
+	Badge,
 	Button,
 	DropdownMenu,
 	DropdownMenuContent,
@@ -86,30 +87,30 @@ function ReportExpenses({
 		<section className={cn("", className)} data-slot="report-expenses" {...props}>
 			<ReportExpensesHeader reportId={reportId} />
 
-			<div className="mt-6">
+			<div className="mt-6 hidden sm:block">
 				<table aria-label={tCommon("table.expenses")} className="w-full">
-					<thead>
-						<tr className="bg-surface-2">
+					<thead className="border-t-2 border-t-primary bg-surface-2">
+						<tr>
 							<th
-								className="border-border border-b px-2 py-2 pl-0 text-start font-medium text-foreground text-xs"
+								className="border-border border-b px-2 py-2 pl-0 text-start font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]"
 								scope="col"
 							>
 								{tExpenses("table.type")}
 							</th>
 							<th
-								className="border-border border-b px-2 py-2 text-start font-medium text-foreground text-xs"
+								className="border-border border-b px-2 py-2 text-start font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]"
 								scope="col"
 							>
 								{tExpenses("table.description")}
 							</th>
 							<th
-								className="border-border border-b px-2 py-2 text-start font-medium text-foreground text-xs"
+								className="border-border border-b px-2 py-2 text-start font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]"
 								scope="col"
 							>
 								{tExpenses("table.date")}
 							</th>
 							<th
-								className="border-border border-b px-2 py-2 text-end font-medium text-foreground text-xs"
+								className="border-border border-b px-2 py-2 text-end font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]"
 								scope="col"
 							>
 								{tExpenses("table.amount")}
@@ -119,25 +120,34 @@ function ReportExpenses({
 					</thead>
 					<tbody>
 						{expenses.map((expense) => (
-							<tr className="border-border border-b" key={expense.id}>
-								<td className="px-3 py-2.5 pl-0 text-start font-medium text-foreground">
-									{t(expenseTypeKeys[expense.type])}
+							<tr
+								className="border-border border-b transition-colors hover:bg-surface-hover"
+								key={expense.id}
+							>
+								<td className="px-3 py-2.5 pl-0 text-start">
+									<Badge className="font-mono" variant="outline">
+										{t(expenseTypeKeys[expense.type])}
+									</Badge>
 								</td>
 								<td className="px-3 py-2.5 text-start text-foreground text-sm">
 									{expense.description}
 								</td>
-								<td className="px-3 py-2.5 text-start text-foreground text-sm">
-									{isSameDay(expense.startDate, expense.endDate) ? (
-										formatDate(expense.startDate, "dd.MM.yyyy")
-									) : (
-										<>
-											{formatDate(expense.startDate, "dd.MM.yyyy")} –{" "}
-											{formatDate(expense.endDate, "dd.MM.yyyy")}
-										</>
-									)}
+								<td className="px-3 py-2.5 text-start font-mono text-muted-foreground text-xs tabular-nums">
+									<bdi dir="ltr">
+										{isSameDay(expense.startDate, expense.endDate) ? (
+											formatDate(expense.startDate, "dd.MM.yyyy")
+										) : (
+											<>
+												{formatDate(expense.startDate, "dd.MM.yyyy")} –{" "}
+												{formatDate(expense.endDate, "dd.MM.yyyy")}
+											</>
+										)}
+									</bdi>
 								</td>
-								<td className="whitespace-nowrap px-3 py-2.5 text-end font-medium text-foreground text-sm tabular-nums">
-									<CurrencyAmount amount={expense.amount} />
+								<td className="whitespace-nowrap px-3 py-2.5 text-end font-mono text-sm tabular-nums">
+									<bdi dir="ltr">
+										<CurrencyAmount amount={expense.amount} />
+									</bdi>
 								</td>
 								<td className="pl-2">
 									<ExpenseActionMenu
@@ -157,12 +167,62 @@ function ReportExpenses({
 							<td className="px-2 py-2.5 text-end font-medium text-foreground text-sm">
 								{tExpenses("table.sum")}
 							</td>
-							<td className="px-2 py-2.5 text-end font-medium text-foreground text-sm tabular-nums">
-								<CurrencyAmount amount={financialData.totalAmount} />
+							<td className="px-2 py-2.5 text-end font-medium font-mono text-foreground text-sm tabular-nums">
+								<bdi dir="ltr">
+									<CurrencyAmount amount={financialData.totalAmount} />
+								</bdi>
 							</td>
 						</tr>
 					</tbody>
 				</table>
+			</div>
+
+			{/* Mobile card list (<640px) */}
+			<ul className="mt-6 space-y-3 sm:hidden">
+				{expenses.map((expense) => (
+					<li
+						className="rounded-2xl border border-border bg-card p-4"
+						key={expense.id}
+					>
+						<div className="flex items-start justify-between gap-3">
+							<p className="font-medium text-foreground text-sm">
+								{expense.description}
+							</p>
+							<ExpenseActionMenu
+								expenseId={expense.id}
+								reportId={reportId}
+								size={"icon-sm"}
+								variant={"ghost"}
+							>
+								<MoreHorizontalIcon />
+							</ExpenseActionMenu>
+						</div>
+						<div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-muted-foreground text-xs">
+							<span>
+								{t(expenseTypeKeys[expense.type])} ·{" "}
+								<bdi dir="ltr">
+									{isSameDay(expense.startDate, expense.endDate)
+										? formatDate(expense.startDate, "dd.MM.yyyy")
+										: `${formatDate(expense.startDate, "dd.MM.yyyy")} – ${formatDate(expense.endDate, "dd.MM.yyyy")}`}
+								</bdi>
+							</span>
+							<bdi
+								className="font-mono text-foreground text-sm tabular-nums"
+								dir="ltr"
+							>
+								<CurrencyAmount amount={expense.amount} />
+							</bdi>
+						</div>
+					</li>
+				))}
+			</ul>
+			<div className="mt-4 flex items-baseline justify-between sm:hidden">
+				<span className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+					{tExpenses("table.sum")}
+				</span>
+				<bdi className="font-medium font-mono tabular-nums" dir="ltr">
+					<CurrencyAmount amount={financialData.totalAmount} />
+				</bdi>
 			</div>
 		</section>
 	);

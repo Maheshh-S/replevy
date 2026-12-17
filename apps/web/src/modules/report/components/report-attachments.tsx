@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Skeleton } from "@reimbursex/ui";
-import { DownloadIcon, FileIcon, TrashIcon } from "lucide-react";
+import { DownloadIcon, FileIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { cn, formatBytes } from "@/lib/utils";
@@ -22,6 +22,10 @@ function ReportAttachments({
 	const attachmentsQuery = api.attachment.listForReport.useQuery({
 		id: reportId,
 	});
+	const reportQuery = api.report.byId.useQuery({ id: reportId });
+	const canDelete =
+		reportQuery.data?.status === "DRAFT" ||
+		reportQuery.data?.status === "NEEDS_REVISION";
 
 	if (attachmentsQuery.isPending) {
 		return <AttachmentsLoading className={className} {...props} />;
@@ -46,6 +50,7 @@ function ReportAttachments({
 			<AttachmentsHeader />
 			<AttachmentsList
 				attachments={attachments}
+				canDelete={canDelete}
 				className="mt-6"
 				reportId={reportId}
 			/>
@@ -122,21 +127,24 @@ function AttachmentsLoading({
 function AttachmentsList({
 	className,
 	attachments,
+	canDelete,
 	reportId,
 	...props
 }: React.ComponentProps<"ul"> & {
 	attachments: Attachment[];
+	canDelete: boolean;
 	reportId: string;
 }) {
 	return (
 		<ul
-			className={cn("space-y-4", className)}
+			className={cn("grid gap-3 sm:grid-cols-2", className)}
 			data-slot="attachments-list"
 			{...props}
 		>
 			{attachments.map((attachment) => (
 				<AttachmentRow
 					attachment={attachment}
+					canDelete={canDelete}
 					key={attachment.id}
 					reportId={reportId}
 				/>
@@ -148,10 +156,12 @@ function AttachmentsList({
 function AttachmentRow({
 	className,
 	attachment,
+	canDelete,
 	reportId,
 	...props
 }: React.ComponentProps<"li"> & {
 	attachment: Attachment;
+	canDelete: boolean;
 	reportId: string;
 }) {
 	const t = useTranslations("modules.report.attachments");
@@ -197,48 +207,44 @@ function AttachmentRow({
 	return (
 		<li
 			className={cn(
-				"group/row flex items-center justify-start group-data-[pending=true]/row:opacity-60",
+				"group/row flex items-center gap-4 rounded-2xl border border-border bg-surface-2 p-4 group-data-[pending=true]/row:opacity-60",
 				className,
 			)}
 			data-pending={deleteMutation.isPending}
 			data-slot="attachment-row"
 			{...props}
 		>
-			<div className="flex size-9 items-center justify-center rounded-sm bg-surface-2">
+			<div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card">
 				<FileIcon className="size-5 text-muted-foreground" />
 			</div>
-			<div className="ms-4 space-y-0.5">
-				<p className="font-medium text-foreground text-sm">
+			<div className="min-w-0 space-y-0.5">
+				<p className="break-all font-mono text-foreground text-xs">
 					{attachment.originalName}
 				</p>
-				<p className="text-muted-foreground text-xs">
-					{formatBytes(attachment.size)}
+				<p className="font-mono text-[11px] text-muted-foreground tabular-nums">
+					<bdi dir="ltr">{formatBytes(attachment.size)}</bdi>
 				</p>
 			</div>
-			<div className="ms-8 flex items-center justify-center gap-2">
+			<div className="ms-auto flex shrink-0 items-center gap-2">
 				<Button
 					aria-label={t("downloadAriaLabel")}
-					className={
-						"opacity-0 transition-opacity group-hover/row:opacity-100 group-data-[pending=true]/row:opacity-100"
-					}
 					disabled={deleteMutation.isPending || downloadMutation.isPending}
 					onClick={handleDownload}
 					size={"icon-sm"}
-					variant={"ghost"}
+					variant={"outline"}
 				>
 					<DownloadIcon />
 				</Button>
-				<Button
-					className={
-						"opacity-0 transition-opacity group-hover/row:opacity-100 group-data-[pending=true]/row:opacity-100"
-					}
-					disabled={deleteMutation.isPending}
-					onClick={handleDelete}
-					size={"icon-sm"}
-					variant={"ghost"}
-				>
-					<TrashIcon className="text-destructive" />
-				</Button>
+				{canDelete && (
+					<button
+						className="font-medium text-destructive text-sm underline underline-offset-4 transition-colors hover:opacity-80 disabled:opacity-50"
+						disabled={deleteMutation.isPending}
+						onClick={handleDelete}
+						type="button"
+					>
+						{t("remove")}
+					</button>
+				)}
 			</div>
 		</li>
 	);

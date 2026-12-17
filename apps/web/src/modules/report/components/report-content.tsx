@@ -25,9 +25,11 @@ function ReportContent({
 				<div className="space-y-24 lg:col-span-3">
 					<ReportExpenses reportId={reportId} />
 					<ReportAttachments reportId={reportId} />
+				</div>
+				<div className="space-y-24">
+					<ReportDetails reportId={reportId} />
 					<ReportActivity reportId={reportId} />
 				</div>
-				<ReportDetails reportId={reportId} />
 			</div>
 		</div>
 	);

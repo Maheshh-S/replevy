@@ -65,9 +65,6 @@
 					"label": "Schöpfer",
 					"placeholder": "Schöpfer"
 				},
-				"amount": {
-					"label": "Betrag"
-				},
 				"createdAt": {
 					"label": "Erstellt am",
 					"placeholder": "Erstellt am"
@@ -328,6 +325,9 @@
 				"costUnit": {
 					"label": "Kostenstelle",
 					"placeholder": "Kostenstelle"
+				},
+				"amount": {
+					"label": "Betrag"
 				},
 				"createdAt": {
 					"label": "Erstellt am",

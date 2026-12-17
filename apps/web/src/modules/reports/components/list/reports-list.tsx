@@ -1,7 +1,16 @@
 "use client";
 
 import type { ReportStatus } from "@reimbursex/db";
-import { Button } from "@reimbursex/ui";
+import {
+	Button,
+	SheetTrigger,
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@reimbursex/ui";
 import {
 	type ColumnFiltersState,
 	type ExpandedState,
@@ -15,17 +24,24 @@ import {
 	useReactTable,
 	type VisibilityState,
 } from "@tanstack/react-table";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import {
+	ArrowUpDownIcon,
+	ChevronDownIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
+	ChevronUpIcon,
+	PlusIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsArrayOf, parseAsString, useQueryStates } from "nuqs";
 import { useMemo, useState } from "react";
-import { DataListGroupHeader } from "@/components/data/data-list";
 import {
 	isDateRangeFilter,
 	isMultiSelectFilter,
 } from "@/components/data/filter-types";
-import { List, ListItem } from "@/components/list";
+import { ListGroupToggle } from "@/components/list";
 import { cn } from "@/lib/utils";
+import { CreateReport } from "@/modules/report/components";
 import { api } from "@/trpc/react";
 import { createColumns } from "./reports-list-columns";
 import { ReportsListEmpty, ReportsListNoResults } from "./reports-list-empty";
@@ -136,6 +152,8 @@ function buildReportListFilters(
 
 function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 	const t = useTranslations("modules.reports.pagination");
+	const tDataList = useTranslations("modules.shared.dataList");
+	const tDash = useTranslations("modules.dashboard");
 	const [page, setPage] = useState<number>(1);
 	// Filters live in the URL (nuqs) — the single source of truth. Chips and
 	// the table read the derived columnFilters; every change writes back here.
@@ -326,9 +344,33 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 	});
 
 	const rows = table.getRowModel().rows;
+	const visibleColumns = table
+		.getVisibleLeafColumns()
+		.filter((column) => column.id !== "spacer");
+	const headClass =
+		"font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground";
 
 	return (
 		<div className={cn("", className)} data-slot="reports-list" {...props}>
+			<div className="container flex max-w-none flex-wrap items-end justify-between gap-3 pt-6">
+				<div>
+					<h1 className="font-medium text-2xl text-foreground">Reports</h1>
+					{reportsQuery.data ? (
+						<p className="mt-2 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+							<bdi dir="ltr">{reportsQuery.data.pagination.totalCount}</bdi> reports
+						</p>
+					) : null}
+				</div>
+				<CreateReport>
+					<SheetTrigger
+						render={
+							<Button>
+								<PlusIcon /> {tDash("header.newReport")}
+							</Button>
+						}
+					/>
+				</CreateReport>
+			</div>
 			<ReportsListHeader
 				chipCostUnitOptions={costUnitOptions.map((option) => ({
 					label: option.label,
@@ -374,41 +416,118 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 					)}
 
 				{!reportsQuery.isPending && (
-					<List>
-						{rows.map((row) => {
-							if (row.getIsGrouped()) {
-								return (
-									<DataListGroupHeader
-										className="first:border-t-0"
-										display={table}
-										key={row.id}
-										row={row}
-									/>
-								);
-							}
-							return (
-								<ListItem
-									key={row.id}
-									{...(row.getIsSelected() ? { "data-selected": true } : {})}
-									className="relative pr-8"
-								>
-									{row.getVisibleCells().map((cell) => (
-										<div
-											className={cn(
-												"has-data-spacer:grow",
-												cell.column.columnDef.meta?.hideOnMobile
-													? "hidden sm:block"
-													: "block",
-											)}
-											key={cell.id}
+					<div className="container max-w-none px-0">
+						<Table aria-label="Reports">
+							<TableHeader>
+								<TableRow>
+									{visibleColumns.map((column) => {
+										const meta = column.columnDef.meta;
+										const canSort = column.getCanSort();
+										const sorted = column.getIsSorted();
+										return (
+											<TableHead
+												aria-sort={
+													canSort
+														? sorted === "asc"
+															? "ascending"
+															: sorted === "desc"
+																? "descending"
+																: "none"
+														: undefined
+												}
+												className={cn(
+													headClass,
+													meta?.hideOnMobile && "hidden sm:table-cell",
+													column.id === "amount" && "text-end",
+												)}
+												key={column.id}
+											>
+												{canSort ? (
+													<button
+														className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] rtl:flex-row-reverse"
+														onClick={column.getToggleSortingHandler()}
+														type="button"
+													>
+														{meta?.label}
+														{sorted === "asc" ? (
+															<ChevronUpIcon className="size-3.5" />
+														) : sorted === "desc" ? (
+															<ChevronDownIcon className="size-3.5" />
+														) : (
+															<ArrowUpDownIcon className="size-3.5 opacity-60" />
+														)}
+													</button>
+												) : (
+													(meta?.label ?? "")
+												)}
+											</TableHead>
+										);
+									})}
+								</TableRow>
+							</TableHeader>
+							<TableBody>
+								{rows.map((row) => {
+									if (row.getIsGrouped()) {
+										const groupedBy = row.groupingColumnId;
+										const gMeta = groupedBy
+											? table.getColumn(groupedBy)?.columnDef.meta
+											: undefined;
+										const option = gMeta?.options?.find(
+											(o) => o.value === row.getValue(groupedBy as string),
+										);
+										const OptionIcon = option?.icon;
+										return (
+											<TableRow className="bg-muted hover:bg-muted" key={row.id}>
+												<TableCell colSpan={visibleColumns.length}>
+													<div className="flex items-center gap-2 font-medium text-sm">
+														{row.getCanExpand() && (
+															<span className="flex size-6 items-center justify-center">
+																<ListGroupToggle
+																	className="size-6"
+																	data-expanded={row.getIsExpanded()}
+																	onClick={row.getToggleExpandedHandler()}
+																/>
+															</span>
+														)}
+														{OptionIcon && <OptionIcon className="size-4" />}
+														<span>
+															{option?.label ??
+																String(
+																	row.getValue(groupedBy as string) ?? tDataList("unknown"),
+																)}
+														</span>
+													</div>
+												</TableCell>
+											</TableRow>
+										);
+									}
+									return (
+										<TableRow
+											key={row.id}
+											{...(row.getIsSelected() ? { "data-selected": true } : {})}
 										>
-											{flexRender(cell.column.columnDef.cell, cell.getContext())}
-										</div>
-									))}
-								</ListItem>
-							);
-						})}
-					</List>
+											{row
+												.getVisibleCells()
+												.filter((cell) => cell.column.id !== "spacer")
+												.map((cell) => (
+													<TableCell
+														className={cn(
+															cell.column.columnDef.meta?.hideOnMobile &&
+																"hidden sm:table-cell",
+															cell.column.id === "title" && "relative",
+															cell.column.id === "amount" && "text-end",
+														)}
+														key={cell.id}
+													>
+														{flexRender(cell.column.columnDef.cell, cell.getContext())}
+													</TableCell>
+												))}
+										</TableRow>
+									);
+								})}
+							</TableBody>
+						</Table>
+					</div>
 				)}
 			</div>
 
@@ -416,29 +535,33 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 				<div className="container flex max-w-none items-center justify-end gap-2 py-4">
 					<span
 						aria-live="polite"
-						className="text-muted-foreground text-xs"
+						className="font-mono text-muted-foreground text-xs tabular-nums"
 						role="status"
 					>
-						{t("indicator", {
-							page,
-							pageCount: reportsQuery.data.pagination.pageCount,
-						})}
+						<bdi dir="ltr">
+							{t("indicator", {
+								page,
+								pageCount: reportsQuery.data.pagination.pageCount,
+							})}
+						</bdi>
 					</span>
 					<Button
+						aria-label={t("previousPage")}
 						disabled={page <= 1}
 						onClick={() => setPage((p) => p - 1)}
 						size="icon-sm"
 						variant="outline"
 					>
-						<ChevronLeftIcon />
+						<ChevronLeftIcon className="rtl:-scale-x-100" />
 					</Button>
 					<Button
+						aria-label={t("nextPage")}
 						disabled={page >= reportsQuery.data.pagination.pageCount}
 						onClick={() => setPage((p) => p + 1)}
 						size="icon-sm"
 						variant="outline"
 					>
-						<ChevronRightIcon />
+						<ChevronRightIcon className="rtl:-scale-x-100" />
 					</Button>
 				</div>
 			)}

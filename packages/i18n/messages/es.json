@@ -65,9 +65,6 @@
 					"label": "Creador",
 					"placeholder": "Creador"
 				},
-				"amount": {
-					"label": "Importe"
-				},
 				"createdAt": {
 					"label": "Creado el",
 					"placeholder": "Creado el"
@@ -328,6 +325,9 @@
 				"costUnit": {
 					"label": "Centro de costos",
 					"placeholder": "Centro de costos"
+				},
+				"amount": {
+					"label": "Importe"
 				},
 				"createdAt": {
 					"label": "Creado el",

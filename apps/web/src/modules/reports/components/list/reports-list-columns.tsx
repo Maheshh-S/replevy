@@ -6,6 +6,7 @@ import {
 	AvatarImage,
 	Badge,
 	Checkbox,
+	StatusBadge,
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
@@ -15,12 +16,14 @@ import { format } from "date-fns";
 import {
 	ALargeSmallIcon,
 	CalendarPlusIcon,
+	CircleDollarSignIcon,
 	CircleDotDashedIcon,
 	FlameIcon,
 	TagIcon,
 	UserCircleIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { CurrencyAmount } from "@/components/currency-amount";
 import type { FilterOption } from "@/components/data/filter-types";
 import { ListActionSlot } from "@/components/list";
 import { reportStatusLabel } from "@/lib/i18n-labels";
@@ -85,31 +88,12 @@ const statusColumn: ColumnDef<ListReport> = {
 		);
 	},
 	cell: ({ row }) => {
-		const Icon = StatusIcons[row.original.status];
-		const translatedStatus = reportStatusLabel(row.original.status);
 		return (
-			<Tooltip>
-				<TooltipTrigger
-					className="relative z-10"
-					render={
-						<span>
-							<Icon
-								className={cn(
-									"size-4",
-									row.original.status === "DRAFT" && "text-muted-foreground",
-									row.original.status === "PENDING_APPROVAL" && "text-status-pending",
-									row.original.status === "NEEDS_REVISION" && "text-status-revision",
-									row.original.status === "ACCEPTED" && "text-status-accepted",
-									row.original.status === "PAID" && "text-foreground",
-									row.original.status === "REJECTED" && "text-destructive",
-								)}
-							/>
-							<span className="sr-only">{translatedStatus}</span>
-						</span>
-					}
-				/>
-				<TooltipContent>{translatedStatus}</TooltipContent>
-			</Tooltip>
+			<StatusBadge
+				label={reportStatusLabel(row.original.status)}
+				size="sm"
+				state={row.original.status}
+			/>
 		);
 	},
 	meta: {
@@ -143,9 +127,9 @@ const tagColumn: ColumnDef<ListReport> = {
 	enableHiding: true,
 	cell: ({ row }) => {
 		return (
-			<span className="font-normal text-muted-foreground">
+			<bdi className="font-mono text-muted-foreground tabular-nums" dir="ltr">
 				#{row.original.tag}
-			</span>
+			</bdi>
 		);
 	},
 	meta: {
@@ -153,6 +137,7 @@ const tagColumn: ColumnDef<ListReport> = {
 		icon: TagIcon,
 		placeholder: t("reportId.placeholder"),
 		filterType: "none",
+		hideOnMobile: true,
 	},
 };
 
@@ -167,7 +152,7 @@ const titleColumn: ColumnDef<ListReport> = {
 	cell: ({ row }) => {
 		return (
 			<Link
-				className="max-w-full font-medium text-foreground"
+				className="max-w-full font-medium text-foreground underline-offset-4 hover:underline"
 				href={ROUTES.USER_REPORT_DETAILS(row.original.id)}
 			>
 				<span className="absolute inset-0 z-0 h-full w-full transition-colors" />
@@ -212,6 +197,7 @@ const createOwnerColumn = (options: OwnerOption[]): ColumnDef<ListReport> => ({
 		options,
 		placeholder: t("owner.placeholder"),
 		filterType: "none",
+		hideOnMobile: true,
 	},
 });
 
@@ -225,10 +211,10 @@ const lastUpdatedAtColumn: ColumnDef<ListReport> = {
 	cell: ({ row }) => {
 		return (
 			<span
-				className="align-text-top font-normal text-muted-foreground text-xs"
+				className="align-text-top font-mono text-muted-foreground text-xs tabular-nums"
 				suppressHydrationWarning
 			>
-				{formatTimeElapsed(row.original.lastUpdatedAt)}
+				<bdi dir="ltr">{formatTimeElapsed(row.original.lastUpdatedAt)}</bdi>
 			</span>
 		);
 	},
@@ -252,7 +238,7 @@ const createCostUnitColumn = (
 	enableHiding: true,
 	cell: ({ row }) => {
 		return (
-			<Badge variant="outline">
+			<Badge className="font-mono" variant="outline">
 				<TagIcon className="me-0.5 text-muted-foreground" />
 				{row.original.costUnit.tag}
 			</Badge>
@@ -279,7 +265,9 @@ const createdAtColumn: ColumnDef<ListReport> = {
 		return (
 			<Tooltip>
 				<TooltipTrigger className="relative z-10">
-					<Badge variant="outline">{format(row.original.createdAt, "dd.MM.")}</Badge>
+					<span className="font-mono text-muted-foreground text-xs tabular-nums">
+						<bdi dir="ltr">{format(row.original.createdAt, "dd.MM.yyyy")}</bdi>
+					</span>
 				</TooltipTrigger>
 				<TooltipContent>
 					<p>
@@ -297,6 +285,28 @@ const createdAtColumn: ColumnDef<ListReport> = {
 		icon: CalendarPlusIcon,
 		placeholder: t("createdAt.placeholder"),
 		filterType: "date-past",
+	},
+};
+
+const amountColumn: ColumnDef<ListReport> = {
+	id: "amount",
+	accessorFn: (row) => row.sum,
+	enableGrouping: false,
+	enableColumnFilter: false,
+	enableSorting: false,
+	enableHiding: true,
+	cell: ({ row }) => {
+		return (
+			<bdi className="font-mono tabular-nums" dir="ltr">
+				<CurrencyAmount amount={row.original.sum} />
+			</bdi>
+		);
+	},
+	meta: {
+		label: t("amount.label"),
+		icon: CircleDollarSignIcon,
+		placeholder: t("amount.label"),
+		filterType: "none",
 	},
 };
 
@@ -325,5 +335,7 @@ export const createColumns = (
 	},
 	createCostUnitColumn(options.costUnits),
 	createdAtColumn,
-	createOwnerColumn(options.owners),
+	amountColumn,
+	// Owner is an admin-list column; the member list passes no owners.
+	...(options.owners.length > 0 ? [createOwnerColumn(options.owners)] : []),
 ];

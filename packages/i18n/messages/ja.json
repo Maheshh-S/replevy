@@ -65,9 +65,6 @@
 					"label": "クリエイター",
 					"placeholder": "クリエイター"
 				},
-				"amount": {
-					"label": "金額"
-				},
 				"createdAt": {
 					"label": "作成日",
 					"placeholder": "作成日"
@@ -328,6 +325,9 @@
 				"costUnit": {
 					"label": "コストセンター",
 					"placeholder": "コストセンター"
+				},
+				"amount": {
+					"label": "金額"
 				},
 				"createdAt": {
 					"label": "作成日",

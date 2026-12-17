@@ -65,9 +65,6 @@
 					"label": "Creator",
 					"placeholder": "Creator"
 				},
-				"amount": {
-					"label": "المبلغ"
-				},
 				"createdAt": {
 					"label": "Created on",
 					"placeholder": "Created on"
@@ -328,6 +325,9 @@
 				"costUnit": {
 					"label": "Cost Center",
 					"placeholder": "Cost Center"
+				},
+				"amount": {
+					"label": "المبلغ"
 				},
 				"createdAt": {
 					"label": "Created on",

@@ -65,9 +65,6 @@
 					"label": "निर्माता",
 					"placeholder": "निर्माता"
 				},
-				"amount": {
-					"label": "राशि"
-				},
 				"createdAt": {
 					"label": "पर बनाया",
 					"placeholder": "पर बनाया"
@@ -328,6 +325,9 @@
 				"costUnit": {
 					"label": "लागत केंद्र",
 					"placeholder": "लागत केंद्र"
+				},
+				"amount": {
+					"label": "राशि"
 				},
 				"createdAt": {
 					"label": "पर बनाया",

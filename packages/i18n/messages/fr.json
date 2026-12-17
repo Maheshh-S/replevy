@@ -65,9 +65,6 @@
 					"label": "Créateur",
 					"placeholder": "Créateur"
 				},
-				"amount": {
-					"label": "Montant"
-				},
 				"createdAt": {
 					"label": "Créé le",
 					"placeholder": "Créé le"
@@ -328,6 +325,9 @@
 				"costUnit": {
 					"label": "Centre de coûts",
 					"placeholder": "Centre de coûts"
+				},
+				"amount": {
+					"label": "Montant"
 				},
 				"createdAt": {
 					"label": "Créé le",

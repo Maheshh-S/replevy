@@ -23,10 +23,12 @@ import {
 	FieldError,
 	FieldLabel,
 	Input,
+	Separator,
 	Skeleton,
+	StatusBadge,
+	Stepper,
 } from "@reimbursex/ui";
 import { useForm } from "@tanstack/react-form";
-import { cva } from "class-variance-authority";
 import { formatDistanceToNow } from "date-fns";
 import { enIN } from "date-fns/locale";
 import {
@@ -46,7 +48,8 @@ import { useTranslations } from "next-intl";
 import React from "react";
 import { toast } from "sonner";
 import z from "zod";
-import { useReportStatusLabel } from "@/lib/i18n-labels";
+import { CurrencyAmount } from "@/components/currency-amount";
+import { reportStatusKeys, useReportStatusLabel } from "@/lib/i18n-labels";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { useErrorDescription } from "@/modules/shared";
@@ -85,12 +88,21 @@ function ReportHeader({
 					report={report}
 				/>
 			</div>
-			<ReportHeaderTitle reportStatus={report.status} reportTitle={report.title} />
-			<ReportSubtitle
-				className="mt-4"
-				reportCreatedAt={report.createdAt}
-				reportOwnerName={report.owner.name}
-			/>
+			<div className="flex flex-wrap items-start justify-between gap-4">
+				<div>
+					<ReportHeaderTitle
+						reportStatus={report.status}
+						reportTitle={report.title}
+					/>
+					<ReportSubtitle
+						className="mt-3"
+						reportCreatedAt={report.createdAt}
+						reportOwnerName={report.owner.name}
+					/>
+				</div>
+				<ReportHeaderTotal reportId={report.id} />
+			</div>
+			<ReportLifecycleStepper status={report.status} />
 			<ReportHeaderActions className="mt-8 flex md:hidden" report={report} />
 		</header>
 	);
@@ -189,25 +201,6 @@ function ReportHeaderTitle({
 	);
 }
 
-const statusBadgeVariants = cva(
-	"inline-flex h-5 w-fit shrink-0 items-center justify-center rounded-full border px-2 font-medium text-xs leading-none sm:h-6 sm:text-sm",
-	{
-		variants: {
-			status: {
-				DRAFT: "border-border bg-surface-2 text-foreground",
-				PENDING_APPROVAL:
-					"border-status-pending/40 bg-status-pending/10 text-status-pending-ink",
-				NEEDS_REVISION:
-					"border-status-revision/40 bg-status-revision/10 text-status-revision-ink",
-				REJECTED: "border-destructive/40 bg-destructive/10 text-destructive",
-				ACCEPTED:
-					"border-status-accepted/40 bg-status-accepted/10 text-status-accepted-ink",
-				PAID: "border-status-paid bg-status-paid text-status-paid-ink",
-			},
-		},
-	},
-);
-
 function HeaderStatusBadge({
 	className,
 	status,
@@ -218,13 +211,66 @@ function HeaderStatusBadge({
 	const statusLabel = useReportStatusLabel(status);
 
 	return (
-		<span
-			className={cn(statusBadgeVariants({ status, className }))}
-			data-slot="header-status-badge"
+		<StatusBadge
+			className={className}
+			label={statusLabel}
+			size="sm"
+			state={status}
 			{...props}
-		>
-			{statusLabel}
-		</span>
+		/>
+	);
+}
+
+function ReportHeaderTotal({ reportId }: { reportId: string }) {
+	const t = useTranslations("modules.report.details");
+	const financialQuery = api.report.financialSummary.useQuery({ id: reportId });
+
+	if (financialQuery.isPending) {
+		return <Skeleton className="h-10 w-36" />;
+	}
+
+	if (financialQuery.error) {
+		return null;
+	}
+
+	return (
+		<div className="text-end">
+			<p className="font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
+				<bdi dir="ltr">{t("sum")}</bdi>
+			</p>
+			<p className="mt-1 font-mono text-4xl text-foreground tabular-nums">
+				<bdi dir="ltr">
+					<CurrencyAmount amount={financialQuery.data.totalAmount} />
+				</bdi>
+			</p>
+		</div>
+	);
+}
+
+const LIFECYCLE_STATUSES = [
+	"DRAFT",
+	"PENDING_APPROVAL",
+	"NEEDS_REVISION",
+	"ACCEPTED",
+	"REJECTED",
+	"PAID",
+] as const satisfies readonly ReportStatus[];
+
+function ReportLifecycleStepper({ status }: { status: ReportStatus }) {
+	const tStatus = useTranslations("enums.reportStatus");
+	const steps = LIFECYCLE_STATUSES.map((s) => ({
+		key: s,
+		label: tStatus(reportStatusKeys[s]),
+	}));
+	const current = LIFECYCLE_STATUSES.indexOf(status);
+
+	return (
+		<div className="mt-8">
+			<div className="overflow-x-auto pb-1">
+				<Stepper current={current} steps={steps} />
+			</div>
+			<Separator className="mt-6" />
+		</div>
 	);
 }
 
@@ -242,15 +288,15 @@ function ReportSubtitle({
 	return (
 		<div
 			className={cn(
-				"flex flex-nowrap items-start justify-start gap-2 text-sm",
+				"flex flex-nowrap items-start justify-start gap-2 font-mono text-muted-foreground text-xs",
 				className,
 			)}
 			data-slot="report-subtitle"
 			{...props}
 		>
-			<CornerDownRightIcon className="mt-0.5 size-3.5 shrink-0 text-foreground-faint" />
+			<CornerDownRightIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
 			<div className="flex flex-col items-start justify-start gap-x-2 gap-y-1 sm:flex-row">
-				<p className="text-muted-foreground">
+				<p>
 					{t.rich("submittedBy", {
 						bold: (chunks) => (
 							<span className="font-medium text-foreground">{chunks}</span>
@@ -258,14 +304,16 @@ function ReportSubtitle({
 						ownerName: reportOwnerName,
 					})}
 				</p>
-				<p className="hidden shrink-0 text-foreground-faint sm:block">•</p>
-				<p className="shrink-0 text-muted-foreground">
-					{t("createdAgo", {
-						timeAgo: formatDistanceToNow(reportCreatedAt, {
-							addSuffix: true,
-							locale: enIN,
-						}),
-					})}
+				<p className="hidden shrink-0 sm:block">•</p>
+				<p className="shrink-0">
+					<bdi dir="ltr">
+						{t("createdAgo", {
+							timeAgo: formatDistanceToNow(reportCreatedAt, {
+								addSuffix: true,
+								locale: enIN,
+							}),
+						})}
+					</bdi>
 				</p>
 			</div>
 		</div>
@@ -646,6 +694,12 @@ function ReportHeaderSubmitAction({
 			id: report.id,
 		});
 	};
+
+	// v2b §9.6: the submit action's presence/absence is the state signal —
+	// outside DRAFT / NEEDS_REVISION there is no primary action to offer.
+	if (disabledByStatus) {
+		return null;
+	}
 
 	return (
 		<AlertDialog data-slot="report-header-submit-action" handle={handle}>
