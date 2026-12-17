@@ -15,8 +15,6 @@ import {
 	Skeleton,
 } from "@reimbursex/ui";
 import {
-	BanknoteArrowDownIcon,
-	ChevronDownIcon,
 	CreditCardIcon,
 	EllipsisIcon,
 	IndianRupeeIcon,
@@ -32,8 +30,6 @@ import { Navbar } from "@/components/navbar";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
-import { ReviewActions } from "./review-actions";
-import { ReviewPay } from "./review-pay";
 
 function ReviewNavbar({
 	className,
@@ -41,7 +37,6 @@ function ReviewNavbar({
 	...props
 }: React.ComponentProps<typeof Navbar> & { reportId: string }) {
 	const t = useTranslations("modules.review.navbar");
-	const tHeader = useTranslations("modules.review.header");
 
 	const query = api.report.review.useQuery({
 		id: reportId,
@@ -128,24 +123,6 @@ function ReviewNavbar({
 					},
 				]}
 			/>
-			<div className="ms-auto hidden items-center justify-center gap-2 sm:flex">
-				<ReviewActions disableAnimation report={review.report} size="sm">
-					{tHeader("editAction")}
-					<ChevronDownIcon />
-				</ReviewActions>
-
-				<ReviewPay
-					disableAnimation
-					disabled={
-						review.report.status !== "ACCEPTED" &&
-						review.report.status !== "PENDING_APPROVAL"
-					}
-					reportId={reportId}
-					size="sm"
-				>
-					<BanknoteArrowDownIcon /> {tHeader("payAction")}
-				</ReviewPay>
-			</div>
 		</Navbar>
 	);
 }

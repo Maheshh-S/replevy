@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ReportActivity } from "@/modules/report/components/report-activity";
 import { api } from "@/trpc/react";
 import { ReviewAttachments } from "./review-attachments";
+import { ReviewDecisionPanel } from "./review-decision-panel";
 import { ReviewExpenses } from "./review-expenses";
 import { ExpensesHeader } from "./review-header";
 import { ReviewInsights } from "./review-insights";
@@ -36,7 +37,7 @@ function ReviewContent({
 					<ReviewInsights reportId={reportId} />
 
 					<ReviewExpenses
-						className="mt-20"
+						className="mt-14"
 						errorMessage={errorMessage}
 						expenses={review?.expenses}
 						loading={isPending}
@@ -44,13 +45,19 @@ function ReviewContent({
 					/>
 					<ReviewAttachments
 						attachments={review?.attachments}
-						className="mt-20"
+						className="mt-16"
 						errorMessage={errorMessage}
 						loading={isPending}
 					/>
-					<ReportActivity className="mt-20" reportId={reportId} />
 				</div>
-				<ReviewSidebar className="sm:shrink-0" reportId={reportId} />
+				{/* Right rail: audit trail pinned above the decision panel,
+				    then properties. On mobile this stacks after the document:
+				    audit first, decision second (v2b §9.8). */}
+				<div className="w-full shrink-0 border-border xl:w-96 xl:border-l">
+					<ReportActivity className="border-b p-8" reportId={reportId} />
+					<ReviewDecisionPanel reportId={reportId} />
+					<ReviewSidebar className="w-full border-l-0" reportId={reportId} />
+				</div>
 			</div>
 		</div>
 	);

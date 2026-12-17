@@ -3,7 +3,7 @@
 import { createAppTranslator } from "@reimbursex/i18n";
 import { Badge, Button, Skeleton } from "@reimbursex/ui";
 import { format, isSameDay } from "date-fns";
-import { DownloadIcon, EllipsisIcon } from "lucide-react";
+import { DownloadIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { CurrencyAmount } from "@/components/currency-amount";
@@ -145,62 +145,55 @@ function ExpensesTable({
 	expenses: ReviewExpense[];
 	totalAmount: number;
 }) {
-	const t = useTranslations("modules.review.expenses.table");
+	const t = useTranslations("modules.report.expenses.table");
 	const tCommon = useTranslations("common");
+	const headClass =
+		"font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground";
 
 	return (
-		<table
-			aria-label={tCommon("table.expenses")}
-			className={cn("w-full", className)}
-			data-slot="component"
-			{...props}
-		>
-			<thead>
-				<tr className="border-b bg-surface-2">
-					<th
-						className="py-3 text-start font-medium text-muted-foreground text-xs"
-						scope="col"
-					>
-						{t("title")}
-					</th>
-					<th
-						className="py-3 text-start font-medium text-muted-foreground text-xs"
-						scope="col"
-					>
-						{t("date")}
-					</th>
-					<th
-						className="py-3 text-end font-medium text-muted-foreground text-xs"
-						scope="col"
-					>
-						{t("amount")}
-					</th>
-					<th
-						className="py-3 text-end font-medium text-muted-foreground text-xs"
-						scope="col"
-					>
-						{t("actions")}
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				{expenses.map((expense) => (
-					<ExpenseRow expense={expense} key={expense.id} />
-				))}
-				<tr className="border-t bg-muted">
-					<td
-						className="rounded-bl-md py-3 text-end font-medium text-muted-foreground text-sm"
-						colSpan={2}
-					>
-						{t("total")}
-					</td>
-					<td className="border-t py-3 text-end font-medium text-sm tabular-nums">
-						<CurrencyAmount amount={totalAmount} />
-					</td>
-					<td className="rounded-br-md" />
-				</tr>
-			</tbody>
-		</table>
+		<div className="overflow-x-auto">
+			<table
+				aria-label={tCommon("table.expenses")}
+				className={cn("w-full", className)}
+				data-slot="component"
+				{...props}
+			>
+				<thead className="border-t-2 border-t-primary bg-surface-2">
+					<tr>
+						<th className={cn(headClass, "py-3 text-start")} scope="col">
+							{t("description")}
+						</th>
+						<th className={cn(headClass, "py-3 text-start")} scope="col">
+							{t("type")}
+						</th>
+						<th className={cn(headClass, "py-3 text-start")} scope="col">
+							{t("date")}
+						</th>
+						<th className={cn(headClass, "py-3 text-end")} scope="col">
+							{t("amount")}
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{expenses.map((expense) => (
+						<ExpenseRow expense={expense} key={expense.id} />
+					))}
+					<tr className="border-t bg-muted">
+						<td
+							className="py-3 text-end font-mono text-muted-foreground text-sm"
+							colSpan={3}
+						>
+							{t("sum")}
+						</td>
+						<td className="border-t py-3 text-end font-mono text-sm tabular-nums">
+							<bdi dir="ltr">
+								<CurrencyAmount amount={totalAmount} />
+							</bdi>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
 	);
 }
 
@@ -214,31 +207,38 @@ function ExpenseRow({
 	const expenseTypeLabelText = useExpenseTypeLabel(expense.type);
 
 	return (
-		<tr className={cn("", className)} data-slot="component" {...props}>
-			<td className="py-3">
-				<span className="font-medium text-foreground text-sm">
-					{expenseTypeLabelText}
-				</span>
+		<tr
+			className={cn(
+				"border-border border-b transition-colors hover:bg-surface-hover",
+				className,
+			)}
+			data-slot="component"
+			{...props}
+		>
+			<td className="py-3 text-foreground text-sm">
+				{expense.description ?? "—"}
 			</td>
 			<td className="py-3">
-				<span className="text-muted-foreground text-sm">
+				<Badge className="font-mono" variant="outline">
+					{expenseTypeLabelText}
+				</Badge>
+			</td>
+			<td className="py-3 font-mono text-muted-foreground text-xs tabular-nums">
+				<bdi dir="ltr">
 					{isSameDay(expense.endDate, expense.startDate) ? (
-						<span>{format(expense.endDate, "dd.MM.yyyy")}</span>
+						format(expense.endDate, "dd.MM.yyyy")
 					) : (
-						<span>
+						<>
 							{format(expense.startDate, "dd.MM.")} -{" "}
 							{format(expense.endDate, "dd.MM.yyyy")}
-						</span>
+						</>
 					)}
-				</span>
+				</bdi>
 			</td>
-			<td className="py-3 text-end font-medium text-foreground text-sm tabular-nums">
-				<CurrencyAmount amount={expense.amount} />
-			</td>
-			<td className="text-end">
-				<Button size={"icon-sm"} variant={"ghost"}>
-					<EllipsisIcon />
-				</Button>
+			<td className="py-3 text-end font-mono text-sm tabular-nums">
+				<bdi dir="ltr">
+					<CurrencyAmount amount={expense.amount} />
+				</bdi>
 			</td>
 		</tr>
 	);

@@ -210,15 +210,19 @@ function AttachmentItem({ attachment }: { attachment: ReviewAttachment }) {
 					<FileIcon />
 				</BoxItemIcon>
 				<BoxItemContent>
-					<BoxItemTitle className="truncate">{attachment.originalName}</BoxItemTitle>
+					<BoxItemTitle className="break-all font-mono text-xs">
+						<bdi dir="ltr">{attachment.originalName}</bdi>
+					</BoxItemTitle>
 					<div className="flex items-center justify-start gap-1.5">
-						<BoxItemDescription>
-							{formatBytes(Number(attachment.size))}
+						<BoxItemDescription className="font-mono text-[11px] tabular-nums">
+							<bdi dir="ltr">{formatBytes(Number(attachment.size))}</bdi>
 						</BoxItemDescription>
 						<BoxItemDescription className="text-muted-foreground">
 							•
 						</BoxItemDescription>
-						<BoxItemDescription>{fileExtension}</BoxItemDescription>
+						<BoxItemDescription className="font-mono text-[11px]">
+							<bdi dir="ltr">{fileExtension}</bdi>
+						</BoxItemDescription>
 					</div>
 				</BoxItemContent>
 				<div className="ms-auto flex items-center justify-center gap-1">

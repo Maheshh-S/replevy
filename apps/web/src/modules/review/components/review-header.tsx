@@ -1,19 +1,15 @@
 "use client";
 
 import type { ReportStatus } from "@reimbursex/db";
-import { Skeleton } from "@reimbursex/ui";
-import {
-	BanknoteArrowDownIcon,
-	ChevronDownIcon,
-	CornerDownRightIcon,
-} from "lucide-react";
+import { Separator, Skeleton, StatusBadge, Stepper } from "@reimbursex/ui";
+import { format } from "date-fns";
+import { CornerDownRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type React from "react";
-import { StatusIcons } from "@/lib/icons";
+import { CurrencyAmount } from "@/components/currency-amount";
+import { reportStatusKeys, useReportStatusLabel } from "@/lib/i18n-labels";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
-import { ReviewActions } from "./review-actions";
-import { ReviewPay } from "./review-pay";
 
 function ExpensesHeader({
 	className,
@@ -23,6 +19,7 @@ function ExpensesHeader({
 	reportId: string;
 }) {
 	const tHeader = useTranslations("modules.review.header");
+	const tDetails = useTranslations("modules.report.details");
 	const {
 		data: review,
 		error,
@@ -59,71 +56,81 @@ function ExpensesHeader({
 
 	return (
 		<header className={cn("", className)} data-slot="review-header" {...props}>
-			<HeaderStatusIcon status={report.status} />
-			<div className="mt-8">
-				<h1 className="font-medium text-base-800 text-subheading">
-					<span className="me-2 text-base-500">#{report.tag} </span>
-					{report.title}
-				</h1>
-				<div className="mt-2 flex items-start justify-start gap-2">
-					<CornerDownRightIcon className="mt-0.5 size-3.5 shrink-0 text-base-400" />
-					<p className="max-w-prose text-base-500 text-sm">
-						{report.description ? (
-							report.description
-						) : (
-							<span className="italic">{tHeader("noDescription")}</span>
-						)}
+			<div className="flex flex-wrap items-start justify-between gap-4">
+				<div>
+					<div className="flex flex-wrap items-center gap-3">
+						<h1 className="font-medium text-2xl text-foreground">
+							<span className="me-2 font-mono text-lg text-muted-foreground tabular-nums">
+								<bdi dir="ltr">#{report.tag}</bdi>
+							</span>
+							{report.title}
+						</h1>
+						<ReviewStatusBadge status={report.status} />
+					</div>
+					<p className="mt-2 font-mono text-muted-foreground text-xs">
+						<bdi dir="ltr">
+							#{report.tag} · {format(report.createdAt, "dd.MM.yyyy")} ·{" "}
+							{report.owner.name}
+						</bdi>
+					</p>
+					<div className="mt-3 flex items-start justify-start gap-2">
+						<CornerDownRightIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+						<p className="max-w-prose text-muted-foreground text-sm">
+							{report.description ? (
+								report.description
+							) : (
+								<span className="italic">{tHeader("noDescription")}</span>
+							)}
+						</p>
+					</div>
+				</div>
+				<div className="text-end">
+					<p className="font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
+						<bdi dir="ltr">{tDetails("sum")}</bdi>
+					</p>
+					<p className="mt-1 font-mono text-4xl text-foreground tabular-nums">
+						<bdi dir="ltr">
+							<CurrencyAmount amount={review.totalAmount} />
+						</bdi>
 					</p>
 				</div>
 			</div>
-			<div className="mt-8 flex w-full flex-col gap-2 sm:hidden">
-				<ReviewActions disableAnimation report={review.report} size="sm">
-					{tHeader("editAction")}
-					<ChevronDownIcon />
-				</ReviewActions>
-
-				<ReviewPay
-					disableAnimation
-					disabled={
-						review.report.status !== "ACCEPTED" &&
-						review.report.status !== "PENDING_APPROVAL"
-					}
-					reportId={reportId}
-					size="sm"
-				>
-					<BanknoteArrowDownIcon /> {tHeader("payAction")}
-				</ReviewPay>
-			</div>
+			<ReportLifecycleStepper status={report.status} />
 		</header>
 	);
 }
 
-function HeaderStatusIcon({
-	className,
-	status,
-	...props
-}: React.ComponentProps<"div"> & { status: ReportStatus }) {
-	const StatusIcon = StatusIcons[status];
+const LIFECYCLE_STATUSES = [
+	"DRAFT",
+	"PENDING_APPROVAL",
+	"NEEDS_REVISION",
+	"ACCEPTED",
+	"REJECTED",
+	"PAID",
+] as const satisfies readonly ReportStatus[];
+
+/** Duplicated from the member detail stepper pattern (report-header.tsx). */
+function ReportLifecycleStepper({ status }: { status: ReportStatus }) {
+	const tStatus = useTranslations("enums.reportStatus");
+	const steps = LIFECYCLE_STATUSES.map((s) => ({
+		key: s,
+		label: tStatus(reportStatusKeys[s]),
+	}));
+	const current = LIFECYCLE_STATUSES.indexOf(status);
 
 	return (
-		<div
-			className={cn(
-				"flex size-10 items-center justify-center rounded-sm",
-				status === "DRAFT" && "bg-status-draft text-primary-foreground",
-				status === "PENDING_APPROVAL" &&
-					"bg-status-pending text-primary-foreground",
-				status === "NEEDS_REVISION" && "bg-status-revision text-primary-foreground",
-				status === "REJECTED" && "bg-status-rejected text-primary-foreground",
-				status === "ACCEPTED" && "bg-status-accepted text-primary-foreground",
-				status === "PAID" && "bg-status-paid text-status-paid-ink",
-				className,
-			)}
-			data-slot="component"
-			{...props}
-		>
-			<StatusIcon className="size-5" />
+		<div className="mt-8">
+			<div className="overflow-x-auto pb-1">
+				<Stepper current={current} steps={steps} />
+			</div>
+			<Separator className="mt-6" />
 		</div>
 	);
+}
+
+function ReviewStatusBadge({ status }: { status: ReportStatus }) {
+	const label = useReportStatusLabel(status);
+	return <StatusBadge label={label} size="sm" state={status} />;
 }
 
 function HeaderLoading({
@@ -132,7 +139,7 @@ function HeaderLoading({
 }: React.ComponentProps<"header">) {
 	return (
 		<header
-			className={cn("flex flex-wrap items-start justify-start gap-6", className)}
+			className={cn("flex flex-wrap items-start justify-between gap-6", className)}
 			data-slot="header-loading"
 			{...props}
 		>
