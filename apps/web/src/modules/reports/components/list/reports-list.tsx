@@ -4,6 +4,7 @@ import type { ReportStatus } from "@reimbursex/db";
 import {
 	Button,
 	SheetTrigger,
+	StatusBadge,
 	Table,
 	TableBody,
 	TableCell,
@@ -24,6 +25,7 @@ import {
 	useReactTable,
 	type VisibilityState,
 } from "@tanstack/react-table";
+import { format } from "date-fns";
 import {
 	ArrowUpDownIcon,
 	ChevronDownIcon,
@@ -32,14 +34,18 @@ import {
 	ChevronUpIcon,
 	PlusIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { parseAsArrayOf, parseAsString, useQueryStates } from "nuqs";
 import { useMemo, useState } from "react";
+import { CurrencyAmount } from "@/components/currency-amount";
 import {
 	isDateRangeFilter,
 	isMultiSelectFilter,
 } from "@/components/data/filter-types";
 import { ListGroupToggle } from "@/components/list";
+import { reportStatusLabel } from "@/lib/i18n-labels";
+import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { CreateReport } from "@/modules/report/components";
 import { api } from "@/trpc/react";
@@ -416,7 +422,7 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 					)}
 
 				{!reportsQuery.isPending && (
-					<div className="container max-w-none px-0">
+					<div className="container hidden max-w-none px-0 sm:block">
 						<Table aria-label="Reports">
 							<TableHeader>
 								<TableRow>
@@ -529,10 +535,68 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 						</Table>
 					</div>
 				)}
+				{/* Mobile card list (<640px) — Prompt #4 addendum */}
+				{!reportsQuery.isPending && rows.length > 0 ? (
+					<ul className="container max-w-none space-y-3 px-0 sm:hidden">
+						{rows.map((row) => {
+							if (row.getIsGrouped()) {
+								const groupedBy = row.groupingColumnId;
+								const gMeta = groupedBy
+									? table.getColumn(groupedBy)?.columnDef.meta
+									: undefined;
+								const option = gMeta?.options?.find(
+									(o) => o.value === row.getValue(groupedBy as string),
+								);
+								return (
+									<li
+										className="rounded-sm bg-muted px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em]"
+										key={row.id}
+									>
+										{option?.label ?? String(row.getValue(groupedBy as string) ?? "")}
+									</li>
+								);
+							}
+							const report = row.original;
+							return (
+								<li
+									className="rounded-2xl border border-border bg-card p-4"
+									key={row.id}
+								>
+									<div className="flex items-start justify-between gap-3">
+										<Link
+											className="font-medium text-foreground text-sm"
+											href={ROUTES.USER_REPORT_DETAILS(report.id)}
+										>
+											{report.title}
+										</Link>
+										<StatusBadge
+											label={reportStatusLabel(report.status)}
+											size="sm"
+											state={report.status}
+										/>
+									</div>
+									<div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-muted-foreground text-xs">
+										<span>
+											<bdi dir="ltr">{format(report.createdAt, "dd.MM.yyyy")}</bdi>
+											{" · "}
+											<span dir="ltr">{report.costUnit.tag}</span>
+										</span>
+										<bdi
+											className="font-mono text-foreground text-sm tabular-nums"
+											dir="ltr"
+										>
+											<CurrencyAmount amount={report.sum} />
+										</bdi>
+									</div>
+								</li>
+							);
+						})}
+					</ul>
+				) : null}
 			</div>
 
 			{reportsQuery.data && reportsQuery.data.pagination.pageCount > 1 && (
-				<div className="container flex max-w-none items-center justify-end gap-2 py-4">
+				<div className="container sticky bottom-0 flex max-w-none items-center justify-end gap-2 bg-background py-4 sm:static">
 					<span
 						aria-live="polite"
 						className="font-mono text-muted-foreground text-xs tabular-nums"
