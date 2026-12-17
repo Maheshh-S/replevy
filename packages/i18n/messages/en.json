@@ -678,7 +678,9 @@
 			"timeline": {
 				"description": "Reimbursement History",
 				"chart": {
-					"amountLabel": "Total"
+					"amountLabel": "Total",
+					"countTitle": "Reports over time",
+					"countEmpty": "No reports in this period"
 				},
 				"metrics": {
 					"reimbursed": "Reimbursed",

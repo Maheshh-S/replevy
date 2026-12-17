@@ -16,8 +16,10 @@ import {
 	type ReportingOverviewDTO,
 	type ReportingPdfExportResult,
 	type ReportingPdfFilterInput,
+	type ReportingReportsOverTimeInput,
 	type ReportingTimeSeriesDTO,
 	type ReportingTimeSeriesInput,
+	type ReportsOverTimeDTO,
 } from "./reporting.dto";
 import { type ReportingFilterInput, reportingWhere } from "./reporting.query";
 import {
@@ -219,6 +221,36 @@ export function createReportingService(deps: { repo: ReportingRepository }) {
 						]);
 
 			return { series: fillPeriodGaps(periods, rows), total };
+		},
+
+		async reportsOverTime(
+			ctx: ReportingServiceContext,
+			input: ReportingReportsOverTimeInput,
+		): Promise<ReportsOverTimeDTO> {
+			const from = startOfPeriod(input.startDate, input.granularity);
+			const periods = buildPeriodSeries(from, input.endDate, input.granularity);
+			const args = {
+				organizationId: ctx.organizationId,
+				from,
+				to: input.endDate,
+				granularity: input.granularity,
+			};
+			const [rows, total] = await Promise.all([
+				repo.createdCountSeries(ctx.db, args),
+				ctx.db.report.count({
+					where: {
+						organizationId: ctx.organizationId,
+						createdAt: { gte: from, lte: input.endDate },
+					},
+				}),
+			]);
+			return {
+				series: fillPeriodGaps(periods, rows).map((point) => ({
+					periodStart: point.periodStart,
+					count: point.amount,
+				})),
+				total,
+			};
 		},
 
 		async byStatus(

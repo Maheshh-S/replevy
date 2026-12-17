@@ -678,7 +678,9 @@
 			"timeline": {
 				"description": "Historial de reembolsos",
 				"chart": {
-					"amountLabel": "Total"
+					"amountLabel": "Total",
+					"countTitle": "Informes a lo largo del tiempo",
+					"countEmpty": "Sin informes en este período"
 				},
 				"metrics": {
 					"reimbursed": "Reembolsado",

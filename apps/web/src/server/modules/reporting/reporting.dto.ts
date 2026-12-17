@@ -48,6 +48,35 @@ export type ReportingTimeSeriesDTO = z.infer<
 	typeof reportingTimeSeriesDTOSchema
 >;
 
+export const reportingReportsOverTimeInputSchema = z
+	.object({
+		startDate: z.date(),
+		endDate: z.date(),
+		granularity: granularitySchema,
+	})
+	.refine((v) => v.startDate < v.endDate, {
+		message: "startDate must be before endDate",
+		path: ["startDate"],
+	})
+	.refine(
+		(v) =>
+			(v.endDate.getTime() - v.startDate.getTime()) / 86_400_000 <=
+			MAX_TIME_SERIES_RANGE_DAYS,
+		{
+			message: `Date range must not exceed ${MAX_TIME_SERIES_RANGE_DAYS} days`,
+			path: ["endDate"],
+		},
+	);
+export type ReportingReportsOverTimeInput = z.infer<
+	typeof reportingReportsOverTimeInputSchema
+>;
+
+/** Reports-created-per-period counts (count, not money) for the reporting chart. */
+export type ReportsOverTimeDTO = {
+	series: { periodStart: Date; count: number }[];
+	total: number;
+};
+
 export const reportingOverviewDTOSchema = z.object({
 	/** Sum across every matching report regardless of status — "claimed", not "paid out". */
 	totalSubmitted: z.number(),

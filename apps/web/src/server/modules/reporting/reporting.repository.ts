@@ -156,6 +156,21 @@ export const reportingRepository = {
 		`;
 	},
 
+	createdCountSeries(db: Db, args: TimeSeriesArgs): Promise<RawSeriesRow[]> {
+		const gran = granularityLiteral(args.granularity);
+		return db.$queryRaw<RawSeriesRow[]>`
+			SELECT
+				DATE_TRUNC(${gran}, r."createdAt" AT TIME ZONE 'UTC') AS "periodStart",
+				COUNT(*)::float8 AS amount
+			FROM "report" r
+			WHERE r."organizationId" = ${args.organizationId}
+				AND r."createdAt" >= ${args.from}
+				AND r."createdAt" <= ${args.to}
+			GROUP BY "periodStart"
+			ORDER BY "periodStart"
+		`;
+	},
+
 	submittedTotal(
 		db: Db,
 		args: Pick<TimeSeriesArgs, "organizationId" | "from" | "to">,

@@ -678,7 +678,9 @@
 			"timeline": {
 				"description": "Rückerstattungshistorie",
 				"chart": {
-					"amountLabel": "Gesamt"
+					"amountLabel": "Gesamt",
+					"countTitle": "Berichte im Zeitverlauf",
+					"countEmpty": "Keine Berichte in diesem Zeitraum"
 				},
 				"metrics": {
 					"reimbursed": "Erstattet",

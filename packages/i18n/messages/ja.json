@@ -678,7 +678,9 @@
 			"timeline": {
 				"description": "償還履歴",
 				"chart": {
-					"amountLabel": "合計"
+					"amountLabel": "合計",
+					"countTitle": "期間別レポート数",
+					"countEmpty": "この期間のレポートはありません"
 				},
 				"metrics": {
 					"reimbursed": "払い戻されました",

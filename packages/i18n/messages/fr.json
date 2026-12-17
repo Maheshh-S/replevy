@@ -678,7 +678,9 @@
 			"timeline": {
 				"description": "Historique des remboursements",
 				"chart": {
-					"amountLabel": "Total"
+					"amountLabel": "Total",
+					"countTitle": "Rapports au fil du temps",
+					"countEmpty": "Aucun rapport sur cette période"
 				},
 				"metrics": {
 					"reimbursed": "Remboursé",

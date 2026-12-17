@@ -31,7 +31,7 @@ import {
 	ReportingCardTitle,
 } from "./reporting-card";
 
-function determineChartGranularity(
+export function determineChartGranularity(
 	start: Date,
 	end: Date,
 ): "day" | "week" | "month" {
@@ -60,7 +60,8 @@ function ReportingReportsTimeline({
 	const timelineChartConfig = {
 		amount: {
 			label: t("chart.amountLabel"),
-			color: "var(--foreground)",
+			// v2b data accent: Cyan ink step (#00b3dd fails contrast on white).
+			color: "var(--color-cyan-signal-ink)",
 		},
 	} satisfies ChartConfig;
 

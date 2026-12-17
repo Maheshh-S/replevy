@@ -678,7 +678,9 @@
 			"timeline": {
 				"description": "प्रतिपूर्ति इतिहास",
 				"chart": {
-					"amountLabel": "कुल"
+					"amountLabel": "कुल",
+					"countTitle": "समय के साथ रिपोर्ट",
+					"countEmpty": "इस अवधि में कोई रिपोर्ट नहीं"
 				},
 				"metrics": {
 					"reimbursed": "प्रतिपूर्ति",

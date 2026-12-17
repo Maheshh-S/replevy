@@ -2,6 +2,7 @@ import { createTRPCRouter, orgAdminProcedure } from "@/server/api/trpc";
 import {
 	reportingFilterInputSchema,
 	reportingPdfFilterInputSchema,
+	reportingReportsOverTimeInputSchema,
 	reportingService,
 	reportingTimeSeriesInputSchema,
 	toReportingServiceContext,
@@ -18,6 +19,12 @@ export const reportingRouter = createTRPCRouter({
 		.input(reportingTimeSeriesInputSchema)
 		.query(({ ctx, input }) =>
 			reportingService.timeSeries(toReportingServiceContext(ctx), input),
+		),
+
+	reportsOverTime: orgAdminProcedure
+		.input(reportingReportsOverTimeInputSchema)
+		.query(({ ctx, input }) =>
+			reportingService.reportsOverTime(toReportingServiceContext(ctx), input),
 		),
 
 	byStatus: orgAdminProcedure
