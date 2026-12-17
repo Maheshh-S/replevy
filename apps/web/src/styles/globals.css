@@ -232,10 +232,10 @@
 
 @keyframes border-turn {
 	from {
-		outline-color: rgba(255, 255, 255, 0.18);
+		outline-color: rgba(27, 6, 36, 0.18);
 	}
 	to {
-		outline-color: rgba(255, 255, 255, 0.55);
+		outline-color: rgba(27, 6, 36, 0.5);
 	}
 }
 
@@ -259,7 +259,7 @@
 }
 
 .border-turn {
-	outline: 1px solid rgba(255, 255, 255, 0.18);
+	outline: 1px solid rgba(27, 6, 36, 0.18);
 	animation: border-turn 1.8s ease-in-out infinite alternate;
 }
 

@@ -8,7 +8,6 @@ import {
 	ReceiptIcon,
 	ShieldCheckIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
@@ -85,26 +84,26 @@ const PRICING_TIERS = [
 export function MarketingNavbar({
 	tone = "default",
 }: {
-	/** Additive (DESIGN-DIRECTION-v2): dark glass chrome for the landing only. */
-	tone?: "default" | "on-dark";
+	/**
+	 * v2b: "on-light" is the landing nav (white chrome, Signal Orange
+	 * Sign-in pill). Default is unchanged for every other marketing page.
+	 * The retired v2 "on-dark" tone was removed with the light flip.
+	 */
+	tone?: "default" | "on-light";
 }) {
-	const dark = tone === "on-dark";
-	const linkClass = dark
-		? "text-ash-text transition-colors hover:text-cloud"
-		: "text-muted-foreground transition-colors hover:text-foreground";
+	const linkClass =
+		"text-muted-foreground transition-colors hover:text-foreground";
 	return (
 		<header
 			className={`sticky top-0 z-30 backdrop-blur-md ${
-				dark
-					? "border-white/10 border-b bg-obsidian/80 text-cloud"
+				tone === "on-light"
+					? "border-border border-b bg-white/90"
 					: "bg-background/90"
 			}`}
 		>
 			<div className="mx-auto flex h-16 max-w-page items-center justify-between px-6">
 				<Link
-					className={`font-medium text-base tracking-tight ${
-						dark ? "text-cloud" : "text-foreground"
-					}`}
+					className="font-medium text-base text-foreground tracking-tight"
 					href="/welcome"
 				>
 					Replevy
@@ -128,16 +127,13 @@ export function MarketingNavbar({
 					<Link className={linkClass} href="/pricing">
 						Pricing
 					</Link>
-					<LocaleSwitcher
-						className="hidden sm:inline-flex"
-						tone={dark ? "on-dark" : "default"}
-					/>
+					<LocaleSwitcher className="hidden sm:inline-flex" />
 					<Link
 						className={
-							dark
+							tone === "on-light"
 								? cn(
 										buttonVariants({ size: "sm" }),
-										"border-white bg-white text-obsidian hover:border-white/80 hover:bg-white/85 hover:text-obsidian",
+										"border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
 									)
 								: buttonVariants({ size: "sm", variant: "outline" })
 						}
@@ -411,13 +407,13 @@ export function MarketingLanding() {
 		// The marketing copy is written in English and is not routed through the
 		// message catalogue yet: naming that keeps the page's language honest
 		// under a locale like Arabic (WCAG 3.1.1), whichever way the page is read.
-		<div className="min-h-screen bg-obsidian text-cloud" lang="en">
+		<div className="min-h-screen bg-white text-foreground" lang="en">
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD schema
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
 				type="application/ld+json"
 			/>
-			<MarketingNavbar tone="on-dark" />
+			<MarketingNavbar tone="on-light" />
 
 			<main id="main">
 				<MarketingHero />
@@ -426,16 +422,16 @@ export function MarketingLanding() {
 				    step; near-black text on chroma for AA at body sizes). */}
 				<section className="px-6 py-24" id="how-it-works">
 					<div className="mx-auto max-w-page">
-						<p className="scroll-reveal font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+						<p className="scroll-reveal font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 							<bdi dir="ltr">How it works</bdi>
 						</p>
-						<h2 className="scroll-reveal mt-4 font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-6xl">
+						<h2 className="scroll-reveal mt-4 font-display-serif font-light text-5xl text-foreground leading-[1.0] sm:text-6xl">
 							Three steps. <span className="italic">One record.</span>
 						</h2>
 						<div className="mt-12 grid gap-4 md:grid-cols-3">
 							{HOW_IT_WORKS.map((step) => (
 								<div
-									className={`scroll-reveal rounded-[30px] p-8 text-obsidian ${step.tileClass} ${step.featured ? "border-turn" : ""}`}
+									className={`scroll-reveal rounded-[30px] p-8 text-foreground ${step.tileClass} ${step.featured ? "border-turn" : ""}`}
 									key={step.step}
 								>
 									<p className="font-medium font-mono text-[11px] uppercase tracking-[0.08em]">
@@ -455,49 +451,43 @@ export function MarketingLanding() {
 				<section className="mx-auto max-w-page px-6 py-16">
 					<div className="grid items-center gap-10 lg:grid-cols-2">
 						<div className="scroll-reveal">
-							<p className="font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+							<p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 								<bdi dir="ltr">Banking</bdi>
 							</p>
-							<h3 className="mt-4 font-display-serif font-light text-4xl text-cloud leading-[1.05] sm:text-5xl">
+							<h3 className="mt-4 font-display-serif font-light text-4xl text-foreground leading-[1.05] sm:text-5xl">
 								Sealed at <span className="italic">submission.</span>
 							</h3>
-							<p className="mt-5 max-w-md text-ash-text leading-relaxed">
+							<p className="mt-5 max-w-md text-muted-foreground leading-relaxed">
 								Bank details are encrypted at rest, then frozen into the report the
 								moment it is submitted — so an approved figure can never change
 								afterward. Receipts preview beside the expense they belong to, visible
 								only to people in your workspace.
 							</p>
-							<p className="mt-6 flex items-center gap-2 text-cloud text-sm">
-								<LockIcon aria-hidden="true" className="size-4 text-silver" />
+							<p className="mt-6 flex items-center gap-2 text-foreground text-sm">
+								<LockIcon aria-hidden="true" className="size-4 text-muted-foreground" />
 								<Link
-									className="underline underline-offset-4 hover:text-ash-text"
+									className="underline underline-offset-4 hover:text-muted-foreground"
 									href="/legal/privacy-policy"
 								>
 									How your data is handled
 								</Link>
 							</p>
 						</div>
-						<div
-							className="scroll-reveal rounded-[30px] p-8"
-							style={{
-								background:
-									"linear-gradient(135deg, rgb(43,43,44) 0%, rgb(19,19,19) 100%)",
-							}}
-						>
-							<p className="font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+						<div className="scroll-reveal rounded-2xl border border-border bg-linen-blush p-8">
+							<p className="font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 								<bdi dir="ltr">Report #128 — Banking snapshot</bdi>
 							</p>
-							<dl className="mt-6 space-y-4 font-mono text-cloud text-sm">
-								<div className="flex items-baseline justify-between gap-4 border-white/10 border-b pb-3">
-									<dt className="text-[11px] text-ash-text uppercase tracking-[0.08em]">
+							<dl className="mt-6 space-y-4 font-mono text-foreground text-sm">
+								<div className="flex items-baseline justify-between gap-4 border-border border-b pb-3">
+									<dt className="text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 										Account holder
 									</dt>
 									<dd>
 										<bdi dir="ltr">A. Rao</bdi>
 									</dd>
 								</div>
-								<div className="flex items-baseline justify-between gap-4 border-white/10 border-b pb-3">
-									<dt className="text-[11px] text-ash-text uppercase tracking-[0.08em]">
+								<div className="flex items-baseline justify-between gap-4 border-border border-b pb-3">
+									<dt className="text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 										Status
 									</dt>
 									<dd>
@@ -505,7 +495,7 @@ export function MarketingLanding() {
 									</dd>
 								</div>
 								<div className="flex items-baseline justify-between gap-4">
-									<dt className="text-[11px] text-ash-text uppercase tracking-[0.08em]">
+									<dt className="text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 										Sealed at
 									</dt>
 									<dd>
@@ -520,47 +510,53 @@ export function MarketingLanding() {
 				{/* Feature B — right text, left visual: the audit trail. */}
 				<section className="mx-auto max-w-page px-6 py-16">
 					<div className="grid items-center gap-10 lg:grid-cols-2">
-						<div className="scroll-reveal order-2 rounded-[30px] border border-white/10 bg-abyss p-8 lg:order-1">
-							<p className="font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+						<div className="scroll-reveal order-2 rounded-2xl border border-border bg-white p-8 lg:order-1">
+							<p className="font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 								<bdi dir="ltr">Audit trail — Report #128</bdi>
 							</p>
-							<ul className="mt-6 divide-y divide-white/10 font-mono text-cloud text-sm">
+							<ul className="mt-6 divide-y divide-border font-mono text-foreground text-sm">
 								{AUDIT_ROWS.map((row) => (
 									<li
 										className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3"
 										key={`${row.ref}-${row.action}`}
 									>
 										<bdi dir="ltr">
-											<span className="text-silver">{row.actor}</span>
-											<span className="text-ash-text"> · </span>
+											<span className="text-muted-foreground">{row.actor}</span>
+											<span className="text-muted-foreground"> · </span>
 											<span>{row.action}</span>
-											<span className="text-ash-text"> · </span>
+											<span className="text-muted-foreground"> · </span>
 											<span>{row.ref}</span>
-											<span className="text-ash-text"> · </span>
+											<span className="text-muted-foreground"> · </span>
 											<span className="tabular-nums">{row.when}</span>
 										</bdi>
 									</li>
 								))}
 							</ul>
-							<p className="mt-4 flex items-center gap-2 text-ash-text text-sm">
-								<ShieldCheckIcon aria-hidden="true" className="size-4 text-silver" />
+							<p className="mt-4 flex items-center gap-2 text-muted-foreground text-sm">
+								<ShieldCheckIcon
+									aria-hidden="true"
+									className="size-4 text-muted-foreground"
+								/>
 								Every action on the record, attributed.
 							</p>
 						</div>
 						<div className="scroll-reveal order-1 lg:order-2">
-							<p className="font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+							<p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 								<bdi dir="ltr">Accountability</bdi>
 							</p>
-							<h3 className="mt-4 font-display-serif font-light text-4xl text-cloud leading-[1.05] sm:text-5xl">
+							<h3 className="mt-4 font-display-serif font-light text-4xl text-foreground leading-[1.05] sm:text-5xl">
 								Who touched it, <span className="italic">and when.</span>
 							</h3>
-							<p className="mt-5 max-w-md text-ash-text leading-relaxed">
+							<p className="mt-5 max-w-md text-muted-foreground leading-relaxed">
 								Submitted, approved, revised, paid — each step is named with who did it
 								and when. Approvers see the claim, the receipts and the whole history
 								before they decide; finance keeps one exact record.
 							</p>
-							<p className="mt-6 flex items-center gap-2 text-cloud text-sm">
-								<ReceiptIcon aria-hidden="true" className="size-4 text-silver" />
+							<p className="mt-6 flex items-center gap-2 text-foreground text-sm">
+								<ReceiptIcon
+									aria-hidden="true"
+									className="size-4 text-muted-foreground"
+								/>
 								Receipts that open in place, beside their expense.
 							</p>
 						</div>
@@ -571,28 +567,28 @@ export function MarketingLanding() {
 				    /pricing (PricingSection, untouched). Orange is the pricing
 				    family's accent per DESIGN-DIRECTION-v2. */}
 				<section
-					className="border-white/10 border-y bg-abyss px-6 py-24"
+					className="border-border border-y bg-white px-6 py-24"
 					id="pricing-preview"
 				>
 					<div className="mx-auto max-w-page">
 						<div className="scroll-reveal flex flex-wrap items-end justify-between gap-6">
 							<div>
-								<p className="font-mono text-[11px] text-ash-text uppercase tracking-[0.08em]">
+								<p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
 									<bdi dir="ltr">Pricing</bdi>
 								</p>
-								<h2 className="mt-4 font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-6xl">
+								<h2 className="mt-4 font-display-serif font-light text-5xl text-foreground leading-[1.0] sm:text-6xl">
 									Pay for seats. <span className="italic">Nothing else.</span>
 								</h2>
 							</div>
 							<Link
-								className="inline-flex items-center gap-2 font-medium text-signal-orange text-sm underline underline-offset-4 hover:text-cloud"
+								className="inline-flex items-center gap-2 font-medium text-signal-orange-ink text-sm underline underline-offset-4 hover:text-foreground"
 								href="/pricing"
 							>
 								See pricing
 								<ArrowRightIcon aria-hidden="true" className="size-4" />
 							</Link>
 						</div>
-						<ul className="mt-12 divide-y divide-white/10 border-white/10 border-y">
+						<ul className="mt-12 divide-y divide-border border-border border-y">
 							{PRICING_TIERS.map((tier) => (
 								<li
 									className="scroll-reveal flex flex-wrap items-baseline gap-x-8 gap-y-2 py-5"
@@ -600,22 +596,25 @@ export function MarketingLanding() {
 								>
 									<span
 										className={`font-display-serif text-3xl ${
-											tier.highlighted ? "text-signal-orange" : "text-cloud"
+											tier.highlighted ? "text-signal-orange" : "text-foreground"
 										}`}
 									>
 										{tier.name}
 									</span>
-									<span className="max-w-md flex-1 text-ash-text text-sm leading-relaxed">
+									<span className="max-w-md flex-1 text-muted-foreground text-sm leading-relaxed">
 										{tier.description}
 									</span>
-									<bdi className="font-mono text-cloud text-sm tabular-nums" dir="ltr">
+									<bdi
+										className="font-mono text-foreground text-sm tabular-nums"
+										dir="ltr"
+									>
 										{tier.price}
-										<span className="text-ash-text">{tier.period}</span>
+										<span className="text-muted-foreground">{tier.period}</span>
 									</bdi>
 								</li>
 							))}
 						</ul>
-						<p className="scroll-reveal mt-6 font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+						<p className="scroll-reveal mt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 							<bdi dir="ltr">
 								Every tier has the same features — only the seat count changes
 							</bdi>
@@ -625,24 +624,24 @@ export function MarketingLanding() {
 
 				{/* FAQ — hairline accordion, serif questions. */}
 				<section className="mx-auto max-w-4xl px-6 py-24" id="faq">
-					<h2 className="scroll-reveal text-center font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-6xl">
+					<h2 className="scroll-reveal text-center font-display-serif font-light text-5xl text-foreground leading-[1.0] sm:text-6xl">
 						Questions, <span className="italic">answered.</span>
 					</h2>
-					<div className="scroll-reveal mt-12 divide-y divide-white/10 border-white/10 border-y">
+					<div className="scroll-reveal mt-12 divide-y divide-border border-border border-y">
 						{FAQ_ITEMS.map((item) => (
 							<details className="group py-6" key={item.question}>
 								<summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 [&::-webkit-details-marker]:hidden">
-									<span className="font-display-serif text-2xl text-cloud leading-snug">
+									<span className="font-display-serif text-2xl text-foreground leading-snug">
 										{item.question}
 									</span>
 									<span
 										aria-hidden="true"
-										className="font-mono text-ash-text text-lg transition-transform group-open:rotate-45"
+										className="font-mono text-lg text-muted-foreground transition-transform group-open:rotate-45"
 									>
 										+
 									</span>
 								</summary>
-								<p className="mt-4 max-w-2xl text-ash-text leading-relaxed">
+								<p className="mt-4 max-w-2xl text-muted-foreground leading-relaxed">
 									{item.answer}
 								</p>
 							</details>
@@ -650,33 +649,20 @@ export function MarketingLanding() {
 					</div>
 				</section>
 
-				{/* Closing CTA band — Obsidian bookend, one Orange moment
-				    (second Unsplash atmosphere, Vita Leonis, at low opacity). */}
-				<section className="relative overflow-hidden border-white/10 border-t px-6 py-28">
-					<Image
-						alt=""
-						aria-hidden="true"
-						className="pointer-events-none object-cover opacity-15"
-						fill
-						sizes="100vw"
-						src="/images/hero-atmosphere-2.jpg"
-					/>
-					<div
-						aria-hidden="true"
-						className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/70 to-obsidian"
-					/>
-					<div className="scroll-reveal relative mx-auto max-w-3xl text-center">
-						<h2 className="font-display-serif font-light text-5xl text-cloud leading-[1.0] sm:text-7xl">
+				{/* Closing CTA band (v2b) — the Signal Orange bookend. */}
+				<section className="bg-signal-orange px-6 py-28">
+					<div className="scroll-reveal mx-auto max-w-3xl text-center">
+						<h2 className="font-display-serif font-light text-5xl text-white leading-[1.0] sm:text-7xl">
 							Keep the record. <span className="italic">Leave the chasing.</span>
 						</h2>
-						<p className="mx-auto mt-6 max-w-xl text-ash-text leading-relaxed">
+						<p className="mx-auto mt-6 max-w-xl text-white/90 leading-relaxed">
 							Start free — your first workspace takes minutes, and every step your team
 							takes is attributed and kept.
 						</p>
 						<Link
 							className={cn(
 								buttonVariants({ size: "hero" }),
-								"mt-10 border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
+								"mt-10 border-white bg-white text-signal-orange-ink hover:border-white/85 hover:bg-white/90 hover:text-signal-orange-ink",
 							)}
 							href="/auth"
 						>
@@ -687,77 +673,77 @@ export function MarketingLanding() {
 				</section>
 			</main>
 
-			<footer className="border-white/10 border-t bg-abyss py-12 text-xs">
+			<footer className="border-border border-t bg-white py-12 text-xs">
 				<div className="mx-auto max-w-page px-6">
 					<div className="flex flex-wrap items-baseline justify-between gap-6">
 						<div>
-							<p className="font-medium text-base text-cloud tracking-tight">
+							<p className="font-medium text-base text-foreground tracking-tight">
 								Replevy
 							</p>
-							<p className="mt-2 font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+							<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 								<bdi dir="ltr">The reimbursement record — kept exact</bdi>
 							</p>
 						</div>
 						<nav
 							aria-label="Footer"
-							className="flex flex-wrap gap-x-5 gap-y-2 text-ash-text"
+							className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground"
 						>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/about"
 							>
 								About
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/docs"
 							>
 								API &amp; MCP Docs
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/pricing"
 							>
 								Pricing
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/tools/gstin-validator"
 							>
 								GSTIN Validator
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/tools/fx-expense-calculator"
 							>
 								FX Calculator
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/compare/replevy-vs-expensify"
 							>
 								vs Expensify
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/solutions/startups"
 							>
 								For Startups
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/contact"
 							>
 								Contact
 							</Link>
 							<a
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/llms.txt"
 							>
 								llms.txt
 							</a>
 							<a
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="https://github.com/Maheshh-S/reimbursex"
 								rel="noopener noreferrer"
 								target="_blank"
@@ -765,20 +751,20 @@ export function MarketingLanding() {
 								GitHub
 							</a>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/legal/privacy-policy"
 							>
 								Privacy
 							</Link>
 							<Link
-								className="underline underline-offset-4 hover:text-cloud"
+								className="underline underline-offset-4 hover:text-foreground"
 								href="/legal/terms-of-use"
 							>
 								Terms
 							</Link>
 						</nav>
 					</div>
-					<p className="mt-8 border-white/10 border-t pt-6 font-mono text-[10px] text-ash-text uppercase tracking-[0.16em]">
+					<p className="mt-8 border-border border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 						<bdi dir="ltr">
 							Replevy records expenses and approvals — your organisation pays
 						</bdi>

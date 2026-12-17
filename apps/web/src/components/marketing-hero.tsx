@@ -19,11 +19,11 @@ import { formatMoney } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 
 /**
- * Landing hero (DESIGN-DIRECTION-v2 §9.1, Origin driver): Obsidian canvas,
- * whisper-weight Newsreader display with one italic stress word, white pill
- * primary, chrome-dark gradient panel behind the code-built reports table.
- * The rows are a typed sample mirroring the report list's columns — the
- * marketing surface is public and unauthenticated, so nothing is fetched.
+ * Landing hero (DESIGN-DIRECTION-v2b §9.1): white Jeton canvas, whisper-weight
+ * Newsreader display with one italic stress word, Signal Orange pill primary,
+ * warm-wash card behind the code-built reports table. The rows are a typed
+ * sample mirroring the report list's columns — the marketing surface is public
+ * and unauthenticated, so nothing is fetched.
  */
 type SampleReport = {
 	tag: number;
@@ -81,13 +81,13 @@ const HEADLINE_WORDS = [
 
 export function MarketingHero() {
 	return (
-		<section className="relative overflow-hidden bg-obsidian text-cloud">
-			{/* Atmospheric layer (Unsplash, Engin Akyurt) at 20% under a fade to
-			    the canvas — the Origin sky treatment, not a full-bleed photo. */}
+		<section className="relative overflow-hidden bg-white text-foreground">
+			{/* Atmospheric layer (Unsplash, Engin Akyurt) at 15% under a fade to
+			    white — a whisper of texture, not a full-bleed photo. */}
 			<Image
 				alt=""
 				aria-hidden="true"
-				className="pointer-events-none object-cover opacity-20"
+				className="pointer-events-none object-cover opacity-15"
 				fill
 				priority
 				sizes="100vw"
@@ -95,14 +95,14 @@ export function MarketingHero() {
 			/>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/30 via-obsidian/60 to-obsidian"
+				className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/40 via-white/70 to-white"
 			/>
 			<div className="relative mx-auto max-w-page px-6 pt-16 pb-16 lg:pt-28 lg:pb-24">
 				<div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
 					{/* The argument. */}
 					<div className="lg:col-span-5">
 						<h1
-							className="font-display-serif font-light text-[clamp(2.9rem,7.5vw,6rem)] text-cloud leading-[0.95] tracking-[-0.02em]"
+							className="font-display-serif font-light text-[clamp(2.9rem,7.5vw,6rem)] text-foreground leading-[0.95] tracking-[-0.02em]"
 							dir="ltr"
 						>
 							{HEADLINE_WORDS.map((word, index) => (
@@ -116,14 +116,14 @@ export function MarketingHero() {
 								</span>
 							))}
 						</h1>
-						<p className="mt-6 max-w-md text-ash-text text-lg leading-relaxed">
+						<p className="mt-6 max-w-md text-lg text-muted-foreground leading-relaxed">
 							Employees file receipts. Managers approve. Your ledger stays exact.
 						</p>
 						<div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
 							<Link
 								className={cn(
 									buttonVariants({ size: "hero" }),
-									"border-white bg-white text-obsidian shadow-[rgba(0,0,0,0.2)_0px_18px_20px_0px] hover:border-white/80 hover:bg-white/85 hover:text-obsidian",
+									"border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
 								)}
 								href="/auth"
 							>
@@ -131,17 +131,17 @@ export function MarketingHero() {
 								<ArrowRightIcon className="size-4" />
 							</Link>
 							<Link
-								className="font-medium text-cloud text-sm underline underline-offset-4 transition-colors hover:text-ash-text"
+								className="font-medium text-foreground text-sm underline underline-offset-4 transition-colors hover:text-signal-orange-ink"
 								href="/pricing"
 							>
 								See pricing
 							</Link>
 						</div>
-						<p className="mt-10 font-mono text-[10px] text-ash-text uppercase leading-relaxed tracking-[0.16em]">
+						<p className="mt-10 font-mono text-[10px] text-muted-foreground uppercase leading-relaxed tracking-[0.16em]">
 							<bdi dir="ltr">
 								Encrypted bank details · Sealed at submission ·{" "}
 								<Link
-									className="underline underline-offset-4 hover:text-cloud"
+									className="underline underline-offset-4 hover:text-foreground"
 									href="/legal/privacy-policy"
 								>
 									How your data is handled
@@ -150,16 +150,10 @@ export function MarketingHero() {
 						</p>
 					</div>
 
-					{/* The artefact: the reports table on a chrome-dark panel. */}
+					{/* The artefact: the reports table on a warm-wash card. */}
 					<div className="fade-in slide-in-from-bottom-2 animate-in duration-700 [animation-delay:600ms] [animation-fill-mode:both] lg:col-span-7">
-						<div
-							className="rounded-[30px] p-5 sm:p-8 lg:p-10"
-							style={{
-								background:
-									"linear-gradient(135deg, rgb(43,43,44) 0%, rgb(19,19,19) 100%)",
-							}}
-						>
-							<div className="overflow-hidden rounded-2xl border border-white/10 bg-obsidian text-cloud [&_td]:border-white/10 [&_td]:text-cloud [&_th]:border-white/10 [&_th]:text-ash-text [&_thead]:border-white/25 [&_thead]:bg-transparent [&_tr:hover]:bg-white/5">
+						<div className="rounded-2xl bg-linen-blush p-5 sm:p-8">
+							<div className="overflow-hidden rounded-xl border border-border bg-white text-foreground">
 								<Table aria-label="Example reimbursement reports">
 									<TableCaption className="sr-only">
 										Sample reports showing the statuses and amounts a finance team works
@@ -181,7 +175,7 @@ export function MarketingHero() {
 												</TableCell>
 												<TableCell className="max-w-[16rem] truncate">
 													{report.title}
-													<span className="ms-2 font-mono text-ash-text text-xs">
+													<span className="ms-2 font-mono text-muted-foreground text-xs">
 														{report.costUnit}
 													</span>
 												</TableCell>
@@ -190,7 +184,6 @@ export function MarketingHero() {
 														label={report.statusLabel}
 														size="sm"
 														state={report.status}
-														tone="on-dark"
 													/>
 												</TableCell>
 												<TableCell className="pe-4 text-end">
