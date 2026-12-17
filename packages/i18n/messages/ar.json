@@ -45,6 +45,9 @@
 				"processed": "Processed"
 			},
 			"columns": {
+				"amount": {
+					"label": "المبلغ"
+				},
 				"tag": {
 					"label": "Report ID",
 					"placeholder": "Report ID"

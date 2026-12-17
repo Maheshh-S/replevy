@@ -45,6 +45,9 @@
 				"processed": "Verarbeitet"
 			},
 			"columns": {
+				"amount": {
+					"label": "Betrag"
+				},
 				"tag": {
 					"label": "Berichts-ID",
 					"placeholder": "Berichts-ID"

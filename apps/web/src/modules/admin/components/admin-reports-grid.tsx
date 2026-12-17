@@ -14,6 +14,7 @@ import {
 	GridHeader,
 	GridRow,
 	getPinningStyles,
+	Input,
 } from "@reimbursex/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import type {
@@ -50,6 +51,7 @@ import {
 import { AppFilterChips } from "@/components/filters/app-filter-chips";
 import { COST_UNIT_COLORS } from "@/lib/colors/cost-units";
 import { cn } from "@/lib/utils";
+import { authClient } from "@/server/better-auth/client";
 import { api } from "@/trpc/react";
 import { ADMIN_REPORTS_PAGE_SIZE } from "../lib/constants";
 import { createAdminReportsColumns } from "../lib/create-columns";
@@ -154,6 +156,8 @@ function AdminReportsGrid({
 					: null,
 		});
 		setPage(1);
+		setShowApproveConfirm(false);
+		setShowPayRef(false);
 		// Selection decision (documented): CLEARED on filter change — selected
 		// rows may fall out of the filtered view, and a stale bulk action on
 		// invisible money rows is the worse failure.
@@ -276,10 +280,22 @@ function AdminReportsGrid({
 	const visibleColumnCount = grid.getVisibleFlatColumns().length;
 	const selectedRows = grid.getSelectedRowModel().rows;
 	const selectedIds = selectedRows.map((row) => row.original.id);
+	const session = authClient.useSession();
+	const organizations = authClient.useListOrganizations();
+	const orgName =
+		organizations.data?.find(
+			(org) => org.id === session.data?.session.activeOrganizationId,
+		)?.name ?? "";
+	const [showApproveConfirm, setShowApproveConfirm] = useState(false);
+	const [showPayRef, setShowPayRef] = useState(false);
+	const [payRef, setPayRef] = useState("");
 	const utils = api.useUtils();
 	const bulkMutation = api.report.bulkTransition.useMutation({
 		onSuccess: (res) => {
 			setRowSelection({});
+			setShowApproveConfirm(false);
+			setShowPayRef(false);
+			setPayRef("");
 			void utils.report.list.invalidate();
 			if (res.updatedCount > 0) {
 				toast.success(
@@ -324,6 +340,16 @@ function AdminReportsGrid({
 
 	return (
 		<div className={className} data-slot="admin-reports-grid" {...props}>
+			<div className="container mb-2 flex max-w-none flex-wrap items-end justify-between gap-3">
+				<div>
+					<h1 className="font-medium text-2xl text-foreground">Reports</h1>
+					{orgName ? (
+						<p className="mt-2 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+							Reviewing as <bdi dir="ltr">{orgName}</bdi>
+						</p>
+					) : null}
+				</div>
+			</div>
 			<AppFilterChips
 				className="container"
 				costUnitOptions={filterOptions.costUnits.map((option) => ({
@@ -337,6 +363,8 @@ function AdminReportsGrid({
 					setFilterUrl(patch);
 					setPage(1);
 					setRowSelection({});
+					setShowApproveConfirm(false);
+					setShowPayRef(false);
 				}}
 				ownerOptions={filterOptions.owners.map((option) => ({
 					label: option.label,
@@ -377,54 +405,114 @@ function AdminReportsGrid({
 			<AdminReportsGridToolbar className="container mt-3" table={grid} />
 			{selectedIds.length > 0 ? (
 				<div className="container mb-3">
-					<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/40 px-4 py-2.5 text-sm">
-						<span className="font-medium">
-							{selectedIds.length} report{selectedIds.length === 1 ? "" : "s"} selected
-						</span>
-						<div className="flex flex-wrap items-center gap-2">
-							<Button
-								disabled={bulkMutation.isPending}
-								onClick={() =>
-									bulkMutation.mutate({ ids: selectedIds, status: "ACCEPTED" })
-								}
-								size="sm"
-								variant="outline"
-							>
-								<CheckCheckIcon className="size-3.5" />
-								Approve Selected
-							</Button>
-							<Button
-								disabled={bulkMutation.isPending}
-								onClick={() => {
-									const ref = window.prompt(
-										"Optional batch UTR / payout reference for all selected reports:",
-										"",
-									);
-									if (ref === null) return;
-									bulkMutation.mutate({
-										ids: selectedIds,
-										status: "PAID",
-										payoutReference: ref.trim() || undefined,
-									});
-								}}
-								size="sm"
-							>
-								<IndianRupeeIcon className="size-3.5" />
-								Mark Selected Paid
-							</Button>
-							<Button onClick={exportSelectedCsv} size="sm" variant="outline">
-								<DownloadIcon className="size-3.5" />
-								Export CSV
-							</Button>
-							<Button onClick={() => setRowSelection({})} size="sm" variant="ghost">
-								<XIcon className="size-3.5" />
-								Clear
-							</Button>
+					<div className="space-y-2 rounded-xl border border-border bg-surface-2 px-4 py-2.5 text-sm">
+						<div className="flex flex-wrap items-center justify-between gap-3">
+							<span className="font-mono text-xs uppercase tracking-[0.08em]">
+								<bdi dir="ltr">{selectedIds.length} selected</bdi>
+							</span>
+							<div className="flex flex-wrap items-center gap-2">
+								<Button
+									disabled={bulkMutation.isPending}
+									onClick={() => {
+										setShowPayRef(false);
+										setShowApproveConfirm((v) => !v);
+									}}
+									size="sm"
+									variant="outline"
+								>
+									<CheckCheckIcon className="size-3.5" />
+									Approve Selected
+								</Button>
+								<Button
+									disabled={bulkMutation.isPending}
+									onClick={() => {
+										setShowApproveConfirm(false);
+										setShowPayRef((v) => !v);
+									}}
+									size="sm"
+									variant="outline"
+								>
+									<IndianRupeeIcon className="size-3.5" />
+									Mark Selected Paid
+								</Button>
+								<Button onClick={exportSelectedCsv} size="sm" variant="outline">
+									<DownloadIcon className="size-3.5" />
+									Export CSV
+								</Button>
+								<Button onClick={() => setRowSelection({})} size="sm" variant="ghost">
+									<XIcon className="size-3.5" />
+									Clear
+								</Button>
+							</div>
 						</div>
+						{showApproveConfirm ? (
+							<div className="flex flex-wrap items-center gap-2 border-border border-t pt-2.5">
+								<span className="text-sm">
+									Approve {selectedIds.length} selected report
+									{selectedIds.length === 1 ? "" : "s"}?
+								</span>
+								<Button
+									disabled={bulkMutation.isPending}
+									onClick={() =>
+										bulkMutation.mutate({ ids: selectedIds, status: "ACCEPTED" })
+									}
+									size="sm"
+								>
+									Approve selected
+								</Button>
+								<button
+									className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
+									onClick={() => setShowApproveConfirm(false)}
+									type="button"
+								>
+									Cancel
+								</button>
+							</div>
+						) : null}
+						{showPayRef ? (
+							<div className="flex flex-wrap items-end gap-2 border-border border-t pt-2.5">
+								<div className="min-w-48 flex-1">
+									<label
+										className="mb-1.5 block font-medium text-[13px]"
+										htmlFor="bulk-payout-reference"
+									>
+										Payout reference (optional)
+									</label>
+									<Input
+										className="h-11 rounded-[6px] bg-secondary font-mono focus-visible:ring-2"
+										id="bulk-payout-reference"
+										onChange={(e) => setPayRef(e.target.value)}
+										placeholder="UTR / reference"
+										value={payRef}
+									/>
+								</div>
+								<Button
+									disabled={bulkMutation.isPending}
+									onClick={() =>
+										bulkMutation.mutate({
+											ids: selectedIds,
+											status: "PAID",
+											payoutReference: payRef.trim() || undefined,
+										})
+									}
+									size="sm"
+								>
+									Mark paid
+								</Button>
+								<button
+									className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
+									onClick={() => setShowPayRef(false)}
+									type="button"
+								>
+									Cancel
+								</button>
+							</div>
+						) : null}
 					</div>
 				</div>
 			) : null}
 			<Grid
+				aria-busy={reportsQuery.isFetching}
 				aria-label={tCommon("table.reports")}
 				className={cn("border-t data-[loading=true]:opacity-50")}
 				data-loading={reportsQuery.isFetching}
@@ -433,9 +521,22 @@ function AdminReportsGrid({
 					{grid.getHeaderGroups().map((group) => (
 						<GridRow className="border-b" key={group.id}>
 							{group.headers.map((header) => {
+								const sorted = header.column.getIsSorted();
 								return (
 									<GridHead
-										className="p-0"
+										aria-sort={
+											header.column.getCanSort()
+												? sorted === "asc"
+													? "ascending"
+													: sorted === "desc"
+														? "descending"
+														: "none"
+												: undefined
+										}
+										className={cn(
+											"p-0 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]",
+											header.column.columnDef.meta?.hideOnMobile && "hidden sm:table-cell",
+										)}
 										key={header.id}
 										style={{ ...getPinningStyles(header.column) }}
 									>
@@ -451,9 +552,19 @@ function AdminReportsGrid({
 				<GridBody>
 					{grid.getRowModel().rows?.length ? (
 						grid.getRowModel().rows.map((row) => (
-							<GridRow className="group/row" key={row.id}>
+							<GridRow
+								className={cn("group/row", row.getIsSelected() && "bg-surface-hover")}
+								key={row.id}
+							>
 								{row.getVisibleCells().map((cell) => (
-									<GridCell key={cell.id} style={{ ...getPinningStyles(cell.column) }}>
+									<GridCell
+										className={cn(
+											cell.column.columnDef.meta?.hideOnMobile && "hidden sm:table-cell",
+											cell.column.id === "amount" && "text-end",
+										)}
+										key={cell.id}
+										style={{ ...getPinningStyles(cell.column) }}
+									>
 										{flexRender(cell.column.columnDef.cell, cell.getContext())}
 									</GridCell>
 								))}
@@ -462,7 +573,38 @@ function AdminReportsGrid({
 					) : (
 						<GridRow>
 							<GridCell className="h-24 text-center" colSpan={visibleColumnCount}>
-								{t("noResults")}
+								{reportsQuery.error && !data ? (
+									<div className="flex flex-col items-center gap-2">
+										<p className="font-medium text-destructive text-sm">
+											{reportsQuery.error.message}
+										</p>
+										<Button
+											onClick={() => void reportsQuery.refetch()}
+											size="sm"
+											variant="outline"
+										>
+											Retry
+										</Button>
+									</div>
+								) : columnFilters.length > 0 ||
+									filterUrl.amountMin !== "" ||
+									filterUrl.amountMax !== "" ||
+									filterUrl.type.length > 0 ? (
+									<div className="flex flex-col items-center gap-2">
+										<p className="font-medium text-sm">{t("noResults")}</p>
+										<button
+											className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
+											onClick={() => applyColumnFilters([])}
+											type="button"
+										>
+											Clear filters
+										</button>
+									</div>
+								) : (
+									<p className="font-medium text-muted-foreground text-sm">
+										No reports awaiting review
+									</p>
+								)}
 							</GridCell>
 						</GridRow>
 					)}
@@ -476,13 +618,13 @@ function AdminReportsGrid({
 								<div className="flex flex-wrap justify-between gap-4 border-border">
 									<span
 										aria-live="polite"
-										className="text-muted-foreground text-sm"
+										className="font-mono text-muted-foreground text-xs tabular-nums"
 										role="status"
 									>
 										{t("reportsCount", { count: data.pagination.totalCount })}
 									</span>
 									<div className="flex items-center justify-center gap-2">
-										<span className="me-2 text-muted-foreground text-sm">
+										<span className="me-2 font-mono text-muted-foreground text-xs tabular-nums">
 											{t("pageIndicator", {
 												current: page,
 												total: data.pagination.pageCount,
@@ -495,7 +637,7 @@ function AdminReportsGrid({
 											size={"icon-sm"}
 											variant={"outline"}
 										>
-											<ChevronLeftIcon />
+											<ChevronLeftIcon className="rtl:-scale-x-100" />
 										</Button>
 										<Button
 											aria-label={t("nextPage")}
@@ -504,7 +646,7 @@ function AdminReportsGrid({
 											size={"icon-sm"}
 											variant={"outline"}
 										>
-											<ChevronRightIcon />
+											<ChevronRightIcon className="rtl:-scale-x-100" />
 										</Button>
 									</div>
 								</div>

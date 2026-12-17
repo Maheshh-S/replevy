@@ -4,14 +4,10 @@ import {
 	BreadcrumbList,
 	BreadcrumbPage,
 	BreadcrumbSeparator,
-	Button,
-	SheetTrigger,
 } from "@reimbursex/ui";
-import { PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Navbar } from "@/components/navbar";
 import { cn } from "@/lib/utils";
-import { CreateReport } from "@/modules/report";
 
 function AdminNavbar({
 	className,
@@ -30,17 +26,6 @@ function AdminNavbar({
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>
-			<div className="ms-auto">
-				<CreateReport>
-					<SheetTrigger
-						render={
-							<Button size={"sm"}>
-								<PlusIcon /> {t("newReport")}
-							</Button>
-						}
-					/>
-				</CreateReport>
-			</div>
 		</Navbar>
 	);
 }

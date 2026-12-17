@@ -45,6 +45,9 @@
 				"processed": "प्रसंस्कृत"
 			},
 			"columns": {
+				"amount": {
+					"label": "राशि"
+				},
 				"tag": {
 					"label": "रिपोर्ट आईडी",
 					"placeholder": "रिपोर्ट आईडी"

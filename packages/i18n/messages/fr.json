@@ -45,6 +45,9 @@
 				"processed": "Traité"
 			},
 			"columns": {
+				"amount": {
+					"label": "Montant"
+				},
 				"tag": {
 					"label": "ID du rapport",
 					"placeholder": "ID du rapport"

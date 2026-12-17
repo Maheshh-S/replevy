@@ -5,14 +5,19 @@ import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
-	DataGridColumnHeader,
+	Checkbox,
+	StatusBadge,
 } from "@reimbursex/ui";
 import type { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import {
 	ALargeSmallIcon,
+	ArrowUpDownIcon,
 	CalendarPlusIcon,
 	CalendarSyncIcon,
+	ChevronDownIcon,
+	ChevronUpIcon,
+	CircleDollarSignIcon,
 	HashIcon,
 	LoaderIcon,
 	TagIcon,
@@ -20,6 +25,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import type { useTranslations } from "next-intl";
+import { CurrencyAmount } from "@/components/currency-amount";
 import type { FilterOption } from "@/components/data/filter-types";
 import { COST_UNIT_COLORS } from "@/lib/colors/cost-units";
 import { reportStatusLabel } from "@/lib/i18n-labels";
@@ -45,6 +51,44 @@ type ColumnsTranslator = ReturnType<
 	typeof useTranslations<"modules.admin.columns">
 >;
 
+/** v2b mono eyebrow header with sort affordance (aria-sort lives on the th). */
+function MonoColumnHeader({
+	column,
+	title,
+}: {
+	column: {
+		getCanSort: () => boolean;
+		getIsSorted: () => false | "asc" | "desc";
+		getToggleSortingHandler: () => (() => void) | undefined;
+	};
+	title: string;
+}) {
+	const sorted = column.getIsSorted();
+	if (!column.getCanSort()) {
+		return (
+			<span className="font-mono text-[10px] uppercase tracking-[0.08em]">
+				{title}
+			</span>
+		);
+	}
+	return (
+		<button
+			className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] rtl:flex-row-reverse"
+			onClick={column.getToggleSortingHandler()}
+			type="button"
+		>
+			{title}
+			{sorted === "asc" ? (
+				<ChevronUpIcon className="size-3.5" />
+			) : sorted === "desc" ? (
+				<ChevronDownIcon className="size-3.5" />
+			) : column.getCanSort() ? (
+				<ArrowUpDownIcon className="size-3.5 opacity-60" />
+			) : null}
+		</button>
+	);
+}
+
 type CreateAdminReportsColumnsOptions = {
 	t: ColumnsTranslator;
 	costUnitOptions: CostUnitOption[];
@@ -64,6 +108,41 @@ function createAdminReportsColumns({
 		});
 
 	return [
+		// Selection (bulk actions) — hidden below 640px (10c lock)
+		{
+			id: "select",
+			enableSorting: false,
+			enableHiding: false,
+			enableGrouping: false,
+			enableColumnFilter: false,
+			header: ({ table }) => (
+				<span className="flex min-h-11 min-w-11 items-center justify-center">
+					<Checkbox
+						aria-label="Select all visible reports"
+						checked={table.getIsAllPageRowsSelected()}
+						onCheckedChange={(value) =>
+							table.toggleAllPageRowsSelected(Boolean(value))
+						}
+					/>
+				</span>
+			),
+			cell: ({ row }) => (
+				<label
+					className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
+					htmlFor={`admin-select-${row.original.id}`}
+				>
+					<Checkbox
+						aria-label={`Select report #${row.original.tag}`}
+						checked={row.getIsSelected()}
+						id={`admin-select-${row.original.id}`}
+						onCheckedChange={row.getToggleSelectedHandler()}
+					/>
+				</label>
+			),
+			meta: {
+				hideOnMobile: true,
+			},
+		},
 		// Tag
 		{
 			id: "tag",
@@ -72,13 +151,13 @@ function createAdminReportsColumns({
 			enableColumnFilter: true,
 			enableSorting: true,
 			enableHiding: true,
-			cell: ({ row }) => <span>#{row.original.tag}</span>,
+			cell: ({ row }) => (
+				<bdi className="font-mono tabular-nums" dir="ltr">
+					#{row.original.tag}
+				</bdi>
+			),
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={HashIcon}
-					title={t("tag.label")}
-				/>
+				<MonoColumnHeader column={column} title={t("tag.label")} />
 			),
 			meta: {
 				label: t("tag.label"),
@@ -96,15 +175,11 @@ function createAdminReportsColumns({
 			enableSorting: true,
 			enableHiding: false,
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={ALargeSmallIcon}
-					title={t("title.label")}
-				/>
+				<MonoColumnHeader column={column} title={t("title.label")} />
 			),
 			cell: ({ row }) => (
 				<Link
-					className="font-medium text-base-800"
+					className="font-medium text-base-800 underline-offset-4 hover:underline"
 					href={ROUTES.ADMIN_REVIEW_REPORT(row.original.id)}
 				>
 					{row.original.title}
@@ -136,16 +211,13 @@ function createAdminReportsColumns({
 								backgroundColor: colors.fill,
 							}}
 						/>
-						{row.original.costUnit.tag} • {row.original.costUnit.title}
+						<span className="font-mono">{row.original.costUnit.tag}</span> •{" "}
+						{row.original.costUnit.title}
 					</span>
 				);
 			},
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={TagIcon}
-					title={t("costUnit.label")}
-				/>
+				<MonoColumnHeader column={column} title={t("costUnit.label")} />
 			),
 			meta: {
 				label: t("costUnit.label"),
@@ -166,32 +238,15 @@ function createAdminReportsColumns({
 			enableSorting: true,
 			enableHiding: true,
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={LoaderIcon}
-					title={t("status.label")}
+				<MonoColumnHeader column={column} title={t("status.label")} />
+			),
+			cell: ({ row }) => (
+				<StatusBadge
+					label={reportStatusLabel(row.original.status)}
+					size="sm"
+					state={row.original.status}
 				/>
 			),
-			cell: ({ row }) => {
-				const Icon = StatusIcons[row.original.status];
-				const translatedStatus = reportStatusLabel(row.original.status);
-				return (
-					<span
-						className={cn(
-							"flex items-center justify-start gap-1.5",
-							row.original.status === "DRAFT" && "text-muted-foreground",
-							row.original.status === "PENDING_APPROVAL" && "text-status-pending-ink",
-							row.original.status === "NEEDS_REVISION" && "text-status-revision",
-							row.original.status === "ACCEPTED" && "text-status-accepted-ink",
-							row.original.status === "PAID" && "text-foreground",
-							row.original.status === "REJECTED" && "text-destructive",
-						)}
-					>
-						<Icon className={cn("size-3.5 opacity-80")} />
-						<span className="font-medium">{translatedStatus}</span>
-					</span>
-				);
-			},
 			meta: {
 				label: t("status.label"),
 				icon: LoaderIcon,
@@ -220,11 +275,7 @@ function createAdminReportsColumns({
 			enableSorting: true,
 			enableHiding: true,
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={UserCircleIcon}
-					title={t("owner.label")}
-				/>
+				<MonoColumnHeader column={column} title={t("owner.label")} />
 			),
 			cell: ({ row }) => {
 				return (
@@ -262,19 +313,16 @@ function createAdminReportsColumns({
 				// server-format-in-UTC + user-TZ display conversation is a follow-up.
 				return (
 					<time
+						className="font-mono text-xs tabular-nums"
 						dateTime={row.original.createdAt.toISOString()}
 						suppressHydrationWarning
 					>
-						{formatDateTime(row.original.createdAt)}
+						<bdi dir="ltr">{formatDateTime(row.original.createdAt)}</bdi>
 					</time>
 				);
 			},
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={CalendarPlusIcon}
-					title={t("createdAt.label")}
-				/>
+				<MonoColumnHeader column={column} title={t("createdAt.label")} />
 			),
 			meta: {
 				label: t("createdAt.label"),
@@ -293,19 +341,16 @@ function createAdminReportsColumns({
 			cell: ({ row }) => {
 				return (
 					<time
+						className="font-mono text-xs tabular-nums"
 						dateTime={row.original.lastUpdatedAt.toISOString()}
 						suppressHydrationWarning
 					>
-						{formatDateTime(row.original.lastUpdatedAt)}
+						<bdi dir="ltr">{formatDateTime(row.original.lastUpdatedAt)}</bdi>
 					</time>
 				);
 			},
 			header: ({ column }) => (
-				<DataGridColumnHeader
-					column={column}
-					icon={CalendarSyncIcon}
-					title={t("lastUpdatedAt.label")}
-				/>
+				<MonoColumnHeader column={column} title={t("lastUpdatedAt.label")} />
 			),
 			meta: {
 				label: t("lastUpdatedAt.label"),
@@ -313,6 +358,29 @@ function createAdminReportsColumns({
 				placeholder: t("lastUpdatedAt.placeholder"),
 				filterType: "none",
 				hideOnMobile: true,
+			},
+		},
+		// Amount
+		{
+			id: "amount",
+			accessorFn: (row) => row.sum,
+			enableSorting: false,
+			enableGrouping: false,
+			enableColumnFilter: false,
+			enableHiding: true,
+			header: ({ column }) => (
+				<MonoColumnHeader column={column} title={t("amount.label")} />
+			),
+			cell: ({ row }) => (
+				<bdi className="font-mono tabular-nums" dir="ltr">
+					<CurrencyAmount amount={row.original.sum} />
+				</bdi>
+			),
+			meta: {
+				label: t("amount.label"),
+				icon: CircleDollarSignIcon,
+				placeholder: t("amount.label"),
+				filterType: "none",
 			},
 		},
 	];
