@@ -12,7 +12,6 @@ import {
 	SelectGroup,
 	SelectItem,
 	SelectValue,
-	Separator,
 	Skeleton,
 } from "@reimbursex/ui";
 import { format, subDays } from "date-fns";
@@ -31,9 +30,8 @@ function DashboardStats({ className, ...props }: React.ComponentProps<"div">) {
 			{...props}
 		>
 			<DashboardChart className="lg:col-span-2" />
-			<div className="pt-2">
+			<div className="flex flex-col gap-4 pt-2">
 				<DashboardCreatedReports />
-				<Separator className={"my-8"} />
 				<DashboardAcceptedReports />
 			</div>
 		</div>
@@ -62,7 +60,9 @@ function DashboardChart({ className, ...props }: React.ComponentProps<"div">) {
 	const chartConfig = {
 		amount: {
 			label: t("amount"),
-			color: "var(--color-chart-1)",
+			// v2b data accent: Origin Cyan ink step on light surfaces
+			// (#00b3dd is ~2.5:1 on white — below the 3:1 graphical floor).
+			color: "var(--color-cyan-signal-ink)",
 		},
 	} satisfies ChartConfig;
 
@@ -118,8 +118,10 @@ function DashboardChart({ className, ...props }: React.ComponentProps<"div">) {
 				/>
 			</div>
 			<div className="mt-2">
-				<p className="font-medium text-body-lg text-foreground tabular-nums">
-					<CurrencyAmount amount={total} />
+				<p className="font-mono text-body-lg text-foreground tabular-nums">
+					<bdi dir="ltr">
+						<CurrencyAmount amount={total} />
+					</bdi>
 				</p>
 			</div>
 			<ChartContainer className="mt-6 h-48 w-full" config={chartConfig}>
@@ -197,12 +199,15 @@ function DashboardCreatedReports({
 	if (query.isPending) {
 		return (
 			<div
-				className={cn("", className)}
+				className={cn(
+					"rounded-2xl border border-border bg-surface-2 p-5",
+					className,
+				)}
 				data-slot="dashboard-created-reports"
 				{...props}
 			>
 				<Skeleton className="h-4 w-24" />
-				<Skeleton className="mt-4 h-8 w-32" />
+				<Skeleton className="mt-3 h-8 w-32" />
 			</div>
 		);
 	}
@@ -215,15 +220,20 @@ function DashboardCreatedReports({
 
 	return (
 		<div
-			className={cn("", className)}
+			className={cn(
+				"rounded-2xl border border-border bg-surface-2 p-5",
+				className,
+			)}
 			data-slot="dashboard-created-reports"
 			{...props}
 		>
-			<p className="font-medium text-foreground text-xs">
+			<p className="text-[13px] text-muted-foreground">
 				{t("createdReportsLabel")}
 			</p>
-			<p className="mt-4 font-medium text-foreground text-heading">{data.count}</p>
-			<p className="mt-2 text-muted-foreground text-xs">{t("last365Days")}</p>
+			<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
+				<bdi dir="ltr">{data.count}</bdi>
+			</p>
+			<p className="mt-1 text-[13px] text-muted-foreground">{t("last365Days")}</p>
 		</div>
 	);
 }
@@ -237,12 +247,15 @@ function DashboardAcceptedReports({
 	if (query.isPending) {
 		return (
 			<div
-				className={cn("", className)}
+				className={cn(
+					"rounded-2xl border border-border bg-surface-2 p-5",
+					className,
+				)}
 				data-slot="dashboard-accepted-reports"
 				{...props}
 			>
 				<Skeleton className="h-4 w-24" />
-				<Skeleton className="mt-4 h-8 w-32" />
+				<Skeleton className="mt-3 h-8 w-32" />
 			</div>
 		);
 	}
@@ -255,15 +268,20 @@ function DashboardAcceptedReports({
 
 	return (
 		<div
-			className={cn("", className)}
+			className={cn(
+				"rounded-2xl border border-border bg-surface-2 p-5",
+				className,
+			)}
 			data-slot="dashboard-accepted-reports"
 			{...props}
 		>
-			<p className="font-medium text-foreground text-xs">
+			<p className="text-[13px] text-muted-foreground">
 				{t("acceptedReportsLabel")}
 			</p>
-			<p className="mt-4 font-medium text-foreground text-heading">{data.count}</p>
-			<p className="mt-2 text-muted-foreground text-xs">{t("last365Days")}</p>
+			<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
+				<bdi dir="ltr">{data.count}</bdi>
+			</p>
+			<p className="mt-1 text-[13px] text-muted-foreground">{t("last365Days")}</p>
 		</div>
 	);
 }

@@ -1,20 +1,34 @@
 "use client";
 
 import type { Report as ReportPrimitive } from "@reimbursex/db";
-import { buttonVariants, Skeleton } from "@reimbursex/ui";
+import {
+	Button,
+	buttonVariants,
+	SheetTrigger,
+	Skeleton,
+	StatusBadge,
+	Table,
+	TableBody,
+	TableCaption,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@reimbursex/ui";
 import { format } from "date-fns";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CurrencyAmount } from "@/components/currency-amount";
 import { reportStatusKeys } from "@/lib/i18n-labels";
-import { StatusIcons } from "@/lib/icons";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import { CreateReport } from "@/modules/report";
 import { api } from "@/trpc/react";
 
 type Report = ReportPrimitive & {
 	sum: number;
+	costUnit?: { tag: string };
 };
 
 function DashboardReportList({
@@ -23,7 +37,7 @@ function DashboardReportList({
 }: React.ComponentProps<"section">) {
 	const { data, isPending, error } = api.report.list.useQuery({
 		page: 1,
-		pageSize: 10,
+		pageSize: 5,
 	});
 
 	const t = useTranslations("modules.dashboard.reportList");
@@ -76,6 +90,15 @@ function DashboardReportList({
 					<p className="text-center text-muted-foreground text-xs">
 						{t("emptyDescription")}
 					</p>
+					<CreateReport>
+						<SheetTrigger
+							render={
+								<Button className="mt-4">
+									<PlusIcon /> {t("emptyAction")}
+								</Button>
+							}
+						/>
+					</CreateReport>
 				</div>
 			</section>
 		);
@@ -126,73 +149,102 @@ function ReportList({
 }: React.ComponentProps<"div"> & { reports: Report[] }) {
 	const tStatus = useTranslations("enums.reportStatus");
 	const tTable = useTranslations("modules.dashboard.reportList.table");
+	const tCols = useTranslations("modules.reports.columns");
+	const tHeader = useTranslations("modules.dashboard.reportList.header");
+	const headClass =
+		"font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground";
 
 	return (
-		<div
-			className={cn("w-full overflow-x-auto bg-white", className)}
-			data-slot="report-list"
-			{...props}
-		>
-			<table className="w-full">
-				<thead>
-					<tr className="bg-surface-2">
-						<th className="rounded-l-md px-3 py-2 text-start font-medium text-muted-foreground text-xs">
-							{tTable("title")}
-						</th>
-						<th className="px-3 py-2 text-start font-medium text-muted-foreground text-xs">
-							{tTable("date")}
-						</th>
-						<th className="px-3 py-2 text-start font-medium text-muted-foreground text-xs">
-							{tTable("expenses")}
-						</th>
-						<th className="rounded-r-md px-3 py-2 text-start font-medium text-muted-foreground text-xs">
-							{tTable("status")}
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					{reports.map((report) => {
-						const Icon = StatusIcons[report.status];
+		<div className={cn("w-full", className)} data-slot="report-list" {...props}>
+			{/* Mobile card list (<640px) */}
+			<ul className="space-y-3 sm:hidden">
+				{reports.map((report) => (
+					<li
+						className="rounded-2xl border border-border bg-card p-4"
+						key={report.id}
+					>
+						<div className="flex items-start justify-between gap-3">
+							<Link
+								className="font-medium text-foreground text-sm"
+								href={ROUTES.USER_REPORT_DETAILS(report.id)}
+							>
+								{report.title}
+							</Link>
+							<StatusBadge
+								label={tStatus(reportStatusKeys[report.status])}
+								size="sm"
+								state={report.status}
+							/>
+						</div>
+						<div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-muted-foreground text-xs">
+							<span>
+								<bdi dir="ltr">#{report.tag}</bdi>
+								{" · "}
+								<bdi dir="ltr">{format(report.createdAt, "dd.MM.yyyy")}</bdi>
+								{report.costUnit ? ` · ${report.costUnit.tag}` : ""}
+							</span>
+							<bdi
+								className="font-mono text-foreground text-sm tabular-nums"
+								dir="ltr"
+							>
+								<CurrencyAmount amount={Number(report.sum)} />
+							</bdi>
+						</div>
+					</li>
+				))}
+			</ul>
 
-						return (
-							<tr key={report.id}>
-								<td className="px-3 py-3">
+			{/* Desktop terrazzo table */}
+			<div className="hidden sm:block">
+				<Table>
+					<TableCaption className="sr-only">{tHeader("title")}</TableCaption>
+					<TableHeader>
+						<TableRow>
+							<TableHead className={headClass}>ID</TableHead>
+							<TableHead className={headClass}>{tTable("title")}</TableHead>
+							<TableHead className={headClass}>{tCols("costUnit.label")}</TableHead>
+							<TableHead className={headClass}>{tTable("status")}</TableHead>
+							<TableHead className={cn(headClass, "text-end")}>
+								{tCols("amount.label")}
+							</TableHead>
+						</TableRow>
+					</TableHeader>
+					<TableBody>
+						{reports.map((report) => (
+							<TableRow key={report.id}>
+								<TableCell className="font-mono tabular-nums">
+									<bdi dir="ltr">#{report.tag}</bdi>
+								</TableCell>
+								<TableCell>
 									<Link
-										className="block font-medium text-foreground text-sm"
+										className="font-medium text-foreground"
 										href={ROUTES.USER_REPORT_DETAILS(report.id)}
 									>
 										{report.title}
 									</Link>
-								</td>
-								<td className="p-3 text-muted-foreground text-sm">
-									{format(report.createdAt, "dd.MM.yyyy")}
-								</td>
-								<td className="p-3 text-muted-foreground text-sm tabular-nums">
-									<CurrencyAmount amount={Number(report.sum)} />
-								</td>
-								<td className="p-3">
-									<span
-										className={cn(
-											"flex items-center justify-start gap-1.5 font-medium text-sm",
-											report.status === "DRAFT" && "text-muted-foreground",
-											report.status === "PENDING_APPROVAL" && "text-status-pending",
-											report.status === "NEEDS_REVISION" && "text-status-revision",
-											report.status === "ACCEPTED" && "text-status-accepted-ink",
-											report.status === "PAID" && "text-foreground",
-											report.status === "REJECTED" && "text-destructive",
-										)}
-									>
-										<Icon className="size-3.5 shrink-0" />
-										<span className="block shrink-0 text-muted-foreground">
-											{tStatus(reportStatusKeys[report.status])}
-										</span>
+								</TableCell>
+								<TableCell>
+									<span className="font-mono text-muted-foreground text-xs">
+										{report.costUnit?.tag ?? "—"}
 									</span>
-								</td>
-							</tr>
-						);
-					})}
-				</tbody>
-			</table>
+								</TableCell>
+								<TableCell>
+									<StatusBadge
+										label={tStatus(reportStatusKeys[report.status])}
+										size="sm"
+										state={report.status}
+									/>
+								</TableCell>
+								<TableCell className="text-end font-mono tabular-nums">
+									<bdi dir="ltr">
+										<CurrencyAmount amount={Number(report.sum)} />
+									</bdi>
+								</TableCell>
+							</TableRow>
+						))}
+					</TableBody>
+				</Table>
+			</div>
 		</div>
 	);
 }

@@ -72,7 +72,7 @@ export function HorizontalBarChart({
 							className="relative h-2 min-w-8 flex-1 overflow-hidden rounded-full bg-muted"
 						>
 							<span
-								className="absolute inset-y-0 start-0 rounded-full bg-primary"
+								className="absolute inset-y-0 start-0 rounded-full bg-cyan-signal-ink"
 								style={{ width: `${pct}%` }}
 							/>
 						</span>

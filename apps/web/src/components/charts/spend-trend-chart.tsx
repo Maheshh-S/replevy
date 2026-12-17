@@ -33,7 +33,8 @@ export type SpendTrendChartProps = Omit<
 };
 
 /**
- * SpendTrendChart — pattern 1's trend line: one Ink series, muted dashed
+ * SpendTrendChart — pattern 1's trend line: one series in the v2b data
+ * accent (Cyan ink step on light surfaces), muted dashed
  * grid, Geist Mono axis labels, Paper tooltip with a hairline ring. Keyboard
  * inspection (borrowed from 21st 37467): Tab focuses the region, arrow keys
  * move between points, and an aria-live region announces the focused value.
@@ -140,7 +141,7 @@ export function SpendTrendChart({
 							}}
 							dataKey="value"
 							dot={false}
-							stroke="var(--foreground)"
+							stroke="var(--color-cyan-signal-ink)"
 							strokeWidth={2}
 						/>
 					</LineChart>
