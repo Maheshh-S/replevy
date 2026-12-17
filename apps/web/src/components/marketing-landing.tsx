@@ -149,54 +149,46 @@ export function MarketingNavbar({
 
 export function PricingSection() {
 	return (
-		<section className="mx-auto max-w-page px-6 py-20" id="pricing">
-			<div className="mx-auto max-w-2xl text-center">
-				<h2 className="font-normal text-heading sm:text-heading-lg">
-					Pay for seats. Nothing else.
-				</h2>
-				<p className="mt-3 text-body-sm text-muted-foreground sm:text-body">
-					Every tier has the same features. The only difference is how many people
-					can work in the workspace.
-				</p>
-			</div>
-
-			{/* Pattern 5: mobile (<640px) stacked ruled cards; the ruled grid owns ≥640px. */}
-			<PricingStack tiers={PRICING_TIERS} />
-
-			<div className="mt-12 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+		<section className="mx-auto max-w-page px-6 pb-24" id="pricing">
+			<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{PRICING_TIERS.map((tier) => (
 					<div
-						className="flex flex-col justify-between rounded-xl border bg-card p-6"
+						className={`flex flex-col justify-between rounded-2xl border p-6 ${
+							tier.highlighted
+								? "border-2 border-signal-orange bg-linen-blush"
+								: "border-border bg-white"
+						}`}
 						key={tier.name}
 					>
 						<div>
-							<div className="border-b pb-3">
-								{tier.highlighted ? (
-									<h3 className="-mx-6 -mt-6 mb-3 rounded-t-xl bg-primary px-6 py-2 font-medium text-[13px] text-primary-foreground">
-										{tier.name}
-									</h3>
-								) : (
-									<h3 className="font-medium text-base">{tier.name}</h3>
-								)}
-							</div>
-							<div className="mt-4 flex items-baseline gap-1">
-								<span className="font-mono text-heading tabular-nums">
+							<h3
+								className={`font-display-serif font-light text-[2rem] leading-none ${
+									tier.highlighted ? "text-signal-orange" : "text-foreground"
+								}`}
+							>
+								{tier.name}
+							</h3>
+							<div className="mt-5 flex items-baseline gap-1.5">
+								<bdi
+									className="font-display-serif font-light text-5xl text-foreground tabular-nums leading-none"
+									dir="ltr"
+								>
 									{tier.price}
-								</span>
+								</bdi>
 								<span className="text-muted-foreground text-xs">{tier.period}</span>
 							</div>
-							<p className="mt-1 font-medium text-muted-foreground text-xs">
-								{tier.seats}
+							<p className="mt-3 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+								<bdi dir="ltr">{tier.seats}</bdi>
 							</p>
-							<p className="mt-3 text-muted-foreground text-xs leading-relaxed">
+							<p className="mt-3 text-muted-foreground text-sm leading-relaxed">
 								{tier.description}
 							</p>
-							<ul className="mt-5 flex flex-col gap-2.5 text-xs">
+							<ul className="mt-6 divide-y divide-border border-border border-y">
 								{tier.features.map((feat) => (
-									<li className="flex items-start gap-2" key={feat}>
+									<li className="flex items-start gap-2 py-2 text-sm" key={feat}>
 										<CheckIcon
 											aria-hidden="true"
-											className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
+											className="mt-0.5 size-4 shrink-0 text-muted-foreground"
 										/>
 										<span>{feat}</span>
 									</li>
@@ -204,11 +196,18 @@ export function PricingSection() {
 							</ul>
 						</div>
 						<Link
-							className={buttonVariants({
-								className: "mt-6 w-full",
-								variant: tier.highlighted ? "default" : "outline",
-								size: "sm",
-							})}
+							className={
+								tier.highlighted
+									? cn(
+											buttonVariants({ size: "lg" }),
+											"mt-6 w-full border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
+										)
+									: buttonVariants({
+											className: "mt-6 w-full",
+											size: "lg",
+											variant: "outline",
+										})
+							}
 							href={tier.href}
 						>
 							{tier.cta}
@@ -374,6 +373,109 @@ const AUDIT_ROWS = [
 	{ actor: "ROHAN K", action: "ACCEPTED", ref: "#127", when: "11:02" },
 	{ actor: "MEERA S", action: "MARKED PAID", ref: "#126", when: "16:20" },
 ];
+
+export function MarketingFooter() {
+	return (
+		<footer className="border-border border-t bg-white py-12 text-xs">
+			<div className="mx-auto max-w-page px-6">
+				<div className="flex flex-wrap items-baseline justify-between gap-6">
+					<div>
+						<p className="font-medium text-base text-foreground tracking-tight">
+							Replevy
+						</p>
+						<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
+							<bdi dir="ltr">The reimbursement record — kept exact</bdi>
+						</p>
+					</div>
+					<nav
+						aria-label="Footer"
+						className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground"
+					>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/about"
+						>
+							About
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/docs"
+						>
+							API &amp; MCP Docs
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/pricing"
+						>
+							Pricing
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/tools/gstin-validator"
+						>
+							GSTIN Validator
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/tools/fx-expense-calculator"
+						>
+							FX Calculator
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/compare/replevy-vs-expensify"
+						>
+							vs Expensify
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/solutions/startups"
+						>
+							For Startups
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/contact"
+						>
+							Contact
+						</Link>
+						<a
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/llms.txt"
+						>
+							llms.txt
+						</a>
+						<a
+							className="underline underline-offset-4 hover:text-foreground"
+							href="https://github.com/Maheshh-S/reimbursex"
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							GitHub
+						</a>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/legal/privacy-policy"
+						>
+							Privacy
+						</Link>
+						<Link
+							className="underline underline-offset-4 hover:text-foreground"
+							href="/legal/terms-of-use"
+						>
+							Terms
+						</Link>
+					</nav>
+				</div>
+				<p className="mt-8 border-border border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
+					<bdi dir="ltr">
+						Replevy records expenses and approvals — your organisation pays
+					</bdi>
+				</p>
+			</div>
+		</footer>
+	);
+}
 
 export function MarketingLanding() {
 	// Scroll reveals (DESIGN-DIRECTION-v2 §5): 600ms, fire once. Reduced
@@ -673,170 +775,7 @@ export function MarketingLanding() {
 				</section>
 			</main>
 
-			<footer className="border-border border-t bg-white py-12 text-xs">
-				<div className="mx-auto max-w-page px-6">
-					<div className="flex flex-wrap items-baseline justify-between gap-6">
-						<div>
-							<p className="font-medium text-base text-foreground tracking-tight">
-								Replevy
-							</p>
-							<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
-								<bdi dir="ltr">The reimbursement record — kept exact</bdi>
-							</p>
-						</div>
-						<nav
-							aria-label="Footer"
-							className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground"
-						>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/about"
-							>
-								About
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/docs"
-							>
-								API &amp; MCP Docs
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/pricing"
-							>
-								Pricing
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/tools/gstin-validator"
-							>
-								GSTIN Validator
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/tools/fx-expense-calculator"
-							>
-								FX Calculator
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/compare/replevy-vs-expensify"
-							>
-								vs Expensify
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/solutions/startups"
-							>
-								For Startups
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/contact"
-							>
-								Contact
-							</Link>
-							<a
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/llms.txt"
-							>
-								llms.txt
-							</a>
-							<a
-								className="underline underline-offset-4 hover:text-foreground"
-								href="https://github.com/Maheshh-S/reimbursex"
-								rel="noopener noreferrer"
-								target="_blank"
-							>
-								GitHub
-							</a>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/legal/privacy-policy"
-							>
-								Privacy
-							</Link>
-							<Link
-								className="underline underline-offset-4 hover:text-foreground"
-								href="/legal/terms-of-use"
-							>
-								Terms
-							</Link>
-						</nav>
-					</div>
-					<p className="mt-8 border-border border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
-						<bdi dir="ltr">
-							Replevy records expenses and approvals — your organisation pays
-						</bdi>
-					</p>
-				</div>
-			</footer>
-		</div>
-	);
-}
-
-type PricingTier = (typeof PRICING_TIERS)[number];
-
-/**
- * Pattern 5 — mobile (<640px) pricing variant: vertically stacked ruled
- * cards (2px Ink top rule, like the desktop table), features collapsed into
- * a details accordion, one full-width Ink pill per tier. The highlighted
- * tier keeps an Ink band header; no "Popular" badge, no colored highlight.
- */
-function PricingStack({ tiers }: { tiers: PricingTier[] }) {
-	return (
-		<div className="mt-12 flex flex-col gap-4 sm:hidden">
-			{tiers.map((tier) => (
-				<div className="rounded-xl border bg-card" key={tier.name}>
-					{tier.highlighted ? (
-						<p className="rounded-t-xl bg-primary px-6 py-2 font-medium text-[13px] text-primary-foreground">
-							{tier.name}
-						</p>
-					) : null}
-					<div className="p-6">
-						<h3 className="font-medium text-lg">
-							{tier.highlighted ? null : tier.name}
-						</h3>
-						<p className="mt-2 flex items-baseline gap-1">
-							<span className="font-medium font-mono text-heading-lg tabular-nums">
-								{tier.price}
-							</span>
-							<span className="text-muted-foreground text-xs">{tier.period}</span>
-						</p>
-						<p className="mt-1 font-medium text-muted-foreground text-xs">
-							{tier.seats}
-						</p>
-						<p className="mt-3 text-muted-foreground text-xs leading-relaxed">
-							{tier.description}
-						</p>
-						<details className="group mt-4">
-							<summary className="cursor-pointer font-medium text-[13px] text-foreground underline underline-offset-4">
-								All features
-							</summary>
-							<ul className="mt-3 flex flex-col gap-2.5 text-[13px]">
-								{tier.features.map((feature) => (
-									<li className="flex items-start gap-2" key={feature}>
-										<CheckIcon
-											aria-hidden="true"
-											className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
-										/>
-										<span>{feature}</span>
-									</li>
-								))}
-							</ul>
-						</details>
-						<Link
-							className={buttonVariants({
-								className: "mt-6 h-12 w-full",
-								variant: tier.highlighted ? "default" : "outline",
-							})}
-							href={tier.href}
-						>
-							{tier.cta}
-						</Link>
-					</div>
-				</div>
-			))}
+			<MarketingFooter />
 		</div>
 	);
 }
