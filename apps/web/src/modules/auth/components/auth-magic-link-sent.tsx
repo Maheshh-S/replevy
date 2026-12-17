@@ -20,26 +20,32 @@ function AuthMagicLinkSent({
 	const email = params.get("email");
 
 	return (
-		<div className={cn("relative z-20 w-full max-w-sm", className)} {...props}>
-			<p className="font-medium text-base-800 text-lg">{t("title")}</p>
-			<p className="mt-0.5 text-base-500 text-sm">
-				{email
-					? t.rich("body", {
-							address: (chunks) => (
-								<span className="font-medium text-base-700">{chunks}</span>
-							),
-							email,
-						})
-					: t("bodyWithoutAddress")}
-			</p>
+		<div
+			className={cn("relative z-20 w-full max-w-[420px]", className)}
+			{...props}
+		>
+			<p className="font-medium text-foreground text-lg">Replevy</p>
+			<div className="mt-6 rounded-2xl border border-border bg-card p-6">
+				<h1 className="font-medium text-2xl text-foreground">{t("title")}</h1>
+				<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+					{email
+						? t.rich("body", {
+								address: (chunks) => (
+									<span className="font-medium text-foreground">{chunks}</span>
+								),
+								email,
+							})
+						: t("bodyWithoutAddress")}
+				</p>
 
-			<Link
-				className="mt-6 flex w-fit items-center justify-center gap-1.5 font-medium text-accent-600 text-sm"
-				href={ROUTES.AUTH()}
-			>
-				<ArrowLeftIcon className="size-3.5 shrink-0" />
-				{t("back")}
-			</Link>
+				<Link
+					className="mt-6 flex w-fit items-center justify-center gap-1.5 font-medium text-foreground text-sm underline underline-offset-4 transition-colors hover:text-muted-foreground"
+					href={ROUTES.AUTH()}
+				>
+					<ArrowLeftIcon aria-hidden="true" className="size-3.5 shrink-0" />
+					{t("back")}
+				</Link>
+			</div>
 		</div>
 	);
 }
