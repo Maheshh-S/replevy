@@ -65,6 +65,9 @@
 					"label": "निर्माता",
 					"placeholder": "निर्माता"
 				},
+				"amount": {
+					"label": "राशि"
+				},
 				"createdAt": {
 					"label": "पर बनाया",
 					"placeholder": "पर बनाया"
@@ -155,6 +158,7 @@
 				"loadErrorFallback": "एक अज्ञात त्रुटि हुई",
 				"emptyTitle": "कोई रिपोर्ट नहीं मिली",
 				"emptyDescription": "ऐसा लगता है कि आपने अभी तक कोई रिपोर्ट सबमिट नहीं की है.",
+				"emptyAction": "अपनी पहली रिपोर्ट शुरू करें",
 				"header": {
 					"title": "आपकी रिपोर्ट",
 					"viewAll": "सभी रिपोर्ट"
@@ -347,7 +351,9 @@
 				"completed": "पुरा होना।"
 			},
 			"pagination": {
-				"indicator": "{pageCount} का पृष्ठ {page}"
+				"indicator": "{pageCount} का पृष्ठ {page}",
+				"previousPage": "पिछला पृष्ठ",
+				"nextPage": "अगला पृष्ठ"
 			}
 		},
 		"report": {
@@ -505,6 +511,7 @@
 				"emptyTitle": "कोई अनुलग्नक नहीं मिला",
 				"emptyDescription": "एक नया व्यय बनाएं और उसे यहां देखने के लिए एक अनुलग्नक अपलोड करें।",
 				"downloadAriaLabel": "अनुलग्नक डाउनलोड करें",
+				"remove": "हटाएं",
 				"toasts": {
 					"deleteSuccess": "अनुलग्नक सफलतापूर्वक हटा दिया गया.",
 					"deleteErrorTitle": "अनुलग्नक हटाने में त्रुटि",

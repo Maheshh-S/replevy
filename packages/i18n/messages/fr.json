@@ -65,6 +65,9 @@
 					"label": "Créateur",
 					"placeholder": "Créateur"
 				},
+				"amount": {
+					"label": "Montant"
+				},
 				"createdAt": {
 					"label": "Créé le",
 					"placeholder": "Créé le"
@@ -155,6 +158,7 @@
 				"loadErrorFallback": "Une erreur inconnue s'est produite",
 				"emptyTitle": "Aucun rapport trouvé",
 				"emptyDescription": "Il semble que vous n'ayez soumis aucun rapport pour l'instant.",
+				"emptyAction": "Créer votre premier rapport",
 				"header": {
 					"title": "Vos rapports",
 					"viewAll": "Tous les rapports"
@@ -347,7 +351,9 @@
 				"completed": "Complété"
 			},
 			"pagination": {
-				"indicator": "Page {page} sur {pageCount}"
+				"indicator": "Page {page} sur {pageCount}",
+				"previousPage": "Page précédente",
+				"nextPage": "Page suivante"
 			}
 		},
 		"report": {
@@ -505,6 +511,7 @@
 				"emptyTitle": "Aucune pièce jointe trouvée",
 				"emptyDescription": "Créez une nouvelle dépense et téléchargez une pièce jointe pour la voir ici.",
 				"downloadAriaLabel": "Télécharger la pièce jointe",
+				"remove": "Supprimer",
 				"toasts": {
 					"deleteSuccess": "Pièce jointe supprimée avec succès.",
 					"deleteErrorTitle": "Erreur lors de la suppression de la pièce jointe",

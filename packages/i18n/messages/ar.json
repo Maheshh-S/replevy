@@ -65,6 +65,9 @@
 					"label": "Creator",
 					"placeholder": "Creator"
 				},
+				"amount": {
+					"label": "المبلغ"
+				},
 				"createdAt": {
 					"label": "Created on",
 					"placeholder": "Created on"
@@ -155,6 +158,7 @@
 				"loadErrorFallback": "An unknown error occurred",
 				"emptyTitle": "No reports found",
 				"emptyDescription": "It looks like you haven't submitted any reports yet.",
+				"emptyAction": "ابدأ تقريرك الأول",
 				"header": {
 					"title": "Your Reports",
 					"viewAll": "All Reports"
@@ -347,7 +351,9 @@
 				"completed": "Completed"
 			},
 			"pagination": {
-				"indicator": "Page {page} of {pageCount}"
+				"indicator": "Page {page} of {pageCount}",
+				"previousPage": "الصفحة السابقة",
+				"nextPage": "الصفحة التالية"
 			}
 		},
 		"report": {
@@ -505,6 +511,7 @@
 				"emptyTitle": "No attachments found",
 				"emptyDescription": "Create a new expense and upload an attachment to see it here.",
 				"downloadAriaLabel": "Download attachment",
+				"remove": "إزالة",
 				"toasts": {
 					"deleteSuccess": "Attachment deleted successfully.",
 					"deleteErrorTitle": "Error deleting attachment",

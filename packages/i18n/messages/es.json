@@ -65,6 +65,9 @@
 					"label": "Creador",
 					"placeholder": "Creador"
 				},
+				"amount": {
+					"label": "Importe"
+				},
 				"createdAt": {
 					"label": "Creado el",
 					"placeholder": "Creado el"
@@ -155,6 +158,7 @@
 				"loadErrorFallback": "Se produjo un error desconocido",
 				"emptyTitle": "No se encontraron informes",
 				"emptyDescription": "Parece que aún no has enviado ningún informe.",
+				"emptyAction": "Crea tu primer informe",
 				"header": {
 					"title": "Tus informes",
 					"viewAll": "Todos los informes"
@@ -347,7 +351,9 @@
 				"completed": "Terminado"
 			},
 			"pagination": {
-				"indicator": "Página {page} de {pageCount}"
+				"indicator": "Página {page} de {pageCount}",
+				"previousPage": "Página anterior",
+				"nextPage": "Página siguiente"
 			}
 		},
 		"report": {
@@ -505,6 +511,7 @@
 				"emptyTitle": "No se encontraron archivos adjuntos",
 				"emptyDescription": "Crea un nuevo gasto y sube un archivo adjunto para verlo aquí.",
 				"downloadAriaLabel": "Descargar archivo adjunto",
+				"remove": "Eliminar",
 				"toasts": {
 					"deleteSuccess": "El archivo adjunto se eliminó correctamente.",
 					"deleteErrorTitle": "Error al eliminar el archivo adjunto",
