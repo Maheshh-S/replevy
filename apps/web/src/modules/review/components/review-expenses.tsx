@@ -154,7 +154,7 @@ function ExpensesTable({
 		<div className="overflow-x-auto">
 			<table
 				aria-label={tCommon("table.expenses")}
-				className={cn("w-full", className)}
+				className={cn("w-full min-w-[540px]", className)}
 				data-slot="component"
 				{...props}
 			>

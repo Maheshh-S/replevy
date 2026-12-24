@@ -41,7 +41,7 @@ function ReviewDecisionPanel({
 	const panelRef = useRef<HTMLElement>(null);
 
 	const reviewQuery = api.report.review.useQuery({ id: reportId });
-	const financialQuery = api.report.financialSummary.useQuery({ id: reportId });
+	const insightsQuery = api.report.insights.useQuery({ id: reportId });
 	const shareQuery = api.report.getShareLink.useQuery({ id: reportId });
 
 	const [notes, setNotes] = useState("");
@@ -70,10 +70,10 @@ function ReviewDecisionPanel({
 	const canPay = status !== undefined && canAdminTransition(status, "PAID");
 
 	useEffect(() => {
-		if (payOpen && financialQuery.data?.payoutReference) {
-			setPayRef(financialQuery.data.payoutReference);
+		if (payOpen && insightsQuery.data?.payoutReference) {
+			setPayRef(insightsQuery.data.payoutReference);
 		}
-	}, [payOpen, financialQuery.data?.payoutReference]);
+	}, [payOpen, insightsQuery.data?.payoutReference]);
 
 	const transitionMutation = api.report.transition.useMutation({
 		onMutate: () => {
@@ -87,6 +87,7 @@ function ReviewDecisionPanel({
 			setRejectReason("");
 			void utils.report.review.invalidate({ id: reportId });
 			void utils.report.financialSummary.invalidate({ id: reportId });
+			void utils.report.insights.invalidate({ id: reportId });
 			void utils.audit.history.invalidate({ id: reportId });
 		},
 		onError: () => {

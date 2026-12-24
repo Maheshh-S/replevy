@@ -8,7 +8,7 @@ import {
 	Checkbox,
 	StatusBadge,
 } from "@reimbursex/ui";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { Column, ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import {
 	ALargeSmallIcon,
@@ -56,11 +56,7 @@ function MonoColumnHeader({
 	column,
 	title,
 }: {
-	column: {
-		getCanSort: () => boolean;
-		getIsSorted: () => false | "asc" | "desc";
-		getToggleSortingHandler: () => (() => void) | undefined;
-	};
+	column: Column<AdminReport, unknown>;
 	title: string;
 }) {
 	const sorted = column.getIsSorted();
