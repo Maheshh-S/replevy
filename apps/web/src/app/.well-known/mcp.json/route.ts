@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 
 export function GET() {
-	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
+	const baseUrl =
+		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
 
 	return NextResponse.json(
 		{
-			name: "Replevy MCP Server",
+			name: "ReimburseX MCP Server",
 			description:
 				"Streamable HTTP Model Context Protocol server for global multi-currency expense & reimbursement management with zero server-side AI.",
 			version: "2.0.0",
@@ -18,6 +19,9 @@ export function GET() {
 				type: "bearer",
 				header: "Authorization: Bearer <token>",
 				queryParam: "token",
+				deviceAuthStart: `${baseUrl}/api/mcp/connect/start`,
+				deviceAuthConsent: `${baseUrl}/mcp/connect`,
+				deviceAuthPoll: `${baseUrl}/api/mcp/connect/poll`,
 			},
 			capabilities: {
 				currencies: ["INR", "USD", "EUR", "GBP", "AED", "SGD", "JPY", "AUD", "CAD"],

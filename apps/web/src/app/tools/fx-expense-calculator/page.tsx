@@ -42,10 +42,10 @@ export default function FxExpenseCalculatorPage() {
 	const schema = {
 		"@context": "https://schema.org",
 		"@type": "WebApplication",
-		name: "Multi-Currency Expense & Per-Diem Calculator — Replevy",
+		name: "Multi-Currency Expense & Per-Diem Calculator — ReimburseX",
 		applicationCategory: "FinanceApplication",
 		operatingSystem: "Web",
-		url: "https://replevy.maheshs.tech/tools/fx-expense-calculator",
+		url: "https://reimbursex.maheshs.tech/tools/fx-expense-calculator",
 		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 	};
 
@@ -63,7 +63,7 @@ export default function FxExpenseCalculatorPage() {
 				</h1>
 				<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
 					Estimate cross-border travel, software and meal reimbursements across INR,
-					USD, EUR, GBP, AED, SGD, JPY, AUD and CAD. Inside Replevy the rate is
+					USD, EUR, GBP, AED, SGD, JPY, AUD and CAD. Inside ReimburseX the rate is
 					captured at submission and fixed for the record.
 				</p>
 
@@ -161,8 +161,8 @@ export default function FxExpenseCalculatorPage() {
 						Submit foreign-currency receipts straight from Claude
 					</h2>
 					<p className="mt-1 text-muted-foreground text-sm">
-						Replevy locks both the original receipt currency and your workspace base
-						ledger amount automatically.
+						ReimburseX locks both the original receipt currency and your workspace
+						base ledger amount automatically.
 					</p>
 					<div className="mt-4 flex flex-wrap gap-3">
 						<Link className={buttonVariants()} href="/auth">

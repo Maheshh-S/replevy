@@ -100,8 +100,9 @@ export function MarketingHero() {
 								</span>
 							))}
 						</h1>
-						<p className="mt-8 max-w-lg font-medium text-[23px] text-ink-roast leading-[1.2] tracking-[0.01em]">
-							Employees file receipts. Managers approve. Your ledger stays exact.
+						<p className="mt-8 max-w-lg font-medium text-[23px] text-ink-roast leading-[1.25] tracking-[0.01em]">
+							File claims from the web or Claude via 13-tool MCP. Convert 30+
+							currencies live, enforce cost centre caps, and settle via UPI QR.
 						</p>
 						<div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
 							<Link
@@ -124,12 +125,12 @@ export function MarketingHero() {
 						</div>
 						<p className="mt-10 font-mono text-[11px] text-muted-foreground uppercase leading-relaxed tracking-[0.08em]">
 							<bdi dir="ltr">
-								AES-256-GCM banking · Sealed at submission ·{" "}
+								AES-256-GCM banking · Zero-AI Streamable HTTP MCP ·{" "}
 								<Link
 									className="text-signal-orange underline underline-offset-4 hover:text-ink-roast"
-									href="/legal/privacy-policy"
+									href="/docs"
 								>
-									How your data is handled
+									Explore MCP &amp; API
 								</Link>
 							</bdi>
 						</p>

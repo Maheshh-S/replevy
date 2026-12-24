@@ -5,7 +5,7 @@ import { ROUTES } from "@/lib/routes";
 import { getCurrentSession } from "@/server/better-auth/session";
 
 export const metadata: Metadata = {
-	title: "Replevy — Expense reimbursement for finance teams",
+	title: "ReimburseX — Expense reimbursement for finance teams",
 	description:
 		"An expense and reimbursement record for finance teams: employees file receipts, managers approve, finance marks paid — multi-currency, seven languages, every step attributed.",
 	alternates: {

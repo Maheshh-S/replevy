@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MarketingNavbar } from "@/components/marketing-landing";
+import {
+	MarketingFooter,
+	MarketingNavbar,
+} from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "Replevy API & MCP Server Documentation",
+	title: "ReimburseX API & MCP Server Documentation",
 	description:
-		"Official developer documentation for the Replevy Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
+		"Official developer documentation for the ReimburseX Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
 	alternates: { canonical: "/docs" },
 };
 
@@ -76,37 +79,46 @@ const MCP_TOOLS = [
 
 export default function DocsPage() {
 	return (
-		<div className="min-h-screen bg-background text-foreground" lang="en">
-			<MarketingNavbar />
-			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16" id="main">
-				<header className="space-y-3">
-					<h1 className="font-medium text-heading sm:text-heading-lg">
-						Replevy API &amp; MCP Server Documentation
+		<div className="min-h-screen bg-white text-foreground" lang="en">
+			<MarketingNavbar tone="on-light" />
+			<main className="mx-auto max-w-[1200px] space-y-12 px-6 py-20" id="main">
+				<header className="max-w-3xl space-y-4">
+					<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
+						Developer &amp; Agent Docs
+					</p>
+					<h1 className="font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[64px]">
+						ReimburseX <span className="text-signal-orange">MCP &amp; API</span> Docs
 					</h1>
-					<p className="text-base text-muted-foreground leading-relaxed">
-						Connect Claude Desktop, Cursor, ChatGPT, or custom agents to Replevy using
-						our Streamable HTTP Model Context Protocol (MCP) server.
+					<p className="text-[18px] text-ink-roast/80 leading-[1.5]">
+						Connect Claude Desktop, Cursor, ChatGPT, or custom agents to ReimburseX
+						using our 13-tool Streamable HTTP Model Context Protocol (MCP) server—with
+						zero server-side AI fees.
 					</p>
 				</header>
 
-				<section className="space-y-3 rounded-xl border bg-card p-6">
-					<h2 className="font-medium text-lg">Endpoint &amp; Authentication</h2>
-					<ul className="space-y-1.5 text-muted-foreground text-sm">
+				<section className="space-y-4 rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+					<h2 className="font-medium text-[23px] text-ink-roast">
+						Endpoint &amp; Authentication
+					</h2>
+					<ul className="space-y-2 text-muted-foreground text-sm">
 						<li>
-							<strong className="text-foreground">MCP Endpoint:</strong>{" "}
-							<code className="font-mono text-xs">
-								https://replevy.maheshs.tech/api/mcp
+							<strong className="font-medium text-ink-roast">MCP Endpoint:</strong>{" "}
+							<code className="rounded bg-primary/[0.06] px-1.5 py-0.5 font-mono text-ink-roast text-xs">
+								https://reimbursex.maheshs.tech/api/mcp
 							</code>
 						</li>
 						<li>
-							<strong className="text-foreground">Discovery Card:</strong>{" "}
-							<a className="underline" href="/.well-known/mcp.json">
+							<strong className="font-medium text-ink-roast">Discovery Card:</strong>{" "}
+							<a
+								className="text-signal-orange underline underline-offset-4"
+								href="/.well-known/mcp.json"
+							>
 								/.well-known/mcp.json
 							</a>
 						</li>
 						<li>
-							<strong className="text-foreground">
-								Universal Browser Device Auth (Recommended for Agents):
+							<strong className="font-medium text-ink-roast">
+								Universal Browser Device Auth (Recommended):
 							</strong>{" "}
 							<code className="font-mono text-xs">POST /api/mcp/connect/start</code> →
 							user signs in at{" "}
@@ -115,42 +127,54 @@ export default function DocsPage() {
 							<code className="font-mono text-xs">GET /api/mcp/connect/poll</code>
 						</li>
 						<li>
-							<strong className="text-foreground">OAuth 2.1 Discovery:</strong>{" "}
-							<a className="underline" href="/.well-known/oauth-protected-resource">
+							<strong className="font-medium text-ink-roast">
+								OAuth 2.1 Discovery:
+							</strong>{" "}
+							<a
+								className="text-signal-orange underline underline-offset-4"
+								href="/.well-known/oauth-protected-resource"
+							>
 								/.well-known/oauth-protected-resource
 							</a>{" "}
 							(opens <code className="font-mono text-xs">/mcp/authorize</code> in
 							browser)
 						</li>
 						<li>
-							<strong className="text-foreground">Public REST API v1:</strong>{" "}
+							<strong className="font-medium text-ink-roast">
+								Public REST API v1:
+							</strong>{" "}
 							<code className="font-mono text-xs">GET /api/v1/reports</code> (Bearer{" "}
 							<code className="font-mono text-xs">rx_live_...</code>)
 						</li>
 						<li>
-							<strong className="text-foreground">Header:</strong>{" "}
+							<strong className="font-medium text-ink-roast">Header:</strong>{" "}
 							<code className="font-mono text-xs">
 								Authorization: Bearer &lt;your_mcp_token&gt;
 							</code>
 						</li>
 					</ul>
-					<pre className="mt-3 overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs">
-						{`curl -X POST https://replevy.maheshs.tech/api/mcp \\
+					<pre className="mt-4 overflow-x-auto rounded-[16px] bg-primary/[0.05] p-5 font-mono text-ink-roast text-xs">
+						{`curl -X POST https://reimbursex.maheshs.tech/api/mcp \\
   -H "Authorization: Bearer <your_mcp_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`}
 					</pre>
 				</section>
 
-				<section className="space-y-4">
-					<h2 className="font-medium text-xl">Available MCP Tools (13)</h2>
-					<div className="grid gap-3 sm:grid-cols-2">
+				<section className="space-y-5">
+					<h2 className="font-medium text-[33px] text-ink-roast leading-[1.2]">
+						Available MCP Tools (13)
+					</h2>
+					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{MCP_TOOLS.map((tool) => (
-							<div className="rounded-xl border bg-card p-4" key={tool.name}>
-								<code className="font-medium font-mono text-foreground text-xs">
+							<div
+								className="rounded-[16px] bg-white p-5 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]"
+								key={tool.name}
+							>
+								<code className="font-medium font-mono text-signal-orange text-xs">
 									{tool.name}
 								</code>
-								<p className="mt-1 text-muted-foreground text-xs leading-relaxed">
+								<p className="mt-2 text-ink-roast/80 text-xs leading-relaxed">
 									{tool.desc}
 								</p>
 							</div>
@@ -158,18 +182,28 @@ export default function DocsPage() {
 					</div>
 				</section>
 
-				<section className="flex flex-wrap gap-4 text-sm">
-					<Link className="underline" href="/auth">
+				<section className="flex flex-wrap gap-6 text-sm">
+					<Link
+						className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
+						href="/auth"
+					>
 						Get Your MCP Token in Workspace
 					</Link>
-					<a className="underline" href="/llms.txt">
+					<a
+						className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
+						href="/llms.txt"
+					>
 						View /llms.txt
 					</a>
-					<Link className="underline" href="/about">
-						About Replevy
+					<Link
+						className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
+						href="/about"
+					>
+						About ReimburseX
 					</Link>
 				</section>
 			</main>
+			<MarketingFooter />
 		</div>
 	);
 }

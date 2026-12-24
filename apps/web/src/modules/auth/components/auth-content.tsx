@@ -15,7 +15,7 @@ function AuthContent({ className, ...props }: React.ComponentProps<"div">) {
 		>
 			{/* DESIGN-DIRECTION-v2b §9.3: the wordmark is a label above the form;
 			    the heading names the page's purpose. */}
-			<p className="font-medium text-foreground text-lg">Replevy</p>
+			<p className="font-medium text-foreground text-lg">ReimburseX</p>
 			<h1 className="mt-1 font-medium text-2xl text-foreground">{t("heading")}</h1>
 
 			<div className="mt-6 rounded-2xl border border-border bg-card p-6">

@@ -14,21 +14,24 @@ import { PublicEnvScript } from "@/lib/runtime-env/public-env-script";
 import { TRPCReactProvider } from "@/trpc/react";
 
 export const metadata: Metadata = {
-	metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "https://replevy.in"),
+	metadataBase: new URL(
+		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech",
+	),
 	title: {
-		default: "Replevy — Expense reimbursement for finance teams",
-		template: "%s | Replevy",
+		default: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
+		template: "%s | ReimburseX",
 	},
 	description:
-		"An expense and reimbursement record for finance teams: employees file receipts, managers approve, finance marks paid — multi-currency, seven languages, every step attributed.",
+		"Multi-currency expense & reimbursement platform with 13-tool Streamable HTTP MCP for Claude and Cursor, pre-spend approvals, cost centre budgets, and instant UPI QR payouts.",
 	keywords: [
-		"Replevy",
+		"ReimburseX",
 		"expense management",
-		"reimbursement record",
+		"reimbursement platform",
+		"MCP expense server",
 		"multi-currency expense reports",
 		"cost centre budgets",
 		"GSTIN validation",
-		"expense software for startups",
+		"UPI QR reimbursements",
 	],
 	alternates: {
 		canonical: "/",
@@ -38,23 +41,22 @@ export const metadata: Metadata = {
 		follow: true,
 	},
 	icons: {
-		// Light only (DESIGN.md §2) — no prefers-color-scheme dark icon.
 		icon: "/icons/Replevy-icon-light-filled.svg",
 		apple: "/icons/Replevy-icon-light-filled.svg",
 	},
 	openGraph: {
-		title: "Replevy — Expense reimbursement for finance teams",
+		title: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
 		description:
-			"Employees file receipts, managers approve, finance marks paid — one exact record of every reimbursement, in seven languages.",
+			"Employees file via web or AI agent (MCP), managers approve against cost centre rules, finance settles via UPI QR or bank transfer — in 30+ currencies and 7 languages.",
 		images: ["/assets/replevy-logo-woodmark.png"],
 		type: "website",
-		siteName: "Replevy",
+		siteName: "ReimburseX",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Replevy — Expense reimbursement for finance teams",
+		title: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
 		description:
-			"Employees file receipts, managers approve, finance marks paid — one exact record of every reimbursement, in seven languages.",
+			"Employees file via web or AI agent (MCP), managers approve against cost centre rules, finance settles via UPI QR or bank transfer — in 30+ currencies and 7 languages.",
 		images: ["/assets/replevy-logo-woodmark.png"],
 	},
 };

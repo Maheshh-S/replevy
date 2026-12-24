@@ -9,7 +9,7 @@ export default async function NotFound() {
 		<>
 			{/* Next.js cannot export metadata from not-found.tsx, so the title is
 			    declared as an element: React 19 hoists it into <head>. */}
-			<title>Page not found | Replevy</title>
+			<title>Page not found | ReimburseX</title>
 			<main
 				className="flex min-h-svh items-center justify-center bg-background px-6 py-16"
 				id="main"

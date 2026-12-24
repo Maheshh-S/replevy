@@ -78,7 +78,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 					return;
 				}
 
-				toast.success("Account created! Welcome to Replevy.");
+				toast.success("Account created! Welcome to ReimburseX.");
 				router.push(ROUTES.ONBOARDING());
 				return;
 			}

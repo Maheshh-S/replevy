@@ -23,9 +23,14 @@ const PRICING_FAQS = [
 			"Seven: English, Hindi, German, Spanish, French, Japanese and Arabic, including a right-to-left layout for Arabic.",
 	},
 	{
+		question: "Does ReimburseX include AI fees?",
+		answer:
+			"No. ReimburseX runs zero server-side AI. Connect Claude, Cursor, or ChatGPT via our 13-tool Streamable HTTP MCP server using your existing AI plan.",
+	},
+	{
 		question: "Who moves the money?",
 		answer:
-			"Your team does. Replevy records the reimbursement and the reference your treasurer used; it does not hold funds or send payments.",
+			"Your team does. ReimburseX generates instant UPI QR codes for Indian payouts and records UTR or Razorpay payout references against the claim.",
 	},
 	{
 		question: "How are bank details and receipts protected?",

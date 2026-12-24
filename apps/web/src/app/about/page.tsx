@@ -1,70 +1,113 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MarketingNavbar } from "@/components/marketing-landing";
+import {
+	MarketingFooter,
+	MarketingNavbar,
+} from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "About Replevy",
+	title: "About ReimburseX",
 	description:
-		"How Replevy records reimbursements: employees file receipts, managers approve, finance marks paid — with cost centre budgets, GSTIN checks and every step attributed.",
+		"How ReimburseX connects Claude/Cursor via 13-tool MCP, enforces cost centre budgets and GSTIN checks, converts 30+ currencies live, and settles claims via UPI QR.",
 	alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
 	return (
-		<div className="min-h-screen bg-background text-foreground" lang="en">
-			<MarketingNavbar />
-			<main className="mx-auto max-w-4xl space-y-10 px-6 py-16" id="main">
-				<header className="flex flex-col gap-4">
-					<h1 className="font-normal text-heading sm:text-heading-lg">
-						About Replevy
+		<div className="min-h-screen bg-white text-foreground" lang="en">
+			<MarketingNavbar tone="on-light" />
+			<main className="mx-auto max-w-[1200px] space-y-16 px-6 py-20" id="main">
+				<header className="max-w-3xl space-y-5">
+					<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
+						About ReimburseX
+					</p>
+					<h1 className="font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[72px] sm:leading-[1.0]">
+						Financial rigor without{" "}
+						<span className="text-signal-orange">spreadsheet chaos.</span>
 					</h1>
-					<p className="text-base text-muted-foreground leading-relaxed">
-						Replevy is an Indian INR expense and reimbursement platform built in
-						Mysuru, Karnataka, designed for startups, SMBs, and campus clubs that want
-						financial rigor without spreadsheet chaos.
+					<p className="text-[20px] text-ink-roast/80 leading-[1.45]">
+						Built in Mysuru, Karnataka, ReimburseX is an expense and reimbursement
+						platform for startups, finance teams, and campus organizations—combining
+						multi-currency FX, pre-spend guardrails, and instant UPI QR settlements
+						with a zero-AI Streamable HTTP MCP server.
 					</p>
 				</header>
 
-				<section className="grid gap-6 sm:grid-cols-2">
-					<div className="rounded-xl border bg-card p-6">
-						<h2 className="font-medium text-lg">Built for Indian finance teams</h2>
-						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Replevy works in INR first: GSTIN checksum validation, duplicate claim
-							detection, cost centre budgets with caps, and CSV and PDF exports your
-							accountant can read.
+				<section className="grid gap-6 sm:grid-cols-3">
+					<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+						<p className="font-medium text-[#fb2d54] text-[12px] uppercase tracking-[0.03em]">
+							Global &amp; Multi-Currency
+						</p>
+						<h2 className="mt-4 font-medium text-[23px] text-ink-roast leading-[1.2]">
+							30+ currencies &amp; 7 languages
+						</h2>
+						<p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+							Submit receipts in any currency with live ECB/FX rates locked at
+							submission, across English, Hindi, German, Spanish, French, Japanese, and
+							Arabic (RTL).
 						</p>
 					</div>
-					<div className="rounded-xl border bg-card p-6">
-						<h2 className="font-medium text-lg">A record, not a payment rail</h2>
-						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-							Replevy keeps the reimbursement record — who claimed what, who approved
-							it, and what reference closed it out. Your team moves the money through
-							its own bank.
+
+					<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+						<p className="font-medium text-[#34c771] text-[12px] uppercase tracking-[0.03em]">
+							Controls &amp; Compliance
+						</p>
+						<h2 className="mt-4 font-medium text-[23px] text-ink-roast leading-[1.2]">
+							Cost centres &amp; GSTIN checks
+						</h2>
+						<p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+							Enforce pre-spend approvals, budget caps, receipt thresholds, duplicate
+							claim detection, and Mod-36 Indian GSTIN validation on every claim.
+						</p>
+					</div>
+
+					<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+						<p className="font-medium text-[#477ee9] text-[12px] uppercase tracking-[0.03em]">
+							Agent-Native MCP
+						</p>
+						<h2 className="mt-4 font-medium text-[23px] text-ink-roast leading-[1.2]">
+							13 tools, zero AI markup
+						</h2>
+						<p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+							Connect Claude, Cursor, or ChatGPT in one click via Universal Browser
+							Device Auth. Your team uses their existing AI subscription.
 						</p>
 					</div>
 				</section>
 
-				<section className="flex flex-col gap-3 rounded-xl border bg-muted/20 p-6">
-					<h2 className="font-medium text-lg">Security and separation</h2>
-					<p className="text-muted-foreground text-sm leading-relaxed">
-						Bank details are encrypted at rest and sealed into a report the moment it
-						is submitted, so an approved figure cannot change afterwards. Receipts are
-						readable only by people in your workspace, and a shared report is a
-						read-only link you can revoke.
+				<section className="rounded-[16px] bg-primary/[0.05] p-8">
+					<h2 className="font-medium text-[33px] text-ink-roast leading-[1.2]">
+						Security and sealed audit records
+					</h2>
+					<p className="mt-3 max-w-3xl text-base text-ink-roast/80 leading-relaxed">
+						UPI IDs and bank details are encrypted with AES-256-GCM and frozen into an
+						immutable snapshot the moment a report is submitted. Receipts are served
+						through an authenticated workspace proxy, and shared audit links can be
+						revoked anytime.
 					</p>
-					<div className="flex flex-wrap gap-4 pt-2 text-sm">
-						<Link className="underline" href="/docs">
+					<div className="mt-6 flex flex-wrap gap-6 text-sm">
+						<Link
+							className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
+							href="/docs"
+						>
 							Read API &amp; MCP Docs
 						</Link>
-						<Link className="underline" href="/pricing">
-							View INR Pricing
+						<Link
+							className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
+							href="/pricing"
+						>
+							View Pricing
 						</Link>
-						<Link className="underline" href="/contact">
+						<Link
+							className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
+							href="/contact"
+						>
 							Contact Team
 						</Link>
 					</div>
 				</section>
 			</main>
+			<MarketingFooter />
 		</div>
 	);
 }

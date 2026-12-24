@@ -1,22 +1,22 @@
 ---
 title: Platform Policies
 version: 2026-11-30
-summary: Operational platform rules, acceptable use standards, and security responsibilities on Replevy.
+summary: Operational platform rules, acceptable use standards, and security responsibilities on ReimburseX.
 ---
 
 # Platform Policies
 
 ## 1. Purpose
 
-These Platform Policies supplement the Replevy Terms of Service and describe operational rules for using the platform.
+These Platform Policies supplement the ReimburseX Terms of Service and describe operational rules for using the platform.
 
 ## 2. Authorized Use Only
 
-Replevy may only be used by:
+ReimburseX may only be used by:
 
 - authorized organizations and teams;
 - designated administrators and reviewers;
-- members who have been invited or permitted to access an organization within Replevy.
+- members who have been invited or permitted to access an organization within ReimburseX.
 
 ## 3. Acceptable Use & Security
 

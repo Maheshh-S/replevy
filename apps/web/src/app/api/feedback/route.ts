@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 			body: JSON.stringify({
 				from: env.EMAIL_FROM,
 				to: ["maheshdotwork@gmail.com"],
-				subject: `[Replevy Beta Feedback] from ${session.user.name}`,
+				subject: `[ReimburseX Beta Feedback] from ${session.user.name}`,
 				text: [
 					`From: ${session.user.name} <${session.user.email}>`,
 					`Page: ${parsed.data.page ?? "unknown"}`,

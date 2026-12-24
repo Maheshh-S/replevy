@@ -189,7 +189,7 @@ export default function OrgDevelopersPage() {
 					<input
 						className="flex-1 rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 py-2 text-foreground text-sm"
 						onChange={(e) => setWebhookUrl(e.target.value)}
-						placeholder="https://hooks.yourapp.com/replevy"
+						placeholder="https://hooks.yourapp.com/reimbursex"
 						type="url"
 						value={webhookUrl}
 					/>
@@ -250,7 +250,7 @@ export default function OrgDevelopersPage() {
 					<Button
 						onClick={async () => {
 							await navigator.clipboard.writeText(
-								`curl -H "Authorization: Bearer ${revealedKey ?? "<your_rx_live_key>"}" "https://replevy.maheshs.tech/api/v1/reports?limit=25"`,
+								`curl -H "Authorization: Bearer ${revealedKey ?? "<your_rx_live_key>"}" "https://reimbursex.maheshs.tech/api/v1/reports?limit=25"`,
 							);
 							toast.success("cURL command copied");
 						}}
@@ -262,7 +262,7 @@ export default function OrgDevelopersPage() {
 					</Button>
 				</div>
 				<pre className="overflow-x-auto rounded-lg bg-foreground p-3 font-mono text-background text-xs">
-					{`curl -H "Authorization: Bearer ${revealedKey ?? "<your_rx_live_key>"}" \\\n  "https://replevy.maheshs.tech/api/v1/reports?limit=25"`}
+					{`curl -H "Authorization: Bearer ${revealedKey ?? "<your_rx_live_key>"}" \\\n  "https://reimbursex.maheshs.tech/api/v1/reports?limit=25"`}
 				</pre>
 			</section>
 		</main>

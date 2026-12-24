@@ -22,7 +22,7 @@ function LegalDocumentPage({ document }: LegalDocumentPageProps) {
 					<div className="flex shrink-0 flex-wrap items-center justify-between gap-4">
 						<Link href="/">
 							<span className="font-medium text-base text-foreground tracking-tight">
-								Replevy
+								ReimburseX
 							</span>
 						</Link>
 					</div>

@@ -97,10 +97,11 @@ export function MarketingNavbar({
 		<header className="sticky top-0 z-30 bg-white/85 backdrop-blur-[20px]">
 			<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
 				<Link
-					className="font-medium text-[18px] text-ink-roast tracking-[0.01em]"
+					className="inline-flex items-center gap-2 font-medium text-[18px] text-ink-roast tracking-[0.01em]"
 					href="/welcome"
 				>
-					Replevy
+					<span className="size-2.5 rounded-full bg-signal-orange" />
+					ReimburseX
 				</Link>
 				<nav className="flex items-center gap-4 text-[14px] tracking-[0.03em] sm:gap-6">
 					<Link
@@ -218,29 +219,29 @@ export function PricingSection() {
 
 const FAQ_ITEMS = [
 	{
-		question: "What is Replevy?",
+		question: "What is ReimburseX?",
 		answer:
-			"Replevy is an expense and reimbursement record for teams. Employees file claims with receipts, managers approve them, and finance marks them paid — with every step attributed and kept.",
+			"ReimburseX is a multi-currency expense and reimbursement platform. Employees file claims via the web or Claude/Cursor (MCP), managers review against cost centre budgets and policy guardrails, and finance settles via UPI QR or bank UTR.",
 	},
 	{
-		question: "Who moves the money?",
+		question: "How does the MCP server work with zero server-side AI?",
 		answer:
-			"Your team does. Replevy records the reimbursement and the reference your treasurer used; it does not hold funds or send payments.",
+			"ReimburseX exposes 13 typed tools over Streamable HTTP (/api/mcp) with Universal Browser Device Auth. Your team uses their own Claude, Cursor, or ChatGPT client — zero server-side AI markup.",
 	},
 	{
 		question: "How does multi-currency work?",
 		answer:
-			"Employees can file a claim in a foreign currency. Replevy converts it at a rate captured at submission time and keeps that figure fixed for the record.",
+			"Employees can file a claim in 30+ foreign currencies. ReimburseX converts at live ECB/FX rates captured at submission time and keeps that figure fixed for the audit record.",
 	},
 	{
 		question: "Which languages are supported?",
 		answer:
-			"Seven: English, Hindi, German, Spanish, French, Japanese and Arabic, including a right-to-left layout for Arabic.",
+			"Seven: English, Hindi, German, Spanish, French, Japanese, and Arabic, including a right-to-left layout for Arabic.",
 	},
 	{
 		question: "How are bank details and receipts protected?",
 		answer:
-			"Bank details are encrypted at rest and sealed into the report when it is submitted, so approved figures cannot change. Receipts are visible only to people in your workspace, and a shared report is a read-only link that can be revoked.",
+			"UPI IDs and bank details are encrypted with AES-256-GCM and sealed into the report when submitted, so approved figures cannot change. Receipts are served via an authenticated proxy, and shared audit links can be revoked.",
 	},
 ];
 
@@ -249,26 +250,26 @@ const STRUCTURED_DATA = {
 	"@graph": [
 		{
 			"@type": "WebSite",
-			name: "Replevy",
-			url: "https://replevy.in",
+			name: "ReimburseX",
+			url: "https://reimbursex.maheshs.tech",
 		},
 		{
 			"@type": "SoftwareApplication",
-			name: "Replevy",
+			name: "ReimburseX",
 			applicationCategory: "BusinessApplication",
 			operatingSystem: "Web",
-			url: "https://replevy.in",
+			url: "https://reimbursex.maheshs.tech",
 			description:
-				"An expense and reimbursement record for finance teams: employees file receipts, managers approve, finance marks paid. Multi-currency, seven languages, every step attributed.",
+				"Multi-currency expense and reimbursement platform powered by a 13-tool Streamable HTTP MCP server, pre-spend approvals, cost centre budgets, and UPI QR payouts.",
 			keywords:
-				"expense management, reimbursement record, multi-currency expense reports, cost centre budgets, GSTIN verification",
+				"ReimburseX, expense management, MCP server, multi-currency expense reports, cost centre budgets, GSTIN verification",
 			featureList: [
-				"Report and expense history with receipts",
-				"Multi-currency conversion fixed at submission",
+				"13-tool Streamable HTTP MCP server for Claude, Cursor, and ChatGPT",
+				"Multi-currency conversion across 30+ currencies fixed at submission",
 				"Seven languages including Arabic RTL",
-				"Cost centre budgets and duplicate / GSTIN checks",
-				"Encrypted bank details sealed at submission",
-				"Read-only shareable audit links",
+				"Pre-spend approvals, cost centre budgets, and duplicate / GSTIN checks",
+				"AES-256-GCM encrypted bank details sealed at submission",
+				"UPI QR settlements and revocable audit share links",
 			],
 			offers: [
 				{
@@ -299,8 +300,8 @@ const STRUCTURED_DATA = {
 		},
 		{
 			"@type": "Organization",
-			name: "Replevy",
-			url: "https://replevy.in",
+			name: "ReimburseX",
+			url: "https://reimbursex.maheshs.tech",
 			email: "maheshdotwork@gmail.com",
 			sameAs: ["https://github.com/Maheshh-S/reimbursex"],
 			contactPoint: {
@@ -380,11 +381,14 @@ export function MarketingFooter() {
 			<div className="mx-auto max-w-page px-6">
 				<div className="flex flex-wrap items-baseline justify-between gap-6">
 					<div>
-						<p className="font-medium text-base text-foreground tracking-tight">
-							Replevy
+						<p className="inline-flex items-center gap-2 font-medium text-base text-ink-roast tracking-tight">
+							<span className="size-2 rounded-full bg-signal-orange" />
+							ReimburseX
 						</p>
 						<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
-							<bdi dir="ltr">The reimbursement record — kept exact</bdi>
+							<bdi dir="ltr">
+								Expense &amp; reimbursement platform — Zero AI inside
+							</bdi>
 						</p>
 					</div>
 					<nav
@@ -467,9 +471,9 @@ export function MarketingFooter() {
 						</Link>
 					</nav>
 				</div>
-				<p className="mt-8 border-border border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
+				<p className="mt-8 border-sand-wash border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 					<bdi dir="ltr">
-						Replevy records expenses and approvals — your organisation pays
+						ReimburseX · Built for startups, campuses, and distributed finance teams
 					</bdi>
 				</p>
 			</div>

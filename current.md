@@ -462,3 +462,24 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
   - Committed locally.
+
+---
+
+## Entry 14 — Platform-Wide Content, Brand Unification & Secondary Page Polish
+
+- **Why**:
+  1. Eliminate split branding (`Replevy` / `replevy.in` / `replevy.maheshs.tech` vs `ReimburseX` / `reimbursex.maheshs.tech`) across public, marketing, SEO, legal, auth, and MCP pages.
+  2. Replace generic/outdated copy with concise product storytelling highlighting ReimburseX's 13-tool Streamable HTTP MCP server, Browser Device-Auth pairing, 30+ FX currencies, 7 languages (including Arabic RTL), Pre-Spend guardrails, and UPI QR settlements.
+  3. Upgrade `/about`, `/contact`, and `/docs` to match Jeton's `1200px` Paper White layout, `16px` inverted-shadow cards, and Signal Orange accents.
+- **How Implemented**:
+  - **Metadata & Discovery (`apps/web/src/app/layout.tsx`, `robots.ts`, `sitemap.ts`, `llms.txt/route.ts`, `.well-known/mcp.json/route.ts`, `.well-known/agent-card.json/route.ts`, `api/agent-md/route.ts`, `api/seo/indexnow/route.ts`)**: Unified all metadata, canonical URLs, MCP/Agent discovery manifests, and `llms.txt` to **ReimburseX** and `https://reimbursex.maheshs.tech`, adding Browser Device-Auth endpoints to `mcp.json`.
+  - **Marketing & Pricing (`marketing-hero.tsx`, `marketing-landing.tsx`, `pricing/page.tsx`)**: Updated hero, FAQs, JSON-LD `STRUCTURED_DATA`, navbar wordmark, and footer to ReimburseX with concrete product capabilities.
+  - **Secondary Pages (`about/page.tsx`, `contact/page.tsx`, `docs/page.tsx`, `tools/*`, `compare/[slug]`, `solutions/[slug]`, `content/legal/*`)**: Rebuilt `/about`, `/contact`, and `/docs` with Jeton `1200px` grid, `16px` inverted-shadow cards, and `MarketingFooter`, and unified brand copy across legal docs, free tools, comparisons, and solution pages.
+  - **Auth, MCP & App Views (`auth/*`, `mcp/authorize`, `mcp/connect`, `r/[token]`, `settings/org/developers`, `epc-code.ts`)**: Unified remaining user-facing strings to ReimburseX.
+- **Verification**:
+  - `bunx biome check --write --unsafe apps/web/src`: Passed cleanly.
+  - `bun run check`: 9/9 tasks passed (`1199 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+  - Committed locally.
