@@ -554,3 +554,16 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
   - Committed locally.
+
+---
+
+## Entry 18 — Bespoke Replevy Reciprocal Ledger Fold Logo
+
+- **Why**:
+  1. Replace the rounded-rectangle + `"R"` mark with an original, naked geometric fintech emblem grounded in modern identity design (zero container box, zero typed letterform, strict grid symmetry, 16×16px favicon legibility).
+- **How Implemented**:
+  - **Reciprocal Ledger Fold Mark (`apps/web/public/icons/replevy-mark.svg`, `apps/web/src/components/brand-logo.tsx`, `apps/web/src/components/app-logo.tsx`)**: Constructed two 180°-mirrored, 45°-chamfered geometric planes on a `32 × 32` grid separated by a crisp negative-space channel — `#360802` Ink Roast (`#FFFFFF` on dark) outgoing plane and `#F73B20` Signal Orange returning settlement plane — paired with the `Replevy` wordmark in `Bricolage Grotesque`.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per user's localhost workflow).
+  - Committed locally.
