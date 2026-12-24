@@ -59,7 +59,7 @@ export function RangeFilter({
 				<label className="font-medium text-[13px] text-foreground" htmlFor={minId}>
 					{labels.minLabel}
 				</label>
-				<div className="flex h-12 items-center rounded-inputs bg-mist ring-1 ring-stone transition-colors focus-within:ring-1 focus-within:ring-ring">
+				<div className="flex h-12 items-center rounded-inputs bg-primary/[0.05] ring-1 ring-sand-wash transition-colors focus-within:ring-1 focus-within:ring-ring">
 					<span
 						aria-hidden="true"
 						className="ps-3 font-mono text-muted-foreground text-sm"
@@ -81,7 +81,7 @@ export function RangeFilter({
 				<label className="font-medium text-[13px] text-foreground" htmlFor={maxId}>
 					{labels.maxLabel}
 				</label>
-				<div className="flex h-12 items-center rounded-inputs bg-mist ring-1 ring-stone transition-colors focus-within:ring-1 focus-within:ring-ring">
+				<div className="flex h-12 items-center rounded-inputs bg-primary/[0.05] ring-1 ring-sand-wash transition-colors focus-within:ring-1 focus-within:ring-ring">
 					<span
 						aria-hidden="true"
 						className="ps-3 font-mono text-muted-foreground text-sm"

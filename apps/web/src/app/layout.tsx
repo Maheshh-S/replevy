@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { isRtlLocale } from "@reimbursex/i18n";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Newsreader } from "next/font/google";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { CurrencyProvider } from "@/components/currency-provider";
@@ -59,25 +59,18 @@ export const metadata: Metadata = {
 	},
 };
 
-const inter = Inter({
+// Jeton style reference: Sequel Sans substitute (DM Sans 400/500) as sole typeface.
+const sequelSans = DM_Sans({
 	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	variable: "--font-inter",
+	weight: ["400", "500"],
+	variable: "--font-sequel-sans",
+	display: "swap",
 });
 
-// DESIGN.md §3: Geist Mono is the data voice — amounts, dates, IDs, audit entries.
+// Data/tabular mono kept only for receipt IDs, UTRs, and code blocks.
 const geistMono = Geist_Mono({
 	subsets: ["latin"],
 	variable: "--font-geist-mono",
-});
-
-// DESIGN-DIRECTION-v2: Newsreader is the marketing display serif (landing,
-// share cover) — Latin-only; Arabic display falls back to Inter there.
-const newsreader = Newsreader({
-	subsets: ["latin"],
-	style: ["normal", "italic"],
-	variable: "--font-newsreader",
-	display: "swap",
 });
 
 export default async function RootLayout({
@@ -87,7 +80,7 @@ export default async function RootLayout({
 
 	return (
 		<html
-			className={`${inter.variable} ${geistMono.variable} ${newsreader.variable}`}
+			className={`${sequelSans.variable} ${geistMono.variable}`}
 			dir={isRtlLocale(locale) ? "rtl" : "ltr"}
 			lang={locale}
 			suppressHydrationWarning

@@ -88,7 +88,7 @@ export default async function McpConnectPage({
 							</div>
 						</div>
 						<Link
-							className="inline-flex h-10 w-full items-center justify-center rounded-buttons border border-stone bg-transparent px-5 font-medium text-sm hover:bg-surface-hover"
+							className="inline-flex h-10 w-full items-center justify-center rounded-buttons border border-sand-wash bg-transparent px-5 font-medium text-sm hover:bg-surface-hover"
 							href="/mcp"
 						>
 							Go to Connect AI (MCP)

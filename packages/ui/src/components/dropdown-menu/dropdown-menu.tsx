@@ -196,7 +196,7 @@ function DropdownMenuSubSearchInput({
 			<ComboboxPrimitive.Input
 				autoFocus
 				className={cn(
-					"w-full shrink-0 rounded-inputs border border-stone bg-mist px-2 py-1 text-foreground text-sm outline-hidden placeholder:text-foreground-faint focus:outline-none focus:ring-1 focus:ring-ring",
+					"w-full shrink-0 rounded-inputs border border-sand-wash bg-primary/[0.05] px-2 py-1 text-foreground text-sm outline-hidden placeholder:text-foreground-faint focus:outline-none focus:ring-1 focus:ring-ring",
 					className,
 				)}
 				data-slot="dropdown-menu-sub-search-input"

@@ -8,7 +8,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
 	return (
 		<CheckboxPrimitive.Root
 			className={cn(
-				"peer sm relative flex size-4 shrink-0 items-center justify-center rounded-xs outline-none outline-transparent outline-offset-3 ring-1 ring-stone transition-colors",
+				"peer sm relative flex size-4 shrink-0 items-center justify-center rounded-xs outline-none outline-transparent outline-offset-3 ring-1 ring-sand-wash transition-colors",
 				// after
 				"after:absolute after:-inset-x-3 after:-inset-y-2",
 				// focus

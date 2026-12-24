@@ -222,7 +222,7 @@ function ComboboxChips({
 	return (
 		<ComboboxPrimitive.Chips
 			className={cn(
-				"flex min-h-8 flex-wrap items-center gap-1 rounded-inputs border border-stone bg-mist bg-clip-padding px-2.5 py-1 text-foreground text-sm transition-colors focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-data-[slot=combobox-chip]:px-1 has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/20",
+				"flex min-h-8 flex-wrap items-center gap-1 rounded-inputs border border-sand-wash bg-primary/[0.05] bg-clip-padding px-2.5 py-1 text-foreground text-sm transition-colors focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-data-[slot=combobox-chip]:px-1 has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/20",
 				className,
 			)}
 			data-slot="combobox-chips"

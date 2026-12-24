@@ -304,7 +304,7 @@ function LanguageAndCurrencySection() {
 						</FieldContent>
 						<div>
 							<select
-								className="h-12 w-full rounded-[6px] border border-stone bg-secondary px-3 text-foreground text-sm"
+								className="h-12 w-full rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 text-foreground text-sm"
 								disabled={updateDisplay.isPending}
 								id="user-locale-select"
 								onChange={(e) => void handleLocaleChange(e.target.value)}
@@ -330,7 +330,7 @@ function LanguageAndCurrencySection() {
 						</FieldContent>
 						<div>
 							<select
-								className="h-12 w-full rounded-[6px] border border-stone bg-secondary px-3 text-foreground text-sm"
+								className="h-12 w-full rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 text-foreground text-sm"
 								disabled={updateDisplay.isPending}
 								id="user-currency-select"
 								onChange={(e) =>

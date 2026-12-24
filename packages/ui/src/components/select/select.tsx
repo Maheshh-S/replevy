@@ -54,10 +54,9 @@ function SelectTrigger({
 	return (
 		<SelectPrimitive.Trigger
 			className={cn(
-				"flex h-7.5 w-fit select-none items-center justify-between gap-1.5 whitespace-nowrap rounded-inputs bg-mist py-2 pr-2 pl-2.5 font-medium text-foreground text-sm outline-none outline-transparent ring-1 ring-stone transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-foreground-faint *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-				// "aria-invalid:border aria-invalid:border-base-200 aria-invalid:ring-2 aria-invalid:ring-red-500 aria-invalid:ring-offset-2 aria-invalid:ring-offset-background",
+				"flex h-9 w-fit select-none items-center justify-between gap-1.5 whitespace-nowrap rounded-inputs bg-primary/[0.05] py-2 pr-3 pl-3.5 font-medium text-foreground text-sm outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-ash-grey *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 				"aria-invalid:ring-1 aria-invalid:ring-destructive",
-				"focus-visible:ring-1 focus-visible:ring-ring",
+				"focus-visible:bg-primary/[0.08] focus-visible:ring-1 focus-visible:ring-primary/40",
 				className,
 			)}
 			data-slot="select-trigger"

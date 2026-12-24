@@ -247,7 +247,7 @@ export function AppFilterChips({
 						{t("dateFrom")}
 					</label>
 					<input
-						className="h-9 rounded-inputs bg-mist px-2 font-mono text-foreground text-sm ring-1 ring-stone"
+						className="h-9 rounded-inputs bg-primary/[0.05] px-2 font-mono text-foreground text-sm ring-1 ring-sand-wash"
 						id="filter-from"
 						onChange={(event) => setDraftFrom(event.target.value)}
 						type="date"
@@ -260,7 +260,7 @@ export function AppFilterChips({
 						{t("dateTo")}
 					</label>
 					<input
-						className="h-9 rounded-inputs bg-mist px-2 font-mono text-foreground text-sm ring-1 ring-stone"
+						className="h-9 rounded-inputs bg-primary/[0.05] px-2 font-mono text-foreground text-sm ring-1 ring-sand-wash"
 						id="filter-to"
 						onChange={(event) => setDraftTo(event.target.value)}
 						type="date"

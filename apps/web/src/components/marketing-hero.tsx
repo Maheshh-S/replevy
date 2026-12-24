@@ -13,7 +13,6 @@ import {
 	TableRow,
 } from "@reimbursex/ui";
 import { ArrowRightIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { formatMoney } from "@/lib/currency";
 import { cn } from "@/lib/utils";
@@ -70,60 +69,45 @@ const SAMPLE_REPORTS: SampleReport[] = [
 ];
 
 const HEADLINE_WORDS = [
-	{ text: "The", italic: false },
-	{ text: "reimbursement", italic: true },
-	{ text: "record", italic: false },
-	{ text: "your", italic: false },
-	{ text: "finance", italic: false },
-	{ text: "team", italic: false },
-	{ text: "trusts.", italic: false },
+	{ text: "The", accent: false },
+	{ text: "reimbursement", accent: true },
+	{ text: "record", accent: false },
+	{ text: "your", accent: false },
+	{ text: "finance", accent: false },
+	{ text: "team", accent: false },
+	{ text: "trusts.", accent: false },
 ];
 
 export function MarketingHero() {
 	return (
 		<section className="relative overflow-hidden bg-white text-foreground">
-			{/* Atmospheric layer (Unsplash, Engin Akyurt) at 15% under a fade to
-			    white — a whisper of texture, not a full-bleed photo. */}
-			<Image
-				alt=""
-				aria-hidden="true"
-				className="pointer-events-none object-cover opacity-15"
-				fill
-				priority
-				sizes="100vw"
-				src="/images/hero-atmosphere.jpg"
-			/>
-			<div
-				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/40 via-white/70 to-white"
-			/>
-			<div className="relative mx-auto max-w-page px-6 pt-16 pb-16 lg:pt-28 lg:pb-24">
+			<div className="relative mx-auto max-w-[1200px] px-6 pt-20 pb-20 lg:pt-28 lg:pb-24">
 				<div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-					{/* The argument. */}
-					<div className="lg:col-span-5">
+					{/* Oversized editorial headline in weight 500 Sequel Sans */}
+					<div className="lg:col-span-6">
 						<h1
-							className="font-display-serif font-light text-[clamp(2.9rem,7.5vw,6rem)] text-foreground leading-[0.95] tracking-[-0.02em]"
+							className="font-medium text-[clamp(3rem,7.2vw,5.75rem)] text-ink-roast leading-[0.95] tracking-[0.01em]"
 							dir="ltr"
 						>
 							{HEADLINE_WORDS.map((word, index) => (
 								<span
-									className={`hero-word ${word.italic ? "italic" : ""}`}
+									className={`hero-word ${word.accent ? "text-signal-orange" : ""}`}
 									key={word.text}
-									style={{ animationDelay: `${index * 80}ms` }}
+									style={{ animationDelay: `${index * 70}ms` }}
 								>
 									{word.text}
 									{index < HEADLINE_WORDS.length - 1 ? " " : ""}
 								</span>
 							))}
 						</h1>
-						<p className="mt-6 max-w-md text-lg text-muted-foreground leading-relaxed">
+						<p className="mt-8 max-w-lg font-medium text-[23px] text-ink-roast leading-[1.2] tracking-[0.01em]">
 							Employees file receipts. Managers approve. Your ledger stays exact.
 						</p>
-						<div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+						<div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
 							<Link
 								className={cn(
-									buttonVariants({ size: "hero" }),
-									"border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
+									buttonVariants({ size: "lg" }),
+									"rounded-[12px] bg-signal-orange px-5 py-2.5 font-medium text-[14px] text-white tracking-[0.03em] hover:bg-brand-orange-tint hover:text-white",
 								)}
 								href="/auth"
 							>
@@ -131,17 +115,18 @@ export function MarketingHero() {
 								<ArrowRightIcon className="size-4" />
 							</Link>
 							<Link
-								className="font-medium text-foreground text-sm underline underline-offset-4 transition-colors hover:text-signal-orange-ink"
+								className="inline-flex items-center gap-1.5 rounded-[8px] p-2 font-medium text-[14px] text-signal-orange tracking-[0.03em] transition-colors hover:bg-primary/[0.05]"
 								href="/pricing"
 							>
 								See pricing
+								<ArrowRightIcon className="size-3.5" />
 							</Link>
 						</div>
-						<p className="mt-10 font-mono text-[10px] text-muted-foreground uppercase leading-relaxed tracking-[0.16em]">
+						<p className="mt-10 font-mono text-[11px] text-muted-foreground uppercase leading-relaxed tracking-[0.08em]">
 							<bdi dir="ltr">
-								Encrypted bank details · Sealed at submission ·{" "}
+								AES-256-GCM banking · Sealed at submission ·{" "}
 								<Link
-									className="underline underline-offset-4 hover:text-foreground"
+									className="text-signal-orange underline underline-offset-4 hover:text-ink-roast"
 									href="/legal/privacy-policy"
 								>
 									How your data is handled
@@ -150,10 +135,10 @@ export function MarketingHero() {
 						</p>
 					</div>
 
-					{/* The artefact: the reports table on a warm-wash card. */}
-					<div className="fade-in slide-in-from-bottom-2 animate-in duration-700 [animation-delay:600ms] [animation-fill-mode:both] lg:col-span-7">
-						<div className="rounded-2xl bg-linen-blush p-5 sm:p-8">
-							<div className="overflow-hidden rounded-xl border border-border bg-white text-foreground">
+					{/* Jeton warm-tinted wrapper + inverted-shadow white card */}
+					<div className="fade-in slide-in-from-bottom-2 animate-in duration-700 [animation-delay:400ms] [animation-fill-mode:both] lg:col-span-6">
+						<div className="rounded-[16px] bg-primary/[0.05] p-5 sm:p-8">
+							<div className="overflow-hidden rounded-[16px] bg-white p-4 text-foreground shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
 								<Table aria-label="Example reimbursement reports">
 									<TableCaption className="sr-only">
 										Sample reports showing the statuses and amounts a finance team works

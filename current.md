@@ -439,3 +439,26 @@
 - **User settings**: general — profile/language/currency cards inherit new primitives; locale+currency selects raised to 48px Bone style; save-bar (existing Prompt-8) untouched. Bank details — Bone callout with Ink leading rule + new i18n disclosure ("encrypted and sealed into an unchangeable snapshot when a report is submitted", ×7, parity 1199; no cipher names); IBAN input Geist Mono via `IbanInput` (now wrapped `<bdi dir="ltr">`), 48px Bone fields + 2px focus ring on create-dialog fields; created-on captions mono. Notifications — existing radio preference (no per-event switches exist; agent decision: preserved as built) with 44px min row targets. Encryption code untouched.
 - **Org core**: general — inherits shell primitives (verified live). Members — grid already terrazzo: name mono, joined mono `<bdi>`, footer mono pagination with RTL chevron flips; role badges already text+dot (never color-only, preserved); role change/remove stay in the existing UpdateMemberSheet (inline-confirm spec deviation — sheet is the built pattern, Prompt #6 may revisit); Domain Auto-Join card preserved. Allowances — numeric inputs Geist Mono tabular 48px (InputGroup); policy-guardrails card preserved above (verified live). Cost units — BudgetProgressBar section preserved (capped-only, over-budget callout logic untouched); tag mono in grid cells; add/edit flows (sheets) preserved. Billing — tier cards inherit primitives (Starter/Growth/Business/Scale verified live incl. prices/seats; "Manage subscription"/Stripe portal flow untouched; no billing-history table exists — deviation noted).
 - **Verification**: gates once at end — typecheck 15/15 (forced web run after Select null-coercion fix) · check 9/9 (parity 1199) · test 11/11 (650) · build 7/7. Screenshots `/tmp/recon-p5-{prespend,prespend-before,prespend-member-empty,prespend-mobile,settings-hub,user-general,bank,bank-rtl,notifications,members,costunits,allowances,billing,org-general,reduced-motion}.png` (chairman + student logins; tour skipped per page). Greps: purple/violet 0, Signal Orange 0 in app modules, Newsreader 0, no `window.prompt`, no crypto names in new copy.
+
+---
+
+## Entry 13 — Platform-Wide Jeton Editorial Fintech Redesign
+
+- **Why**:
+  1. Replace the previous Duna/Linen/Newsreader visual system with the **Jeton — Editorial Fintech on Warm Marble** design language across the entire platform (tokens, typography, shared `@reimbursex/ui` primitives, marketing pages, and authenticated workspace routes).
+- **How Implemented**:
+  - **Design Tokens & Tailwind v4 (`packages/ui/src/styles/tokens.css`, `apps/web/src/styles/globals.css`)**:
+    - Switched canvas to **Paper White (`#ffffff`)**, primary body/heading ink to **Ink Roast (`#360802`)**, and primary brand CTA/accent to **Signal Orange (`#f73b20`)** with `#f84d35` hover tint.
+    - Added Jeton surface & category tokens: `#fdedea` (`linen-blush`), `#e7dcdb` (`sand-wash`), `#ababab` (`ash-grey`), `#000000` (`carbon-black`), `#f5ffbb` (`citrus-wash`), `#bcffbb` (`mint-wash`), `#fb2d54` (`coral-red`), `#477ee9` (`cobalt-blue`), and `#34c771` (`emerald-green`).
+    - Set Jeton radii (`cards: 16px`, `inputs: 16px`, `buttons: 12px`, `links: 8px`, `nav: 84px`, `pills: 9999px`), inverted card shadow (`rgba(0,0,0,0.05) 0px -4px 16px 0px`), and `1200px` max container width.
+  - **Typography (`apps/web/src/app/layout.tsx`)**: Removed `Newsreader` serif and `Inter`; loaded `DM_Sans` (`400`, `500`) as `--font-sequel-sans` across all contexts.
+  - **Shared UI Primitives (`packages/ui/src/components/*`)**: Updated `button.tsx` (`12px` radius, `0.03em` tracking, `#f73b20` fill), `input.tsx`, `textarea.tsx`, `select.tsx`, `native-select.tsx`, `checkbox.tsx`, `switch.tsx`, `dropdown-menu.tsx`, `combobox.tsx`, `range-filter.tsx`, `input-group.tsx`, `radio-group.tsx`, and `status-badge.tsx` to use warm-tinted `rgba(247,59,32,0.05)` inputs and `sand-wash` hairlines.
+  - **Marketing & Pricing (`marketing-hero.tsx`, `marketing-landing.tsx`, `apps/web/src/app/pricing/page.tsx`)**: Removed photography overlay and serif/italic styling; rebuilt hero with oversized weight-500 typography (`leading-[0.95]`), category-coded feature tiles (`#fb2d54`, `#34c771`, `#477ee9`), `citrus-wash` banking highlight card with inverted shadow, and `84px` nav pill CTA.
+  - **App Views**: Replaced remaining `bg-mist`, `border-stone`, `ring-stone`, and `rounded-[6px]` input styles across `developers/page.tsx`, `tools/*`, `mcp/connect/*`, `app-filter-chips.tsx`, `locale-switcher.tsx`, `general-content.tsx`, and `onboarding-create-organization-form.tsx`.
+- **Verification**:
+  - `bunx biome check --write --unsafe packages/ui/src apps/web/src`: Passed cleanly.
+  - `bun run check`: 9/9 tasks passed (Biome + i18n parity 1199 keys across 7 locales).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+  - Committed locally.

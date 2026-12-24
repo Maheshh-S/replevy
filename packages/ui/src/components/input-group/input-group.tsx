@@ -12,7 +12,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
 		// biome-ignore lint/a11y/useSemanticElements: not an interactive element
 		<div
 			className={cn(
-				"group/input-group relative flex h-7.5 w-full min-w-0 items-center rounded-inputs outline-solid outline-transparent ring-1 ring-stone transition-colors",
+				"group/input-group relative flex h-7.5 w-full min-w-0 items-center rounded-inputs outline-solid outline-transparent ring-1 ring-sand-wash transition-colors",
 				// invalid
 				"has-[[data-slot][aria-invalid=true]]:outline-2 has-[[data-slot][aria-invalid=true]]:outline-destructive has-[[data-slot][aria-invalid=true]]:outline-offset-3",
 				// focus

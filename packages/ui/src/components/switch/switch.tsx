@@ -7,7 +7,7 @@ function Switch({ className, ...props }: SwitchPrimitive.Root.Props) {
 	return (
 		<SwitchPrimitive.Root
 			className={cn(
-				"peer group/switch relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full outline-none outline-2 outline-transparent outline-offset-3 ring-1 ring-stone transition-all",
+				"peer group/switch relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full outline-none outline-2 outline-transparent outline-offset-3 ring-1 ring-sand-wash transition-all",
 				// after
 				// "after:absolute after:-inset-x-3 after:-inset-y-2",
 				// focus

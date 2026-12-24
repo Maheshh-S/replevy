@@ -137,7 +137,7 @@ export default function GstinValidatorPage() {
 						Enter 15-character GSTIN
 					</label>
 					<input
-						className="mt-2 w-full rounded-inputs border border-stone bg-mist px-4 py-2.5 font-mono text-base uppercase focus:outline-none focus:ring-1 focus:ring-ring"
+						className="mt-2 w-full rounded-inputs border border-sand-wash bg-primary/[0.05] px-4 py-2.5 font-mono text-base uppercase focus:outline-none focus:ring-1 focus:ring-ring"
 						id="gstin-input"
 						maxLength={15}
 						onChange={(e) => setInput(e.target.value)}
@@ -146,21 +146,21 @@ export default function GstinValidatorPage() {
 					/>
 					<div className="mt-3 flex flex-wrap gap-2 text-xs">
 						<button
-							className="rounded-buttons border border-stone px-3 py-1 hover:bg-surface-hover"
+							className="rounded-buttons border border-sand-wash px-3 py-1 hover:bg-surface-hover"
 							onClick={() => setInput("29AABCU9603R1ZM")}
 							type="button"
 						>
 							Valid Karnataka Example
 						</button>
 						<button
-							className="rounded-buttons border border-stone px-3 py-1 hover:bg-surface-hover"
+							className="rounded-buttons border border-sand-wash px-3 py-1 hover:bg-surface-hover"
 							onClick={() => setInput("27AAACR5055K1Z7")}
 							type="button"
 						>
 							Valid Maharashtra Example
 						</button>
 						<button
-							className="rounded-buttons border border-stone px-3 py-1 hover:bg-surface-hover"
+							className="rounded-buttons border border-sand-wash px-3 py-1 hover:bg-surface-hover"
 							onClick={() => setInput("29AABCU9603R1ZZ")}
 							type="button"
 						>

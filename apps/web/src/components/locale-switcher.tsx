@@ -57,7 +57,7 @@ export function LocaleSwitcher({
 			className={`inline-flex items-center gap-1 rounded-inputs border px-2 py-1 text-xs ${
 				tone === "on-dark"
 					? "border-white/25 bg-white/10 text-cloud"
-					: "border-stone bg-mist"
+					: "border-sand-wash bg-primary/[0.05]"
 			} ${className ?? ""}`}
 			title="Switch language"
 		>

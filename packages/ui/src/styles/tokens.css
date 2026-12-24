@@ -1,108 +1,90 @@
 /*
- * Design tokens for @reimbursex/ui.
+ * Design tokens for @reimbursex/ui — Jeton Editorial Fintech on Warm Marble.
  *
- * This file deliberately does not `@import "tailwindcss"`. It is the
- * `@reimbursex/ui/styles.css` export, and every consumer bootstraps Tailwind
- * itself; importing it here as well emits preflight and the theme layer a
- * second time. Consumers must import Tailwind *before* this file, because the
- * `@theme inline` block below resolves against Tailwind's default palette.
- * Storybook has no host app, so it
- * bootstraps Tailwind in `.storybook/preview.css` instead.
- *
- * These are intentionally namespaced under `ui-` (both the raw custom
- * properties and the generated Tailwind utilities, e.g. `bg-ui-accent`)
- * so they never collide with the shadcn/ui tokens still used by apps/web
- * (`--background`, `--primary`, ...). Only tokens actually consumed by an
- * existing component are defined here; extend as components are added.
- *
- * Values follow /DESIGN.md (Linen/Paper/Bone surfaces, Espresso Ink action,
- * warm-neutral ramps) and the Duna style reference's raw tokens (palette,
- * type scale, radii, hairline shadow). The `accent-*` scale is the Ink action
- * ramp, not a chromatic brand color; `base-*` is the warm neutral ramp.
- *
- * Light theme only — the reference ships no dark tokens, so there is no
- * `.dark` block here.
+ * Light theme only (`#ffffff` Paper White canvas, `#360802` Ink Roast text,
+ * `#f73b20` Signal Orange sole primary brand accent, DM Sans 400/500 as
+ * Sequel Sans substitute, 16px cards with inverted upward shadow, 12px buttons).
  */
 :root {
-	/* DESIGN.md §2 locked palette: Linen canvas, Paper surfaces, Ink action */
-	--ui-color-canvas: #f7f7f5;
-	--ui-color-canvas-foreground: #1b0624;
+	--ui-color-canvas: #ffffff;
+	--ui-color-canvas-foreground: #360802;
 	--ui-color-background: #ffffff;
 
-	--ui-color-accent: #160f0c;
+	--ui-color-accent: #f73b20;
 	--ui-color-accent-foreground: #ffffff;
 
-	--ui-color-muted: #edece7;
-	--ui-color-muted-foreground: #6b5f71;
+	--ui-color-muted: #fdedea;
+	--ui-color-muted-foreground: #6e3b33;
 
-	--ui-color-danger: #a03028;
+	--ui-color-danger: #fb2d54;
 	--ui-color-danger-foreground: #ffffff;
 
-	--ui-color-border: #e3e1dc;
-	--ui-color-ring: #160f0c;
+	--ui-color-border: #e7dcdb;
+	--ui-color-ring: #f73b20;
 
-	--ui-radius: 0.5rem;
+	--ui-radius: 1rem;
 }
 
-/*
- * Duna style reference tokens. GT America is represented by Inter
- * (DESIGN.md §3 — no license); Geist Mono stays the data voice.
- *
- * These emit Tailwind utilities directly: `bg-linen`, `text-aubergine-ink`,
- * `text-display`, `text-heading`, `rounded-cards`, `rounded-inputs`,
- * `rounded-buttons`, `shadow-subtle`, `max-w-page`.
- */
 @theme {
-	--color-aubergine-ink: #1b0624;
-	--color-espresso: #160f0c;
-	--color-warm-ash: #766a7c;
-	--color-graphite: #444444;
-	--color-stone: #898683;
-	--color-onyx: #0d0d0d;
-	--color-smoke: #1a1816;
-	--color-charcoal: #292421;
+	/* Jeton Color Tokens */
+	--color-signal-orange: #f73b20;
+	--color-brand-orange-tint: #f84d35;
+	--color-ink-roast: #360802;
 	--color-paper-white: #ffffff;
-	--color-linen: #f7f7f5;
-	--color-bone: #edece7;
-	--color-mist: #eeeeee;
+	--color-carbon-black: #000000;
+	--color-ash-grey: #ababab;
+	--color-sand-wash: #e7dcdb;
+	--color-linen-blush: #fdedea;
+	--color-citrus-wash: #f5ffbb;
+	--color-mint-wash: #bcffbb;
+	--color-coral-red: #fb2d54;
+	--color-cobalt-blue: #477ee9;
+	--color-emerald-green: #34c771;
 
-	--text-micro: 12px;
-	--text-micro--line-height: 1.2;
-	--text-caption: 14px;
+	/* Jeton Typography Scale */
+	--text-caption: 12px;
 	--text-caption--line-height: 1.5;
-	--text-body-sm: 16px;
-	--text-body-sm--line-height: 1.6;
-	--text-body: 18px;
-	--text-body--line-height: 1.5;
-	--text-body-lg: 20px;
-	--text-body-lg--line-height: 1.4;
-	--text-body-lg--letter-spacing: -0.2px;
-	--text-subheading: 24px;
-	--text-subheading--line-height: 1.3;
-	--text-subheading--letter-spacing: -0.48px;
-	--text-heading: 32px;
+	--text-caption--letter-spacing: 0.36px;
+	--text-body-sm: 14px;
+	--text-body-sm--line-height: 1.4;
+	--text-body-sm--letter-spacing: 0.42px;
+	--text-body: 16px;
+	--text-body--line-height: 1;
+	--text-subheading: 23px;
+	--text-subheading--line-height: 1.2;
+	--text-subheading--letter-spacing: 0.23px;
+	--text-heading-sm: 33px;
+	--text-heading-sm--line-height: 1.2;
+	--text-heading-sm--letter-spacing: 0.33px;
+	--text-heading: 44px;
 	--text-heading--line-height: 1.2;
-	--text-heading--letter-spacing: -0.96px;
-	--text-heading-lg: 44px;
-	--text-heading-lg--line-height: 1.1;
-	--text-heading-lg--letter-spacing: -2.2px;
-	--text-display: 72px;
+	--text-heading--letter-spacing: 0.44px;
+	--text-heading-lg: 72px;
+	--text-heading-lg--line-height: 1;
+	--text-heading-lg--letter-spacing: 0.72px;
+	--text-display: 106px;
 	--text-display--line-height: 1;
-	--text-display--letter-spacing: -4.32px;
+	--text-display--letter-spacing: 0.01em;
 
+	/* Jeton Border Radii */
 	--radius-cards: 16px;
-	--radius-images: 24px;
-	--radius-inputs: 8px;
-	--radius-buttons: 999px;
-	--radius-badges: 999px;
-	--radius-large-buttons: 60px;
+	--radius-inputs: 16px;
+	--radius-buttons: 12px;
+	--radius-links: 8px;
+	--radius-nav: 84px;
+	--radius-pills: 9999px;
+	--radius-badges: 9999px;
+	--radius-images: 16px;
+	--radius-large-buttons: 84px;
 
-	--shadow-subtle: rgba(0, 0, 0, 0.05) 0 0 0 1px inset;
+	/* Jeton Shadows */
+	--shadow-md: rgba(0, 0, 0, 0.05) 0px -4px 16px 0px;
+	--shadow-lg:
+		rgba(247, 59, 32, 0.1) 0px 8px 24px 0px,
+		rgba(247, 59, 32, 0.05) 0px 2px 8px 0px;
+	--shadow-subtle: rgba(0, 0, 0, 0.05) 0px -4px 16px 0px;
 
 	--container-page: 1200px;
-
-	/* Spacing: Tailwind's 4px base unit is Duna's base unit, and its numeric
-	   scale covers Duna's 4–80 steps plus 128/140/240 (32/35/60). */
 }
 
 @theme inline {
@@ -117,33 +99,33 @@
 	--color-ui-border: var(--ui-color-border);
 	--color-ui-ring: var(--ui-color-ring);
 	--radius-ui-md: var(--ui-radius);
-	--radius-ui-sm: calc(var(--ui-radius) - 0.25rem);
-	--radius-ui-lg: calc(var(--ui-radius) + 0.25rem);
+	--radius-ui-sm: 12px;
+	--radius-ui-lg: 16px;
 
-	--color-base-50: #fafaf8;
-	--color-base-100: #f0eeeb;
-	--color-base-200: #e3e1dc;
-	--color-base-300: #d6d1cc;
-	--color-base-400: #a8a09e;
-	--color-base-500: #898683;
-	--color-base-600: #6b5f71;
-	--color-base-700: #4a4453;
-	--color-base-800: #2e2a33;
-	--color-base-900: #1b0624;
-	--color-base-950: #160f0c;
+	--color-base-50: #ffffff;
+	--color-base-100: #fdedea;
+	--color-base-200: #e7dcdb;
+	--color-base-300: #d5c7c5;
+	--color-base-400: #ababab;
+	--color-base-500: #89736f;
+	--color-base-600: #6e3b33;
+	--color-base-700: #522119;
+	--color-base-800: #360802;
+	--color-base-900: #360802;
+	--color-base-950: #000000;
 
-	/* Ink action ramp: 600 = Espresso fill, 500 = focus ring, 50/200 = text on ink */
+	/* Signal Orange action ramp */
 	--color-accent-50: #ffffff;
-	--color-accent-100: #f0eeeb;
-	--color-accent-200: #d6d1cc;
-	--color-accent-300: #a8a09e;
-	--color-accent-400: #6b5f71;
-	--color-accent-500: #160f0c;
-	--color-accent-600: #160f0c;
-	--color-accent-700: #000000;
-	--color-accent-800: #000000;
-	--color-accent-900: #000000;
-	--color-accent-950: #000000;
+	--color-accent-100: #fdedea;
+	--color-accent-200: #f9cbc4;
+	--color-accent-300: #f89384;
+	--color-accent-400: #f84d35;
+	--color-accent-500: #f73b20;
+	--color-accent-600: #f73b20;
+	--color-accent-700: #f84d35;
+	--color-accent-800: #d92d14;
+	--color-accent-900: #360802;
+	--color-accent-950: #360802;
 
 	--color-background: var(--ui-color-background);
 
@@ -152,7 +134,7 @@
 	--color-sidebar-primary: var(--ui-color-accent);
 	--color-sidebar-primary-foreground: var(--ui-color-accent-foreground);
 	--color-sidebar-accent: var(--ui-color-muted);
-	--color-sidebar-accent-foreground: var(--ui-color-muted-foreground);
+	--color-sidebar-accent-foreground: var(--ui-color-canvas-foreground);
 	--color-sidebar-border: var(--ui-color-border);
 	--color-sidebar-ring: var(--ui-color-ring);
 	--color-surface-hover: var(--surface-hover);

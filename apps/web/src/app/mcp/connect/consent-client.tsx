@@ -108,7 +108,7 @@ export function McpConnectConsentClient({
 					Workspace to authorize
 				</label>
 				<select
-					className="h-10 w-full rounded-inputs border border-stone bg-mist px-3 text-foreground text-sm"
+					className="h-10 w-full rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 text-foreground text-sm"
 					id="mcp-workspace-select"
 					onChange={(e) => setSelectedOrgId(e.target.value)}
 					value={selectedOrgId}

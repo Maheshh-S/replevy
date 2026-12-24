@@ -39,12 +39,13 @@ export default function PricingPage() {
 		<div className="min-h-screen bg-white text-foreground" lang="en">
 			<MarketingNavbar tone="on-light" />
 			<main id="main">
-				<header className="mx-auto max-w-page px-6 pt-16 lg:pt-20">
+				<header className="mx-auto max-w-[1200px] px-6 pt-20 pb-12 lg:pt-24">
 					<h1
-						className="font-display-serif font-light text-[clamp(2.75rem,8vw,4.5rem)] text-foreground leading-[1.0] tracking-[-0.02em]"
+						className="font-medium text-[clamp(2.75rem,7.2vw,4.5rem)] text-ink-roast leading-[1.0] tracking-[0.01em]"
 						dir="ltr"
 					>
-						Pricing that scales with your <span className="italic">team</span>
+						Pricing that scales with your{" "}
+						<span className="text-signal-orange">team</span>
 					</h1>
 					<p className="mt-5 max-w-xl text-lg text-muted-foreground leading-relaxed">
 						Every tier has the same features. The only difference is how many people
@@ -57,15 +58,15 @@ export default function PricingPage() {
 
 				<PricingSection />
 
-				<section className="mx-auto max-w-4xl px-6 pb-24" id="faq">
-					<h2 className="font-display-serif font-light text-4xl text-foreground leading-[1.05] sm:text-5xl">
-						Pricing, <span className="italic">answered.</span>
+				<section className="mx-auto max-w-[1200px] px-6 pb-20" id="faq">
+					<h2 className="font-medium text-[44px] text-ink-roast leading-[1.1] tracking-[0.01em]">
+						Pricing, <span className="text-signal-orange">answered.</span>
 					</h2>
-					<div className="mt-10 divide-y divide-border border-border border-y">
+					<div className="mt-10 divide-y divide-sand-wash border-sand-wash border-y">
 						{PRICING_FAQS.map((item) => (
 							<details className="group py-6" key={item.question}>
 								<summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 [&::-webkit-details-marker]:hidden">
-									<span className="font-display-serif text-2xl text-foreground leading-snug">
+									<span className="font-medium text-[23px] text-ink-roast leading-[1.2] tracking-[0.01em]">
 										{item.question}
 									</span>
 									<span

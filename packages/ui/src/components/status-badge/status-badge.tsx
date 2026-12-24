@@ -100,7 +100,7 @@ function StatusBadge({
 					className={cn(
 						"shrink-0 rounded-full",
 						!paid && tokens?.dot,
-						paid && (onDark ? "bg-obsidian" : "bg-primary-foreground"),
+						paid && (onDark ? "bg-ink-roast" : "bg-primary-foreground"),
 					)}
 					data-dot=""
 				/>

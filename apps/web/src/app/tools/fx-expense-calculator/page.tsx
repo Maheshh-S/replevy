@@ -77,7 +77,7 @@ export default function FxExpenseCalculatorPage() {
 								Receipt Amount
 							</label>
 							<input
-								className="mt-1.5 w-full rounded-inputs border border-stone bg-mist px-3 py-2 font-mono text-foreground text-sm"
+								className="mt-1.5 w-full rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 py-2 font-mono text-foreground text-sm"
 								id="fx-amount"
 								min="0"
 								onChange={(e) => setAmount(e.target.value)}
@@ -94,7 +94,7 @@ export default function FxExpenseCalculatorPage() {
 								From
 							</label>
 							<select
-								className="mt-1.5 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
+								className="mt-1.5 rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 py-2 text-foreground text-sm"
 								id="fx-from"
 								onChange={(e) => setFrom(e.target.value)}
 								value={from}
@@ -127,7 +127,7 @@ export default function FxExpenseCalculatorPage() {
 								Workspace Base
 							</label>
 							<select
-								className="mt-1.5 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
+								className="mt-1.5 rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 py-2 text-foreground text-sm"
 								id="fx-to"
 								onChange={(e) => setTo(e.target.value)}
 								value={to}

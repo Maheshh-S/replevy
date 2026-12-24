@@ -113,7 +113,7 @@ export default function OrgDevelopersPage() {
 					}}
 				>
 					<input
-						className="flex-1 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
+						className="flex-1 rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 py-2 text-foreground text-sm"
 						onChange={(e) => setKeyName(e.target.value)}
 						placeholder="e.g. Zapier Production Sync"
 						value={keyName}
@@ -187,7 +187,7 @@ export default function OrgDevelopersPage() {
 					}}
 				>
 					<input
-						className="flex-1 rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
+						className="flex-1 rounded-inputs border border-sand-wash bg-primary/[0.05] px-3 py-2 text-foreground text-sm"
 						onChange={(e) => setWebhookUrl(e.target.value)}
 						placeholder="https://hooks.yourapp.com/replevy"
 						type="url"
