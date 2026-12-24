@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { HoldToConfirmButton } from "@/components/motion";
 import { api } from "@/trpc/react";
 
 const ALL_EVENTS = [
@@ -147,13 +148,14 @@ export default function OrgDevelopersPage() {
 									</p>
 								</div>
 								{!k.revokedAt ? (
-									<Button
-										onClick={() => revokeKeyMutation.mutate({ id: k.id })}
+									<HoldToConfirmButton
+										holdingLabel="Hold to revoke…"
+										onConfirm={() => revokeKeyMutation.mutate({ id: k.id })}
 										size="sm"
-										variant="outline"
+										variant="destructive"
 									>
-										Revoke
-									</Button>
+										Hold to Revoke
+									</HoldToConfirmButton>
 								) : null}
 							</div>
 						))

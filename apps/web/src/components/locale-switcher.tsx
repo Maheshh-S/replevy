@@ -3,7 +3,8 @@
 import { GlobeIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { triggerRadialReveal } from "@/components/motion";
 
 const LOCALE_LABELS: Record<string, string> = {
 	en: "EN",
@@ -36,6 +37,7 @@ export function LocaleSwitcher({
 	const locale = useLocale();
 	const router = useRouter();
 	const [saving, setSaving] = useState(false);
+	const clickCoords = useRef<{ clientX: number; clientY: number } | null>(null);
 
 	async function handleChange(nextLocale: string) {
 		if (nextLocale === locale || saving) return;
@@ -46,7 +48,9 @@ export function LocaleSwitcher({
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ locale: nextLocale }),
 			});
-			router.refresh();
+			triggerRadialReveal(clickCoords.current, () => {
+				router.refresh();
+			});
 		} finally {
 			setSaving(false);
 		}
@@ -59,6 +63,9 @@ export function LocaleSwitcher({
 					? "border-white/25 bg-white/10 text-cloud"
 					: "border-sand-wash bg-primary/[0.05]"
 			} ${className ?? ""}`}
+			onPointerDown={(e) => {
+				clickCoords.current = { clientX: e.clientX, clientY: e.clientY };
+			}}
 			title="Switch language"
 		>
 			<GlobeIcon

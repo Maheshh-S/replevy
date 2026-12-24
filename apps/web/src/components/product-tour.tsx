@@ -18,6 +18,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { ConnectedProgress } from "@/components/motion";
 
 const SEEN_ROUTES_KEY = "replevy_seen_routes_v2";
 const TOUR_MUTED_KEY = "replevy_tour_muted_v2";
@@ -660,23 +661,16 @@ function ProductTourInner() {
 					</div>
 				) : null}
 
-				{/* Progress dots */}
+				{/* Continuous connected progress indicator */}
 				{guide.steps.length > 1 ? (
-					<div className="mt-4 flex items-center gap-1.5">
-						{guide.steps.map((s, idx) => (
-							<button
-								aria-label={`Go to step ${idx + 1}`}
-								className={`h-1.5 rounded-full transition-all ${
-									idx === stepIndex
-										? "w-5 bg-primary"
-										: "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/50"
-								}`}
-								key={s.id}
-								onClick={() => setStepIndex(idx)}
-								type="button"
-							/>
-						))}
-					</div>
+					<ConnectedProgress
+						className="mt-4"
+						currentIndex={stepIndex}
+						steps={guide.steps.map((s, idx) => ({
+							id: s.id,
+							label: `${idx + 1}`,
+						}))}
+					/>
 				) : null}
 
 				<div className="mt-5 flex items-center justify-between gap-2 border-t pt-3">

@@ -483,3 +483,38 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
   - Committed locally.
+
+---
+
+## Entry 15 — 11 Tactile Micro-Interactions Motion System
+
+- **Why**:
+  1. Elevate motion craft and tactile responsiveness across ReimburseX without altering the Jeton visual design, respecting `prefers-reduced-motion` globally via `<MotionConfig reducedMotion="user">`.
+- **How Implemented**:
+  - **Core Motion Primitives (`apps/web/src/components/motion/`)**:
+    1. `radial-reveal.ts` + `globals.css`: View Transitions API radial clip-path reveal expanding from click coordinates `(clientX, clientY)`.
+    2. `connected-progress.tsx`: Continuous spring-animated connector lines between completed steps (`ConnectedProgress`).
+    3. `skeleton-crossfade.tsx`: Smooth `AnimatePresence mode="wait"` crossfade from skeleton placeholders into real content (`SkeletonCrossfade`).
+    4. `live-field-feedback.tsx`: Real-time animated validation requirement checklist (`LiveFieldFeedback`).
+    5. `elastic-scroll.tsx`: Damped rubber-band overscroll resistance & spring-back (`ElasticScroll`).
+    6. `swipe-action-row.tsx`: Progressive drag-distance action reveal (`SwipeActionRow`).
+    7. `hold-to-confirm-button.tsx`: Press-and-hold (`800ms`) fill bar that cancels cleanly if released early (`HoldToConfirmButton`).
+    8. `floating-selection-toolbar.tsx`: Context toolbar floating above selected text with Copy / Quote actions (`FloatingSelectionToolbar`).
+    9. `particle-burst.tsx`: Lightweight 10-particle Jeton-colored celebration burst (`fireParticleBurst`).
+    10. `animated-empty-list.tsx`: Natural `AnimatePresence mode="popLayout"` transition into empty states (`AnimatedEmptyList`).
+  - **Screen Wiring**:
+    - `locale-switcher.tsx`: Radial reveal on language switches.
+    - `async-boundary.tsx`: Smooth skeleton-to-content fade-in across all `<AsyncBoundary>` routes.
+    - `upload-dropzone.tsx`: Multi-selection file stacking (fanned card deck + live count badge on drag-over).
+    - `auth-form.tsx`: Live password requirement checklist as the user types.
+    - `mcp/connect/consent-client.tsx`: Particle burst on AI agent authorization.
+    - `settings/org/developers/page.tsx`: `HoldToConfirmButton` for revoking API keys.
+    - `pre-spend/page.tsx`: `SkeletonCrossfade`, `ElasticScroll`, `FloatingSelectionToolbar`, and mobile `SwipeActionRow`.
+    - `product-tour.tsx`: Continuous `ConnectedProgress` step track.
+    - `docs/page.tsx`: `FloatingSelectionToolbar` over documentation & curl blocks.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed (`1199 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+  - Committed locally.

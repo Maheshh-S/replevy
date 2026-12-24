@@ -4,6 +4,7 @@ import {
 	MarketingFooter,
 	MarketingNavbar,
 } from "@/components/marketing-landing";
+import { FloatingSelectionToolbar } from "@/components/motion";
 
 export const metadata: Metadata = {
 	title: "ReimburseX API & MCP Server Documentation",
@@ -96,91 +97,93 @@ export default function DocsPage() {
 					</p>
 				</header>
 
-				<section className="space-y-4 rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-					<h2 className="font-medium text-[23px] text-ink-roast">
-						Endpoint &amp; Authentication
-					</h2>
-					<ul className="space-y-2 text-muted-foreground text-sm">
-						<li>
-							<strong className="font-medium text-ink-roast">MCP Endpoint:</strong>{" "}
-							<code className="rounded bg-primary/[0.06] px-1.5 py-0.5 font-mono text-ink-roast text-xs">
-								https://reimbursex.maheshs.tech/api/mcp
-							</code>
-						</li>
-						<li>
-							<strong className="font-medium text-ink-roast">Discovery Card:</strong>{" "}
-							<a
-								className="text-signal-orange underline underline-offset-4"
-								href="/.well-known/mcp.json"
-							>
-								/.well-known/mcp.json
-							</a>
-						</li>
-						<li>
-							<strong className="font-medium text-ink-roast">
-								Universal Browser Device Auth (Recommended):
-							</strong>{" "}
-							<code className="font-mono text-xs">POST /api/mcp/connect/start</code> →
-							user signs in at{" "}
-							<code className="font-mono text-xs">/mcp/connect?code=...</code> → agent
-							polls{" "}
-							<code className="font-mono text-xs">GET /api/mcp/connect/poll</code>
-						</li>
-						<li>
-							<strong className="font-medium text-ink-roast">
-								OAuth 2.1 Discovery:
-							</strong>{" "}
-							<a
-								className="text-signal-orange underline underline-offset-4"
-								href="/.well-known/oauth-protected-resource"
-							>
-								/.well-known/oauth-protected-resource
-							</a>{" "}
-							(opens <code className="font-mono text-xs">/mcp/authorize</code> in
-							browser)
-						</li>
-						<li>
-							<strong className="font-medium text-ink-roast">
-								Public REST API v1:
-							</strong>{" "}
-							<code className="font-mono text-xs">GET /api/v1/reports</code> (Bearer{" "}
-							<code className="font-mono text-xs">rx_live_...</code>)
-						</li>
-						<li>
-							<strong className="font-medium text-ink-roast">Header:</strong>{" "}
-							<code className="font-mono text-xs">
-								Authorization: Bearer &lt;your_mcp_token&gt;
-							</code>
-						</li>
-					</ul>
-					<pre className="mt-4 overflow-x-auto rounded-[16px] bg-primary/[0.05] p-5 font-mono text-ink-roast text-xs">
-						{`curl -X POST https://reimbursex.maheshs.tech/api/mcp \\
+				<FloatingSelectionToolbar className="space-y-12">
+					<section className="space-y-4 rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+						<h2 className="font-medium text-[23px] text-ink-roast">
+							Endpoint &amp; Authentication
+						</h2>
+						<ul className="space-y-2 text-muted-foreground text-sm">
+							<li>
+								<strong className="font-medium text-ink-roast">MCP Endpoint:</strong>{" "}
+								<code className="rounded bg-primary/[0.06] px-1.5 py-0.5 font-mono text-ink-roast text-xs">
+									https://reimbursex.maheshs.tech/api/mcp
+								</code>
+							</li>
+							<li>
+								<strong className="font-medium text-ink-roast">Discovery Card:</strong>{" "}
+								<a
+									className="text-signal-orange underline underline-offset-4"
+									href="/.well-known/mcp.json"
+								>
+									/.well-known/mcp.json
+								</a>
+							</li>
+							<li>
+								<strong className="font-medium text-ink-roast">
+									Universal Browser Device Auth (Recommended):
+								</strong>{" "}
+								<code className="font-mono text-xs">POST /api/mcp/connect/start</code> →
+								user signs in at{" "}
+								<code className="font-mono text-xs">/mcp/connect?code=...</code> → agent
+								polls{" "}
+								<code className="font-mono text-xs">GET /api/mcp/connect/poll</code>
+							</li>
+							<li>
+								<strong className="font-medium text-ink-roast">
+									OAuth 2.1 Discovery:
+								</strong>{" "}
+								<a
+									className="text-signal-orange underline underline-offset-4"
+									href="/.well-known/oauth-protected-resource"
+								>
+									/.well-known/oauth-protected-resource
+								</a>{" "}
+								(opens <code className="font-mono text-xs">/mcp/authorize</code> in
+								browser)
+							</li>
+							<li>
+								<strong className="font-medium text-ink-roast">
+									Public REST API v1:
+								</strong>{" "}
+								<code className="font-mono text-xs">GET /api/v1/reports</code> (Bearer{" "}
+								<code className="font-mono text-xs">rx_live_...</code>)
+							</li>
+							<li>
+								<strong className="font-medium text-ink-roast">Header:</strong>{" "}
+								<code className="font-mono text-xs">
+									Authorization: Bearer &lt;your_mcp_token&gt;
+								</code>
+							</li>
+						</ul>
+						<pre className="mt-4 overflow-x-auto rounded-[16px] bg-primary/[0.05] p-5 font-mono text-ink-roast text-xs">
+							{`curl -X POST https://reimbursex.maheshs.tech/api/mcp \\
   -H "Authorization: Bearer <your_mcp_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`}
-					</pre>
-				</section>
+						</pre>
+					</section>
 
-				<section className="space-y-5">
-					<h2 className="font-medium text-[33px] text-ink-roast leading-[1.2]">
-						Available MCP Tools (13)
-					</h2>
-					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{MCP_TOOLS.map((tool) => (
-							<div
-								className="rounded-[16px] bg-white p-5 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]"
-								key={tool.name}
-							>
-								<code className="font-medium font-mono text-signal-orange text-xs">
-									{tool.name}
-								</code>
-								<p className="mt-2 text-ink-roast/80 text-xs leading-relaxed">
-									{tool.desc}
-								</p>
-							</div>
-						))}
-					</div>
-				</section>
+					<section className="space-y-5">
+						<h2 className="font-medium text-[33px] text-ink-roast leading-[1.2]">
+							Available MCP Tools (13)
+						</h2>
+						<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+							{MCP_TOOLS.map((tool) => (
+								<div
+									className="rounded-[16px] bg-white p-5 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]"
+									key={tool.name}
+								>
+									<code className="font-medium font-mono text-signal-orange text-xs">
+										{tool.name}
+									</code>
+									<p className="mt-2 text-ink-roast/80 text-xs leading-relaxed">
+										{tool.desc}
+									</p>
+								</div>
+							))}
+						</div>
+					</section>
+				</FloatingSelectionToolbar>
 
 				<section className="flex flex-wrap gap-6 text-sm">
 					<Link

@@ -2,7 +2,8 @@
 
 import { Button } from "@reimbursex/ui";
 import { CheckCircle2Icon, Loader2Icon, ShieldCheckIcon } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { fireParticleBurst } from "@/components/motion";
 
 interface WorkspaceOption {
 	id: string;
@@ -29,6 +30,7 @@ export function McpConnectConsentClient({
 	const [submitting, setSubmitting] = useState(false);
 	const [authorizedOrg, setAuthorizedOrg] = useState<string | null>(null);
 	const [error, setError] = useState<string | null>(null);
+	const actionWrapRef = useRef<HTMLDivElement>(null);
 
 	async function handleApprove() {
 		setSubmitting(true);
@@ -51,6 +53,7 @@ export function McpConnectConsentClient({
 				setError(data.error ?? "Failed to authorize connection.");
 				return;
 			}
+			fireParticleBurst(actionWrapRef.current);
 			setAuthorizedOrg(data.organizationName ?? "your workspace");
 		} catch {
 			setError("Network error while authorizing. Please try again.");
@@ -82,7 +85,7 @@ export function McpConnectConsentClient({
 	}
 
 	return (
-		<div className="space-y-5">
+		<div className="space-y-5" ref={actionWrapRef}>
 			<div className="space-y-2 rounded-lg border bg-muted/30 p-3.5 text-sm">
 				<div className="flex items-center justify-between">
 					<span className="text-muted-foreground text-xs">Signed in as</span>

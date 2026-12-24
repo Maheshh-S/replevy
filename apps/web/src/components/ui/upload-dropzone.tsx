@@ -1,5 +1,6 @@
-import { Loader2, Upload } from "lucide-react";
-import { useId } from "react";
+import { FileTextIcon, Loader2, Upload } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useId, useState } from "react";
 import { type Accept, useDropzone } from "react-dropzone";
 import type { UploadControl } from "@/lib/use-presigned-upload";
 import { cn } from "@/lib/utils";
@@ -32,9 +33,18 @@ export function UploadDropzone({
 }: UploadDropzoneProps) {
 	const id = useId();
 
+	const [dragItemCount, setDragItemCount] = useState(0);
+
 	const { getRootProps, getInputProps, isDragActive, inputRef } = useDropzone({
 		accept,
+		onDragEnter: (e) => {
+			setDragItemCount(e.dataTransfer?.items?.length || 1);
+		},
+		onDragLeave: () => {
+			setDragItemCount(0);
+		},
 		onDrop: (files) => {
+			setDragItemCount(0);
 			if (files.length > 0 && !isPending) {
 				if (uploadOverride) {
 					uploadOverride(files, { metadata });
@@ -46,6 +56,8 @@ export function UploadDropzone({
 		},
 		noClick: true,
 	});
+
+	const stackCount = Math.min(3, Math.max(1, dragItemCount));
 
 	return (
 		<div
@@ -105,20 +117,59 @@ export function UploadDropzone({
 				/>
 			</label>
 
-			{isDragActive && (
-				<output
-					aria-live="polite"
-					className="pointer-events-none absolute inset-0 rounded-lg"
-				>
-					<div className="flex size-full flex-col items-center justify-center rounded-lg bg-accent">
-						<div className="my-2">
-							<Upload className="size-6" />
-						</div>
+			<AnimatePresence>
+				{isDragActive && (
+					<motion.output
+						animate={{ opacity: 1 }}
+						aria-live="polite"
+						className="pointer-events-none absolute inset-0 rounded-cards"
+						exit={{ opacity: 0 }}
+						initial={{ opacity: 0 }}
+						transition={{ duration: 0.16 }}
+					>
+						<div className="flex size-full flex-col items-center justify-center rounded-cards bg-primary/[0.06] backdrop-blur-[2px]">
+							<div className="relative flex h-12 w-16 items-center justify-center">
+								{["stack-left", "stack-center", "stack-right"]
+									.slice(0, stackCount)
+									.map((stackKey, idx) => {
+										const offset = idx - (stackCount - 1) / 2;
+										return (
+											<motion.div
+												animate={{
+													rotate: offset * 7,
+													x: offset * 8,
+													y: Math.abs(offset) * 2,
+													scale: 1,
+												}}
+												className="absolute flex size-10 items-center justify-center rounded-[10px] border border-sand-wash bg-white shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]"
+												initial={{ rotate: 0, x: 0, scale: 0.85 }}
+												key={stackKey}
+												transition={{ type: "spring", stiffness: 380, damping: 24 }}
+											>
+												<FileTextIcon className="size-4 text-signal-orange" />
+											</motion.div>
+										);
+									})}
+								{dragItemCount > 1 && (
+									<motion.span
+										animate={{ scale: 1 }}
+										className="absolute -top-1 -right-1 z-20 flex size-5 items-center justify-center rounded-full bg-signal-orange font-medium font-mono text-[10px] text-white"
+										initial={{ scale: 0.5 }}
+									>
+										{dragItemCount}
+									</motion.span>
+								)}
+							</div>
 
-						<p className="mt-3 font-medium text-sm">Drop files here</p>
-					</div>
-				</output>
-			)}
+							<p className="mt-3 font-medium text-ink-roast text-sm">
+								{dragItemCount > 1
+									? `Gather ${dragItemCount} files into stack`
+									: "Drop file to attach"}
+							</p>
+						</div>
+					</motion.output>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 }

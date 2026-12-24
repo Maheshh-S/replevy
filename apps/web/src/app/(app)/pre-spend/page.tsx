@@ -26,6 +26,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CurrencyAmount } from "@/components/currency-amount";
+import {
+	ElasticScroll,
+	FloatingSelectionToolbar,
+	SkeletonCrossfade,
+	SwipeActionRow,
+} from "@/components/motion";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 
@@ -328,201 +334,232 @@ export default function PreSpendPage() {
 					/>
 				</div>
 
-				{isLoading ? (
-					<div aria-busy="true" className="space-y-2" role="status">
-						<Skeleton className="h-12 w-full" />
-						<Skeleton className="h-12 w-full" />
-						<Skeleton className="h-12 w-full" />
-					</div>
-				) : filteredRequests.length === 0 ? (
-					<div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-6 py-12 text-center">
-						<p className="font-medium text-sm">
-							{requests.length === 0
-								? "No pre-spend requests yet"
-								: "No pre-spend requests in this filter"}
-						</p>
-						{requests.length === 0 ? (
-							<Button
-								className="mt-2 h-11"
-								onClick={() => setFormOpen(true)}
-								type="button"
-							>
-								<PlusIcon className="size-4" />
-								New request
-							</Button>
-						) : null}
-					</div>
-				) : (
-					<>
-						{/* Desktop terrazzo table (≥640px) */}
-						<div className="hidden overflow-x-auto sm:block">
-							<Table aria-label="Pre-spend requests" className="min-w-[720px]">
-								<TableCaption className="sr-only">
-									Pre-spend requests with statuses and estimated amounts
-								</TableCaption>
-								<TableHeader>
-									<TableRow>
-										<TableHead className={headClass}>Title</TableHead>
-										<TableHead className={headClass}>Status</TableHead>
-										<TableHead className={cn(headClass, "text-end")}>Estimated</TableHead>
-										<TableHead className={headClass}>Cost unit</TableHead>
-										<TableHead className={headClass}>Submitted</TableHead>
-										<TableHead className={cn(headClass, "text-end")}>Actions</TableHead>
-									</TableRow>
-								</TableHeader>
-								<TableBody>
-									{filteredRequests.map((req) => (
-										<TableRow key={req.id}>
-											<TableCell>
-												<p className="font-medium text-foreground text-sm">{req.title}</p>
-												{req.purpose ? (
-													<p className="mt-0.5 max-w-md text-muted-foreground text-xs">
-														{req.purpose}
-													</p>
-												) : null}
-												{req.reviewNote ? (
-													<p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-														{req.reviewNote}
-													</p>
-												) : null}
-											</TableCell>
-											<TableCell>{statusBadge(req.status)}</TableCell>
-											<TableCell className="text-end font-mono tabular-nums">
-												<bdi dir="ltr">
-													<CurrencyAmount
-														amount={req.estimatedAmount}
-														baseCurrency={req.currency}
-													/>
-												</bdi>
-											</TableCell>
-											<TableCell>
-												{req.costCenter ? (
-													<Badge className="font-mono" variant="outline">
-														{req.costCenter.tag}
-													</Badge>
-												) : (
-													<span className="text-muted-foreground">—</span>
-												)}
-											</TableCell>
-											<TableCell className="font-mono text-muted-foreground text-xs tabular-nums">
-												<bdi dir="ltr">{format(req.createdAt, "dd.MM.yyyy")}</bdi>
-											</TableCell>
-											<TableCell className="text-end">
-												<RequestActions
-													convertPending={convertMutation.isPending}
-													onApprove={() =>
-														reviewMutation.mutate({ id: req.id, decision: "APPROVED" })
-													}
-													onConvert={() => convertMutation.mutate({ id: req.id })}
-													onRejectToggle={() => {
-														setRejectingId(rejectingId === req.id ? null : req.id);
-														setRejectNote("");
-													}}
-													onViewReport={() =>
-														router.push(`/reports/${req.convertedReportId}`)
-													}
-													req={req}
-													reviewPending={reviewMutation.isPending}
-												/>
-											</TableCell>
-										</TableRow>
-									))}
-								</TableBody>
-							</Table>
+				<SkeletonCrossfade
+					isLoading={isLoading}
+					skeleton={
+						<div aria-busy="true" className="space-y-2" role="status">
+							<Skeleton className="h-12 w-full" />
+							<Skeleton className="h-12 w-full" />
+							<Skeleton className="h-12 w-full" />
 						</div>
-
-						{/* Mobile card list (<640px) */}
-						<ul className="space-y-3 sm:hidden">
-							{filteredRequests.map((req) => (
-								<li
-									className="rounded-2xl border border-border bg-card p-4"
-									key={req.id}
+					}
+				>
+					{filteredRequests.length === 0 ? (
+						<div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-6 py-12 text-center">
+							<p className="font-medium text-sm">
+								{requests.length === 0
+									? "No pre-spend requests yet"
+									: "No pre-spend requests in this filter"}
+							</p>
+							{requests.length === 0 ? (
+								<Button
+									className="mt-2 h-11"
+									onClick={() => setFormOpen(true)}
+									type="button"
 								>
-									<div className="flex items-start justify-between gap-3">
-										<p className="font-medium text-foreground text-sm">{req.title}</p>
-										{statusBadge(req.status)}
+									<PlusIcon className="size-4" />
+									New request
+								</Button>
+							) : null}
+						</div>
+					) : (
+						<>
+							{/* Desktop terrazzo table (≥640px) */}
+							<ElasticScroll className="hidden max-h-[65vh] sm:block">
+								<FloatingSelectionToolbar>
+									<div className="overflow-x-auto">
+										<Table aria-label="Pre-spend requests" className="min-w-[720px]">
+											<TableCaption className="sr-only">
+												Pre-spend requests with statuses and estimated amounts
+											</TableCaption>
+											<TableHeader>
+												<TableRow>
+													<TableHead className={headClass}>Title</TableHead>
+													<TableHead className={headClass}>Status</TableHead>
+													<TableHead className={cn(headClass, "text-end")}>
+														Estimated
+													</TableHead>
+													<TableHead className={headClass}>Cost unit</TableHead>
+													<TableHead className={headClass}>Submitted</TableHead>
+													<TableHead className={cn(headClass, "text-end")}>
+														Actions
+													</TableHead>
+												</TableRow>
+											</TableHeader>
+											<TableBody>
+												{filteredRequests.map((req) => (
+													<TableRow key={req.id}>
+														<TableCell>
+															<p className="font-medium text-foreground text-sm">
+																{req.title}
+															</p>
+															{req.purpose ? (
+																<p className="mt-0.5 max-w-md text-muted-foreground text-xs">
+																	{req.purpose}
+																</p>
+															) : null}
+															{req.reviewNote ? (
+																<p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+																	{req.reviewNote}
+																</p>
+															) : null}
+														</TableCell>
+														<TableCell>{statusBadge(req.status)}</TableCell>
+														<TableCell className="text-end font-mono tabular-nums">
+															<bdi dir="ltr">
+																<CurrencyAmount
+																	amount={req.estimatedAmount}
+																	baseCurrency={req.currency}
+																/>
+															</bdi>
+														</TableCell>
+														<TableCell>
+															{req.costCenter ? (
+																<Badge className="font-mono" variant="outline">
+																	{req.costCenter.tag}
+																</Badge>
+															) : (
+																<span className="text-muted-foreground">—</span>
+															)}
+														</TableCell>
+														<TableCell className="font-mono text-muted-foreground text-xs tabular-nums">
+															<bdi dir="ltr">{format(req.createdAt, "dd.MM.yyyy")}</bdi>
+														</TableCell>
+														<TableCell className="text-end">
+															<RequestActions
+																convertPending={convertMutation.isPending}
+																onApprove={() =>
+																	reviewMutation.mutate({ id: req.id, decision: "APPROVED" })
+																}
+																onConvert={() => convertMutation.mutate({ id: req.id })}
+																onRejectToggle={() => {
+																	setRejectingId(rejectingId === req.id ? null : req.id);
+																	setRejectNote("");
+																}}
+																onViewReport={() =>
+																	router.push(`/reports/${req.convertedReportId}`)
+																}
+																req={req}
+																reviewPending={reviewMutation.isPending}
+															/>
+														</TableCell>
+													</TableRow>
+												))}
+											</TableBody>
+										</Table>
 									</div>
-									{req.purpose ? (
-										<p className="mt-1 text-muted-foreground text-xs">{req.purpose}</p>
-									) : null}
-									<div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-muted-foreground text-xs">
-										<span>
-											<bdi dir="ltr">{format(req.createdAt, "dd.MM.yyyy")}</bdi>
-											{req.costCenter ? ` · ${req.costCenter.tag}` : ""}
-										</span>
-										<bdi
-											className="font-mono text-foreground text-sm tabular-nums"
-											dir="ltr"
-										>
-											<CurrencyAmount
-												amount={req.estimatedAmount}
-												baseCurrency={req.currency}
-											/>
-										</bdi>
-									</div>
-									<div className="mt-3">
-										<RequestActions
-											convertPending={convertMutation.isPending}
-											onApprove={() =>
-												reviewMutation.mutate({ id: req.id, decision: "APPROVED" })
-											}
-											onConvert={() => convertMutation.mutate({ id: req.id })}
-											onRejectToggle={() => {
-												setRejectingId(rejectingId === req.id ? null : req.id);
-												setRejectNote("");
-											}}
-											onViewReport={() => router.push(`/reports/${req.convertedReportId}`)}
-											req={req}
-											reviewPending={reviewMutation.isPending}
-										/>
-									</div>
-								</li>
-							))}
-						</ul>
+								</FloatingSelectionToolbar>
+							</ElasticScroll>
 
-						{/* Inline reject reason (shared row under the table / cards) */}
-						{rejectingId ? (
-							<div className="space-y-2 rounded-2xl border border-border bg-surface-2 p-4">
-								<p className="font-medium text-sm">
-									Reject this request? Add a reason.
-								</p>
-								<Textarea
-									aria-label="Rejection reason"
-									className="min-h-12 rounded-[6px] bg-card focus-visible:ring-2"
-									onChange={(e) => setRejectNote(e.target.value)}
-									placeholder="Reason for the requester…"
-									rows={3}
-									value={rejectNote}
-								/>
-								<div className="flex items-center gap-3">
-									<Button
-										className="border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive"
-										disabled={reviewMutation.isPending || rejectNote.trim() === ""}
-										onClick={() =>
-											reviewMutation.mutate({
-												id: rejectingId,
-												decision: "REJECTED",
-												reviewNote: rejectNote.trim(),
-											})
-										}
-										size="sm"
-										type="button"
-										variant="outline"
-									>
-										Reject request
-									</Button>
-									<button
-										className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
-										onClick={() => setRejectingId(null)}
-										type="button"
-									>
-										Cancel
-									</button>
+							{/* Mobile card list (<640px) */}
+							<ul className="space-y-3 sm:hidden">
+								{filteredRequests.map((req) => (
+									<li key={req.id}>
+										<SwipeActionRow
+											actionLabel={req.status === "PENDING" ? "Approve" : "Open"}
+											actionTone="primary"
+											onAction={() => {
+												if (req.status === "PENDING") {
+													reviewMutation.mutate({
+														id: req.id,
+														decision: "APPROVED",
+													});
+												} else if (req.convertedReportId) {
+													router.push(`/reports/${req.convertedReportId}`);
+												}
+											}}
+										>
+											<div className="rounded-2xl border border-border bg-card p-4">
+												<div className="flex items-start justify-between gap-3">
+													<p className="font-medium text-foreground text-sm">{req.title}</p>
+													{statusBadge(req.status)}
+												</div>
+												{req.purpose ? (
+													<p className="mt-1 text-muted-foreground text-xs">{req.purpose}</p>
+												) : null}
+												<div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-muted-foreground text-xs">
+													<span>
+														<bdi dir="ltr">{format(req.createdAt, "dd.MM.yyyy")}</bdi>
+														{req.costCenter ? ` · ${req.costCenter.tag}` : ""}
+													</span>
+													<bdi
+														className="font-mono text-foreground text-sm tabular-nums"
+														dir="ltr"
+													>
+														<CurrencyAmount
+															amount={req.estimatedAmount}
+															baseCurrency={req.currency}
+														/>
+													</bdi>
+												</div>
+												<div className="mt-3">
+													<RequestActions
+														convertPending={convertMutation.isPending}
+														onApprove={() =>
+															reviewMutation.mutate({ id: req.id, decision: "APPROVED" })
+														}
+														onConvert={() => convertMutation.mutate({ id: req.id })}
+														onRejectToggle={() => {
+															setRejectingId(rejectingId === req.id ? null : req.id);
+															setRejectNote("");
+														}}
+														onViewReport={() =>
+															router.push(`/reports/${req.convertedReportId}`)
+														}
+														req={req}
+														reviewPending={reviewMutation.isPending}
+													/>
+												</div>
+											</div>
+										</SwipeActionRow>
+									</li>
+								))}
+							</ul>
+
+							{/* Inline reject reason (shared row under the table / cards) */}
+							{rejectingId ? (
+								<div className="space-y-2 rounded-2xl border border-border bg-surface-2 p-4">
+									<p className="font-medium text-sm">
+										Reject this request? Add a reason.
+									</p>
+									<Textarea
+										aria-label="Rejection reason"
+										className="min-h-12 rounded-[6px] bg-card focus-visible:ring-2"
+										onChange={(e) => setRejectNote(e.target.value)}
+										placeholder="Reason for the requester…"
+										rows={3}
+										value={rejectNote}
+									/>
+									<div className="flex items-center gap-3">
+										<Button
+											className="border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive"
+											disabled={reviewMutation.isPending || rejectNote.trim() === ""}
+											onClick={() =>
+												reviewMutation.mutate({
+													id: rejectingId,
+													decision: "REJECTED",
+													reviewNote: rejectNote.trim(),
+												})
+											}
+											size="sm"
+											type="button"
+											variant="outline"
+										>
+											Reject request
+										</Button>
+										<button
+											className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
+											onClick={() => setRejectingId(null)}
+											type="button"
+										>
+											Cancel
+										</button>
+									</div>
 								</div>
-							</div>
-						) : null}
-					</>
-				)}
+							) : null}
+						</>
+					)}
+				</SkeletonCrossfade>
 			</div>
 		</div>
 	);

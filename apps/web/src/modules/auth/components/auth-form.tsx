@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
+import { LiveFieldFeedback } from "@/components/motion";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { authClient } from "@/server/better-auth/client";
@@ -210,7 +211,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 									autoComplete={
 										authMode === "signup" ? "new-password" : "current-password"
 									}
-									className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
+									className="h-12"
 									id={field.name}
 									name={field.name}
 									onBlur={field.handleBlur}
@@ -218,6 +219,26 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 									placeholder="Password (min. 8 characters)"
 									type="password"
 									value={state.value}
+								/>
+								<LiveFieldFeedback
+									rules={[
+										{
+											id: "len",
+											label: "8+ characters",
+											met: state.value.length >= 8,
+										},
+										{
+											id: "case",
+											label: "Upper & lowercase",
+											met: /[a-z]/.test(state.value) && /[A-Z]/.test(state.value),
+										},
+										{
+											id: "num",
+											label: "Number",
+											met: /\d/.test(state.value),
+										},
+									]}
+									visible={authMode === "signup" || state.value.length > 0}
 								/>
 							</div>
 						)}
