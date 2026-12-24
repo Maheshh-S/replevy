@@ -1025,6 +1025,7 @@
 			"banking": {
 				"title": "Bank Accounts",
 				"description": "To receive reimbursements, you must set up at least one bank account.",
+				"encryptionNotice": "Your bank details are encrypted and sealed into an unchangeable snapshot when a report is submitted.",
 				"listHeading": "Your Bank Details",
 				"createButton": "Create",
 				"emptyTitle": "No bank account added yet",

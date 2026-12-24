@@ -1025,6 +1025,7 @@
 			"banking": {
 				"title": "銀行口座",
 				"description": "払い戻しを受け取るには、少なくとも 1 つの銀行口座を設定する必要があります。",
+				"encryptionNotice": "銀行情報は暗号化され、レポート提出時に変更できないスナップショットに封印されます。",
 				"listHeading": "銀行の詳細",
 				"createButton": "作成する",
 				"emptyTitle": "銀行口座はまだ追加されていません",

@@ -181,7 +181,7 @@ function TravelAllowancesForm({
 									value={state.value}
 								>
 									<NumberField.Group>
-										<InputGroup className="overflow-hidden opacity-100!">
+										<InputGroup className="h-12 overflow-hidden rounded-[6px] opacity-100! [&_input]:font-mono [&_input]:tabular-nums">
 											<NumberField.Input
 												render={
 													<InputGroupInput

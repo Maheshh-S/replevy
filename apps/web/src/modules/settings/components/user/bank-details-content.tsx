@@ -65,6 +65,13 @@ function UserSettingsBankDetails({
 				</div>
 				<UserSettingsBankDetailsActions className="flex items-center justify-center gap-4" />
 			</div>
+			<div className="container mt-8 max-w-3xl">
+				<div className="border-l-2 border-l-primary bg-surface-2 px-4 py-3">
+					<p className="text-[15px] text-foreground leading-relaxed">
+						{t("encryptionNotice")}
+					</p>
+				</div>
+			</div>
 			<div className="container mt-12 max-w-3xl">
 				<BankDetailsList />
 			</div>
@@ -190,6 +197,7 @@ function CreateBankDetails({
 											<FieldLabel htmlFor={field.name}>{t("titleLabel")}</FieldLabel>
 											<Input
 												aria-invalid={isInvalid}
+												className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
 												id={field.name}
 												name={field.name}
 												onBlur={field.handleBlur}
@@ -211,6 +219,7 @@ function CreateBankDetails({
 											<FieldLabel htmlFor={field.name}>{t("ibanLabel")}</FieldLabel>
 											<IbanInput
 												aria-invalid={isInvalid}
+												className="h-12 rounded-[6px] bg-secondary font-mono focus-visible:ring-2"
 												id={field.name}
 												name={field.name}
 												onBlur={field.handleBlur}
@@ -231,6 +240,7 @@ function CreateBankDetails({
 											<FieldLabel htmlFor={field.name}>{t("nameLabel")}</FieldLabel>
 											<Input
 												aria-invalid={isInvalid}
+												className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
 												id={field.name}
 												name={field.name}
 												onBlur={field.handleBlur}
@@ -330,7 +340,7 @@ function BankDetailsList({ className, ...props }: React.ComponentProps<"div">) {
 							key={detail.id}
 						>
 							<p className="font-medium text-base-800 text-sm">{detail.title}</p>
-							<p className="mt-0.5 text-base-500 text-xs">
+							<p className="mt-0.5 font-mono text-[11px] text-muted-foreground tabular-nums">
 								{t("createdOn", {
 									date: format(detail.createdAt, "dd.MM.yyyy"),
 									time: format(detail.createdAt, "HH:mm"),

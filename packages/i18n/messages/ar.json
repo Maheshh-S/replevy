@@ -1025,6 +1025,7 @@
 			"banking": {
 				"title": "Bank Accounts",
 				"description": "To receive reimbursements, you must set up at least one bank account.",
+				"encryptionNotice": "يتم تشفير بياناتك المصرفية وختمها في لقطة غير قابلة للتغيير عند تقديم تقرير.",
 				"listHeading": "Your Bank Details",
 				"createButton": "Create",
 				"emptyTitle": "No bank account added yet",

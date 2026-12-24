@@ -166,7 +166,7 @@ function NotificationsForm({
 								onValueChange={field.handleChange}
 								value={state.value}
 							>
-								<div className="flex items-start gap-3">
+								<div className="flex min-h-11 items-center gap-3">
 									<RadioGroupItem id="all" value={NotificationPreference.ALL} />
 									<div className="flex flex-col gap-1">
 										<Label htmlFor="all">{t("allTitle")}</Label>
@@ -175,7 +175,7 @@ function NotificationsForm({
 										</FieldDescription>
 									</div>
 								</div>
-								<div className="flex items-start gap-3">
+								<div className="flex min-h-11 items-center gap-3">
 									<RadioGroupItem
 										id="status"
 										value={NotificationPreference.STATUS_CHANGES}
@@ -187,7 +187,7 @@ function NotificationsForm({
 										</FieldDescription>
 									</div>
 								</div>
-								<div className="flex items-start gap-3">
+								<div className="flex min-h-11 items-center gap-3">
 									<RadioGroupItem id="none" value={NotificationPreference.NONE} />
 									<div className="flex flex-col gap-1">
 										<Label htmlFor="none">{t("noneTitle")}</Label>

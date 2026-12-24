@@ -1025,6 +1025,7 @@
 			"banking": {
 				"title": "Bankkonten",
 				"description": "Um Rückerstattungen zu erhalten, müssen Sie mindestens ein Bankkonto einrichten.",
+				"encryptionNotice": "Ihre Bankdaten werden verschlüsselt und beim Einreichen eines Berichts in einen unveränderlichen Schnappschuss versiegelt.",
 				"listHeading": "Ihre Bankdaten",
 				"createButton": "Erstellen",
 				"emptyTitle": "Noch kein Bankkonto hinzugefügt",

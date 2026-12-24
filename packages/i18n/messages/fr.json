@@ -1025,6 +1025,7 @@
 			"banking": {
 				"title": "Comptes bancaires",
 				"description": "Pour recevoir des remboursements, vous devez ouvrir au moins un compte bancaire.",
+				"encryptionNotice": "Vos coordonnées bancaires sont chiffrées et scellées dans un instantané immuable lors de la soumission d’un rapport.",
 				"listHeading": "Vos coordonnées bancaires",
 				"createButton": "Créer",
 				"emptyTitle": "Aucun compte bancaire ajouté pour l'instant",

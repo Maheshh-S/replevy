@@ -216,7 +216,7 @@ export default function PreSpendPage() {
 								type="number"
 								value={estimatedAmount}
 							/>
-							<Select onValueChange={setCurrency} value={currency}>
+							<Select onValueChange={(v) => setCurrency(v ?? "INR")} value={currency}>
 								<SelectTrigger
 									aria-label="Currency"
 									className="h-12 w-24 shrink-0 rounded-[6px]"
@@ -240,7 +240,10 @@ export default function PreSpendPage() {
 						>
 							Cost unit (optional)
 						</label>
-						<Select onValueChange={setCostCenterId} value={costCenterId}>
+						<Select
+							onValueChange={(v) => setCostCenterId(v ?? "")}
+							value={costCenterId}
+						>
 							<SelectTrigger className="h-12 w-full rounded-[6px]" id="ps-cc">
 								<SelectValue placeholder="Select cost unit…" />
 							</SelectTrigger>

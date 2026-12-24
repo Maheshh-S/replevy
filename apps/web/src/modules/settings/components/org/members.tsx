@@ -109,7 +109,7 @@ function createMembersGridColumns(
 			),
 			cell: ({ row }) => {
 				return (
-					<span className="flex items-center justify-start gap-2.5 font-medium text-foreground">
+					<span className="flex items-center justify-start gap-2.5 font-medium font-mono text-foreground">
 						<Avatar size="sm">
 							<AvatarImage src={row.original.user.image ?? undefined} />
 							<AvatarFallback>
@@ -177,9 +177,11 @@ function createMembersGridColumns(
 		{
 			id: "createdAt",
 			accessorFn: ({ createdAt }) => createdAt,
-			cell: ({ row }) => {
-				return format(row.original.createdAt, "dd.MM.yyyy, HH:mm");
-			},
+			cell: ({ row }) => (
+				<span className="font-mono text-xs tabular-nums">
+					<bdi dir="ltr">{format(row.original.createdAt, "dd.MM.yyyy, HH:mm")}</bdi>
+				</span>
+			),
 			header: ({ column }) => (
 				<DataGridColumnHeader
 					column={column}
@@ -316,11 +318,11 @@ function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 						<GridRow>
 							<GridCell colSpan={columns.length}>
 								<div className="flex flex-wrap justify-between gap-4 border-border">
-									<span className="text-muted-foreground text-sm">
+									<span className="font-mono text-muted-foreground text-xs tabular-nums">
 										{t("table.unitsCount", { count: data.pagination.totalCount })}
 									</span>
 									<div className="flex items-center justify-center gap-2">
-										<span className="me-2 text-muted-foreground text-sm">
+										<span className="me-2 font-mono text-muted-foreground text-xs tabular-nums">
 											{t("table.pageIndicator", {
 												current: pagination.pageIndex + 1,
 												total: data.pagination.pageCount,
@@ -332,7 +334,7 @@ function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 											size={"icon-sm"}
 											variant={"outline"}
 										>
-											<ChevronLeftIcon />
+											<ChevronLeftIcon className="rtl:-scale-x-100" />
 										</Button>
 										<Button
 											disabled={!table.getCanNextPage()}
@@ -340,7 +342,7 @@ function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 											size={"icon-sm"}
 											variant={"outline"}
 										>
-											<ChevronRightIcon />
+											<ChevronRightIcon className="rtl:-scale-x-100" />
 										</Button>
 									</div>
 								</div>

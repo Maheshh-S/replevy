@@ -1025,6 +1025,7 @@
 			"banking": {
 				"title": "Cuentas bancarias",
 				"description": "Para recibir reembolsos, debe configurar al menos una cuenta bancaria.",
+				"encryptionNotice": "Sus datos bancarios se cifran y se sellan en una instantánea inalterable al enviar un informe.",
 				"listHeading": "Tus datos bancarios",
 				"createButton": "Crear",
 				"emptyTitle": "Aún no se ha agregado ninguna cuenta bancaria",
