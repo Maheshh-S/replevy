@@ -1,13 +1,40 @@
 "use client";
 
-import { Badge, Button, SegmentedControl } from "@reimbursex/ui";
+import {
+	Badge,
+	Button,
+	Input,
+	SegmentedControl,
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+	Skeleton,
+	Table,
+	TableBody,
+	TableCaption,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+	Textarea,
+} from "@reimbursex/ui";
+import { format } from "date-fns";
 import { ArrowRightIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CurrencyAmount } from "@/components/currency-amount";
+import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 
+/**
+ * Pre-spend (DESIGN-DIRECTION-v2b §9.9): Duna Linen member request form +
+ * terrazzo list; admins approve/reject inline (reject opens a reason field;
+ * the existing review endpoint already accepts reviewNote). Converted rows
+ * link to their draft report (terminal for decisions).
+ */
 export default function PreSpendPage() {
 	const router = useRouter();
 	const utils = api.useUtils();
@@ -21,6 +48,9 @@ export default function PreSpendPage() {
 	const [currency, setCurrency] = useState("INR");
 	const [costCenterId, setCostCenterId] = useState("");
 	const [statusFilter, setStatusFilter] = useState<string>("ALL");
+	const [formOpen, setFormOpen] = useState(false);
+	const [rejectingId, setRejectingId] = useState<string | null>(null);
+	const [rejectNote, setRejectNote] = useState("");
 
 	const filteredRequests =
 		statusFilter === "ALL"
@@ -37,6 +67,7 @@ export default function PreSpendPage() {
 			setTitle("");
 			setPurpose("");
 			setEstimatedAmount("");
+			setFormOpen(false);
 			void utils.preSpend.list.invalidate();
 		},
 		onError: (e) => toast.error(e.message),
@@ -45,6 +76,8 @@ export default function PreSpendPage() {
 	const reviewMutation = api.preSpend.review.useMutation({
 		onSuccess: () => {
 			toast.success("Pre-spend request updated");
+			setRejectingId(null);
+			setRejectNote("");
 			void utils.preSpend.list.invalidate();
 		},
 		onError: (e) => toast.error(e.message),
@@ -58,139 +91,226 @@ export default function PreSpendPage() {
 		onError: (e) => toast.error(e.message),
 	});
 
+	const headClass =
+		"font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground";
+
+	function statusBadge(status: string) {
+		// Pre-spend has its own 4-value ramp (PENDING/APPROVED/CONVERTED/
+		// REJECTED) outside report statuses — dots reuse status ink tokens.
+		const map: Record<string, { dot: string; label: string; className: string }> =
+			{
+				PENDING: {
+					dot: "bg-status-pending",
+					label: "Pending",
+					className: "text-status-pending-ink",
+				},
+				APPROVED: {
+					dot: "bg-status-accepted",
+					label: "Approved",
+					className: "text-status-accepted-ink",
+				},
+				CONVERTED: {
+					dot: "bg-status-paid",
+					label: "Converted",
+					className: "text-foreground",
+				},
+				REJECTED: {
+					dot: "bg-destructive",
+					label: "Rejected",
+					className: "text-destructive",
+				},
+			};
+		const s = map[status] ?? {
+			dot: "bg-status-draft",
+			label: status,
+			className: "text-muted-foreground",
+		};
+		return (
+			<span
+				className={cn(
+					"inline-flex h-5 items-center gap-1.5 rounded-full bg-surface-2 px-2 font-medium text-xs",
+					s.className,
+				)}
+			>
+				<span aria-hidden="true" className={cn("size-2 rounded-full", s.dot)} />
+				{s.label}
+			</span>
+		);
+	}
+
 	return (
 		<div className="mx-auto max-w-5xl space-y-8 p-6">
-			<div>
-				<h1 className="font-normal text-subheading">Pre-spend approvals</h1>
-				<p className="mt-1 text-muted-foreground text-sm">
-					Ask for sign-off before booking travel, software or a club purchase, so the
-					spend is agreed before it happens.
-				</p>
+			<div className="flex flex-wrap items-start justify-between gap-4">
+				<div>
+					<h1 className="font-medium text-2xl text-foreground">Pre-spend</h1>
+					<p className="mt-2 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+						<bdi dir="ltr">{requests.length} requests</bdi>
+					</p>
+					<p className="mt-3 max-w-xl text-muted-foreground text-sm leading-relaxed">
+						Ask for sign-off before booking travel, software or a club purchase, so
+						the spend is agreed before it happens.
+					</p>
+				</div>
+				<Button
+					className="h-11"
+					onClick={() => setFormOpen((v) => !v)}
+					type="button"
+				>
+					<PlusIcon className="size-4" />
+					New request
+				</Button>
 			</div>
 
-			<form
-				className="grid gap-4 rounded-xl border bg-card p-5 sm:grid-cols-2"
-				data-tour="prespend-form"
-				onSubmit={(e) => {
-					e.preventDefault();
-					const amt = Number.parseFloat(estimatedAmount);
-					if (!title.trim() || !Number.isFinite(amt) || amt <= 0) {
-						toast.error("Enter a valid title and amount");
-						return;
-					}
-					createMutation.mutate({
-						title: title.trim(),
-						purpose: purpose.trim() || undefined,
-						estimatedAmount: amt,
-						currency,
-						costCenterId: costCenterId || undefined,
-					});
-				}}
-			>
-				<div>
-					<label className="font-medium text-xs" htmlFor="ps-title">
-						Title
-					</label>
-					<input
-						className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
-						id="ps-title"
-						onChange={(e) => setTitle(e.target.value)}
-						placeholder="Bengaluru DevConf Travel & Stay"
-						required
-						value={title}
-					/>
-				</div>
-				<div className="grid grid-cols-[1fr_90px] gap-2">
+			{formOpen ? (
+				<form
+					className="grid gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2"
+					data-tour="prespend-form"
+					onSubmit={(e) => {
+						e.preventDefault();
+						const amt = Number.parseFloat(estimatedAmount);
+						if (!title.trim() || !Number.isFinite(amt) || amt <= 0) {
+							toast.error("Enter a valid title and amount");
+							return;
+						}
+						createMutation.mutate({
+							title: title.trim(),
+							purpose: purpose.trim() || undefined,
+							estimatedAmount: amt,
+							currency,
+							costCenterId: costCenterId || undefined,
+						});
+					}}
+				>
 					<div>
-						<label className="font-medium text-xs" htmlFor="ps-amount">
-							Estimated Amount
+						<label
+							className="mb-1.5 block font-medium text-[13px] text-foreground"
+							htmlFor="ps-title"
+						>
+							Title
 						</label>
-						<input
-							className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
-							id="ps-amount"
-							min="1"
-							onChange={(e) => setEstimatedAmount(e.target.value)}
-							placeholder="8500"
+						<Input
+							className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
+							id="ps-title"
+							onChange={(e) => setTitle(e.target.value)}
+							placeholder="Bengaluru DevConf Travel & Stay"
 							required
-							step="0.01"
-							type="number"
-							value={estimatedAmount}
+							value={title}
 						/>
 					</div>
 					<div>
-						<label className="font-medium text-xs" htmlFor="ps-currency">
-							Currency
-						</label>
-						<select
-							className="mt-1 w-full rounded-inputs border border-stone bg-mist px-2 py-2 text-foreground text-sm"
-							id="ps-currency"
-							onChange={(e) => setCurrency(e.target.value)}
-							value={currency}
+						<label
+							className="mb-1.5 block font-medium text-[13px] text-foreground"
+							htmlFor="ps-amount"
 						>
-							{["INR", "USD", "EUR", "GBP", "AED", "SGD"].map((c) => (
-								<option key={c} value={c}>
-									{c}
-								</option>
-							))}
-						</select>
+							Estimated amount
+						</label>
+						<div className="flex gap-2">
+							<Input
+								className="h-12 rounded-[6px] bg-secondary font-mono tabular-nums focus-visible:ring-2"
+								id="ps-amount"
+								min="1"
+								onChange={(e) => setEstimatedAmount(e.target.value)}
+								placeholder="8500"
+								required
+								step="0.01"
+								type="number"
+								value={estimatedAmount}
+							/>
+							<Select onValueChange={setCurrency} value={currency}>
+								<SelectTrigger
+									aria-label="Currency"
+									className="h-12 w-24 shrink-0 rounded-[6px]"
+								>
+									<SelectValue />
+								</SelectTrigger>
+								<SelectContent>
+									{["INR", "USD", "EUR", "GBP", "AED", "SGD"].map((c) => (
+										<SelectItem key={c} value={c}>
+											{c}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						</div>
 					</div>
-				</div>
-				<div>
-					<label className="font-medium text-xs" htmlFor="ps-cc">
-						Cost Center (optional)
-					</label>
-					<select
-						className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
-						id="ps-cc"
-						onChange={(e) => setCostCenterId(e.target.value)}
-						value={costCenterId}
-					>
-						<option value="">Select Cost Center…</option>
-						{costUnits.map((cc: { id: string; tag: string; title: string }) => (
-							<option key={cc.id} value={cc.id}>
-								{cc.tag} · {cc.title}
-							</option>
-						))}
-					</select>
-				</div>
-				<div>
-					<label className="font-medium text-xs" htmlFor="ps-purpose">
-						Purpose / Notes
-					</label>
-					<input
-						className="mt-1 w-full rounded-inputs border border-stone bg-mist px-3 py-2 text-foreground text-sm"
-						id="ps-purpose"
-						onChange={(e) => setPurpose(e.target.value)}
-						placeholder="Train tickets + 1 night hotel"
-						value={purpose}
-					/>
-				</div>
-				<div className="sm:col-span-2">
-					<Button disabled={createMutation.isPending} type="submit">
-						<PlusIcon className="size-4" />
-						{createMutation.isPending ? "Submitting…" : "Submit Pre-Spend Request"}
-					</Button>
-				</div>
-			</form>
+					<div>
+						<label
+							className="mb-1.5 block font-medium text-[13px] text-foreground"
+							htmlFor="ps-cc"
+						>
+							Cost unit (optional)
+						</label>
+						<Select onValueChange={setCostCenterId} value={costCenterId}>
+							<SelectTrigger className="h-12 w-full rounded-[6px]" id="ps-cc">
+								<SelectValue placeholder="Select cost unit…" />
+							</SelectTrigger>
+							<SelectContent>
+								{costUnits.map((cc: { id: string; tag: string; title: string }) => (
+									<SelectItem key={cc.id} value={cc.id}>
+										{cc.tag} · {cc.title}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+					</div>
+					<div>
+						<label
+							className="mb-1.5 block font-medium text-[13px] text-foreground"
+							htmlFor="ps-purpose"
+						>
+							Purpose / Notes
+						</label>
+						<Textarea
+							className="min-h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
+							id="ps-purpose"
+							onChange={(e) => setPurpose(e.target.value)}
+							placeholder="Train tickets + 1 night hotel"
+							value={purpose}
+						/>
+					</div>
+					<div className="flex items-center gap-3 sm:col-span-2">
+						<Button
+							className="h-11"
+							disabled={createMutation.isPending}
+							type="submit"
+						>
+							{createMutation.isPending ? "Submitting…" : "Submit request"}
+						</Button>
+						<button
+							className="font-medium text-destructive text-sm underline underline-offset-4"
+							onClick={() => setFormOpen(false)}
+							type="button"
+						>
+							Cancel
+						</button>
+					</div>
+				</form>
+			) : null}
 
 			<div className="grid gap-3 sm:grid-cols-3">
-				<div className="rounded-xl border bg-card p-4">
-					<p className="text-muted-foreground text-xs">Pending Review</p>
-					<p className="mt-1 font-medium text-subheading">{pendingCount}</p>
+				<div className="rounded-2xl border border-border bg-surface-2 p-5">
+					<p className="text-[13px] text-muted-foreground">Pending review</p>
+					<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
+						<bdi dir="ltr">{pendingCount}</bdi>
+					</p>
 				</div>
-				<div className="rounded-xl border bg-card p-4">
-					<p className="text-muted-foreground text-xs">Approved &amp; Ready</p>
-					<p className="mt-1 font-medium text-subheading">{approvedCount}</p>
+				<div className="rounded-2xl border border-border bg-surface-2 p-5">
+					<p className="text-[13px] text-muted-foreground">Approved &amp; ready</p>
+					<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
+						<bdi dir="ltr">{approvedCount}</bdi>
+					</p>
 				</div>
-				<div className="rounded-xl border bg-card p-4">
-					<p className="text-muted-foreground text-xs">Converted to Claims</p>
-					<p className="mt-1 font-medium text-subheading">{convertedCount}</p>
+				<div className="rounded-2xl border border-border bg-surface-2 p-5">
+					<p className="text-[13px] text-muted-foreground">Converted to claims</p>
+					<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
+						<bdi dir="ltr">{convertedCount}</bdi>
+					</p>
 				</div>
 			</div>
 
 			<div className="space-y-3" data-tour="prespend-list">
 				<div className="flex flex-wrap items-center justify-between gap-2">
-					<h2 className="font-medium text-base">Requests</h2>
+					<h2 className="font-medium text-base text-foreground">Requests</h2>
 					<SegmentedControl
 						aria-label="Filter requests by status"
 						onValueChange={setStatusFilter}
@@ -204,95 +324,293 @@ export default function PreSpendPage() {
 						value={statusFilter}
 					/>
 				</div>
+
 				{isLoading ? (
-					<p className="text-muted-foreground text-sm">Loading requests…</p>
+					<div aria-busy="true" className="space-y-2" role="status">
+						<Skeleton className="h-12 w-full" />
+						<Skeleton className="h-12 w-full" />
+						<Skeleton className="h-12 w-full" />
+					</div>
 				) : filteredRequests.length === 0 ? (
-					<p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground text-sm">
-						No pre-spend requests in this filter.
-					</p>
+					<div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-6 py-12 text-center">
+						<p className="font-medium text-sm">
+							{requests.length === 0
+								? "No pre-spend requests yet"
+								: "No pre-spend requests in this filter"}
+						</p>
+						{requests.length === 0 ? (
+							<Button
+								className="mt-2 h-11"
+								onClick={() => setFormOpen(true)}
+								type="button"
+							>
+								<PlusIcon className="size-4" />
+								New request
+							</Button>
+						) : null}
+					</div>
 				) : (
-					filteredRequests.map((req) => (
-						<div
-							className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-4"
-							key={req.id}
-						>
-							<div>
-								<div className="flex items-center gap-2">
-									<span className="font-medium text-sm">{req.title}</span>
-									<Badge variant="outline">{req.status}</Badge>
-								</div>
-								<p className="mt-1 text-muted-foreground text-xs">
-									{req.requester.name} •{" "}
-									<CurrencyAmount
-										amount={req.estimatedAmount}
-										baseCurrency={req.currency}
-									/>
-									{req.costCenter
-										? ` • ${req.costCenter.tag} (${req.costCenter.title})`
-										: ""}
+					<>
+						{/* Desktop terrazzo table (≥640px) */}
+						<div className="hidden overflow-x-auto sm:block">
+							<Table aria-label="Pre-spend requests" className="min-w-[720px]">
+								<TableCaption className="sr-only">
+									Pre-spend requests with statuses and estimated amounts
+								</TableCaption>
+								<TableHeader>
+									<TableRow>
+										<TableHead className={headClass}>Title</TableHead>
+										<TableHead className={headClass}>Status</TableHead>
+										<TableHead className={cn(headClass, "text-end")}>Estimated</TableHead>
+										<TableHead className={headClass}>Cost unit</TableHead>
+										<TableHead className={headClass}>Submitted</TableHead>
+										<TableHead className={cn(headClass, "text-end")}>Actions</TableHead>
+									</TableRow>
+								</TableHeader>
+								<TableBody>
+									{filteredRequests.map((req) => (
+										<TableRow key={req.id}>
+											<TableCell>
+												<p className="font-medium text-foreground text-sm">{req.title}</p>
+												{req.purpose ? (
+													<p className="mt-0.5 max-w-md text-muted-foreground text-xs">
+														{req.purpose}
+													</p>
+												) : null}
+												{req.reviewNote ? (
+													<p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+														{req.reviewNote}
+													</p>
+												) : null}
+											</TableCell>
+											<TableCell>{statusBadge(req.status)}</TableCell>
+											<TableCell className="text-end font-mono tabular-nums">
+												<bdi dir="ltr">
+													<CurrencyAmount
+														amount={req.estimatedAmount}
+														baseCurrency={req.currency}
+													/>
+												</bdi>
+											</TableCell>
+											<TableCell>
+												{req.costCenter ? (
+													<Badge className="font-mono" variant="outline">
+														{req.costCenter.tag}
+													</Badge>
+												) : (
+													<span className="text-muted-foreground">—</span>
+												)}
+											</TableCell>
+											<TableCell className="font-mono text-muted-foreground text-xs tabular-nums">
+												<bdi dir="ltr">{format(req.createdAt, "dd.MM.yyyy")}</bdi>
+											</TableCell>
+											<TableCell className="text-end">
+												<RequestActions
+													convertPending={convertMutation.isPending}
+													onApprove={() =>
+														reviewMutation.mutate({ id: req.id, decision: "APPROVED" })
+													}
+													onConvert={() => convertMutation.mutate({ id: req.id })}
+													onRejectToggle={() => {
+														setRejectingId(rejectingId === req.id ? null : req.id);
+														setRejectNote("");
+													}}
+													onViewReport={() =>
+														router.push(`/reports/${req.convertedReportId}`)
+													}
+													req={req}
+													reviewPending={reviewMutation.isPending}
+												/>
+											</TableCell>
+										</TableRow>
+									))}
+								</TableBody>
+							</Table>
+						</div>
+
+						{/* Mobile card list (<640px) */}
+						<ul className="space-y-3 sm:hidden">
+							{filteredRequests.map((req) => (
+								<li
+									className="rounded-2xl border border-border bg-card p-4"
+									key={req.id}
+								>
+									<div className="flex items-start justify-between gap-3">
+										<p className="font-medium text-foreground text-sm">{req.title}</p>
+										{statusBadge(req.status)}
+									</div>
+									{req.purpose ? (
+										<p className="mt-1 text-muted-foreground text-xs">{req.purpose}</p>
+									) : null}
+									<div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-muted-foreground text-xs">
+										<span>
+											<bdi dir="ltr">{format(req.createdAt, "dd.MM.yyyy")}</bdi>
+											{req.costCenter ? ` · ${req.costCenter.tag}` : ""}
+										</span>
+										<bdi
+											className="font-mono text-foreground text-sm tabular-nums"
+											dir="ltr"
+										>
+											<CurrencyAmount
+												amount={req.estimatedAmount}
+												baseCurrency={req.currency}
+											/>
+										</bdi>
+									</div>
+									<div className="mt-3">
+										<RequestActions
+											convertPending={convertMutation.isPending}
+											onApprove={() =>
+												reviewMutation.mutate({ id: req.id, decision: "APPROVED" })
+											}
+											onConvert={() => convertMutation.mutate({ id: req.id })}
+											onRejectToggle={() => {
+												setRejectingId(rejectingId === req.id ? null : req.id);
+												setRejectNote("");
+											}}
+											onViewReport={() => router.push(`/reports/${req.convertedReportId}`)}
+											req={req}
+											reviewPending={reviewMutation.isPending}
+										/>
+									</div>
+								</li>
+							))}
+						</ul>
+
+						{/* Inline reject reason (shared row under the table / cards) */}
+						{rejectingId ? (
+							<div className="space-y-2 rounded-2xl border border-border bg-surface-2 p-4">
+								<p className="font-medium text-sm">
+									Reject this request? Add a reason.
 								</p>
-								{req.purpose ? (
-									<p className="mt-1 text-muted-foreground text-xs">{req.purpose}</p>
-								) : null}
-							</div>
-							<div className="flex items-center gap-2">
-								{req.status === "PENDING" ? (
-									<>
-										<Button
-											disabled={reviewMutation.isPending}
-											onClick={() =>
-												reviewMutation.mutate({
-													id: req.id,
-													decision: "APPROVED",
-												})
-											}
-											size="sm"
-											variant="outline"
-										>
-											<CheckIcon className="size-4" />
-											Approve
-										</Button>
-										<Button
-											disabled={reviewMutation.isPending}
-											onClick={() =>
-												reviewMutation.mutate({
-													id: req.id,
-													decision: "REJECTED",
-												})
-											}
-											size="sm"
-											variant="outline"
-										>
-											<XIcon className="size-4" />
-											Reject
-										</Button>
-									</>
-								) : null}
-								{req.status === "APPROVED" ? (
+								<Textarea
+									aria-label="Rejection reason"
+									className="min-h-12 rounded-[6px] bg-card focus-visible:ring-2"
+									onChange={(e) => setRejectNote(e.target.value)}
+									placeholder="Reason for the requester…"
+									rows={3}
+									value={rejectNote}
+								/>
+								<div className="flex items-center gap-3">
 									<Button
-										disabled={convertMutation.isPending}
-										onClick={() => convertMutation.mutate({ id: req.id })}
+										className="border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive"
+										disabled={reviewMutation.isPending || rejectNote.trim() === ""}
+										onClick={() =>
+											reviewMutation.mutate({
+												id: rejectingId,
+												decision: "REJECTED",
+												reviewNote: rejectNote.trim(),
+											})
+										}
 										size="sm"
-									>
-										Convert to Report
-										<ArrowRightIcon className="size-4" />
-									</Button>
-								) : null}
-								{req.status === "CONVERTED" && req.convertedReportId ? (
-									<Button
-										onClick={() => router.push(`/reports/${req.convertedReportId}`)}
-										size="sm"
+										type="button"
 										variant="outline"
 									>
-										View Report
-										<ArrowRightIcon className="size-4" />
+										Reject request
 									</Button>
-								) : null}
+									<button
+										className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
+										onClick={() => setRejectingId(null)}
+										type="button"
+									>
+										Cancel
+									</button>
+								</div>
 							</div>
-						</div>
-					))
+						) : null}
+					</>
 				)}
 			</div>
 		</div>
 	);
+}
+
+type PreSpendRequest = {
+	id: string;
+	title: string;
+	status: string;
+	estimatedAmount: number;
+	currency: string;
+	purpose?: string | null;
+	reviewNote?: string | null;
+	createdAt: Date;
+	costCenter?: { tag: string; title: string } | null;
+	convertedReportId?: string | null;
+	requester: { name: string };
+};
+
+function RequestActions({
+	req,
+	onApprove,
+	onRejectToggle,
+	onConvert,
+	onViewReport,
+	reviewPending,
+	convertPending,
+}: {
+	req: PreSpendRequest;
+	onApprove: () => void;
+	onRejectToggle: () => void;
+	onConvert: () => void;
+	onViewReport: () => void;
+	reviewPending: boolean;
+	convertPending: boolean;
+}) {
+	if (req.status === "PENDING") {
+		return (
+			<div className="flex flex-wrap items-center justify-end gap-2">
+				<Button
+					className="h-11"
+					disabled={reviewPending}
+					onClick={onApprove}
+					size="sm"
+					type="button"
+				>
+					<CheckIcon className="size-4" />
+					Approve
+				</Button>
+				<Button
+					className="h-11 hover:border-destructive/40 hover:text-destructive"
+					disabled={reviewPending}
+					onClick={onRejectToggle}
+					size="sm"
+					type="button"
+					variant="outline"
+				>
+					<XIcon className="size-4" />
+					Reject
+				</Button>
+			</div>
+		);
+	}
+	if (req.status === "APPROVED") {
+		return (
+			<Button
+				className="h-11"
+				disabled={convertPending}
+				onClick={onConvert}
+				size="sm"
+				type="button"
+				variant="outline"
+			>
+				Convert to report
+				<ArrowRightIcon className="size-4" />
+			</Button>
+		);
+	}
+	if (req.status === "CONVERTED" && req.convertedReportId) {
+		return (
+			<Button
+				className="h-11"
+				onClick={onViewReport}
+				size="sm"
+				type="button"
+				variant="outline"
+			>
+				View report
+				<ArrowRightIcon className="size-4" />
+			</Button>
+		);
+	}
+	return null;
 }
