@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 function SettingsCard({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
-			className={cn("rounded-lg bg-base-100 p-0.75", className)}
+			className={cn("rounded-2xl bg-surface-2 p-1", className)}
 			data-slot="settings-card"
 			{...props}
 		/>
@@ -17,7 +17,7 @@ function SettingsCardLabel({
 	return (
 		<span
 			className={cn(
-				"block px-4 pt-1.25 pb-2 font-medium text-base-600 text-xs leading-none",
+				"block px-4 pt-3 pb-2 font-mono text-[10px] text-muted-foreground uppercase leading-none tracking-[0.08em]",
 				className,
 			)}
 			data-slot="settings-card-label"
@@ -33,7 +33,7 @@ function SettingsCardContent({
 	return (
 		<div
 			className={cn(
-				"rounded-[calc(var(--radius-lg)-2px)] bg-white ring-1 ring-base-700/10",
+				"rounded-[calc(1rem-4px)] border border-border bg-card shadow-[rgba(0,0,0,0.05)_0_0_0_1px_inset]",
 				"**:data-[slot=field]:grid **:data-[slot=field]:gap-8 **:data-[slot=field]:px-4 **:data-[slot=field]:py-6 **:data-[slot=field]:md:grid-cols-2",
 				className,
 			)}

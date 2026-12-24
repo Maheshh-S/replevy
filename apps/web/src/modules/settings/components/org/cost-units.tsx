@@ -96,7 +96,7 @@ function OrgSettingsCostUnits({
 			id="main"
 			{...props}
 		>
-			<div className="container flex max-w-4xl flex-wrap items-start justify-between gap-6">
+			<div className="container flex max-w-3xl flex-wrap items-start justify-between gap-6">
 				<div className="space-y-1">
 					<SettingsTitle>{t("title")}</SettingsTitle>
 					<SettingsSubtitle>{t("description")}</SettingsSubtitle>
@@ -106,7 +106,7 @@ function OrgSettingsCostUnits({
 			<div className="mt-12 max-w-full">
 				<CostUnitsGrid />
 			</div>
-			<CostUnitBudgets className="container mt-12 max-w-4xl" />
+			<CostUnitBudgets className="container mt-12 max-w-3xl" />
 		</main>
 	);
 }
@@ -556,7 +556,7 @@ function CostUnitsGrid({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div className={cn("", className)} data-slot="cost-units-table" {...props}>
 			<CostUnitsGridToolbar
-				className="container max-w-4xl"
+				className="container max-w-3xl"
 				onSearchChange={handleSearchChange}
 				search={search ?? ""}
 				table={table}

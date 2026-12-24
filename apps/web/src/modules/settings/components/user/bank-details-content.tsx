@@ -58,14 +58,14 @@ function UserSettingsBankDetails({
 			id="main"
 			{...props}
 		>
-			<div className="container flex max-w-4xl flex-wrap items-start justify-between gap-6">
+			<div className="container flex max-w-3xl flex-wrap items-start justify-between gap-6">
 				<div className="space-y-1">
 					<SettingsTitle>{t("title")}</SettingsTitle>
 					<SettingsSubtitle>{t("description")}</SettingsSubtitle>
 				</div>
 				<UserSettingsBankDetailsActions className="flex items-center justify-center gap-4" />
 			</div>
-			<div className="container mt-12 max-w-4xl">
+			<div className="container mt-12 max-w-3xl">
 				<BankDetailsList />
 			</div>
 		</main>

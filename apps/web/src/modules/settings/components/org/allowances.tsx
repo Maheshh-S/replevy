@@ -45,14 +45,14 @@ function OrgSettingsAllowances({
 			id="main"
 			{...props}
 		>
-			<div className="container max-w-4xl space-y-1">
+			<div className="container max-w-3xl space-y-1">
 				<SettingsTitle>{t("title")}</SettingsTitle>
 				<SettingsSubtitle>{t("description")}</SettingsSubtitle>
 			</div>
-			<div className="container mt-12 max-w-4xl">
+			<div className="container mt-12 max-w-3xl">
 				<TravelAllowancesSection />
 			</div>
-			<div className="container mt-12 max-w-4xl">
+			<div className="container mt-12 max-w-3xl">
 				<MealAllowancesSection />
 			</div>
 		</main>

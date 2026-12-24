@@ -40,11 +40,11 @@ function UserSettingsGeneral({
 
 	return (
 		<main className={cn("py-16", className)} id="main" {...props}>
-			<div className="container max-w-4xl space-y-1">
+			<div className="container max-w-3xl space-y-1">
 				<SettingsTitle>{t("title")}</SettingsTitle>
 				<SettingsSubtitle>{t("description")}</SettingsSubtitle>
 			</div>
-			<div className="container mt-12 max-w-4xl space-y-8">
+			<div className="container mt-12 max-w-3xl space-y-8">
 				<ProfileSection />
 				<LanguageAndCurrencySection />
 			</div>

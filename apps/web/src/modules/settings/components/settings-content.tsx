@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type React from "react";
@@ -22,17 +23,20 @@ function SettingsContent({
 			id="main"
 			{...props}
 		>
-			<div className="space-y-16">
+			<div className="container max-w-3xl">
+				<SettingsTitle>Settings</SettingsTitle>
+			</div>
+			<div className="mt-12 space-y-14">
 				{settingsRoutes.map((group) => (
 					<SettingsGroup group={group} key={group.label} />
 				))}
 			</div>
-			<section className="container mt-12 max-w-4xl">
-				<p className="text-base-500 text-xs">
+			<section className="container mt-12 max-w-3xl">
+				<p className="text-muted-foreground text-xs">
 					{t.rich("contactText", {
 						link: (chunks) => (
 							<Link
-								className="font-medium text-accent-600 transition-colors hover:text-accent-500"
+								className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
 								href={"#"}
 							>
 								{chunks}
@@ -60,36 +64,34 @@ function SettingsGroup({
 
 	return (
 		<div
-			className={cn("container max-w-4xl", className)}
+			className={cn("container max-w-3xl", className)}
 			data-slot="settings-group"
 			{...props}
 		>
-			<SettingsTitle>{group.label}</SettingsTitle>
+			<h2 className="font-medium font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+				<bdi dir="ltr">{group.label}</bdi>
+			</h2>
 
-			<div className="mt-6 grid gap-12 sm:grid-cols-2 xl:grid-cols-3">
+			<div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 				{items.map(({ icon: Icon, ...item }) => (
 					<div
-						className={cn(
-							"group/item relative isolate flex items-start justify-start gap-6",
-							// "after:absolute after:inset-0 after:top-1/2 after:left-1/2 after:z-[-1] after:h-[calc(100%+1.5rem)] after:w-[calc(100%+1.5rem)] after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-md after:bg-surface-2 after:opacity-0 after:transition-opacity after:content-[''] hover:after:opacity-100",
-						)}
+						className="relative rounded-2xl border border-border bg-surface-2 p-6"
 						key={item.label}
 					>
-						<div className="relative mt-1 flex size-7 shrink-0 items-center justify-center rounded-md bg-background text-base-600 ring-1 ring-base-700/10">
-							<div className="absolute top-1/2 left-0 -z-10 size-7 -translate-x-2 -translate-y-1/2 -rotate-2 scale-90 rounded-md border border-base-200 transition-transform group-hover/item:-translate-x-2.5 group-hover/item:-rotate-6" />
-							<div className="absolute top-1/2 right-0 -z-10 size-7 translate-x-2 -translate-y-1/2 rotate-2 scale-90 rounded-md border border-base-200 transition-transform group-hover/item:translate-x-2.5 group-hover/item:rotate-6" />
-							<Icon className="size-4 transition-colors group-hover/item:text-accent-600" />
-						</div>
-						<div>
-							<Link
-								className="font-medium text-base-800 text-sm transition-colors group-hover/item:text-accent-600"
-								href={item.href}
-							>
-								{item.label}
-								<span className="absolute inset-0 h-full w-full" />
-							</Link>
-							<p className="mt-0.5 text-base-500 text-xs">{item.description}</p>
-						</div>
+						<Icon className="size-5 text-muted-foreground" />
+						<Link
+							className="mt-4 block font-medium text-[15px] text-foreground underline-offset-4 hover:underline"
+							href={item.href}
+						>
+							{item.label}
+							<span className="absolute inset-0 h-full w-full" />
+						</Link>
+						<p className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
+							{item.description}
+						</p>
+						<span className="mt-4 flex items-center gap-1.5 font-medium text-foreground text-sm">
+							Open <ArrowRightIcon className="size-4 rtl:-scale-x-100" />
+						</span>
 					</div>
 				))}
 			</div>
