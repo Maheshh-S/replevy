@@ -111,7 +111,7 @@ function OnboardingCreateOrganizationForm({
 								aria-invalid={isInvalid}
 								aria-label={t("nameLabel")}
 								autoFocus
-								className={"bg-white"}
+								className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
 								id={field.name}
 								maxLength={100}
 								name={field.name}
@@ -155,7 +155,7 @@ function OnboardingCreateOrganizationForm({
 						Base Settlement Currency
 					</span>
 					<select
-						className="h-10 w-full rounded-inputs border border-stone bg-mist px-2.5 text-foreground text-sm"
+						className="h-12 w-full rounded-[6px] border border-stone bg-secondary px-2.5 text-foreground text-sm focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
 						onChange={(e) => setBaseCurrency(e.target.value)}
 						value={baseCurrency}
 					>
@@ -172,7 +172,7 @@ function OnboardingCreateOrganizationForm({
 						Workspace Language
 					</span>
 					<select
-						className="h-10 w-full rounded-inputs border border-stone bg-mist px-2.5 text-foreground text-sm"
+						className="h-12 w-full rounded-[6px] border border-stone bg-secondary px-2.5 text-foreground text-sm focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
 						onChange={(e) => setDefaultLocale(e.target.value as LocaleValue)}
 						value={defaultLocale}
 					>

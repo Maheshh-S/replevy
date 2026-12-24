@@ -56,7 +56,7 @@ function OnboardingStepIndicator({
 			data-slot="onboarding-step-indicator"
 			{...props}
 		>
-			<ol className="flex items-center gap-2">
+			<ol className="flex items-start overflow-x-auto">
 				{STEP_PATHS.map((path, position) => {
 					const isDone = position + 1 < current;
 					const isCurrent = position + 1 === current;
@@ -64,21 +64,33 @@ function OnboardingStepIndicator({
 					return (
 						<li
 							aria-current={isCurrent ? "step" : undefined}
-							className={cn(
-								"size-1.5 rounded-full transition-colors",
-								isDone && "bg-accent-600",
-								isCurrent && "bg-accent-400",
-								!(isDone || isCurrent) && "bg-base-200",
-							)}
+							className="relative flex min-w-16 flex-1 flex-col items-center gap-1.5"
+							data-state={isDone ? "done" : isCurrent ? "current" : "future"}
 							key={path}
-						/>
+						>
+							<span
+								aria-hidden="true"
+								className={cn(
+									"absolute top-3 h-px bg-border",
+									"start-[calc(-50%+16px)] end-[calc(50%+16px)] first:hidden",
+								)}
+							/>
+							<span
+								className={cn(
+									"z-10 flex size-6 items-center justify-center rounded-full border font-mono text-[13px]",
+									isCurrent && "border-primary bg-primary text-primary-foreground",
+									isDone && "border-primary text-foreground",
+									!isCurrent && !isDone && "border-border text-muted-foreground",
+								)}
+							>
+								<bdi dir="ltr">{String(position + 1).padStart(2, "0")}</bdi>
+							</span>
+						</li>
 					);
 				})}
 			</ol>
 			{current > 0 && (
-				<span className="text-base-500 text-xs">
-					{t("stepOf", { current, total })}
-				</span>
+				<span className="sr-only">{t("stepOf", { current, total })}</span>
 			)}
 		</div>
 	);

@@ -30,14 +30,16 @@ async function OnboardingConfirmEmail({
 			<div className="mb-8 w-fit rounded-md bg-muted p-2 ring-1 ring-border">
 				<MailIcon className="size-5 text-muted-foreground" />
 			</div>
-			<h1 className="font-medium text-foreground text-lg">{t("title")}</h1>
+			<h1 className="font-medium text-[22px] text-foreground leading-tight">
+				{t("title")}
+			</h1>
 			<p className="mt-1.5 max-w-prose text-muted-foreground text-sm">
 				{t("subtitle", { email })}
 			</p>
 
 			<OnboardingSendVerificationButton
 				callbackURL={ROUTES.ONBOARDING()}
-				className="mt-8 w-full"
+				className="mt-8 h-12 w-full"
 				email={email}
 			/>
 

@@ -14,7 +14,7 @@ async function OnboardingLayout({
 	return (
 		<main
 			className={cn(
-				"relative flex min-h-svh items-center justify-center overflow-hidden bg-base-50 py-32",
+				"relative flex min-h-svh items-center justify-center overflow-hidden bg-background px-4 py-32",
 				className,
 			)}
 			data-slot="onboarding-layout"

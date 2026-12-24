@@ -101,7 +101,7 @@ function OnboardingNameForm({
 									aria-label={t("label")}
 									autoComplete="name"
 									autoFocus
-									className={"bg-white"}
+									className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
 									id={field.name}
 									maxLength={100}
 									name={field.name}
