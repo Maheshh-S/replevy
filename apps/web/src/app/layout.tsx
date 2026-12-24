@@ -22,13 +22,13 @@ export const metadata: Metadata = {
 		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech",
 	),
 	title: {
-		default: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
-		template: "%s | ReimburseX",
+		default: "Replevy — Expense & Reimbursement Platform for Modern Teams",
+		template: "%s | Replevy",
 	},
 	description:
 		"Multi-currency expense & reimbursement platform with 13-tool Streamable HTTP MCP for Claude and Cursor, pre-spend approvals, cost centre budgets, and instant UPI QR payouts.",
 	keywords: [
-		"ReimburseX",
+		"Replevy",
 		"expense management",
 		"reimbursement platform",
 		"MCP expense server",
@@ -45,20 +45,20 @@ export const metadata: Metadata = {
 		follow: true,
 	},
 	icons: {
-		icon: "/icons/reimbursex-mark.svg",
-		apple: "/icons/reimbursex-mark.svg",
+		icon: "/icons/replevy-mark.svg",
+		apple: "/icons/replevy-mark.svg",
 	},
 	openGraph: {
-		title: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
+		title: "Replevy — Expense & Reimbursement Platform for Modern Teams",
 		description:
 			"Employees file via web or AI agent (MCP), managers approve against cost centre rules, finance settles via UPI QR or bank transfer — in 30+ currencies and 7 languages.",
 		images: ["/assets/replevy-logo-woodmark.png"],
 		type: "website",
-		siteName: "ReimburseX",
+		siteName: "Replevy",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
+		title: "Replevy — Expense & Reimbursement Platform for Modern Teams",
 		description:
 			"Employees file via web or AI agent (MCP), managers approve against cost centre rules, finance settles via UPI QR or bank transfer — in 30+ currencies and 7 languages.",
 		images: ["/assets/replevy-logo-woodmark.png"],

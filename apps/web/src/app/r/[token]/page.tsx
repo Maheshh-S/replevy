@@ -54,7 +54,7 @@ export default async function SharedAuditReceiptPage({ params }: Props) {
 			<article className="mx-auto w-full max-w-[720px] space-y-8 rounded-2xl border border-border bg-card p-8 shadow-[rgba(0,0,0,0.05)_0_0_0_1px_inset]">
 				<div className="flex flex-wrap items-start justify-between gap-4">
 					<div>
-						<p className="font-medium text-base text-foreground">ReimburseX</p>
+						<p className="font-medium text-base text-foreground">Replevy</p>
 						<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase leading-relaxed tracking-[0.16em]">
 							<bdi dir="ltr">Shared report</bdi>
 						</p>

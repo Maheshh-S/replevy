@@ -6,9 +6,9 @@ import {
 } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "Contact ReimburseX",
+	title: "Contact Replevy",
 	description:
-		"Reach the ReimburseX team for workspace onboarding, MCP integrations, enterprise inquiries, or support.",
+		"Reach the Replevy team for workspace onboarding, MCP integrations, enterprise inquiries, or support.",
 	alternates: { canonical: "/contact" },
 };
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
 			<main className="mx-auto max-w-[1200px] space-y-12 px-6 py-20" id="main">
 				<header className="max-w-2xl space-y-4">
 					<h1 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-						Talk to the <span className="text-signal-orange">ReimburseX</span> team.
+						Talk to the <span className="text-signal-orange">Replevy</span> team.
 					</h1>
 					<p className="text-[18px] text-ink-roast/80 leading-[1.5]">
 						Questions about setting up your organization, connecting Claude or Cursor

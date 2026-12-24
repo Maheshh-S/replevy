@@ -537,3 +537,20 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
   - Committed locally.
+
+---
+
+## Entry 17 — Frontend Brand Switch to Replevy & Bespoke Illustrator SVG Emblem
+
+- **Why**:
+  1. Rebrand all frontend visual copy and metadata to **Replevy** while keeping backend internals, endpoints, and domains (`reimbursex.maheshs.tech`) untouched until requested.
+  2. Craft a classic, scalable Swiss-fintech SVG emblem for **Replevy** matching the `#360802` Ink Roast + `#F73B20` Signal Orange palette.
+- **How Implemented**:
+  - **Bespoke Replevy SVG Logo (`apps/web/public/icons/replevy-mark.svg`, `apps/web/src/components/brand-logo.tsx`, `apps/web/src/components/app-logo.tsx`)**: Designed an architectural rounded-square emblem containing a geometric `R` monogram whose forward settlement leg breaks out in Signal Orange (`#F73B20`), paired with the `Replevy` wordmark in `Bricolage Grotesque`. Replaced the legacy `move e.V.` SVG in `app-logo.tsx` and updated `icons` in `layout.tsx`.
+  - **Frontend Brand Unification**: Updated visible product names from `ReimburseX` to `Replevy` across `layout.tsx`, `page.tsx`, `not-found.tsx`, `marketing-landing.tsx`, `pricing/page.tsx`, `about/page.tsx`, `contact/page.tsx`, `docs/page.tsx`, `compare/[slug]/page.tsx`, `tools/*`, `mcp/authorize/page.tsx`, `mcp/connect/page.tsx`, `r/[token]/page.tsx`, `auth/*`, `mcp-connect-view.tsx`, and `legal-document-page.tsx`.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed (`1199 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+  - Committed locally.

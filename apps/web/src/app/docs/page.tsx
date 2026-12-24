@@ -7,9 +7,9 @@ import {
 import { FloatingSelectionToolbar } from "@/components/motion";
 
 export const metadata: Metadata = {
-	title: "ReimburseX API & MCP Server Documentation",
+	title: "Replevy API & MCP Server Documentation",
 	description:
-		"Official developer documentation for the ReimburseX Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
+		"Official developer documentation for the Replevy Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
 	alternates: { canonical: "/docs" },
 };
 
@@ -85,12 +85,12 @@ export default function DocsPage() {
 			<main className="mx-auto max-w-[1200px] space-y-12 px-6 py-20" id="main">
 				<header className="max-w-3xl space-y-4">
 					<h1 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-						ReimburseX <span className="text-signal-orange">MCP &amp; API</span> Docs
+						Replevy <span className="text-signal-orange">MCP &amp; API</span> Docs
 					</h1>
 					<p className="text-[18px] text-ink-roast/80 leading-[1.5]">
-						Connect Claude Desktop, Cursor, ChatGPT, or custom agents to ReimburseX
-						using our 13-tool Streamable HTTP Model Context Protocol (MCP) server—with
-						zero server-side AI fees.
+						Connect Claude Desktop, Cursor, ChatGPT, or custom agents to Replevy using
+						our 13-tool Streamable HTTP Model Context Protocol (MCP) server—with zero
+						server-side AI fees.
 					</p>
 				</header>
 
@@ -199,7 +199,7 @@ export default function DocsPage() {
 						className="font-medium text-signal-orange underline underline-offset-4 hover:text-ink-roast"
 						href="/about"
 					>
-						About ReimburseX
+						About Replevy
 					</Link>
 				</section>
 			</main>

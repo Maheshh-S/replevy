@@ -106,7 +106,7 @@ export default function GstinValidatorPage() {
 	const schema = {
 		"@context": "https://schema.org",
 		"@type": "WebApplication",
-		name: "Free Indian GSTIN Mod-36 Validator — ReimburseX",
+		name: "Free Indian GSTIN Mod-36 Validator — Replevy",
 		applicationCategory: "FinanceApplication",
 		operatingSystem: "Web",
 		url: "https://reimbursex.maheshs.tech/tools/gstin-validator",
@@ -129,7 +129,7 @@ export default function GstinValidatorPage() {
 				<p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
 					Verify any 15-character Indian GST Identification Number instantly using
 					the official Mod-36 checksum algorithm, extract the embedded PAN, and
-					decode the registered state/UT. Built into every ReimburseX expense audit.
+					decode the registered state/UT. Built into every Replevy expense audit.
 				</p>
 
 				<div className="mt-8 rounded-xl border bg-card p-6">
@@ -213,7 +213,7 @@ export default function GstinValidatorPage() {
 						Automate GSTIN checks on every employee claim
 					</h2>
 					<p className="mt-1 text-muted-foreground text-sm">
-						ReimburseX automatically validates vendor GSTINs across web uploads and
+						Replevy automatically validates vendor GSTINs across web uploads and
 						Claude/Cursor MCP submissions.
 					</p>
 					<div className="mt-4 flex flex-wrap gap-3">

@@ -33,7 +33,7 @@ function AuthMagicLinkConfirm({
 			className={cn("relative z-20 w-full max-w-[420px]", className)}
 			{...props}
 		>
-			<p className="font-medium text-foreground text-lg">ReimburseX</p>
+			<p className="font-medium text-foreground text-lg">Replevy</p>
 			<div className="mt-6 rounded-2xl border border-border bg-card p-6">
 				<h1 className="font-medium text-2xl text-foreground">{t("title")}</h1>
 				<p className="mt-2 text-muted-foreground text-sm leading-relaxed">

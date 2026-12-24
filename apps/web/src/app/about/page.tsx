@@ -6,9 +6,9 @@ import {
 } from "@/components/marketing-landing";
 
 export const metadata: Metadata = {
-	title: "About ReimburseX",
+	title: "About Replevy",
 	description:
-		"How ReimburseX connects Claude/Cursor via 13-tool MCP, enforces cost centre budgets and GSTIN checks, converts 30+ currencies live, and settles claims via UPI QR.",
+		"How Replevy connects Claude/Cursor via 13-tool MCP, enforces cost centre budgets and GSTIN checks, converts 30+ currencies live, and settles claims via UPI QR.",
 	alternates: { canonical: "/about" },
 };
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
 						<span className="text-signal-orange">spreadsheet chaos.</span>
 					</h1>
 					<p className="text-[20px] text-ink-roast/80 leading-[1.45]">
-						Built in Mysuru, Karnataka, ReimburseX is an expense and reimbursement
+						Built in Mysuru, Karnataka, Replevy is an expense and reimbursement
 						platform for startups, finance teams, and campus organizations—combining
 						multi-currency FX, pre-spend guardrails, and instant UPI QR settlements
 						with a zero-AI Streamable HTTP MCP server.

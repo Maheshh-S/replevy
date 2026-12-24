@@ -60,7 +60,7 @@ export default async function McpConnectPage({
 						<SparklesIcon className="size-5" />
 					</div>
 					<div>
-						<h1 className="font-medium text-base">Connect AI Agent to ReimburseX</h1>
+						<h1 className="font-medium text-base">Connect AI Agent to Replevy</h1>
 						<p className="text-muted-foreground text-xs">
 							Universal Browser Device Authorization
 						</p>
@@ -97,7 +97,7 @@ export default async function McpConnectPage({
 				) : !session ? (
 					<div className="space-y-4">
 						<p className="text-muted-foreground text-sm">
-							Sign in to ReimburseX to authorize pairing code{" "}
+							Sign in to Replevy to authorize pairing code{" "}
 							<span className="rounded-inputs bg-muted px-1.5 py-0.5 font-medium font-mono text-foreground text-xs">
 								{pairCode}
 							</span>

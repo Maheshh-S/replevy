@@ -17,9 +17,9 @@ const COMPARISONS: Record<string, ComparisonData> = {
 	"replevy-vs-expensify": {
 		slug: "replevy-vs-expensify",
 		competitor: "Expensify",
-		title: "ReimburseX vs Expensify (2026 Comparison)",
+		title: "Replevy vs Expensify (2026 Comparison)",
 		summary:
-			"Compare ReimburseX and Expensify on multi-currency claims, cost centre budgets, GSTIN checks, approval history and read-only auditor links.",
+			"Compare Replevy and Expensify on multi-currency claims, cost centre budgets, GSTIN checks, approval history and read-only auditor links.",
 		rows: [
 			{
 				feature: "File a claim without opening a spreadsheet",
@@ -49,14 +49,14 @@ const COMPARISONS: Record<string, ComparisonData> = {
 			},
 		],
 		verdict:
-			"Choose ReimburseX if you want one exact record of every reimbursement — multi-currency, GSTIN-checked, and readable by an auditor through a link you control.",
+			"Choose Replevy if you want one exact record of every reimbursement — multi-currency, GSTIN-checked, and readable by an auditor through a link you control.",
 	},
 	"replevy-vs-zoho-expense": {
 		slug: "replevy-vs-zoho-expense",
 		competitor: "Zoho Expense",
-		title: "ReimburseX vs Zoho Expense (2026 Comparison)",
+		title: "Replevy vs Zoho Expense (2026 Comparison)",
 		summary:
-			"Compare ReimburseX and Zoho Expense on setup time, cost centre budgets, approval history and how quickly a small team can start filing.",
+			"Compare Replevy and Zoho Expense on setup time, cost centre budgets, approval history and how quickly a small team can start filing.",
 		rows: [
 			{
 				feature: "Getting started",
@@ -86,7 +86,7 @@ const COMPARISONS: Record<string, ComparisonData> = {
 			},
 		],
 		verdict:
-			"Choose ReimburseX if you want a small team filing claims this week — a free ten-seat tier, multi-currency records, and no suite lock-in.",
+			"Choose Replevy if you want a small team filing claims this week — a free ten-seat tier, multi-currency records, and no suite lock-in.",
 	},
 };
 
@@ -124,7 +124,7 @@ export default async function ComparePage({
 		mainEntity: [
 			{
 				"@type": "Question",
-				name: `How does ReimburseX compare to ${data.competitor}?`,
+				name: `How does Replevy compare to ${data.competitor}?`,
 				acceptedAnswer: {
 					"@type": "Answer",
 					text: data.verdict,
@@ -154,7 +154,7 @@ export default async function ComparePage({
 						<thead className="border-b bg-muted/40">
 							<tr>
 								<th className="px-4 py-3 font-medium">Capability</th>
-								<th className="px-4 py-3 font-medium">ReimburseX</th>
+								<th className="px-4 py-3 font-medium">Replevy</th>
 								<th className="px-4 py-3 font-medium">{data.competitor}</th>
 							</tr>
 						</thead>

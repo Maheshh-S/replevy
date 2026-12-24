@@ -6,6 +6,10 @@ interface BrandLogoProps {
 	showWordmark?: boolean;
 }
 
+/**
+ * Bespoke Replevy emblem: architectural Ink Roast vessel housing a geometric
+ * ledger 'R' whose forward settlement leg breaks out in Signal Orange (#F73B20).
+ */
 export function BrandLogo({
 	className,
 	tone = "dark",
@@ -26,19 +30,19 @@ export function BrandLogo({
 					width="64"
 				/>
 				<path
-					d="M18 20H34C39.5228 20 44 24.4772 44 30C44 34.4183 41.1325 38.1657 37.162 39.4892L45.5 48H36.8L29.5 40H24V48H18V20ZM24 25.5V34.5H33.5C36.2614 34.5 38.5 32.4853 38.5 30C38.5 27.5147 36.2614 25.5 33.5 25.5H24Z"
+					d="M18 16H34.5C41.9558 16 48 21.5964 48 28.5C48 35.4036 41.9558 41 34.5 41H24.5V48H18V16ZM24.5 22V35H34C38.1421 35 41.5 32.0899 41.5 28.5C41.5 24.9101 38.1421 22 34 22H24.5Z"
 					fill={tone === "light" ? "#360802" : "#FFFFFF"}
 				/>
-				<circle cx="47" cy="19" fill="#F73B20" r="5" />
+				<path d="M31 35L47.5 48H38.5L26 38L31 35Z" fill="#F73B20" />
 			</svg>
 			{showWordmark && (
 				<span
 					className={cn(
-						"font-display font-medium text-[18px] tracking-[-0.01em]",
+						"font-display font-medium text-[19px] tracking-[-0.02em]",
 						tone === "light" ? "text-white" : "text-ink-roast",
 					)}
 				>
-					ReimburseX
+					Replevy
 				</span>
 			)}
 		</span>

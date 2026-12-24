@@ -203,19 +203,19 @@ export function PricingSection() {
 
 const FAQ_ITEMS = [
 	{
-		question: "What is ReimburseX?",
+		question: "What is Replevy?",
 		answer:
-			"ReimburseX is a multi-currency expense and reimbursement platform. Employees file claims via the web or Claude/Cursor (MCP), managers review against cost centre budgets and policy guardrails, and finance settles via UPI QR or bank UTR.",
+			"Replevy is a multi-currency expense and reimbursement platform. Employees file claims via the web or Claude/Cursor (MCP), managers review against cost centre budgets and policy guardrails, and finance settles via UPI QR or bank UTR.",
 	},
 	{
 		question: "How does the MCP server work with zero server-side AI?",
 		answer:
-			"ReimburseX exposes 13 typed tools over Streamable HTTP (/api/mcp) with Universal Browser Device Auth. Your team uses their own Claude, Cursor, or ChatGPT client — zero server-side AI markup.",
+			"Replevy exposes 13 typed tools over Streamable HTTP (/api/mcp) with Universal Browser Device Auth. Your team uses their own Claude, Cursor, or ChatGPT client — zero server-side AI markup.",
 	},
 	{
 		question: "How does multi-currency work?",
 		answer:
-			"Employees can file a claim in 30+ foreign currencies. ReimburseX converts at live ECB/FX rates captured at submission time and keeps that figure fixed for the audit record.",
+			"Employees can file a claim in 30+ foreign currencies. Replevy converts at live ECB/FX rates captured at submission time and keeps that figure fixed for the audit record.",
 	},
 	{
 		question: "Which languages are supported?",
@@ -234,19 +234,19 @@ const STRUCTURED_DATA = {
 	"@graph": [
 		{
 			"@type": "WebSite",
-			name: "ReimburseX",
+			name: "Replevy",
 			url: "https://reimbursex.maheshs.tech",
 		},
 		{
 			"@type": "SoftwareApplication",
-			name: "ReimburseX",
+			name: "Replevy",
 			applicationCategory: "BusinessApplication",
 			operatingSystem: "Web",
 			url: "https://reimbursex.maheshs.tech",
 			description:
 				"Multi-currency expense and reimbursement platform powered by a 13-tool Streamable HTTP MCP server, pre-spend approvals, cost centre budgets, and UPI QR payouts.",
 			keywords:
-				"ReimburseX, expense management, MCP server, multi-currency expense reports, cost centre budgets, GSTIN verification",
+				"Replevy, expense management, MCP server, multi-currency expense reports, cost centre budgets, GSTIN verification",
 			featureList: [
 				"13-tool Streamable HTTP MCP server for Claude, Cursor, and ChatGPT",
 				"Multi-currency conversion across 30+ currencies fixed at submission",
@@ -284,7 +284,7 @@ const STRUCTURED_DATA = {
 		},
 		{
 			"@type": "Organization",
-			name: "ReimburseX",
+			name: "Replevy",
 			url: "https://reimbursex.maheshs.tech",
 			email: "maheshdotwork@gmail.com",
 			sameAs: ["https://github.com/Maheshh-S/reimbursex"],
@@ -367,7 +367,7 @@ export function MarketingFooter() {
 					<div>
 						<p className="inline-flex items-center gap-2 font-medium text-base text-ink-roast tracking-tight">
 							<span className="size-2 rounded-full bg-signal-orange" />
-							ReimburseX
+							Replevy
 						</p>
 						<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 							<bdi dir="ltr">
@@ -457,7 +457,7 @@ export function MarketingFooter() {
 				</div>
 				<p className="mt-8 border-sand-wash border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
 					<bdi dir="ltr">
-						ReimburseX · Built for startups, campuses, and distributed finance teams
+						Replevy · Built for startups, campuses, and distributed finance teams
 					</bdi>
 				</p>
 			</div>
