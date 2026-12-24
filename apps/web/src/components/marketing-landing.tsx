@@ -13,6 +13,15 @@ import { useEffect } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { MarketingHero } from "@/components/marketing-hero";
+import {
+	AnimatedEdgeTransition,
+	ExpandingPanelSection,
+	FullscreenTakeoverSection,
+	PushbackSection,
+	SeamlessBlendDivider,
+	SharedClaimBridge,
+	TypographyZoomSection,
+} from "@/components/scroll/scroll-transitions";
 import { cn } from "@/lib/utils";
 
 const PRICING_TIERS = [
@@ -508,99 +517,133 @@ export function MarketingLanding() {
 			<main id="main">
 				<MarketingHero />
 
-				{/* How It Works — Jeton Category-Coded Feature Cards (no eyebrow) */}
-				<section className="px-6 py-20" id="how-it-works">
-					<div className="mx-auto max-w-[1200px]">
-						<h2 className="scroll-reveal font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-							Three steps. <span className="text-signal-orange">One record.</span>
-						</h2>
-						<div className="mt-12 grid gap-4 md:grid-cols-3">
-							{HOW_IT_WORKS.map((step) => (
-								<div
-									className={`scroll-reveal rounded-[16px] p-6 text-ink-roast ${step.tileClass}`}
-									key={step.step}
-								>
-									<div className="flex items-center justify-between">
-										<p className={`font-medium text-[15px] ${step.accentClass}`}>
-											<bdi dir="ltr">{step.category}</bdi>
+				{/* 1. Animated Edge: diagonal seam slicing out of the hero */}
+				<AnimatedEdgeTransition>
+					<section className="bg-white px-6 py-20" id="how-it-works">
+						<div className="mx-auto max-w-[1200px]">
+							<h2 className="scroll-reveal font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+								Three steps. <span className="text-signal-orange">One record.</span>
+							</h2>
+							<div className="mt-12 grid gap-4 md:grid-cols-3">
+								{HOW_IT_WORKS.map((step) => (
+									<div
+										className={`scroll-reveal rounded-[16px] p-6 text-ink-roast ${step.tileClass}`}
+										key={step.step}
+									>
+										<div className="flex items-center justify-between">
+											<p className={`font-medium text-[15px] ${step.accentClass}`}>
+												<bdi dir="ltr">{step.category}</bdi>
+											</p>
+											<p className="font-mono text-[15px] text-ink-roast/55">
+												<bdi dir="ltr">{step.step}</bdi>
+											</p>
+										</div>
+										<h3 className="mt-12 font-display font-medium text-[20px] leading-[1.25]">
+											{step.title}
+										</h3>
+										<p className="mt-3 text-[15px] text-ink-roast/80 leading-[1.5]">
+											{step.body}
 										</p>
-										<p className="font-mono text-[15px] text-ink-roast/55">
-											<bdi dir="ltr">{step.step}</bdi>
-										</p>
 									</div>
-									<h3 className="mt-12 font-display font-medium text-[20px] leading-[1.25]">
-										{step.title}
-									</h3>
-									<p className="mt-3 text-[15px] text-ink-roast/80 leading-[1.5]">
-										{step.body}
-									</p>
-								</div>
-							))}
-						</div>
-					</div>
-				</section>
-
-				{/* Feature A — left text, right visual: sealed banking snapshot. */}
-				<section className="mx-auto max-w-[1200px] px-6 py-20">
-					<div className="grid items-center gap-10 lg:grid-cols-2">
-						<div className="scroll-reveal">
-							<h3 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-								Sealed at <span className="text-signal-orange">submission.</span>
-							</h3>
-							<p className="mt-5 max-w-md text-[15px] text-ink-roast/80 leading-[1.5]">
-								Bank details are encrypted at rest, then frozen into the report the
-								moment it is submitted — so an approved figure can never change
-								afterward. Receipts preview beside the expense they belong to, visible
-								only to people in your workspace.
-							</p>
-							<p className="mt-6 flex items-center gap-2 text-[14px] text-signal-orange tracking-[0.03em]">
-								<LockIcon aria-hidden="true" className="size-4 text-signal-orange" />
-								<Link
-									className="rounded-[8px] p-1 underline underline-offset-4 hover:bg-primary/[0.05]"
-									href="/legal/privacy-policy"
-								>
-									How your data is handled
-								</Link>
-							</p>
-						</div>
-						<div className="scroll-reveal rounded-[16px] bg-citrus-wash p-8">
-							<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-								<p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-									<bdi dir="ltr">Report #128 — Banking snapshot</bdi>
-								</p>
-								<dl className="mt-6 space-y-4 font-mono text-ink-roast text-sm">
-									<div className="flex items-baseline justify-between gap-4 border-sand-wash border-b pb-3">
-										<dt className="text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-											Account holder
-										</dt>
-										<dd>
-											<bdi dir="ltr">A. Rao</bdi>
-										</dd>
-									</div>
-									<div className="flex items-baseline justify-between gap-4 border-sand-wash border-b pb-3">
-										<dt className="text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-											Status
-										</dt>
-										<dd className="text-emerald-green">
-											<bdi dir="ltr">Sealed</bdi>
-										</dd>
-									</div>
-									<div className="flex items-baseline justify-between gap-4">
-										<dt className="text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-											Sealed at
-										</dt>
-										<dd>
-											<bdi dir="ltr">Submission · 09:41 IST</bdi>
-										</dd>
-									</div>
-								</dl>
+								))}
 							</div>
 						</div>
-					</div>
-				</section>
+					</section>
+				</AnimatedEdgeTransition>
 
-				{/* Feature B — right text, left visual: the audit trail. */}
-				<section className="mx-auto max-w-[1200px] px-6 py-20">
+				{/* 3. Expanding Panel: MCP Agent Filing ("Zero AI inside") */}
+				<ExpandingPanelSection>
+					<section className="bg-ink-roast px-6 py-24 text-white">
+						<div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-12">
+							<div className="lg:col-span-7">
+								<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
+									Runs on Claude, Cursor &amp; ChatGPT.{" "}
+									<span className="text-signal-orange">Zero AI inside.</span>
+								</h2>
+								<p className="mt-6 max-w-xl text-[20px] text-white/80 leading-[1.4]">
+									Connect any agent in one click via Universal Browser Device Auth and 13
+									typed Streamable HTTP MCP tools.
+								</p>
+							</div>
+							<div className="rounded-[16px] bg-white/10 p-6 backdrop-blur-md lg:col-span-5">
+								<p className="font-mono text-[15px] text-signal-orange">
+									POST /api/mcp
+								</p>
+								<ul className="mt-4 space-y-2.5 font-mono text-[15px] text-white/90">
+									<li>01 · create_expense_report</li>
+									<li>02 · add_expense_to_report</li>
+									<li>03 · audit_pending_claims</li>
+									<li>04 · review_expense_report</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+				</ExpandingPanelSection>
+
+				{/* 4. Typography Zoom: Global Multi-Currency & 7 Languages */}
+				<TypographyZoomSection
+					headline="30+ Currencies"
+					subline="7 languages · Live ECB/FX rates locked at submission"
+				/>
+
+				{/* 5. Pushback Effect + 2. Shared Elements Bridge: Banking -> Audit */}
+				<PushbackSection>
+					<section className="mx-auto max-w-[1200px] px-6 py-20">
+						<div className="grid items-center gap-10 lg:grid-cols-2">
+							<div className="scroll-reveal">
+								<h3 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+									Sealed at <span className="text-signal-orange">submission.</span>
+								</h3>
+								<p className="mt-5 max-w-md text-[15px] text-ink-roast/80 leading-[1.5]">
+									Bank details are encrypted at rest, then frozen into the report the
+									moment it is submitted — so an approved figure can never change
+									afterward.
+								</p>
+								<p className="mt-6 flex items-center gap-2 text-[15px] text-signal-orange">
+									<LockIcon aria-hidden="true" className="size-4 text-signal-orange" />
+									<Link
+										className="rounded-[8px] p-1 underline underline-offset-4 hover:bg-primary/[0.05]"
+										href="/legal/privacy-policy"
+									>
+										How your data is handled
+									</Link>
+								</p>
+							</div>
+							<SharedClaimBridge>
+								<div className="rounded-[16px] bg-citrus-wash p-8">
+									<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+										<p className="font-mono text-[15px] text-muted-foreground">
+											<bdi dir="ltr">Report #128 — Banking snapshot</bdi>
+										</p>
+										<dl className="mt-6 space-y-4 font-mono text-[15px] text-ink-roast">
+											<div className="flex items-baseline justify-between gap-4 border-sand-wash border-b pb-3">
+												<dt className="text-muted-foreground">Account holder</dt>
+												<dd>
+													<bdi dir="ltr">A. Rao</bdi>
+												</dd>
+											</div>
+											<div className="flex items-baseline justify-between gap-4 border-sand-wash border-b pb-3">
+												<dt className="text-muted-foreground">Status</dt>
+												<dd className="text-emerald-green">
+													<bdi dir="ltr">Sealed</bdi>
+												</dd>
+											</div>
+											<div className="flex items-baseline justify-between gap-4">
+												<dt className="text-muted-foreground">Sealed at</dt>
+												<dd>
+													<bdi dir="ltr">Submission · 09:41 IST</bdi>
+												</dd>
+											</div>
+										</dl>
+									</div>
+								</div>
+							</SharedClaimBridge>
+						</div>
+					</section>
+				</PushbackSection>
+
+				{/* Audit Trail gliding in below Pushback */}
+				<section className="relative z-20 mx-auto max-w-[1200px] bg-white px-6 py-20">
 					<div className="grid items-center gap-10 lg:grid-cols-2">
 						<div className="scroll-reveal order-2 rounded-[16px] bg-white p-8 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)] lg:order-1">
 							<p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
@@ -648,6 +691,56 @@ export function MarketingLanding() {
 						</div>
 					</div>
 				</section>
+
+				{/* 6. Full-Screen Takeover: Live Ledger Showcase before Pricing */}
+				<FullscreenTakeoverSection>
+					<section className="bg-linen-blush px-6 py-20">
+						<div className="mx-auto max-w-[1200px]">
+							<div className="flex flex-wrap items-end justify-between gap-6">
+								<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+									One ledger.{" "}
+									<span className="text-signal-orange">Zero spreadsheets.</span>
+								</h2>
+								<Link
+									className="inline-flex items-center gap-2 font-medium text-[15px] text-signal-orange underline underline-offset-4"
+									href="/auth"
+								>
+									Try live demo workspace
+									<ArrowRightIcon className="size-4" />
+								</Link>
+							</div>
+							<div className="mt-10 grid gap-4 sm:grid-cols-3">
+								<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+									<p className="font-mono text-[15px] text-muted-foreground">
+										USD → INR Live FX
+									</p>
+									<p className="mt-3 font-display font-medium text-[20px] text-ink-roast">
+										$49.00 → ₹4,140.50
+									</p>
+								</div>
+								<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+									<p className="font-mono text-[15px] text-muted-foreground">
+										GSTIN Mod-36 Guard
+									</p>
+									<p className="mt-3 font-display font-medium text-[20px] text-emerald-green">
+										Verified · No duplicates
+									</p>
+								</div>
+								<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
+									<p className="font-mono text-[15px] text-muted-foreground">
+										Settlement
+									</p>
+									<p className="mt-3 font-display font-medium text-[20px] text-cobalt-blue">
+										Instant UPI QR &amp; UTR
+									</p>
+								</div>
+							</div>
+						</div>
+					</section>
+				</FullscreenTakeoverSection>
+
+				{/* 7. Seamless Blend */}
+				<SeamlessBlendDivider />
 
 				{/* Pricing preview */}
 				<section className="bg-white px-6 py-20" id="pricing-preview">

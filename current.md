@@ -567,3 +567,24 @@
   - `bun run check`: 9/9 tasks passed.
   - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per user's localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 19 — 7 Scroll-Choreography Section Transitions on Landing
+
+- **Why**:
+  1. Replace flat horizontal section dividers with 7 intentional, scroll-driven transitions (`useScroll`, `useTransform`, `useSpring`) that guide visitors smoothly through Replevy's complete product story.
+- **How Implemented**:
+  - **Scroll Transitions Toolkit (`apps/web/src/components/scroll/scroll-transitions.tsx`)**:
+    1. `AnimatedEdgeTransition`: Diagonal architectural skew/elevation scrub slicing out of the Hero.
+    2. `SharedClaimBridge`: Traveling Report `#128` snapshot bridging between sections.
+    3. `ExpandingPanelSection`: Inset rounded panel (`scale: 0.86 -> 1`, `radius: 32px -> 0px`) expanding to full bleed.
+    4. `TypographyZoomSection`: Sticky scroll stage zooming `"30+ Currencies"` (`scale: 1 -> 10`) until it dissolves into the next section.
+    5. `PushbackSection`: Receding scale/opacity depth transition as the Audit Trail glides up.
+    6. `FullscreenTakeoverSection`: Framed live workspace ledger expanding to viewport width before Pricing.
+    7. `SeamlessBlendDivider`: Soft atmospheric Linen Blush mist dissolving between Pricing, FAQ, and Closing CTA.
+  - **Landing Integration (`apps/web/src/components/marketing-landing.tsx`)**: Wired all 7 transitions with new **13-Tool MCP / Zero-AI Agent**, **30+ Currencies**, and **Live Ledger Takeover** showcase sections.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per user's localhost workflow).
+  - Committed locally.
