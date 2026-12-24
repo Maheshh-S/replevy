@@ -46,6 +46,22 @@ export const preSpendRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
+			if (input.costCenterId) {
+				const costUnit = await ctx.db.costUnit.findFirst({
+					where: {
+						id: input.costCenterId,
+						organizationId: ctx.organizationId,
+					},
+					select: { id: true },
+				});
+				if (!costUnit) {
+					throw new TRPCError({
+						code: "FORBIDDEN",
+						message: "Cost centre does not belong to this workspace.",
+					});
+				}
+			}
+
 			const created = await ctx.db.preSpendRequest.create({
 				data: {
 					organizationId: ctx.organizationId,
@@ -86,6 +102,25 @@ export const preSpendRouter = createTRPCRouter({
 				throw new TRPCError({
 					code: "NOT_FOUND",
 					message: "Pre-spend request not found.",
+				});
+			}
+			if (existing.status !== PreSpendStatus.PENDING) {
+				throw new TRPCError({
+					code: "BAD_REQUEST",
+					message: "Only PENDING pre-spend requests can be reviewed.",
+				});
+			}
+			const orgSettings = await ctx.db.settings.findUnique({
+				where: { organizationId: ctx.organizationId },
+				select: { preventSelfApproval: true },
+			});
+			if (
+				(orgSettings?.preventSelfApproval ?? true) &&
+				existing.requesterId === ctx.session.user.id
+			) {
+				throw new TRPCError({
+					code: "FORBIDDEN",
+					message: "You cannot review your own pre-spend request.",
 				});
 			}
 			const updated = await ctx.db.preSpendRequest.update({

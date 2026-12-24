@@ -55,7 +55,14 @@ export async function GET(req: Request) {
 	if (connectSession.status === "PENDING") {
 		return NextResponse.json(
 			{ status: "pending" },
-			{ status: 200, headers: CORS_HEADERS },
+			{
+				status: 200,
+				headers: {
+					...CORS_HEADERS,
+					"Cache-Control": "no-store, max-age=0",
+					Pragma: "no-cache",
+				},
+			},
 		);
 	}
 
@@ -105,6 +112,13 @@ export async function GET(req: Request) {
 			organizationId: connectSession.organizationId,
 			organizationName: org?.name ?? "ReimburseX Workspace",
 		},
-		{ status: 200, headers: CORS_HEADERS },
+		{
+			status: 200,
+			headers: {
+				...CORS_HEADERS,
+				"Cache-Control": "no-store, max-age=0",
+				Pragma: "no-cache",
+			},
+		},
 	);
 }

@@ -56,6 +56,10 @@ const config = {
 						value: "camera=(), microphone=(), geolocation=()",
 					},
 					{
+						key: "Strict-Transport-Security",
+						value: "max-age=31536000; includeSubDomains",
+					},
+					{
 						key: "Content-Security-Policy-Report-Only",
 						value:
 							"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https://drive.google.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
@@ -65,12 +69,7 @@ const config = {
 		];
 	},
 	images: {
-		remotePatterns: [
-			{
-				protocol: "https",
-				hostname: "*", // Allow images from all domains
-			},
-		],
+		remotePatterns: [],
 	},
 	experimental: {
 		optimizePackageImports: [

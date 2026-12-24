@@ -1,8 +1,32 @@
 import { NextResponse } from "next/server";
 import { getCurrentSession } from "@/server/better-auth/session";
 import { createOAuthAuthorizationCode } from "@/server/mcp/auth";
+import { isSameOriginRequest } from "@/server/shared/csrf";
+
+function isAllowedOAuthRedirectUri(rawUri: string): boolean {
+	try {
+		const parsed = new URL(rawUri);
+		if (
+			parsed.protocol === "https:" ||
+			parsed.protocol === "cursor:" ||
+			parsed.protocol === "vscode:"
+		) {
+			return true;
+		}
+		if (parsed.protocol === "http:") {
+			return parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+		}
+		return false;
+	} catch {
+		return false;
+	}
+}
 
 export async function POST(req: Request) {
+	if (!isSameOriginRequest(req)) {
+		return NextResponse.json({ error: "invalid_origin" }, { status: 403 });
+	}
+
 	const session = await getCurrentSession();
 	if (!session?.user || !session.session.activeOrganizationId) {
 		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -14,14 +38,7 @@ export async function POST(req: Request) {
 	const state = String(form.get("state") ?? "");
 	const codeChallenge = String(form.get("code_challenge") ?? "");
 
-	const isValidRedirect =
-		redirectUri.startsWith("https://") ||
-		redirectUri.startsWith("http://localhost") ||
-		redirectUri.startsWith("http://127.0.0.1") ||
-		redirectUri.startsWith("cursor://") ||
-		redirectUri.startsWith("vscode://");
-
-	if (!isValidRedirect || !codeChallenge) {
+	if (!isAllowedOAuthRedirectUri(redirectUri) || !codeChallenge) {
 		return NextResponse.json({ error: "invalid_request" }, { status: 400 });
 	}
 

@@ -4,6 +4,7 @@ import { encrypt } from "@/lib/banking/cryptic";
 import { getCurrentSession } from "@/server/better-auth/session";
 import { db } from "@/server/db";
 import { createMcpToken } from "@/server/mcp/auth";
+import { isSameOriginRequest } from "@/server/shared/csrf";
 
 const approveSchema = z.object({
 	pairCode: z.string().min(4).max(32),
@@ -11,6 +12,20 @@ const approveSchema = z.object({
 });
 
 export async function POST(req: Request) {
+	if (!isSameOriginRequest(req)) {
+		return NextResponse.json(
+			{ error: "Cross-origin authorization requests are not permitted" },
+			{ status: 403 },
+		);
+	}
+	const contentType = req.headers.get("content-type") ?? "";
+	if (!contentType.includes("application/json")) {
+		return NextResponse.json(
+			{ error: "Content-Type must be application/json" },
+			{ status: 415 },
+		);
+	}
+
 	const session = await getCurrentSession();
 	if (!session) {
 		return NextResponse.json(

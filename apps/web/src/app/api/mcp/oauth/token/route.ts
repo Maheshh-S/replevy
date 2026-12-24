@@ -1,9 +1,45 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { env } from "@/env";
 import {
 	createMcpToken,
 	verifyOAuthAuthorizationCode,
 } from "@/server/mcp/auth";
+
+const CONSUMED_CODES = new Map<string, number>();
+
+async function consumeAuthorizationCodeOnce(code: string): Promise<boolean> {
+	const codeHash = crypto.createHash("sha256").update(code).digest("hex");
+
+	if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
+		try {
+			const res = await fetch(
+				`${env.UPSTASH_REDIS_REST_URL}/set/oauth_code:${codeHash}/1/EX/600/NX`,
+				{
+					method: "POST",
+					headers: {
+						Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`,
+					},
+					signal: AbortSignal.timeout(2500),
+				},
+			);
+			if (res.ok) {
+				const data = (await res.json()) as { result?: string | null };
+				return data.result === "OK";
+			}
+		} catch {
+			// Fall back to process memory when Redis is unavailable
+		}
+	}
+
+	const now = Date.now();
+	for (const [k, exp] of CONSUMED_CODES.entries()) {
+		if (exp < now) CONSUMED_CODES.delete(k);
+	}
+	if (CONSUMED_CODES.has(codeHash)) return false;
+	CONSUMED_CODES.set(codeHash, now + 600_000);
+	return true;
+}
 
 export async function POST(req: Request) {
 	const contentType = req.headers.get("content-type") ?? "";
@@ -38,7 +74,14 @@ export async function POST(req: Request) {
 		.update(codeVerifier)
 		.digest("base64url");
 
-	if (computedChallenge !== verifiedCode.codeChallenge) {
+	const a = Buffer.from(computedChallenge);
+	const b = Buffer.from(verifiedCode.codeChallenge);
+	if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+		return NextResponse.json({ error: "invalid_grant" }, { status: 400 });
+	}
+
+	const unused = await consumeAuthorizationCodeOnce(code);
+	if (!unused) {
 		return NextResponse.json({ error: "invalid_grant" }, { status: 400 });
 	}
 
@@ -47,10 +90,18 @@ export async function POST(req: Request) {
 		verifiedCode.organizationId,
 	);
 
-	return NextResponse.json({
-		access_token: accessToken,
-		token_type: "Bearer",
-		expires_in: 60 * 60 * 24 * 30,
-		scope: "mcp:tools mcp:read mcp:write",
-	});
+	return NextResponse.json(
+		{
+			access_token: accessToken,
+			token_type: "Bearer",
+			expires_in: 60 * 60 * 24 * 30,
+			scope: "mcp:tools mcp:read mcp:write",
+		},
+		{
+			headers: {
+				"Cache-Control": "no-store, max-age=0",
+				Pragma: "no-cache",
+			},
+		},
+	);
 }

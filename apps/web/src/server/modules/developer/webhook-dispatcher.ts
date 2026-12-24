@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import type { PrismaClient } from "@reimbursex/db";
-import { isSafeExternalUrl } from "@/server/shared/url-safety";
+import { assertSafeExternalUrlAsync } from "@/server/shared/url-safety";
 
 export type WebhookEventName =
 	| "report.submitted"
@@ -44,7 +44,7 @@ export async function dispatchOrgEventWebhooks(
 
 	await Promise.allSettled(
 		endpoints.map(async (ep) => {
-			if (!isSafeExternalUrl(ep.url).ok) return;
+			if (!(await assertSafeExternalUrlAsync(ep.url)).ok) return;
 			const signature = crypto
 				.createHmac("sha256", ep.secret)
 				.update(`${timestamp}.${body}`)
@@ -54,6 +54,7 @@ export async function dispatchOrgEventWebhooks(
 			try {
 				const res = await fetch(ep.url, {
 					method: "POST",
+					redirect: "error",
 					headers: {
 						"Content-Type": "application/json",
 						"X-Replevy-Event": input.event,

@@ -608,3 +608,23 @@
   - `bun run check`: 9/9 tasks passed.
   - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 21 — Cybersecurity Audit Fixes: SSRF, CSRF, OAuth 2.1, Pre-Spend Authz & Headers
+
+- **Why**:
+  1. Remediate SSRF, CSRF, OAuth 2.1 redirect/replay, Pre-Spend cross-tenant IDOR & self-approval, and Next.js image proxy vulnerabilities identified during full security review.
+- **How Implemented**:
+  - **SSRF Hardening (`apps/web/src/server/shared/url-safety.ts`, `webhook-dispatcher.ts`, `report-guards.ts`)**: Added `isPrivateOrReservedIp()` (blocking IPv4-mapped IPv6 `::ffff:...`, hex/decimal/octal IPs, CGNAT `100.64.0.0/10`, and `.localhost` subdomains), `assertSafeExternalUrlAsync()` with `dns.lookup` verification, and `redirect: "error"` on outbound webhook `fetch()` calls.
+  - **CSRF & OAuth 2.1 / Device-Auth Hardening (`apps/web/src/server/shared/csrf.ts`, `api/mcp/connect/approve/route.ts`, `poll/route.ts`, `api/mcp/oauth/authorize/route.ts`, `token/route.ts`)**:
+    - Added `isSameOriginRequest(req)` on cookie-authenticated `POST` routes and enforced `application/json` on `approve/route.ts`.
+    - Replaced `startsWith("http://localhost")` with strict `new URL(redirectUri)` hostname validation.
+    - Enforced single-use OAuth authorization code consumption (Redis `SET NX EX` + in-memory fallback), `crypto.timingSafeEqual` for PKCE verification, and `Cache-Control: no-store, max-age=0` on token responses.
+  - **Pre-Spend Authorization (`apps/web/src/server/api/routers/pre-spend.ts`)**: Verified `costCenterId` belongs to `ctx.organizationId` in `create`, and enforced `PENDING` state plus `Settings.preventSelfApproval` in `review`.
+  - **Next.js Security Headers & Image Proxy Lockdown (`apps/web/next.config.js`)**: Added `Strict-Transport-Security: max-age=31536000; includeSubDomains` and removed wildcard `hostname: "*"` from `images.remotePatterns`.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed.
+  - `bun run test`: 650/650 tests passed across 65 test files (skipped `next build` per localhost workflow).
+  - Committed locally.
