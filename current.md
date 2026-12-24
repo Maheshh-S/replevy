@@ -588,3 +588,23 @@
   - `bun run check`: 9/9 tasks passed.
   - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per user's localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 20 — Interactive Homepage Overhaul & 4-Column Replevy Footer
+
+- **Why**:
+  1. Remove the broken scroll voids (`135vh` zoom stage, `skewY` tilt, `scale` wrappers) that distorted spacing and left half-empty sections.
+  2. Replace thin placeholder cards with interactive product showcases and fix the cluttered single-row footer shown in user review.
+- **How Implemented**:
+  - **Scroll Cleanup (`apps/web/src/components/scroll/scroll-transitions.tsx`)**: Replaced layout-distorting scroll wrappers with clean, geometry-preserving `SectionReveal` (`whileInView` fade + subtle `16px` rise).
+  - **Interactive Homepage (`apps/web/src/components/marketing-landing.tsx`)**:
+    - **Product Bento**: Interactive `USD / EUR / GBP → INR` FX preview card, live Cost Centre budget progress bar + Mod-36 GSTIN check card, and UPI QR + UTR settlement card.
+    - **Interactive MCP Showcase**: Ink Roast showcase with clickable prompt tabs (`File Travel Claim`, `Audit Pending Claims`, `Check Budget Cap`) displaying live tool sequences and workspace results.
+    - **Interactive 4-Stage Lifecycle**: Clickable stages (`01 Pre-Spend Approval`, `02 Sealed Banking Snapshot`, `03 Attributed Audit Trail`, `04 Revocable Auditor Link`) updating a live preview panel.
+    - **7-Language Strip + 4-Tier Pricing Grid + FAQ + Closing CTA**: Tight vertical rhythm and full product clarity.
+    - **4-Column `MarketingFooter`**: Uses bespoke `<BrandLogo />` (`Reciprocal Ledger Fold`) and 4 organized columns (`Product`, `Developers`, `Tools & Use Cases`, `Company`).
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per localhost workflow).
+  - Committed locally.

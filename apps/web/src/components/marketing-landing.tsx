@@ -3,25 +3,21 @@
 import { buttonVariants } from "@reimbursex/ui";
 import {
 	ArrowRightIcon,
+	CheckCircle2Icon,
 	CheckIcon,
+	GlobeIcon,
 	LockIcon,
-	ReceiptIcon,
+	QrCodeIcon,
 	ShieldCheckIcon,
+	TerminalIcon,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { MarketingHero } from "@/components/marketing-hero";
-import {
-	AnimatedEdgeTransition,
-	ExpandingPanelSection,
-	FullscreenTakeoverSection,
-	PushbackSection,
-	SeamlessBlendDivider,
-	SharedClaimBridge,
-	TypographyZoomSection,
-} from "@/components/scroll/scroll-transitions";
+import { SectionReveal } from "@/components/scroll/scroll-transitions";
 import { cn } from "@/lib/utils";
 
 const PRICING_TIERS = [
@@ -30,12 +26,12 @@ const PRICING_TIERS = [
 		price: "₹0",
 		period: "/month",
 		seats: "Up to 10 members",
-		description: "For student clubs, fests, and teams finding their footing.",
+		description: "For student clubs, fests, and early teams.",
 		features: [
-			"Unlimited INR expense reports",
-			"Receipt uploads and previews",
-			"Cost centre tracking",
-			"Full report history",
+			"Unlimited multi-currency reports",
+			"S3 receipt uploads & inline previews",
+			"Cost centre tracking & UPI QR",
+			"13-tool MCP server access",
 		],
 		cta: "Start free",
 		href: "/auth",
@@ -46,12 +42,12 @@ const PRICING_TIERS = [
 		price: "₹999",
 		period: "/month",
 		seats: "Up to 25 seats",
-		description: "For small finance teams that review claims every week.",
+		description: "For finance teams reviewing claims every week.",
 		features: [
 			"Everything in Starter",
-			"Cost centre budgets with caps",
-			"Duplicate claim and GSTIN checks",
-			"Slack and Discord alerts",
+			"Cost centre budget caps & pre-spend",
+			"Duplicate claim & GSTIN Mod-36 checks",
+			"Slack and Discord webhook alerts",
 		],
 		cta: "Start 14-day trial",
 		href: "/auth",
@@ -62,11 +58,11 @@ const PRICING_TIERS = [
 		price: "₹2,499",
 		period: "/month",
 		seats: "Up to 50 seats",
-		description: "For organizations with several departments and approvers.",
+		description: "For organizations with multiple departments.",
 		features: [
 			"Everything in Growth",
 			"Domain auto-join for your team",
-			"Reimbursement tracking to paid",
+			"UTR & Razorpay payout references",
 			"CSV and PDF audit exports",
 		],
 		cta: "Start 14-day trial",
@@ -78,11 +74,11 @@ const PRICING_TIERS = [
 		price: "₹6,999",
 		period: "/month",
 		seats: "Up to 100 seats",
-		description: "For multi-club campuses and multi-department organizations.",
+		description: "For multi-club campuses and large finance teams.",
 		features: [
 			"Everything in Business",
-			"Higher API and integration limits",
-			"Sealed submission snapshots",
+			"Higher API & MCP rate limits",
+			"Sealed AES-256-GCM snapshots",
 			"Priority onboarding",
 		],
 		cta: "Talk to us",
@@ -91,124 +87,118 @@ const PRICING_TIERS = [
 	},
 ];
 
-export function MarketingNavbar({
-	tone: _tone = "default",
-}: {
-	/**
-	 * v2b: "on-light" is the landing nav (white chrome, Signal Orange
-	 * Sign-in pill). Default is unchanged for every other marketing page.
-	 * The retired v2 "on-dark" tone was removed with the light flip.
-	 */
-	tone?: "default" | "on-light";
-}) {
-	const linkClass =
-		"text-muted-foreground transition-colors hover:text-foreground";
-	return (
-		<header className="sticky top-0 z-30 bg-white/85 backdrop-blur-[20px]">
-			<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
-				<Link href="/welcome">
-					<BrandLogo />
-				</Link>
-				<nav className="flex items-center gap-5 text-[15px] sm:gap-7">
-					<Link
-						className={`hidden sm:inline ${linkClass}`}
-						href="/welcome#how-it-works"
-					>
-						Features
-					</Link>
-					<Link className={linkClass} href="/docs">
-						Docs
-					</Link>
-					<Link className={linkClass} href="/pricing">
-						Pricing
-					</Link>
-					<LocaleSwitcher className="hidden rounded-[16px] px-3 py-1.5 text-carbon-black md:inline-flex" />
-					<Link
-						className={cn(
-							buttonVariants({ size: "sm" }),
-							"rounded-[84px] border-signal-orange bg-signal-orange px-4 text-[15px] text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white",
-						)}
-						href="/auth"
-					>
-						Sign in
-					</Link>
-				</nav>
-			</div>
-		</header>
-	);
-}
+const FX_SAMPLES = [
+	{ code: "USD", orig: "$49.00", rate: "84.50", inr: "₹4,140.50" },
+	{ code: "EUR", orig: "€45.00", rate: "91.50", inr: "₹4,117.50" },
+	{ code: "GBP", orig: "£38.00", rate: "108.00", inr: "₹4,104.00" },
+];
 
-export function PricingSection() {
-	return (
-		<section className="mx-auto max-w-[1200px] px-6 pb-20" id="pricing">
-			<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-				{PRICING_TIERS.map((tier) => (
-					<div
-						className={`flex flex-col justify-between rounded-[16px] p-6 ${
-							tier.highlighted
-								? "bg-primary/[0.05] shadow-[0_8px_24px_0_rgba(247,59,32,0.1)]"
-								: "bg-white shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]"
-						}`}
-						key={tier.name}
-					>
-						<div>
-							<h3
-								className={`font-medium text-[33px] leading-[1.2] tracking-[0.01em] ${
-									tier.highlighted ? "text-signal-orange" : "text-ink-roast"
-								}`}
-							>
-								{tier.name}
-							</h3>
-							<div className="mt-5 flex items-baseline gap-1.5">
-								<bdi
-									className="font-medium text-[44px] text-ink-roast tabular-nums leading-[1.1] tracking-[0.01em]"
-									dir="ltr"
-								>
-									{tier.price}
-								</bdi>
-								<span className="text-muted-foreground text-xs">{tier.period}</span>
-							</div>
-							<p className="mt-3 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-								<bdi dir="ltr">{tier.seats}</bdi>
-							</p>
-							<p className="mt-3 text-muted-foreground text-sm leading-relaxed">
-								{tier.description}
-							</p>
-							<ul className="mt-6 divide-y divide-border border-border border-y">
-								{tier.features.map((feat) => (
-									<li className="flex items-start gap-2 py-2 text-sm" key={feat}>
-										<CheckIcon
-											aria-hidden="true"
-											className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-										/>
-										<span>{feat}</span>
-									</li>
-								))}
-							</ul>
-						</div>
-						<Link
-							className={
-								tier.highlighted
-									? cn(
-											buttonVariants({ size: "lg" }),
-											"mt-6 w-full border-signal-orange bg-signal-orange text-white hover:border-signal-orange/85 hover:bg-signal-orange/90 hover:text-white",
-										)
-									: buttonVariants({
-											className: "mt-6 w-full",
-											size: "lg",
-											variant: "outline",
-										})
-							}
-							href={tier.href}
-						>
-							{tier.cta}
-						</Link>
-					</div>
-				))}
-			</div>
-		</section>
-	);
-}
+const MCP_DEMOS = [
+	{
+		id: "file",
+		tab: "File Travel Claim",
+		prompt:
+			"Create a draft report for my 290 km Bengaluru–Mysuru round trip and 2 days of meal allowance under GDGoC.",
+		tool: "create_expense_report → add_expense_to_report → submit_expense_report",
+		resultTitle: "Report #132 submitted · ₹5,080.00",
+		resultMeta: [
+			"Distance: 290 km × ₹12.00/km = ₹3,480.00",
+			"Meals: 2 days × ₹800.00/day = ₹1,600.00",
+			"Cost Centre: GDGoC VVIET · Within cap",
+		],
+	},
+	{
+		id: "audit",
+		tab: "Audit Pending Claims",
+		prompt:
+			"Scan all pending claims for duplicate receipts, missing GST invoices, or cost centre overruns.",
+		tool: "audit_pending_claims({ workspace: 'vistara-vviet' })",
+		resultTitle: "4 claims audited · 1 flag raised",
+		resultMeta: [
+			"3 claims verified (GSTIN Mod-36 checksum valid)",
+			"1 flagged: #129 missing receipt above ₹500 threshold",
+			"Zero duplicate amounts detected",
+		],
+	},
+	{
+		id: "budget",
+		tab: "Check Budget Cap",
+		prompt:
+			"Check remaining budget for Stage & Sound before submitting a ₹14,500 pre-spend request.",
+		tool: "check_budget_status → request_pre_spend",
+		resultTitle: "Pre-Spend #PS-41 created · PENDING",
+		resultMeta: [
+			"Cost Centre remaining: ₹32,400.00 / ₹50,000.00",
+			"Status: Queued for Treasurer approval",
+			"Auto-converts to report on approval",
+		],
+	},
+];
+
+const LIFECYCLE_STAGES = [
+	{
+		id: "prespend",
+		step: "01",
+		title: "Pre-Spend Approval",
+		summary:
+			"Approve travel or event budgets before money is spent, then convert approved requests directly into claims.",
+		badge: "PENDING → APPROVED",
+		rows: [
+			{ label: "Request", value: "Stage & Sound PA Rental" },
+			{ label: "Estimated", value: "₹14,500.00 INR" },
+			{ label: "Cost Centre", value: "Gravviety Cultural Club" },
+		],
+	},
+	{
+		id: "banking",
+		step: "02",
+		title: "Sealed Banking Snapshot",
+		summary:
+			"UPI IDs and bank details are encrypted with AES-256-GCM and frozen into the report at submission.",
+		badge: "AES-256-GCM SEALED",
+		rows: [
+			{ label: "Payee", value: "Meera Nair" },
+			{ label: "UPI Handle", value: "meeranair@okhdfcbank" },
+			{ label: "Sealed At", value: "Submission · 09:41 IST" },
+		],
+	},
+	{
+		id: "audit",
+		step: "03",
+		title: "Attributed Audit Trail",
+		summary:
+			"Every edit, approval, revision request, and payout reference is timestamped and attributed to its actor.",
+		badge: "IMMUTABLE LOG",
+		rows: [
+			{ label: "09:41 IST", value: "Ananya R · SUBMITTED #128" },
+			{ label: "11:02 IST", value: "Rohan K · ACCEPTED #128" },
+			{ label: "16:20 IST", value: "Meera S · PAID · UTR 4329182" },
+		],
+	},
+	{
+		id: "share",
+		step: "04",
+		title: "Revocable Auditor Link",
+		summary:
+			"Share a read-only HMAC-signed report URL with external faculty or auditors without creating an extra seat.",
+		badge: "READ-ONLY LINK",
+		rows: [
+			{ label: "Endpoint", value: "/r/hmac-verified-token" },
+			{ label: "Access", value: "Read-only · Receipts included" },
+			{ label: "Control", value: "Revocable anytime" },
+		],
+	},
+];
+
+const SUPPORTED_LOCALES = [
+	{ code: "EN", name: "English" },
+	{ code: "HI", name: "हिन्दी" },
+	{ code: "DE", name: "Deutsch" },
+	{ code: "ES", name: "Español" },
+	{ code: "FR", name: "Français" },
+	{ code: "JA", name: "日本語" },
+	{ code: "AR", name: "العربية (RTL)" },
+];
 
 const FAQ_ITEMS = [
 	{
@@ -254,258 +244,283 @@ const STRUCTURED_DATA = {
 			url: "https://reimbursex.maheshs.tech",
 			description:
 				"Multi-currency expense and reimbursement platform powered by a 13-tool Streamable HTTP MCP server, pre-spend approvals, cost centre budgets, and UPI QR payouts.",
-			keywords:
-				"Replevy, expense management, MCP server, multi-currency expense reports, cost centre budgets, GSTIN verification",
-			featureList: [
-				"13-tool Streamable HTTP MCP server for Claude, Cursor, and ChatGPT",
-				"Multi-currency conversion across 30+ currencies fixed at submission",
-				"Seven languages including Arabic RTL",
-				"Pre-spend approvals, cost centre budgets, and duplicate / GSTIN checks",
-				"AES-256-GCM encrypted bank details sealed at submission",
-				"UPI QR settlements and revocable audit share links",
-			],
-			offers: [
-				{
-					"@type": "Offer",
-					name: "Starter",
-					price: "0",
-					priceCurrency: "INR",
-				},
-				{
-					"@type": "Offer",
-					name: "Growth",
-					price: "999",
-					priceCurrency: "INR",
-				},
-				{
-					"@type": "Offer",
-					name: "Business",
-					price: "2499",
-					priceCurrency: "INR",
-				},
-				{
-					"@type": "Offer",
-					name: "Scale",
-					price: "6999",
-					priceCurrency: "INR",
-				},
-			],
-		},
-		{
-			"@type": "Organization",
-			name: "Replevy",
-			url: "https://reimbursex.maheshs.tech",
-			email: "maheshdotwork@gmail.com",
-			sameAs: ["https://github.com/Maheshh-S/reimbursex"],
-			contactPoint: {
-				"@type": "ContactPoint",
-				contactType: "customer support",
-				email: "maheshdotwork@gmail.com",
-				availableLanguage: [
-					"English",
-					"Hindi",
-					"German",
-					"Spanish",
-					"French",
-					"Japanese",
-					"Arabic",
-				],
-			},
-			address: {
-				"@type": "PostalAddress",
-				addressLocality: "Mysuru",
-				addressRegion: "Karnataka",
-				addressCountry: "IN",
-			},
-		},
-		{
-			"@type": "FAQPage",
-			mainEntity: FAQ_ITEMS.map((item) => ({
-				"@type": "Question",
-				name: item.question,
-				acceptedAnswer: {
-					"@type": "Answer",
-					text: item.answer,
-				},
+			offers: PRICING_TIERS.map((tier) => ({
+				"@type": "Offer",
+				name: tier.name,
+				price: tier.price.replace(/[^\d]/g, "") || "0",
+				priceCurrency: "INR",
 			})),
 		},
 	],
 };
 
-const HOW_IT_WORKS = [
-	{
-		step: "01",
-		category: "Exchange & File",
-		title: "File in any currency",
-		body:
-			"Employees add receipts in 30+ currencies, attach GST bills, and assign a cost centre.",
-		tileClass: "bg-[#fb2d54]/[0.07]",
-		accentClass: "text-[#fb2d54]",
-	},
-	{
-		step: "02",
-		category: "Add & Guard",
-		title: "Managers review",
-		body:
-			"Approvers see the claim, policy guardrails, and full attribution — then accept, reject, or revise.",
-		tileClass: "bg-[#bcffbb]/40",
-		accentClass: "text-[#34c771]",
-	},
-	{
-		step: "03",
-		category: "Send & Settle",
-		title: "Instant UPI & books",
-		body:
-			"Finance settles approved claims via UPI QR or bank UTR and keeps one immutable audit record.",
-		tileClass: "bg-[#477ee9]/[0.08]",
-		accentClass: "text-[#477ee9]",
-	},
-];
+export function MarketingNavbar({
+	tone: _tone = "default",
+}: {
+	tone?: "default" | "on-light";
+}) {
+	const linkClass = "text-ink-roast/75 transition-colors hover:text-ink-roast";
+	return (
+		<header className="sticky top-0 z-30 border-sand-wash/60 border-b bg-white/85 backdrop-blur-[20px]">
+			<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+				<Link href="/welcome">
+					<BrandLogo />
+				</Link>
+				<nav className="flex items-center gap-5 text-[15px] sm:gap-7">
+					<Link
+						className={`hidden sm:inline ${linkClass}`}
+						href="/welcome#how-it-works"
+					>
+						Features
+					</Link>
+					<Link className={linkClass} href="/docs">
+						Docs
+					</Link>
+					<Link className={linkClass} href="/pricing">
+						Pricing
+					</Link>
+					<LocaleSwitcher className="hidden rounded-[16px] px-3 py-1.5 text-carbon-black md:inline-flex" />
+					<Link
+						className={cn(
+							buttonVariants({ size: "sm" }),
+							"rounded-[84px] border-signal-orange bg-signal-orange px-4 text-[15px] text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white",
+						)}
+						href="/auth"
+					>
+						Sign in
+					</Link>
+				</nav>
+			</div>
+		</header>
+	);
+}
 
-const AUDIT_ROWS = [
-	{ actor: "ANANYA R", action: "SUBMITTED", ref: "#128", when: "09:41" },
-	{ actor: "ROHAN K", action: "ACCEPTED", ref: "#127", when: "11:02" },
-	{ actor: "MEERA S", action: "MARKED PAID", ref: "#126", when: "16:20" },
-];
+export function PricingSection() {
+	return (
+		<section className="mx-auto max-w-[1200px] px-6 py-16" id="pricing">
+			<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+				{PRICING_TIERS.map((tier) => (
+					<div
+						className={cn(
+							"flex flex-col justify-between rounded-[16px] p-6",
+							tier.highlighted
+								? "border border-signal-orange/30 bg-primary/[0.04] shadow-[0_8px_24px_0_rgba(247,59,32,0.1)]"
+								: "border border-sand-wash/70 bg-white shadow-[0_-4px_16px_0_rgba(0,0,0,0.04)]",
+						)}
+						key={tier.name}
+					>
+						<div>
+							<h3
+								className={cn(
+									"font-display font-medium text-[20px]",
+									tier.highlighted ? "text-signal-orange" : "text-ink-roast",
+								)}
+							>
+								{tier.name}
+							</h3>
+							<div className="mt-4 flex items-baseline gap-1.5">
+								<bdi
+									className="font-display font-medium text-[clamp(2rem,3vw,2.75rem)] text-ink-roast tabular-nums leading-none"
+									dir="ltr"
+								>
+									{tier.price}
+								</bdi>
+								<span className="text-[15px] text-muted-foreground">{tier.period}</span>
+							</div>
+							<p className="mt-2 font-mono text-muted-foreground text-xs">
+								{tier.seats}
+							</p>
+							<p className="mt-3 text-[15px] text-ink-roast/80 leading-[1.45]">
+								{tier.description}
+							</p>
+							<ul className="mt-6 space-y-2.5 border-sand-wash border-t pt-5">
+								{tier.features.map((feat) => (
+									<li
+										className="flex items-start gap-2 text-[14px] text-ink-roast/85"
+										key={feat}
+									>
+										<CheckIcon
+											aria-hidden="true"
+											className="mt-0.5 size-4 shrink-0 text-signal-orange"
+										/>
+										<span>{feat}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+						<Link
+							className={cn(
+								buttonVariants({
+									size: "lg",
+									variant: tier.highlighted ? "default" : "outline",
+								}),
+								"mt-6 w-full rounded-[12px] text-[15px]",
+							)}
+							href={tier.href}
+						>
+							{tier.cta}
+						</Link>
+					</div>
+				))}
+			</div>
+		</section>
+	);
+}
 
 export function MarketingFooter() {
 	return (
-		<footer className="border-border border-t bg-white py-12 text-xs">
-			<div className="mx-auto max-w-page px-6">
-				<div className="flex flex-wrap items-baseline justify-between gap-6">
-					<div>
-						<p className="inline-flex items-center gap-2 font-medium text-base text-ink-roast tracking-tight">
-							<span className="size-2 rounded-full bg-signal-orange" />
-							Replevy
-						</p>
-						<p className="mt-2 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
-							<bdi dir="ltr">
-								Expense &amp; reimbursement platform — Zero AI inside
-							</bdi>
+		<footer className="border-sand-wash border-t bg-white py-16">
+			<div className="mx-auto max-w-[1200px] px-6">
+				<div className="grid gap-10 md:grid-cols-12">
+					<div className="space-y-4 md:col-span-4">
+						<Link className="inline-block" href="/welcome">
+							<BrandLogo />
+						</Link>
+						<p className="max-w-xs text-[15px] text-ink-roast/75 leading-[1.5]">
+							Multi-currency expense and reimbursement platform powered by Streamable
+							HTTP MCP — zero server-side AI fees.
 						</p>
 					</div>
-					<nav
-						aria-label="Footer"
-						className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground"
-					>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/about"
-						>
-							About
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/docs"
-						>
-							API &amp; MCP Docs
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/pricing"
-						>
-							Pricing
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/tools/gstin-validator"
-						>
-							GSTIN Validator
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/tools/fx-expense-calculator"
-						>
-							FX Calculator
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/compare/replevy-vs-expensify"
-						>
-							vs Expensify
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/solutions/startups"
-						>
-							For Startups
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/contact"
-						>
-							Contact
-						</Link>
-						<a
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/llms.txt"
-						>
-							llms.txt
-						</a>
-						<a
-							className="underline underline-offset-4 hover:text-foreground"
-							href="https://github.com/Maheshh-S/reimbursex"
-							rel="noopener noreferrer"
-							target="_blank"
-						>
-							GitHub
-						</a>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/legal/privacy-policy"
-						>
-							Privacy
-						</Link>
-						<Link
-							className="underline underline-offset-4 hover:text-foreground"
-							href="/legal/terms-of-use"
-						>
-							Terms
-						</Link>
-					</nav>
+
+					<div className="grid grid-cols-2 gap-8 sm:grid-cols-4 md:col-span-8">
+						<div className="space-y-3">
+							<p className="font-medium text-[15px] text-ink-roast">Product</p>
+							<ul className="space-y-2 text-[14px] text-muted-foreground">
+								<li>
+									<Link className="hover:text-ink-roast" href="/welcome#how-it-works">
+										Features
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/pricing">
+										Pricing
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/auth">
+										Workspace Sign In
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/pre-spend">
+										Pre-Spend Approvals
+									</Link>
+								</li>
+							</ul>
+						</div>
+
+						<div className="space-y-3">
+							<p className="font-medium text-[15px] text-ink-roast">Developers</p>
+							<ul className="space-y-2 text-[14px] text-muted-foreground">
+								<li>
+									<Link className="hover:text-ink-roast" href="/docs">
+										API &amp; MCP Docs
+									</Link>
+								</li>
+								<li>
+									<a className="hover:text-ink-roast" href="/llms.txt">
+										llms.txt
+									</a>
+								</li>
+								<li>
+									<a className="hover:text-ink-roast" href="/.well-known/mcp.json">
+										MCP Discovery
+									</a>
+								</li>
+								<li>
+									<a
+										className="hover:text-ink-roast"
+										href="https://github.com/Maheshh-S/reimbursex"
+										rel="noopener noreferrer"
+										target="_blank"
+									>
+										GitHub
+									</a>
+								</li>
+							</ul>
+						</div>
+
+						<div className="space-y-3">
+							<p className="font-medium text-[15px] text-ink-roast">
+								Tools &amp; Use Cases
+							</p>
+							<ul className="space-y-2 text-[14px] text-muted-foreground">
+								<li>
+									<Link className="hover:text-ink-roast" href="/tools/gstin-validator">
+										GSTIN Validator
+									</Link>
+								</li>
+								<li>
+									<Link
+										className="hover:text-ink-roast"
+										href="/tools/fx-expense-calculator"
+									>
+										FX Calculator
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/solutions/startups">
+										For Startups
+									</Link>
+								</li>
+								<li>
+									<Link
+										className="hover:text-ink-roast"
+										href="/compare/replevy-vs-expensify"
+									>
+										Replevy vs Expensify
+									</Link>
+								</li>
+							</ul>
+						</div>
+
+						<div className="space-y-3">
+							<p className="font-medium text-[15px] text-ink-roast">Company</p>
+							<ul className="space-y-2 text-[14px] text-muted-foreground">
+								<li>
+									<Link className="hover:text-ink-roast" href="/about">
+										About
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/contact">
+										Contact
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/legal/privacy-policy">
+										Privacy Policy
+									</Link>
+								</li>
+								<li>
+									<Link className="hover:text-ink-roast" href="/legal/terms-of-use">
+										Terms of Use
+									</Link>
+								</li>
+							</ul>
+						</div>
+					</div>
 				</div>
-				<p className="mt-8 border-sand-wash border-t pt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
-					<bdi dir="ltr">
-						Replevy · Built for startups, campuses, and distributed finance teams
-					</bdi>
-				</p>
+
+				<div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-sand-wash border-t pt-6 text-[13px] text-muted-foreground">
+					<p>Built in Mysuru, Karnataka · Replevy Expense OS</p>
+					<p>30+ Currencies · 7 Languages · 13 MCP Tools</p>
+				</div>
 			</div>
 		</footer>
 	);
 }
 
 export function MarketingLanding() {
-	// Scroll reveals (DESIGN-DIRECTION-v2 §5): 600ms, fire once. Reduced
-	// motion collapses these via the global CSS override in globals.css.
-	useEffect(() => {
-		const elements = document.querySelectorAll(".scroll-reveal");
-		if (!("IntersectionObserver" in window)) {
-			elements.forEach((el) => {
-				el.classList.add("is-visible");
-			});
-			return;
-		}
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("is-visible");
-						observer.unobserve(entry.target);
-					}
-				}
-			},
-			{ threshold: 0.15 },
-		);
-		elements.forEach((el) => {
-			observer.observe(el);
-		});
-		return () => observer.disconnect();
-	}, []);
+	const [fxIdx, setFxIdx] = useState(0);
+	const [mcpIdx, setMcpIdx] = useState(0);
+	const [stageIdx, setStageIdx] = useState(0);
+
+	const activeFx = FX_SAMPLES[fxIdx] ?? FX_SAMPLES[0];
+	const activeMcp = MCP_DEMOS[mcpIdx] ?? MCP_DEMOS[0];
+	const activeStage = LIFECYCLE_STAGES[stageIdx] ?? LIFECYCLE_STAGES[0];
 
 	return (
-		// The marketing copy is written in English and is not routed through the
-		// message catalogue yet: naming that keeps the page's language honest
-		// under a locale like Arabic (WCAG 3.1.1), whichever way the page is read.
 		<div className="min-h-screen bg-white text-foreground" lang="en">
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD schema
@@ -517,300 +532,403 @@ export function MarketingLanding() {
 			<main id="main">
 				<MarketingHero />
 
-				{/* 1. Animated Edge: diagonal seam slicing out of the hero */}
-				<AnimatedEdgeTransition>
-					<section className="bg-white px-6 py-20" id="how-it-works">
-						<div className="mx-auto max-w-[1200px]">
-							<h2 className="scroll-reveal font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-								Three steps. <span className="text-signal-orange">One record.</span>
-							</h2>
-							<div className="mt-12 grid gap-4 md:grid-cols-3">
-								{HOW_IT_WORKS.map((step) => (
-									<div
-										className={`scroll-reveal rounded-[16px] p-6 text-ink-roast ${step.tileClass}`}
-										key={step.step}
-									>
+				{/* 1. Interactive Product Bento */}
+				<section className="px-6 py-20" id="how-it-works">
+					<div className="mx-auto max-w-[1200px]">
+						<SectionReveal>
+							<div className="flex flex-wrap items-end justify-between gap-6">
+								<h2 className="max-w-2xl font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+									Built for global spend.{" "}
+									<span className="text-signal-orange">Ready for audit.</span>
+								</h2>
+								<p className="max-w-md text-[15px] text-ink-roast/75 leading-[1.5]">
+									Every claim moves cleanly from receipt capture to verified payout
+									without spreadsheets or hidden AI markups.
+								</p>
+							</div>
+						</SectionReveal>
+
+						<div className="mt-12 grid gap-5 md:grid-cols-3">
+							{/* Card 1: Interactive Live FX */}
+							<SectionReveal delay={0.05}>
+								<div className="flex h-full flex-col justify-between rounded-[16px] bg-[#fb2d54]/[0.06] p-6">
+									<div>
 										<div className="flex items-center justify-between">
-											<p className={`font-medium text-[15px] ${step.accentClass}`}>
-												<bdi dir="ltr">{step.category}</bdi>
-											</p>
-											<p className="font-mono text-[15px] text-ink-roast/55">
-												<bdi dir="ltr">{step.step}</bdi>
-											</p>
+											<span className="font-medium text-[#fb2d54] text-[15px]">
+												Live FX Lock
+											</span>
+											<GlobeIcon className="size-4 text-[#fb2d54]" />
 										</div>
-										<h3 className="mt-12 font-display font-medium text-[20px] leading-[1.25]">
-											{step.title}
+										<h3 className="mt-4 font-display font-medium text-[20px] text-ink-roast">
+											File in 30+ currencies
 										</h3>
-										<p className="mt-3 text-[15px] text-ink-roast/80 leading-[1.5]">
-											{step.body}
+										<p className="mt-2 text-[15px] text-ink-roast/75 leading-[1.45]">
+											Convert foreign receipts at live ECB/FX rates locked permanently at
+											submission.
 										</p>
 									</div>
-								))}
-							</div>
-						</div>
-					</section>
-				</AnimatedEdgeTransition>
 
-				{/* 3. Expanding Panel: MCP Agent Filing ("Zero AI inside") */}
-				<ExpandingPanelSection>
-					<section className="bg-ink-roast px-6 py-24 text-white">
-						<div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-12">
-							<div className="lg:col-span-7">
-								<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
-									Runs on Claude, Cursor &amp; ChatGPT.{" "}
-									<span className="text-signal-orange">Zero AI inside.</span>
-								</h2>
-								<p className="mt-6 max-w-xl text-[20px] text-white/80 leading-[1.4]">
-									Connect any agent in one click via Universal Browser Device Auth and 13
-									typed Streamable HTTP MCP tools.
-								</p>
-							</div>
-							<div className="rounded-[16px] bg-white/10 p-6 backdrop-blur-md lg:col-span-5">
-								<p className="font-mono text-[15px] text-signal-orange">
-									POST /api/mcp
-								</p>
-								<ul className="mt-4 space-y-2.5 font-mono text-[15px] text-white/90">
-									<li>01 · create_expense_report</li>
-									<li>02 · add_expense_to_report</li>
-									<li>03 · audit_pending_claims</li>
-									<li>04 · review_expense_report</li>
-								</ul>
-							</div>
-						</div>
-					</section>
-				</ExpandingPanelSection>
-
-				{/* 4. Typography Zoom: Global Multi-Currency & 7 Languages */}
-				<TypographyZoomSection
-					headline="30+ Currencies"
-					subline="7 languages · Live ECB/FX rates locked at submission"
-				/>
-
-				{/* 5. Pushback Effect + 2. Shared Elements Bridge: Banking -> Audit */}
-				<PushbackSection>
-					<section className="mx-auto max-w-[1200px] px-6 py-20">
-						<div className="grid items-center gap-10 lg:grid-cols-2">
-							<div className="scroll-reveal">
-								<h3 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-									Sealed at <span className="text-signal-orange">submission.</span>
-								</h3>
-								<p className="mt-5 max-w-md text-[15px] text-ink-roast/80 leading-[1.5]">
-									Bank details are encrypted at rest, then frozen into the report the
-									moment it is submitted — so an approved figure can never change
-									afterward.
-								</p>
-								<p className="mt-6 flex items-center gap-2 text-[15px] text-signal-orange">
-									<LockIcon aria-hidden="true" className="size-4 text-signal-orange" />
-									<Link
-										className="rounded-[8px] p-1 underline underline-offset-4 hover:bg-primary/[0.05]"
-										href="/legal/privacy-policy"
-									>
-										How your data is handled
-									</Link>
-								</p>
-							</div>
-							<SharedClaimBridge>
-								<div className="rounded-[16px] bg-citrus-wash p-8">
-									<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-										<p className="font-mono text-[15px] text-muted-foreground">
-											<bdi dir="ltr">Report #128 — Banking snapshot</bdi>
-										</p>
-										<dl className="mt-6 space-y-4 font-mono text-[15px] text-ink-roast">
-											<div className="flex items-baseline justify-between gap-4 border-sand-wash border-b pb-3">
-												<dt className="text-muted-foreground">Account holder</dt>
-												<dd>
-													<bdi dir="ltr">A. Rao</bdi>
-												</dd>
+									<div className="mt-6 rounded-[14px] bg-white p-4 shadow-[0_-4px_16px_0_rgba(0,0,0,0.04)]">
+										<div className="flex gap-1.5">
+											{FX_SAMPLES.map((sample, idx) => (
+												<button
+													className={cn(
+														"rounded-[8px] px-2.5 py-1 font-mono text-xs transition-colors",
+														idx === fxIdx
+															? "bg-[#fb2d54] font-medium text-white"
+															: "bg-primary/[0.05] text-ink-roast hover:bg-primary/[0.1]",
+													)}
+													key={sample.code}
+													onClick={() => setFxIdx(idx)}
+													type="button"
+												>
+													{sample.code}
+												</button>
+											))}
+										</div>
+										{activeFx && (
+											<div className="mt-3 flex items-baseline justify-between font-mono text-sm">
+												<span className="text-muted-foreground">
+													{activeFx.orig} @ ₹{activeFx.rate}
+												</span>
+												<span className="font-medium text-ink-roast">{activeFx.inr}</span>
 											</div>
-											<div className="flex items-baseline justify-between gap-4 border-sand-wash border-b pb-3">
-												<dt className="text-muted-foreground">Status</dt>
-												<dd className="text-emerald-green">
-													<bdi dir="ltr">Sealed</bdi>
-												</dd>
-											</div>
-											<div className="flex items-baseline justify-between gap-4">
-												<dt className="text-muted-foreground">Sealed at</dt>
-												<dd>
-													<bdi dir="ltr">Submission · 09:41 IST</bdi>
-												</dd>
-											</div>
-										</dl>
+										)}
 									</div>
 								</div>
-							</SharedClaimBridge>
-						</div>
-					</section>
-				</PushbackSection>
+							</SectionReveal>
 
-				{/* Audit Trail gliding in below Pushback */}
-				<section className="relative z-20 mx-auto max-w-[1200px] bg-white px-6 py-20">
-					<div className="grid items-center gap-10 lg:grid-cols-2">
-						<div className="scroll-reveal order-2 rounded-[16px] bg-white p-8 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)] lg:order-1">
-							<p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-								<bdi dir="ltr">Audit trail — Report #128</bdi>
-							</p>
-							<ul className="mt-6 divide-y divide-sand-wash font-mono text-ink-roast text-sm">
-								{AUDIT_ROWS.map((row) => (
-									<li
-										className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3"
-										key={`${row.ref}-${row.action}`}
-									>
-										<bdi dir="ltr">
-											<span className="text-muted-foreground">{row.actor}</span>
-											<span className="text-muted-foreground"> · </span>
-											<span>{row.action}</span>
-											<span className="text-muted-foreground"> · </span>
-											<span>{row.ref}</span>
-											<span className="text-muted-foreground"> · </span>
-											<span className="tabular-nums">{row.when}</span>
-										</bdi>
-									</li>
-								))}
-							</ul>
-							<p className="mt-4 flex items-center gap-2 text-muted-foreground text-sm">
-								<ShieldCheckIcon
-									aria-hidden="true"
-									className="size-4 text-signal-orange"
-								/>
-								Every action on the record, attributed.
-							</p>
-						</div>
-						<div className="scroll-reveal order-1 lg:order-2">
-							<h3 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-								Who touched it, <span className="text-signal-orange">and when.</span>
-							</h3>
-							<p className="mt-5 max-w-md text-[15px] text-ink-roast/80 leading-[1.5]">
-								Submitted, approved, revised, paid — each step is named with who did it
-								and when. Approvers see the claim, the receipts and the whole history
-								before they decide; finance keeps one exact record.
-							</p>
-							<p className="mt-6 flex items-center gap-2 text-ink-roast text-sm">
-								<ReceiptIcon aria-hidden="true" className="size-4 text-signal-orange" />
-								Receipts that open in place, beside their expense.
-							</p>
+							{/* Card 2: Cost Centres & Policy Guardrails */}
+							<SectionReveal delay={0.1}>
+								<div className="flex h-full flex-col justify-between rounded-[16px] bg-[#bcffbb]/45 p-6">
+									<div>
+										<div className="flex items-center justify-between">
+											<span className="font-medium text-[#177842] text-[15px]">
+												Policy Guardrails
+											</span>
+											<ShieldCheckIcon className="size-4 text-[#177842]" />
+										</div>
+										<h3 className="mt-4 font-display font-medium text-[20px] text-ink-roast">
+											Budget caps &amp; GSTIN checks
+										</h3>
+										<p className="mt-2 text-[15px] text-ink-roast/75 leading-[1.45]">
+											Catch duplicate claims, enforce receipt thresholds, and validate
+											15-digit GSTINs automatically.
+										</p>
+									</div>
+
+									<div className="mt-6 space-y-3 rounded-[14px] bg-white p-4 shadow-[0_-4px_16px_0_rgba(0,0,0,0.04)]">
+										<div className="flex items-center justify-between text-xs">
+											<span className="font-medium text-ink-roast">Vistara Fest Cap</span>
+											<span className="font-mono text-muted-foreground">
+												₹34,000 / ₹50,000
+											</span>
+										</div>
+										<div className="h-2 w-full overflow-hidden rounded-full bg-sand-wash">
+											<div className="h-full w-[68%] rounded-full bg-[#34c771]" />
+										</div>
+										<div className="flex items-center gap-1.5 font-mono text-[#177842] text-xs">
+											<CheckCircle2Icon className="size-3.5" />
+											<span>GSTIN 29AAGCV4390M1ZL · Valid</span>
+										</div>
+									</div>
+								</div>
+							</SectionReveal>
+
+							{/* Card 3: Instant UPI QR & UTR Settlement */}
+							<SectionReveal delay={0.15}>
+								<div className="flex h-full flex-col justify-between rounded-[16px] bg-[#477ee9]/[0.08] p-6">
+									<div>
+										<div className="flex items-center justify-between">
+											<span className="font-medium text-[#477ee9] text-[15px]">
+												Instant Settlement
+											</span>
+											<QrCodeIcon className="size-4 text-[#477ee9]" />
+										</div>
+										<h3 className="mt-4 font-display font-medium text-[20px] text-ink-roast">
+											UPI QR &amp; UTR ledger
+										</h3>
+										<p className="mt-2 text-[15px] text-ink-roast/75 leading-[1.45]">
+											Scan payee UPI QR codes generated from sealed bank details and log
+											UTR payout references.
+										</p>
+									</div>
+
+									<div className="mt-6 space-y-2 rounded-[14px] bg-white p-4 shadow-[0_-4px_16px_0_rgba(0,0,0,0.04)]">
+										<div className="flex items-center justify-between text-xs">
+											<span className="font-medium text-ink-roast">Meera Nair</span>
+											<span className="rounded-full bg-[#477ee9]/10 px-2 py-0.5 font-mono text-[#477ee9]">
+												PAID
+											</span>
+										</div>
+										<p className="font-mono text-muted-foreground text-xs">
+											meeranair@okhdfcbank
+										</p>
+										<div className="flex items-baseline justify-between border-sand-wash border-t pt-2 font-mono text-xs">
+											<span className="text-muted-foreground">UTR 43291820411</span>
+											<span className="font-medium text-ink-roast">₹4,200.00</span>
+										</div>
+									</div>
+								</div>
+							</SectionReveal>
 						</div>
 					</div>
 				</section>
 
-				{/* 6. Full-Screen Takeover: Live Ledger Showcase before Pricing */}
-				<FullscreenTakeoverSection>
-					<section className="bg-linen-blush px-6 py-20">
-						<div className="mx-auto max-w-[1200px]">
+				{/* 2. Interactive MCP Agent Showcase */}
+				<section className="bg-ink-roast px-6 py-24 text-white">
+					<div className="mx-auto max-w-[1200px]">
+						<SectionReveal>
+							<div className="grid items-start gap-12 lg:grid-cols-12">
+								<div className="space-y-6 lg:col-span-5">
+									<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.03] tracking-[-0.01em]">
+										Runs on Claude, Cursor &amp; ChatGPT.{" "}
+										<span className="text-signal-orange">Zero AI inside.</span>
+									</h2>
+									<p className="text-[16px] text-white/80 leading-[1.55]">
+										Connect any AI agent in seconds via Universal Browser Device Auth.
+										Your team brings their existing AI client — Replevy exposes 13 typed
+										Streamable HTTP MCP tools with zero AI markup.
+									</p>
+									<div className="flex flex-wrap gap-3 pt-2">
+										<Link
+											className={cn(
+												buttonVariants({ size: "lg" }),
+												"rounded-[12px] bg-signal-orange px-5 text-[15px] text-white hover:bg-brand-orange-tint",
+											)}
+											href="/auth"
+										>
+											Connect AI in workspace
+											<ArrowRightIcon className="size-4" />
+										</Link>
+										<Link
+											className="inline-flex items-center rounded-[12px] border border-white/20 px-4 py-2.5 font-medium text-[15px] text-white transition-colors hover:bg-white/10"
+											href="/docs"
+										>
+											Read MCP Docs
+										</Link>
+									</div>
+								</div>
+
+								<div className="rounded-[16px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-md sm:p-6 lg:col-span-7">
+									<div className="flex flex-wrap gap-2 border-white/10 border-b pb-4">
+										{MCP_DEMOS.map((demo, idx) => (
+											<button
+												className={cn(
+													"rounded-[10px] px-3 py-1.5 font-medium text-xs transition-colors",
+													idx === mcpIdx
+														? "bg-signal-orange text-white"
+														: "bg-white/5 text-white/75 hover:bg-white/10 hover:text-white",
+												)}
+												key={demo.id}
+												onClick={() => setMcpIdx(idx)}
+												type="button"
+											>
+												{demo.tab}
+											</button>
+										))}
+									</div>
+
+									{activeMcp && (
+										<AnimatePresence mode="wait">
+											<motion.div
+												animate={{ opacity: 1, y: 0 }}
+												className="mt-5 space-y-4"
+												exit={{ opacity: 0, y: -4 }}
+												initial={{ opacity: 0, y: 6 }}
+												key={activeMcp.id}
+												transition={{ duration: 0.18 }}
+											>
+												<div className="rounded-[12px] bg-black/25 p-4">
+													<p className="font-mono text-white/50 text-xs">USER PROMPT</p>
+													<p className="mt-1.5 text-[15px] text-white leading-relaxed">
+														“{activeMcp.prompt}”
+													</p>
+												</div>
+
+												<div className="flex items-center gap-2 font-mono text-signal-orange text-xs">
+													<TerminalIcon className="size-3.5 shrink-0" />
+													<span className="truncate">{activeMcp.tool}</span>
+												</div>
+
+												<div className="rounded-[12px] border border-emerald-green/30 bg-emerald-green/10 p-4">
+													<p className="font-medium text-emerald-green text-sm">
+														{activeMcp.resultTitle}
+													</p>
+													<ul className="mt-2 space-y-1 font-mono text-white/85 text-xs">
+														{activeMcp.resultMeta.map((line) => (
+															<li key={line}>• {line}</li>
+														))}
+													</ul>
+												</div>
+											</motion.div>
+										</AnimatePresence>
+									)}
+								</div>
+							</div>
+						</SectionReveal>
+					</div>
+				</section>
+
+				{/* 3. Interactive 4-Stage Lifecycle */}
+				<section className="mx-auto max-w-[1200px] px-6 py-24">
+					<SectionReveal>
+						<h2 className="max-w-2xl font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+							Every step verified,{" "}
+							<span className="text-signal-orange">never altered.</span>
+						</h2>
+					</SectionReveal>
+
+					<div className="mt-12 grid items-start gap-8 lg:grid-cols-12">
+						<div className="space-y-3 lg:col-span-6">
+							{LIFECYCLE_STAGES.map((stage, idx) => {
+								const active = idx === stageIdx;
+								return (
+									<button
+										className={cn(
+											"w-full rounded-[16px] p-5 text-left transition-all",
+											active
+												? "bg-primary/[0.06] shadow-[0_-4px_16px_0_rgba(247,59,32,0.06)]"
+												: "bg-white hover:bg-primary/[0.03]",
+										)}
+										key={stage.id}
+										onClick={() => setStageIdx(idx)}
+										type="button"
+									>
+										<div className="flex items-center justify-between gap-4">
+											<span className="font-display font-medium text-[20px] text-ink-roast">
+												{stage.title}
+											</span>
+											<span
+												className={cn(
+													"font-mono text-xs",
+													active
+														? "font-medium text-signal-orange"
+														: "text-muted-foreground",
+												)}
+											>
+												{stage.step}
+											</span>
+										</div>
+										<p className="mt-2 text-[15px] text-ink-roast/75 leading-[1.45]">
+											{stage.summary}
+										</p>
+									</button>
+								);
+							})}
+						</div>
+
+						<div className="rounded-[16px] bg-citrus-wash p-6 sm:p-8 lg:col-span-6">
+							{activeStage && (
+								<AnimatePresence mode="wait">
+									<motion.div
+										animate={{ opacity: 1, y: 0 }}
+										className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]"
+										exit={{ opacity: 0, y: -4 }}
+										initial={{ opacity: 0, y: 6 }}
+										key={activeStage.id}
+										transition={{ duration: 0.18 }}
+									>
+										<div className="flex items-center justify-between gap-4 border-sand-wash border-b pb-4">
+											<p className="font-display font-medium text-[18px] text-ink-roast">
+												{activeStage.title}
+											</p>
+											<span className="rounded-full bg-primary/[0.08] px-2.5 py-0.5 font-mono text-[11px] text-signal-orange">
+												{activeStage.badge}
+											</span>
+										</div>
+										<dl className="mt-5 space-y-4 font-mono text-sm">
+											{activeStage.rows.map((row) => (
+												<div
+													className="flex items-baseline justify-between gap-4 border-sand-wash/70 border-b pb-3 last:border-b-0 last:pb-0"
+													key={row.label}
+												>
+													<dt className="text-muted-foreground text-xs">{row.label}</dt>
+													<dd className="text-right font-medium text-ink-roast text-xs sm:text-sm">
+														{row.value}
+													</dd>
+												</div>
+											))}
+										</dl>
+										<div className="mt-6 flex items-center gap-2 border-sand-wash border-t pt-4 text-muted-foreground text-xs">
+											<LockIcon className="size-3.5 text-signal-orange" />
+											<span>Cryptographically signed &amp; scoped per organization</span>
+										</div>
+									</motion.div>
+								</AnimatePresence>
+							)}
+						</div>
+					</div>
+				</section>
+
+				{/* 4. Global Languages & Currencies Strip */}
+				<section className="border-sand-wash border-y bg-primary/[0.03] px-6 py-14">
+					<div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-6 md:flex-row md:items-center">
+						<div>
+							<h3 className="font-display font-medium text-[20px] text-ink-roast">
+								Seven languages, including Arabic RTL.
+							</h3>
+							<p className="mt-1 text-[15px] text-muted-foreground">
+								Switch workspace language and display currency live from the header.
+							</p>
+						</div>
+						<div className="flex flex-wrap gap-2">
+							{SUPPORTED_LOCALES.map((loc) => (
+								<span
+									className="rounded-[10px] border border-sand-wash bg-white px-3 py-1.5 font-mono text-ink-roast text-xs"
+									key={loc.code}
+								>
+									{loc.code} · {loc.name}
+								</span>
+							))}
+						</div>
+					</div>
+				</section>
+
+				{/* 5. Pricing */}
+				<section className="bg-white px-6 pt-20 pb-8" id="pricing-preview">
+					<div className="mx-auto max-w-[1200px]">
+						<SectionReveal>
 							<div className="flex flex-wrap items-end justify-between gap-6">
 								<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-									One ledger.{" "}
-									<span className="text-signal-orange">Zero spreadsheets.</span>
+									Pay for seats.{" "}
+									<span className="text-signal-orange">Nothing else.</span>
 								</h2>
 								<Link
-									className="inline-flex items-center gap-2 font-medium text-[15px] text-signal-orange underline underline-offset-4"
-									href="/auth"
+									className="inline-flex items-center gap-2 rounded-[8px] p-2 font-medium text-[15px] text-signal-orange hover:bg-primary/[0.05]"
+									href="/pricing"
 								>
-									Try live demo workspace
-									<ArrowRightIcon className="size-4" />
+									Full pricing details
+									<ArrowRightIcon aria-hidden="true" className="size-4" />
 								</Link>
 							</div>
-							<div className="mt-10 grid gap-4 sm:grid-cols-3">
-								<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-									<p className="font-mono text-[15px] text-muted-foreground">
-										USD → INR Live FX
-									</p>
-									<p className="mt-3 font-display font-medium text-[20px] text-ink-roast">
-										$49.00 → ₹4,140.50
-									</p>
-								</div>
-								<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-									<p className="font-mono text-[15px] text-muted-foreground">
-										GSTIN Mod-36 Guard
-									</p>
-									<p className="mt-3 font-display font-medium text-[20px] text-emerald-green">
-										Verified · No duplicates
-									</p>
-								</div>
-								<div className="rounded-[16px] bg-white p-6 shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-									<p className="font-mono text-[15px] text-muted-foreground">
-										Settlement
-									</p>
-									<p className="mt-3 font-display font-medium text-[20px] text-cobalt-blue">
-										Instant UPI QR &amp; UTR
-									</p>
-								</div>
-							</div>
-						</div>
-					</section>
-				</FullscreenTakeoverSection>
-
-				{/* 7. Seamless Blend */}
-				<SeamlessBlendDivider />
-
-				{/* Pricing preview */}
-				<section className="bg-white px-6 py-20" id="pricing-preview">
-					<div className="mx-auto max-w-[1200px]">
-						<div className="scroll-reveal flex flex-wrap items-end justify-between gap-6">
-							<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
-								Pay for seats. <span className="text-signal-orange">Nothing else.</span>
-							</h2>
-							<Link
-								className="inline-flex items-center gap-2 rounded-[8px] p-2 font-medium text-[15px] text-signal-orange hover:bg-primary/[0.05]"
-								href="/pricing"
-							>
-								See pricing
-								<ArrowRightIcon aria-hidden="true" className="size-4" />
-							</Link>
-						</div>
-						<ul className="mt-12 divide-y divide-sand-wash border-sand-wash border-y">
-							{PRICING_TIERS.map((tier) => (
-								<li
-									className="scroll-reveal flex flex-wrap items-baseline gap-x-8 gap-y-2 py-5"
-									key={tier.name}
-								>
-									<span
-										className={`font-medium text-[28px] tracking-[0.01em] ${
-											tier.highlighted ? "text-signal-orange" : "text-ink-roast"
-										}`}
-									>
-										{tier.name}
-									</span>
-									<span className="max-w-md flex-1 text-muted-foreground text-sm leading-relaxed">
-										{tier.description}
-									</span>
-									<bdi
-										className="font-mono text-ink-roast text-sm tabular-nums"
-										dir="ltr"
-									>
-										{tier.price}
-										<span className="text-muted-foreground">{tier.period}</span>
-									</bdi>
-								</li>
-							))}
-						</ul>
-						<p className="scroll-reveal mt-6 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-							<bdi dir="ltr">
-								Every tier has the same features — only the seat count changes
-							</bdi>
-						</p>
+						</SectionReveal>
 					</div>
+					<PricingSection />
 				</section>
 
-				{/* FAQ */}
+				{/* 6. FAQ */}
 				<section className="mx-auto max-w-[1200px] px-6 py-20" id="faq">
-					<h2 className="scroll-reveal font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[72px] sm:leading-[1.0]">
-						Questions, <span className="text-signal-orange">answered.</span>
-					</h2>
-					<div className="scroll-reveal mt-12 divide-y divide-sand-wash border-sand-wash border-y">
+					<SectionReveal>
+						<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+							Questions, <span className="text-signal-orange">answered.</span>
+						</h2>
+					</SectionReveal>
+					<div className="mt-10 divide-y divide-sand-wash border-sand-wash border-y">
 						{FAQ_ITEMS.map((item) => (
 							<details className="group py-6" key={item.question}>
 								<summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 [&::-webkit-details-marker]:hidden">
-									<span className="font-medium text-[23px] text-ink-roast leading-[1.2] tracking-[0.01em]">
+									<span className="font-display font-medium text-[20px] text-ink-roast leading-[1.3]">
 										{item.question}
 									</span>
 									<span
 										aria-hidden="true"
-										className="font-mono text-lg text-signal-orange transition-transform group-open:rotate-45"
+										className="font-mono text-[20px] text-signal-orange transition-transform group-open:rotate-45"
 									>
 										+
 									</span>
 								</summary>
-								<p className="mt-4 max-w-2xl text-[16px] text-ink-roast/80 leading-[1.5]">
+								<p className="mt-4 max-w-2xl text-[15px] text-ink-roast/80 leading-[1.55]">
 									{item.answer}
 								</p>
 							</details>
@@ -818,20 +936,22 @@ export function MarketingLanding() {
 					</div>
 				</section>
 
-				{/* Closing CTA band — Signal Orange editorial bookend */}
-				<section className="bg-signal-orange px-6 py-24">
-					<div className="scroll-reveal mx-auto max-w-[1200px]">
-						<h2 className="max-w-4xl font-medium text-[44px] text-white leading-[0.98] tracking-[0.01em] sm:text-[72px]">
-							Keep the record. Leave the chasing.
-						</h2>
-						<p className="mt-6 max-w-xl text-[20px] text-white/90 leading-[1.4]">
-							Start free — your first workspace takes minutes, and every step your team
-							takes is attributed and kept.
-						</p>
+				{/* 7. Closing CTA band */}
+				<section className="bg-signal-orange px-6 py-20">
+					<div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-8 md:flex-row md:items-end">
+						<div>
+							<h2 className="max-w-2xl font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-white leading-[1.02] tracking-[-0.01em]">
+								Keep the record. Leave the chasing.
+							</h2>
+							<p className="mt-4 max-w-xl text-[20px] text-white/90 leading-[1.4]">
+								Start free — launch your workspace in minutes with 10 free seats and
+								full MCP access.
+							</p>
+						</div>
 						<Link
 							className={cn(
 								buttonVariants({ size: "lg" }),
-								"mt-10 rounded-[12px] border-white bg-white px-6 py-3 font-medium text-[14px] text-signal-orange tracking-[0.03em] hover:border-white/90 hover:bg-white/90 hover:text-signal-orange",
+								"shrink-0 rounded-[12px] border-white bg-white px-6 py-3 font-medium text-[15px] text-signal-orange hover:border-white/90 hover:bg-white/90 hover:text-signal-orange",
 							)}
 							href="/auth"
 						>
