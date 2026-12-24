@@ -518,3 +518,22 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
   - Committed locally.
+
+---
+
+## Entry 16 — 10-Step Hero Unslop, Full-Screen Visuals, Preloader & Custom Logo
+
+- **Why**:
+  1. Remove generic hero eyebrows and clutter, establish distinctive typography with a strict 4-size scale, introduce full-screen architectural hero visuals with a live Media Switch, spread the hero layout across corners, and add a brief curtain preloader triggering a masked text reveal.
+- **How Implemented**:
+  - **Custom SVG Logo & Favicon (`apps/web/public/icons/reimbursex-mark.svg`, `apps/web/src/components/brand-logo.tsx`)**: Replaced legacy `Replevy-icon-light-filled.svg` references with a bespoke ReimburseX geometric mark (`#360802` + `#F73B20`).
+  - **Typography (`apps/web/src/app/layout.tsx`, `apps/web/src/styles/globals.css`)**: Switched to `Bricolage_Grotesque` (`--font-display`) + `Plus_Jakarta_Sans` (`--font-sans`) and enforced a strict 4-size scale across marketing pages (`clamp(3.25rem,8.5vw,6.5rem)` display, `clamp(2rem,4.5vw,3.5rem)` heading, `20px` lead, `15px` body/nav).
+  - **Generated Full-Screen Visuals (`apps/web/public/images/hero-marble.jpg`, `apps/web/public/images/hero-obsidian.jpg`)**: Generated 2 editorial 16:9 fintech architectural visuals via `image-generator`.
+  - **Preloader & Spread Hero (`apps/web/src/components/hero-preloader.tsx`, `apps/web/src/components/marketing-hero.tsx`)**: Built a 750ms curtain preloader that lifts into a masked upward text reveal, spreading the headline (top-left), 1-line summary (bottom-left), and CTA + `01 / 02` Media Switch (bottom-right) across a responsive full-viewport canvas.
+  - **Eyebrow Removal & Simple Header (`marketing-landing.tsx`, `about/page.tsx`, `contact/page.tsx`, `docs/page.tsx`)**: Removed all small uppercase eyebrow labels above headlines and simplified `MarketingNavbar` to Logo + Features / Docs / Pricing + Sign in pill.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed (`1199 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+  - Committed locally.

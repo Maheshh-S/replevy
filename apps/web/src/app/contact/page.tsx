@@ -18,10 +18,7 @@ export default function ContactPage() {
 			<MarketingNavbar tone="on-light" />
 			<main className="mx-auto max-w-[1200px] space-y-12 px-6 py-20" id="main">
 				<header className="max-w-2xl space-y-4">
-					<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
-						Contact
-					</p>
-					<h1 className="font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[64px]">
+					<h1 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
 						Talk to the <span className="text-signal-orange">ReimburseX</span> team.
 					</h1>
 					<p className="text-[18px] text-ink-roast/80 leading-[1.5]">

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { MarketingHero } from "@/components/marketing-hero";
 import { cn } from "@/lib/utils";
@@ -82,7 +83,7 @@ const PRICING_TIERS = [
 ];
 
 export function MarketingNavbar({
-	tone = "default",
+	tone: _tone = "default",
 }: {
 	/**
 	 * v2b: "on-light" is the landing nav (white chrome, Signal Orange
@@ -96,45 +97,28 @@ export function MarketingNavbar({
 	return (
 		<header className="sticky top-0 z-30 bg-white/85 backdrop-blur-[20px]">
 			<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
-				<Link
-					className="inline-flex items-center gap-2 font-medium text-[18px] text-ink-roast tracking-[0.01em]"
-					href="/welcome"
-				>
-					<span className="size-2.5 rounded-full bg-signal-orange" />
-					ReimburseX
+				<Link href="/welcome">
+					<BrandLogo />
 				</Link>
-				<nav className="flex items-center gap-4 text-[14px] tracking-[0.03em] sm:gap-6">
+				<nav className="flex items-center gap-5 text-[15px] sm:gap-7">
 					<Link
 						className={`hidden sm:inline ${linkClass}`}
 						href="/welcome#how-it-works"
 					>
-						How it works
+						Features
 					</Link>
 					<Link className={linkClass} href="/docs">
 						Docs
 					</Link>
-					<Link
-						className={`hidden md:inline ${linkClass}`}
-						href="/tools/gstin-validator"
-					>
-						Free Tools
-					</Link>
 					<Link className={linkClass} href="/pricing">
 						Pricing
 					</Link>
-					<LocaleSwitcher className="hidden rounded-[16px] px-3 py-1.5 text-carbon-black sm:inline-flex" />
+					<LocaleSwitcher className="hidden rounded-[16px] px-3 py-1.5 text-carbon-black md:inline-flex" />
 					<Link
-						className={
-							tone === "on-light"
-								? cn(
-										buttonVariants({ size: "sm" }),
-										"rounded-[84px] border-signal-orange bg-signal-orange px-4 text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white",
-									)
-								: cn(
-										buttonVariants({ size: "sm", variant: "outline" }),
-										"rounded-[84px] border-sand-wash px-4",
-									)
-						}
+						className={cn(
+							buttonVariants({ size: "sm" }),
+							"rounded-[84px] border-signal-orange bg-signal-orange px-4 text-[15px] text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white",
+						)}
 						href="/auth"
 					>
 						Sign in
@@ -524,13 +508,10 @@ export function MarketingLanding() {
 			<main id="main">
 				<MarketingHero />
 
-				{/* How It Works — Jeton Category-Coded Feature Cards */}
+				{/* How It Works — Jeton Category-Coded Feature Cards (no eyebrow) */}
 				<section className="px-6 py-20" id="how-it-works">
 					<div className="mx-auto max-w-[1200px]">
-						<p className="scroll-reveal font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
-							<bdi dir="ltr">How it works</bdi>
-						</p>
-						<h2 className="scroll-reveal mt-4 font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[72px] sm:leading-[1.0]">
+						<h2 className="scroll-reveal font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
 							Three steps. <span className="text-signal-orange">One record.</span>
 						</h2>
 						<div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -540,19 +521,17 @@ export function MarketingLanding() {
 									key={step.step}
 								>
 									<div className="flex items-center justify-between">
-										<p
-											className={`font-medium text-[14px] tracking-[0.03em] ${step.accentClass}`}
-										>
+										<p className={`font-medium text-[15px] ${step.accentClass}`}>
 											<bdi dir="ltr">{step.category}</bdi>
 										</p>
-										<p className="font-mono text-[12px] text-ink-roast/60">
+										<p className="font-mono text-[15px] text-ink-roast/55">
 											<bdi dir="ltr">{step.step}</bdi>
 										</p>
 									</div>
-									<h3 className="mt-14 font-medium text-[33px] leading-[1.2] tracking-[0.01em]">
+									<h3 className="mt-12 font-display font-medium text-[20px] leading-[1.25]">
 										{step.title}
 									</h3>
-									<p className="mt-3 text-[16px] text-ink-roast/80 leading-[1.4]">
+									<p className="mt-3 text-[15px] text-ink-roast/80 leading-[1.5]">
 										{step.body}
 									</p>
 								</div>
@@ -565,13 +544,10 @@ export function MarketingLanding() {
 				<section className="mx-auto max-w-[1200px] px-6 py-20">
 					<div className="grid items-center gap-10 lg:grid-cols-2">
 						<div className="scroll-reveal">
-							<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
-								<bdi dir="ltr">Banking</bdi>
-							</p>
-							<h3 className="mt-4 font-medium text-[44px] text-ink-roast leading-[1.1] tracking-[0.01em]">
+							<h3 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
 								Sealed at <span className="text-signal-orange">submission.</span>
 							</h3>
-							<p className="mt-5 max-w-md text-[16px] text-ink-roast/80 leading-[1.5]">
+							<p className="mt-5 max-w-md text-[15px] text-ink-roast/80 leading-[1.5]">
 								Bank details are encrypted at rest, then frozen into the report the
 								moment it is submitted — so an approved figure can never change
 								afterward. Receipts preview beside the expense they belong to, visible
@@ -657,13 +633,10 @@ export function MarketingLanding() {
 							</p>
 						</div>
 						<div className="scroll-reveal order-1 lg:order-2">
-							<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
-								<bdi dir="ltr">Accountability</bdi>
-							</p>
-							<h3 className="mt-4 font-medium text-[44px] text-ink-roast leading-[1.1] tracking-[0.01em]">
+							<h3 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
 								Who touched it, <span className="text-signal-orange">and when.</span>
 							</h3>
-							<p className="mt-5 max-w-md text-[16px] text-ink-roast/80 leading-[1.5]">
+							<p className="mt-5 max-w-md text-[15px] text-ink-roast/80 leading-[1.5]">
 								Submitted, approved, revised, paid — each step is named with who did it
 								and when. Approvers see the claim, the receipts and the whole history
 								before they decide; finance keeps one exact record.
@@ -680,17 +653,11 @@ export function MarketingLanding() {
 				<section className="bg-white px-6 py-20" id="pricing-preview">
 					<div className="mx-auto max-w-[1200px]">
 						<div className="scroll-reveal flex flex-wrap items-end justify-between gap-6">
-							<div>
-								<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
-									<bdi dir="ltr">Pricing</bdi>
-								</p>
-								<h2 className="mt-4 font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[72px] sm:leading-[1.0]">
-									Pay for seats.{" "}
-									<span className="text-signal-orange">Nothing else.</span>
-								</h2>
-							</div>
+							<h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
+								Pay for seats. <span className="text-signal-orange">Nothing else.</span>
+							</h2>
 							<Link
-								className="inline-flex items-center gap-2 rounded-[8px] p-2 font-medium text-[14px] text-signal-orange tracking-[0.03em] hover:bg-primary/[0.05]"
+								className="inline-flex items-center gap-2 rounded-[8px] p-2 font-medium text-[15px] text-signal-orange hover:bg-primary/[0.05]"
 								href="/pricing"
 							>
 								See pricing

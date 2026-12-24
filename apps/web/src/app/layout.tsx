@@ -3,7 +3,11 @@ import "@/styles/globals.css";
 import { isRtlLocale } from "@reimbursex/i18n";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
+import {
+	Bricolage_Grotesque,
+	Geist_Mono,
+	Plus_Jakarta_Sans,
+} from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { CurrencyProvider } from "@/components/currency-provider";
@@ -41,8 +45,8 @@ export const metadata: Metadata = {
 		follow: true,
 	},
 	icons: {
-		icon: "/icons/Replevy-icon-light-filled.svg",
-		apple: "/icons/Replevy-icon-light-filled.svg",
+		icon: "/icons/reimbursex-mark.svg",
+		apple: "/icons/reimbursex-mark.svg",
 	},
 	openGraph: {
 		title: "ReimburseX — Expense & Reimbursement Platform for Modern Teams",
@@ -61,10 +65,14 @@ export const metadata: Metadata = {
 	},
 };
 
-// Jeton style reference: Sequel Sans substitute (DM Sans 400/500) as sole typeface.
-const sequelSans = DM_Sans({
+const displaySans = Bricolage_Grotesque({
 	subsets: ["latin"],
-	weight: ["400", "500"],
+	variable: "--font-display",
+	display: "swap",
+});
+
+const bodySans = Plus_Jakarta_Sans({
+	subsets: ["latin"],
 	variable: "--font-sequel-sans",
 	display: "swap",
 });
@@ -82,7 +90,7 @@ export default async function RootLayout({
 
 	return (
 		<html
-			className={`${sequelSans.variable} ${geistMono.variable}`}
+			className={`${displaySans.variable} ${bodySans.variable} ${geistMono.variable}`}
 			dir={isRtlLocale(locale) ? "rtl" : "ltr"}
 			lang={locale}
 			suppressHydrationWarning

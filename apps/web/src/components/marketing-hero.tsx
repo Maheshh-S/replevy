@@ -1,191 +1,190 @@
 "use client";
 
-import type { StatusBadgeState } from "@reimbursex/ui";
-import {
-	buttonVariants,
-	StatusBadge,
-	Table,
-	TableBody,
-	TableCaption,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@reimbursex/ui";
+import { buttonVariants } from "@reimbursex/ui";
 import { ArrowRightIcon } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
-import { formatMoney } from "@/lib/currency";
+import { useState } from "react";
+import { HeroPreloader } from "@/components/hero-preloader";
 import { cn } from "@/lib/utils";
 
-/**
- * Landing hero (DESIGN-DIRECTION-v2b §9.1): white Jeton canvas, whisper-weight
- * Newsreader display with one italic stress word, Signal Orange pill primary,
- * warm-wash card behind the code-built reports table. The rows are a typed
- * sample mirroring the report list's columns — the marketing surface is public
- * and unauthenticated, so nothing is fetched.
- */
-type SampleReport = {
-	tag: number;
-	title: string;
-	costUnit: string;
-	status: StatusBadgeState;
-	statusLabel: string;
-	amount: number;
-};
-
-const SAMPLE_REPORTS: SampleReport[] = [
+const HERO_MEDIA = [
 	{
-		tag: 128,
-		title: "Client travel · BLR → SIN",
-		costUnit: "TRIP",
-		status: "PENDING_APPROVAL",
-		statusLabel: "Pending approval",
-		amount: 18_450,
+		id: "marble",
+		label: "01",
+		src: "/images/hero-marble.jpg",
+		alt: "Warm marble architectural ribbons with signal orange arc",
+		tone: "light" as const,
 	},
 	{
-		tag: 127,
-		title: "Team dinner",
-		costUnit: "FEST",
-		status: "ACCEPTED",
-		statusLabel: "Accepted",
-		amount: 4_200,
+		id: "obsidian",
+		label: "02",
+		src: "/images/hero-obsidian.jpg",
+		alt: "Dark smoked-glass monoliths with signal orange rim lighting",
+		tone: "dark" as const,
 	},
-	{
-		tag: 126,
-		title: "Printer toner",
-		costUnit: "OPS",
-		status: "PAID",
-		statusLabel: "Paid",
-		amount: 2_890,
-	},
-	{
-		tag: 125,
-		title: "Design software renewal",
-		costUnit: "PROD",
-		status: "DRAFT",
-		statusLabel: "Draft",
-		amount: 9_999,
-	},
-];
-
-const HEADLINE_WORDS = [
-	{ text: "The", accent: false },
-	{ text: "reimbursement", accent: true },
-	{ text: "record", accent: false },
-	{ text: "your", accent: false },
-	{ text: "finance", accent: false },
-	{ text: "team", accent: false },
-	{ text: "trusts.", accent: false },
 ];
 
 export function MarketingHero() {
+	const [preloaderDone, setPreloaderDone] = useState(false);
+	const [mediaIndex, setMediaIndex] = useState(0);
+
+	const activeMedia = HERO_MEDIA[mediaIndex] ?? HERO_MEDIA[0];
+	const isDark = activeMedia?.tone === "dark";
+
 	return (
-		<section className="relative overflow-hidden bg-white text-foreground">
-			<div className="relative mx-auto max-w-[1200px] px-6 pt-20 pb-20 lg:pt-28 lg:pb-24">
-				<div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-					{/* Oversized editorial headline in weight 500 Sequel Sans */}
-					<div className="lg:col-span-6">
-						<h1
-							className="font-medium text-[clamp(3rem,7.2vw,5.75rem)] text-ink-roast leading-[0.95] tracking-[0.01em]"
-							dir="ltr"
+		<>
+			<HeroPreloader onComplete={() => setPreloaderDone(true)} />
+
+			<section
+				className={cn(
+					"relative flex min-h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden transition-colors duration-500",
+					isDark ? "bg-ink-roast text-white" : "bg-white text-ink-roast",
+				)}
+			>
+				{/* Full-screen background visual with smooth crossfade */}
+				<AnimatePresence mode="wait">
+					{activeMedia && (
+						<motion.div
+							animate={{ opacity: 1, scale: 1 }}
+							className="pointer-events-none absolute inset-0"
+							exit={{ opacity: 0 }}
+							initial={{ opacity: 0, scale: 1.03 }}
+							key={activeMedia.id}
+							transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
 						>
-							{HEADLINE_WORDS.map((word, index) => (
-								<span
-									className={`hero-word ${word.accent ? "text-signal-orange" : ""}`}
-									key={word.text}
-									style={{ animationDelay: `${index * 70}ms` }}
-								>
-									{word.text}
-									{index < HEADLINE_WORDS.length - 1 ? " " : ""}
-								</span>
-							))}
-						</h1>
-						<p className="mt-8 max-w-lg font-medium text-[23px] text-ink-roast leading-[1.25] tracking-[0.01em]">
-							File claims from the web or Claude via 13-tool MCP. Convert 30+
-							currencies live, enforce cost centre caps, and settle via UPI QR.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+							<Image
+								alt={activeMedia.alt}
+								className="object-cover object-center"
+								fill
+								priority
+								sizes="100vw"
+								src={activeMedia.src}
+							/>
+							<div
+								aria-hidden="true"
+								className={cn(
+									"absolute inset-0",
+									isDark
+										? "bg-gradient-to-t from-ink-roast/85 via-ink-roast/30 to-ink-roast/45"
+										: "bg-gradient-to-r from-white/80 via-white/40 to-transparent",
+								)}
+							/>
+						</motion.div>
+					)}
+				</AnimatePresence>
+
+				{/* Spread full-screen layout: Headline top-left, Description bottom-left, CTA + Media Switch bottom-right */}
+				<div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-between px-6 pt-12 pb-12 sm:pt-20 sm:pb-16">
+					{/* Top-Left: Massive Display Headline (1st of 4 strict font sizes) */}
+					<div className="max-w-4xl">
+						<div className="overflow-hidden">
+							<motion.h1
+								animate={preloaderDone ? { y: "0%" } : { y: "105%" }}
+								className="font-display font-medium text-[clamp(3.25rem,8.5vw,6.5rem)] leading-[0.94] tracking-[-0.02em]"
+								dir="ltr"
+								initial={{ y: "105%" }}
+								transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+							>
+								Expenses filed by chat,
+							</motion.h1>
+						</div>
+						<div className="overflow-hidden">
+							<motion.span
+								animate={preloaderDone ? { y: "0%" } : { y: "105%" }}
+								className="block font-display font-medium text-[clamp(3.25rem,8.5vw,6.5rem)] text-signal-orange leading-[0.94] tracking-[-0.02em]"
+								dir="ltr"
+								initial={{ y: "105%" }}
+								transition={{
+									duration: 0.72,
+									delay: 0.08,
+									ease: [0.22, 1, 0.36, 1],
+								}}
+							>
+								settled to the ledger.
+							</motion.span>
+						</div>
+					</div>
+
+					{/* Bottom Spread Row */}
+					<div className="mt-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+						{/* Bottom-Left: Single clear product statement (Lead size: 20px) */}
+						<div className="max-w-md overflow-hidden">
+							<motion.p
+								animate={
+									preloaderDone ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }
+								}
+								className={cn(
+									"text-[20px] leading-[1.4]",
+									isDark ? "text-white/90" : "text-ink-roast/90",
+								)}
+								initial={{ y: "100%", opacity: 0 }}
+								transition={{
+									duration: 0.65,
+									delay: 0.16,
+									ease: [0.22, 1, 0.36, 1],
+								}}
+							>
+								Submit claims from the web or Claude via 13-tool MCP, convert 30+
+								currencies live, and pay via UPI QR.
+							</motion.p>
+						</div>
+
+						{/* Bottom-Right: Primary CTA + Full-Screen Media Switch */}
+						<motion.div
+							animate={preloaderDone ? { y: 0, opacity: 1 } : { y: 16, opacity: 0 }}
+							className="flex flex-wrap items-center gap-3 md:justify-end"
+							initial={{ y: 16, opacity: 0 }}
+							transition={{
+								duration: 0.6,
+								delay: 0.22,
+								ease: [0.22, 1, 0.36, 1],
+							}}
+						>
 							<Link
 								className={cn(
 									buttonVariants({ size: "lg" }),
-									"rounded-[12px] bg-signal-orange px-5 py-2.5 font-medium text-[14px] text-white tracking-[0.03em] hover:bg-brand-orange-tint hover:text-white",
+									"rounded-[12px] bg-signal-orange px-6 py-3 font-medium text-[15px] text-white hover:bg-brand-orange-tint hover:text-white",
 								)}
 								href="/auth"
 							>
 								Start free workspace
 								<ArrowRightIcon className="size-4" />
 							</Link>
-							<Link
-								className="inline-flex items-center gap-1.5 rounded-[8px] p-2 font-medium text-[14px] text-signal-orange tracking-[0.03em] transition-colors hover:bg-primary/[0.05]"
-								href="/pricing"
-							>
-								See pricing
-								<ArrowRightIcon className="size-3.5" />
-							</Link>
-						</div>
-						<p className="mt-10 font-mono text-[11px] text-muted-foreground uppercase leading-relaxed tracking-[0.08em]">
-							<bdi dir="ltr">
-								AES-256-GCM banking · Zero-AI Streamable HTTP MCP ·{" "}
-								<Link
-									className="text-signal-orange underline underline-offset-4 hover:text-ink-roast"
-									href="/docs"
-								>
-									Explore MCP &amp; API
-								</Link>
-							</bdi>
-						</p>
-					</div>
 
-					{/* Jeton warm-tinted wrapper + inverted-shadow white card */}
-					<div className="fade-in slide-in-from-bottom-2 animate-in duration-700 [animation-delay:400ms] [animation-fill-mode:both] lg:col-span-6">
-						<div className="rounded-[16px] bg-primary/[0.05] p-5 sm:p-8">
-							<div className="overflow-hidden rounded-[16px] bg-white p-4 text-foreground shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
-								<Table aria-label="Example reimbursement reports">
-									<TableCaption className="sr-only">
-										Sample reports showing the statuses and amounts a finance team works
-										through.
-									</TableCaption>
-									<TableHeader>
-										<TableRow>
-											<TableHead className="ps-4">Report</TableHead>
-											<TableHead>Title</TableHead>
-											<TableHead>Status</TableHead>
-											<TableHead className="pe-4 text-end">Amount</TableHead>
-										</TableRow>
-									</TableHeader>
-									<TableBody>
-										{SAMPLE_REPORTS.map((report) => (
-											<TableRow key={report.tag}>
-												<TableCell className="ps-4 font-mono tabular-nums">
-													<bdi dir="ltr">#{report.tag}</bdi>
-												</TableCell>
-												<TableCell className="max-w-[16rem] truncate">
-													{report.title}
-													<span className="ms-2 font-mono text-muted-foreground text-xs">
-														{report.costUnit}
-													</span>
-												</TableCell>
-												<TableCell>
-													<StatusBadge
-														label={report.statusLabel}
-														size="sm"
-														state={report.status}
-													/>
-												</TableCell>
-												<TableCell className="pe-4 text-end">
-													<bdi className="font-mono tabular-nums" dir="ltr">
-														{formatMoney(report.amount, "INR", "en")}
-													</bdi>
-												</TableCell>
-											</TableRow>
-										))}
-									</TableBody>
-								</Table>
-							</div>
-						</div>
+							<fieldset
+								aria-label="Switch hero visual"
+								className={cn(
+									"inline-flex items-center rounded-[12px] border-0 p-1 backdrop-blur-md",
+									isDark ? "bg-white/15" : "bg-ink-roast/10",
+								)}
+							>
+								{HERO_MEDIA.map((item, idx) => {
+									const active = idx === mediaIndex;
+									return (
+										<button
+											className={cn(
+												"rounded-[8px] px-3 py-1.5 font-mono text-[15px] transition-colors",
+												active
+													? "bg-white font-medium text-ink-roast shadow-sm"
+													: isDark
+														? "text-white/80 hover:text-white"
+														: "text-ink-roast/75 hover:text-ink-roast",
+											)}
+											key={item.id}
+											onClick={() => setMediaIndex(idx)}
+											type="button"
+										>
+											{item.label}
+										</button>
+									);
+								})}
+							</fieldset>
+						</motion.div>
 					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		</>
 	);
 }

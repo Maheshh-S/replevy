@@ -5,6 +5,7 @@
 @source "../../../../packages/ui/src";
 
 @theme {
+	--font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 	--font-sequel-sans:
 		var(--font-sequel-sans), ui-sans-serif, system-ui, -apple-system,
 		BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -18,6 +19,7 @@
 }
 
 @theme inline {
+	--font-display: var(--font-display);
 	--font-sans: var(--font-sequel-sans);
 	--font-mono:
 		var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;

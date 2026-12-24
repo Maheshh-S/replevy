@@ -17,11 +17,8 @@ export default function AboutPage() {
 		<div className="min-h-screen bg-white text-foreground" lang="en">
 			<MarketingNavbar tone="on-light" />
 			<main className="mx-auto max-w-[1200px] space-y-16 px-6 py-20" id="main">
-				<header className="max-w-3xl space-y-5">
-					<p className="font-medium text-[12px] text-signal-orange uppercase tracking-[0.03em]">
-						About ReimburseX
-					</p>
-					<h1 className="font-medium text-[44px] text-ink-roast leading-[1.05] tracking-[0.01em] sm:text-[72px] sm:leading-[1.0]">
+				<header className="max-w-3xl space-y-4">
+					<h1 className="font-display font-medium text-[clamp(2rem,4.5vw,3.5rem)] text-ink-roast leading-[1.05] tracking-[-0.01em]">
 						Financial rigor without{" "}
 						<span className="text-signal-orange">spreadsheet chaos.</span>
 					</h1>
