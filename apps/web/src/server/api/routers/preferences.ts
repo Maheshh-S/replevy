@@ -2,7 +2,11 @@ import { locales } from "@reimbursex/i18n";
 import { z } from "zod";
 import { SUPPORTED_CURRENCIES } from "@/lib/currency";
 import { updatePreferencesServerSchema } from "@/lib/validators";
-import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
+import {
+	createTRPCRouter,
+	protectedProcedure,
+	publicProcedure,
+} from "@/server/api/trpc";
 import {
 	preferencesService,
 	toPreferencesServiceContext,
@@ -24,7 +28,10 @@ export const preferencesRouter = createTRPCRouter({
 			preferencesService.update(toPreferencesServiceContext(ctx), input),
 		),
 
-	getDisplay: protectedProcedure.query(async ({ ctx }) => {
+	getDisplay: publicProcedure.query(async ({ ctx }) => {
+		if (!ctx.session?.user) {
+			return { locale: "en", preferredCurrency: "INR" };
+		}
 		const row = await ctx.db.preferences.findUnique({
 			where: { userId: ctx.session.user.id },
 			select: { locale: true, preferredCurrency: true },

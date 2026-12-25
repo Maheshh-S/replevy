@@ -628,3 +628,26 @@
   - `bun run typecheck`: 15/15 tasks passed.
   - `bun run test`: 650/650 tests passed across 65 test files (skipped `next build` per localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 22 — Home Route Behavior, Active Organization Cookie Sync & Dashboard Query Loop Fix
+
+- **Why**:
+  1. Visiting `http://localhost:3000/` while signed in redirected straight to `/dashboard` instead of displaying the landing page.
+  2. Newly created organizations via `organization.createSelfServe` updated the DB session but did not update Better Auth's browser `cookieCache` cookie, leaving `session.activeOrganizationId` null on `/dashboard` (`"Organization could not be loaded."` and failing `orgProcedure` tRPC queries).
+  3. `DashboardSpendInsights` created an un-memoized `new Date()` on every render, causing `api.dashboard.submittedStats.useQuery` to change query keys and abort/refetch in a loop (`net::ERR_ABORTED`).
+  4. `preferences.getDisplay` was a `protectedProcedure` called by `CurrencyProvider` on public/auth routes, logging `UNAUTHORIZED` console errors.
+  5. `TrialSidebarNotice` passed `<Link>` to Base UI `<Button>` without `nativeButton={false}`, triggering a Base UI accessibility warning.
+- **How Implemented**:
+  - **`apps/web/src/app/page.tsx` & `apps/web/src/components/marketing-landing.tsx`**: Removed the automatic `redirect(ROUTES.USER_DASHBOARD())` on `/`; passed `isSignedIn={Boolean(session?.user)}` to `<MarketingLanding />` and `<MarketingNavbar />` so signed-in visitors see a `Dashboard` link in the top bar while remaining on `/`.
+  - **`apps/web/src/modules/onboarding/components/onboarding-create-organization-form.tsx`**: Called `await authClient.organization.setActive({ organizationId: organization.id })` in `createOrg.onSuccess` before redirecting so the browser session cookie updates immediately.
+  - **`apps/web/src/modules/shared/components/app-sidebar-menu.tsx`**: Added a one-shot `useEffect` (guarded by `autoSelectedRef`) that activates the user's first organization if `activeOrgQuery` settles with `null`.
+  - **`apps/web/src/modules/dashboard/components/dashboard-spend-insights.tsx`**: Memoized `startDate` and `endDate` with `useMemo` to keep the tRPC query key stable across renders.
+  - **`apps/web/src/server/api/routers/preferences.ts`**: Changed `getDisplay` to `publicProcedure` returning `{ locale: "en", preferredCurrency: "INR" }` when unauthenticated.
+  - **`apps/web/src/modules/shared/components/trial-sidebar-notice.tsx`**: Added `nativeButton={false}` to `<Button render={<Link ... />} />`.
+- **Verification**:
+  - Verified live in browser on `http://localhost:3000/` (no redirect to `/dashboard`, `Dashboard` nav CTA shown) and `http://localhost:3000/dashboard` (organization, stats, charts, and report list load cleanly with zero reload loops).
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per localhost workflow).
+  - Committed locally.

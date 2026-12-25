@@ -9,6 +9,7 @@ import { z } from "zod";
 import { selfServeRefusalOf } from "@/lib/organization";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import { authClient } from "@/server/better-auth/client";
 import { api } from "@/trpc/react";
 
 const CREATE_ORG_FORM_ID = "onboarding-create-organization-form";
@@ -64,7 +65,10 @@ function OnboardingCreateOrganizationForm({
 	const [defaultLocale, setDefaultLocale] = useState<LocaleValue>("en");
 
 	const createOrg = api.organization.createSelfServe.useMutation({
-		onSuccess: () => {
+		onSuccess: async (organization) => {
+			await authClient.organization
+				.setActive({ organizationId: organization.id })
+				.catch(() => {});
 			window.location.assign(ROUTES.ONBOARDING());
 		},
 		onError: (error) => {

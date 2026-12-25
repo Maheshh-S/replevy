@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { MarketingLanding } from "@/components/marketing-landing";
-import { ROUTES } from "@/lib/routes";
 import { getCurrentSession } from "@/server/better-auth/session";
 
 export const metadata: Metadata = {
@@ -15,9 +13,6 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
 	const session = await getCurrentSession();
-	if (session?.user) {
-		redirect(ROUTES.USER_DASHBOARD());
-	}
 
-	return <MarketingLanding />;
+	return <MarketingLanding isSignedIn={Boolean(session?.user)} />;
 }

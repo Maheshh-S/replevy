@@ -25,7 +25,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type React from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,30 @@ function AppSidebarMenu({
 	triggerClassName?: string;
 }) {
 	const activeOrgQuery = authClient.useActiveOrganization();
+	const organizationsQuery = authClient.useListOrganizations();
+	const switchOrganization = useSwitchOrganization();
+	const autoSelectedRef = useRef(false);
+
+	// Recover once if a session landed on the app shell without an active org
+	// cookie (e.g. after server-side org creation with cookieCache enabled).
+	useEffect(() => {
+		if (autoSelectedRef.current) return;
+		if (activeOrgQuery.isPending || activeOrgQuery.data) return;
+		const firstOrgId = organizationsQuery.data?.[0]?.id;
+		if (!firstOrgId) return;
+		autoSelectedRef.current = true;
+		void switchOrganization(firstOrgId).then((ok) => {
+			if (ok) {
+				void activeOrgQuery.refetch();
+			}
+		});
+	}, [
+		activeOrgQuery.isPending,
+		activeOrgQuery.data,
+		activeOrgQuery.refetch,
+		organizationsQuery.data,
+		switchOrganization,
+	]);
 
 	return (
 		<DropdownMenu data-slot="app-sidebar-menu" {...props}>

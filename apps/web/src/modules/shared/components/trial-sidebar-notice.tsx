@@ -62,6 +62,7 @@ function TrialSidebarNotice({
 			{isOwner ? (
 				<Button
 					className="mt-3 w-full"
+					nativeButton={false}
 					render={
 						<Link href={ROUTES.SETTINGS_ORG_BILLING()}>
 							{t("action")} <ArrowUpRightIcon />

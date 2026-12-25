@@ -4,6 +4,7 @@ import { BudgetProgressBar } from "@reimbursex/ui";
 import { subMonths } from "date-fns";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 import { ChartCard } from "@/components/charts/chart-card";
 import {
 	HorizontalBarChart,
@@ -33,8 +34,13 @@ export function DashboardSpendInsights({
 }: React.ComponentProps<"section">) {
 	const t = useTranslations("modules.dashboard.spendInsights");
 
-	const endDate = new Date();
-	const startDate = startOfMonth(subMonths(endDate, 5));
+	const { startDate, endDate } = useMemo(() => {
+		const end = new Date();
+		return {
+			endDate: end,
+			startDate: startOfMonth(subMonths(end, 5)),
+		};
+	}, []);
 
 	const trendQuery = api.dashboard.submittedStats.useQuery({
 		endDate,

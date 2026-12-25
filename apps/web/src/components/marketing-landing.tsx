@@ -256,8 +256,10 @@ const STRUCTURED_DATA = {
 
 export function MarketingNavbar({
 	tone: _tone = "default",
+	isSignedIn = false,
 }: {
 	tone?: "default" | "on-light";
+	isSignedIn?: boolean;
 }) {
 	const linkClass = "text-ink-roast/75 transition-colors hover:text-ink-roast";
 	return (
@@ -285,9 +287,9 @@ export function MarketingNavbar({
 							buttonVariants({ size: "sm" }),
 							"rounded-[84px] border-signal-orange bg-signal-orange px-4 text-[15px] text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white",
 						)}
-						href="/auth"
+						href={isSignedIn ? "/dashboard" : "/auth"}
 					>
-						Sign in
+						{isSignedIn ? "Dashboard" : "Sign in"}
 					</Link>
 				</nav>
 			</div>
@@ -511,7 +513,11 @@ export function MarketingFooter() {
 	);
 }
 
-export function MarketingLanding() {
+export function MarketingLanding({
+	isSignedIn = false,
+}: {
+	isSignedIn?: boolean;
+} = {}) {
 	const [fxIdx, setFxIdx] = useState(0);
 	const [mcpIdx, setMcpIdx] = useState(0);
 	const [stageIdx, setStageIdx] = useState(0);
@@ -527,7 +533,7 @@ export function MarketingLanding() {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
 				type="application/ld+json"
 			/>
-			<MarketingNavbar tone="on-light" />
+			<MarketingNavbar isSignedIn={isSignedIn} tone="on-light" />
 
 			<main id="main">
 				<MarketingHero />
