@@ -264,28 +264,30 @@ export function MarketingNavbar({
 	const linkClass = "text-ink-roast/75 transition-colors hover:text-ink-roast";
 	return (
 		<header className="sticky top-0 z-30 border-sand-wash/60 border-b bg-white/85 backdrop-blur-[20px]">
-			<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
-				<Link href="/welcome">
+			<div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
+				<Link className="shrink-0" href="/welcome">
 					<BrandLogo />
 				</Link>
-				<nav className="flex items-center gap-5 text-[15px] sm:gap-7">
+				<nav className="flex shrink-0 items-center gap-3 text-[14px] sm:gap-6 sm:text-[15px]">
 					<Link
-						className={`hidden sm:inline ${linkClass}`}
+						className={`hidden whitespace-nowrap md:inline ${linkClass}`}
 						href="/welcome#how-it-works"
 					>
 						Features
 					</Link>
-					<Link className={linkClass} href="/docs">
+					<Link className={`whitespace-nowrap ${linkClass}`} href="/docs">
 						Docs
 					</Link>
-					<Link className={linkClass} href="/pricing">
+					<Link className={`whitespace-nowrap ${linkClass}`} href="/pricing">
 						Pricing
 					</Link>
-					<LocaleSwitcher className="hidden rounded-[16px] px-3 py-1.5 text-carbon-black md:inline-flex" />
+					<div className="hidden sm:block">
+						<LocaleSwitcher className="rounded-[16px] px-3 py-1.5 text-carbon-black" />
+					</div>
 					<Link
 						className={cn(
 							buttonVariants({ size: "sm" }),
-							"rounded-[84px] border-signal-orange bg-signal-orange px-4 text-[15px] text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white",
+							"shrink-0 whitespace-nowrap rounded-[84px] border-signal-orange bg-signal-orange px-3.5 text-[14px] text-white hover:border-brand-orange-tint hover:bg-brand-orange-tint hover:text-white sm:px-4 sm:text-[15px]",
 						)}
 						href={isSignedIn ? "/dashboard" : "/auth"}
 					>

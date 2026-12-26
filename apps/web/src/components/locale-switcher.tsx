@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useRef, useState } from "react";
 import { triggerRadialReveal } from "@/components/motion";
+import { cn } from "@/lib/utils";
 
 const LOCALE_LABELS: Record<string, string> = {
 	en: "EN",
@@ -58,11 +59,13 @@ export function LocaleSwitcher({
 
 	return (
 		<label
-			className={`inline-flex items-center gap-1 rounded-inputs border px-2 py-1 text-xs ${
+			className={cn(
+				"inline-flex items-center gap-1 rounded-inputs border px-2 py-1 text-xs",
 				tone === "on-dark"
 					? "border-white/25 bg-white/10 text-cloud"
-					: "border-sand-wash bg-primary/[0.05]"
-			} ${className ?? ""}`}
+					: "border-sand-wash bg-primary/[0.05]",
+				className,
+			)}
 			onPointerDown={(e) => {
 				clickCoords.current = { clientX: e.clientX, clientY: e.clientY };
 			}}
@@ -73,7 +76,7 @@ export function LocaleSwitcher({
 			/>
 			<select
 				aria-label="Language"
-				className="bg-transparent font-medium text-xs outline-none"
+				className="whitespace-nowrap bg-transparent font-medium text-xs outline-none"
 				disabled={saving}
 				onChange={(e) => void handleChange(e.target.value)}
 				value={locale}

@@ -1,3 +1,4 @@
+import { SidebarTrigger } from "@reimbursex/ui";
 import { cn } from "@/lib/utils";
 
 function Navbar({
@@ -12,9 +13,10 @@ function Navbar({
 			{...props}
 		>
 			<div
-				className="flex h-full w-full items-center justify-start px-8"
+				className="flex h-full w-full items-center justify-start gap-2 px-4 sm:px-8"
 				data-container
 			>
+				<SidebarTrigger className="shrink-0 md:hidden" />
 				{children}
 			</div>
 		</nav>

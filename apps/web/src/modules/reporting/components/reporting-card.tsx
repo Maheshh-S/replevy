@@ -14,7 +14,10 @@ import { cn } from "@/lib/utils";
 function ReportingCard({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
-			className={cn("group/card flex flex-col rounded-lg bg-card", className)}
+			className={cn(
+				"group/card flex min-w-0 flex-col overflow-hidden rounded-lg bg-card",
+				className,
+			)}
 			data-slot="reporting-card"
 			{...props}
 		/>
@@ -27,7 +30,7 @@ function ReportingCardHeader({
 }: React.ComponentProps<"div">) {
 	return (
 		<div
-			className={cn("space-y-2 p-4", className)}
+			className={cn("min-w-0 space-y-2 p-4", className)}
 			data-slot="reporting-card-header"
 			{...props}
 		/>

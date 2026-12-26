@@ -665,9 +665,9 @@ function ProductTourInner() {
 					<ConnectedProgress
 						className="mt-4"
 						currentIndex={stepIndex}
-						steps={guide.steps.map((s, idx) => ({
+						steps={guide.steps.map((s) => ({
 							id: s.id,
-							label: `${idx + 1}`,
+							label: "",
 						}))}
 					/>
 				) : null}

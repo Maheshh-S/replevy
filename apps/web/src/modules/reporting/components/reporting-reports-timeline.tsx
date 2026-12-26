@@ -18,6 +18,7 @@ import { differenceInDays, format } from "date-fns";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
+import { CurrencyAmount } from "@/components/currency-amount";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 import { useUpdateTimer } from "../hooks/use-update-timer";
@@ -121,7 +122,9 @@ function ReportingReportsTimeline({
 			<ReportingCardHeader className="flex flex-wrap items-start justify-between gap-4">
 				<div className="space-y-2">
 					<ReportingCardDescription>{t("description")}</ReportingCardDescription>
-					<ReportingCardTitle>₹{query.data.total.toFixed(2)}</ReportingCardTitle>
+					<ReportingCardTitle>
+						<CurrencyAmount amount={query.data.total} />
+					</ReportingCardTitle>
 				</div>
 				<MetricSelector
 					onValueChange={(v) => setMetric(v as TimelineMetric)}

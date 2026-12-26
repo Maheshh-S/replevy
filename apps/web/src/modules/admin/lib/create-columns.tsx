@@ -160,6 +160,7 @@ function createAdminReportsColumns({
 				icon: HashIcon,
 				placeholder: t("tag.placeholder"),
 				filterType: "none",
+				hideOnMobile: true,
 			},
 		},
 		// Title

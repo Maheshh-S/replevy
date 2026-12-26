@@ -9,6 +9,7 @@ import {
 	CardDescription,
 	CardHeader,
 	CardTitle,
+	SidebarTrigger,
 	Tabs,
 	TabsContent,
 	TabsList,
@@ -323,12 +324,13 @@ export function McpConnectView({
 
 	return (
 		<div className="flex flex-1 flex-col">
-			<header className="flex h-11 items-center justify-between border-b px-6">
-				<div className="flex items-center gap-2">
-					<PlugIcon className="size-4 text-muted-foreground" />
-					<h1 className="font-medium text-sm">Connect AI (MCP)</h1>
+			<header className="flex h-11 items-center justify-between gap-2 border-b px-4 sm:px-6">
+				<div className="flex min-w-0 items-center gap-2">
+					<SidebarTrigger className="shrink-0 md:hidden" />
+					<PlugIcon className="size-4 shrink-0 text-muted-foreground" />
+					<h1 className="truncate font-medium text-sm">Connect AI (MCP)</h1>
 				</div>
-				<Badge className="gap-1.5" variant="outline">
+				<Badge className="hidden gap-1.5 sm:inline-flex" variant="outline">
 					<span className="size-2 rounded-full bg-foreground" />
 					Model Context Protocol
 				</Badge>
@@ -339,11 +341,13 @@ export function McpConnectView({
 				<div className="relative overflow-hidden rounded-xl border bg-card p-6">
 					<div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
 						<div className="space-y-2">
-							<div className="inline-flex items-center gap-1.5 rounded-full border bg-background/80 px-2.5 py-0.5 font-medium text-xs">
-								<CpuIcon className="size-3.5 text-muted-foreground" />
-								<span>Active Workspace: {organizationName}</span>
-								<span className="text-muted-foreground">•</span>
-								<span className="text-muted-foreground">{userEmail}</span>
+							<div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl border bg-background/80 px-3 py-1.5 font-medium text-xs sm:rounded-full sm:py-0.5">
+								<span className="inline-flex items-center gap-1.5">
+									<CpuIcon className="size-3.5 shrink-0 text-muted-foreground" />
+									<span>Active Workspace: {organizationName}</span>
+								</span>
+								<span className="hidden text-muted-foreground sm:inline">•</span>
+								<span className="truncate text-muted-foreground">{userEmail}</span>
 							</div>
 							<h2 className="font-medium text-subheading tracking-[-0.01em]">
 								Run Replevy from Claude, ChatGPT, or Cursor

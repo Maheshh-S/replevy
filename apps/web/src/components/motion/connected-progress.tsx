@@ -65,16 +65,18 @@ export function ConnectedProgress({
 									</span>
 								)}
 							</motion.div>
-							<span
-								className={cn(
-									"hidden text-xs tracking-[0.02em] sm:inline",
-									isCompleted || isActive
-										? "font-medium text-ink-roast"
-										: "text-muted-foreground",
-								)}
-							>
-								{step.label}
-							</span>
+							{step.label ? (
+								<span
+									className={cn(
+										"hidden text-xs tracking-[0.02em] sm:inline",
+										isCompleted || isActive
+											? "font-medium text-ink-roast"
+											: "text-muted-foreground",
+									)}
+								>
+									{step.label}
+								</span>
+							) : null}
 						</div>
 
 						{hasConnector && (

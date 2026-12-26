@@ -37,7 +37,7 @@ function SegmentedControl<T extends string>({
 	return (
 		<div
 			className={cn(
-				"inline-flex h-9 items-stretch overflow-hidden rounded-full border border-border bg-secondary p-1",
+				"inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-2xl border border-border bg-secondary p-1 sm:flex-nowrap sm:rounded-full",
 				className,
 			)}
 			data-slot="segmented-control"
@@ -49,9 +49,9 @@ function SegmentedControl<T extends string>({
 				return (
 					<label
 						className={cn(
-							"relative cursor-pointer rounded-full px-3 font-medium text-[13px] transition-colors",
+							"relative inline-flex h-7 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 font-medium text-[13px] transition-colors",
 							active
-								? "bg-surface-2 text-foreground shadow-[inset_2px_0_0_0_var(--primary)] rtl:shadow-[-2px_0_0_0_var(--primary)]"
+								? "bg-card text-foreground shadow-xs"
 								: "text-muted-foreground hover:bg-surface-hover hover:text-foreground",
 						)}
 						data-active={active ? "" : undefined}

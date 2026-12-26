@@ -55,9 +55,15 @@ function useSettingsGroup(group: SettingsGroup): {
 	visible: boolean;
 	items: SettingsItem[];
 } {
+	const [mounted, setMounted] = React.useState(false);
+	React.useEffect(() => {
+		setMounted(true);
+	}, []);
+
 	const permission = useQuery({
 		queryKey: ["settings-group", group.label, "permission"],
 		queryFn: () => group.hasPermission(authClient),
+		enabled: mounted,
 	});
 	// Hidden is where an unanswered gate leaves things, here and below. Of the
 	// two ways to be wrong, showing an entry to someone the check would have
@@ -103,7 +109,7 @@ function useSettingsGroup(group: SettingsGroup): {
 	const ungated = React.useMemo(() => ungatedItems(group), [group]);
 
 	return {
-		visible: hasPerm,
+		visible: mounted && hasPerm,
 		// The probe's answer would serve, but it rests on an assumption, and an
 		// owner of an instance that does not bill would watch a billing entry
 		// appear and then go. So: the entries that need no gate, until the gates

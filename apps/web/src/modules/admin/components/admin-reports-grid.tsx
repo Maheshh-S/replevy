@@ -511,150 +511,153 @@ function AdminReportsGrid({
 					</div>
 				</div>
 			) : null}
-			<Grid
-				aria-busy={reportsQuery.isFetching}
-				aria-label={tCommon("table.reports")}
-				className={cn("border-t data-[loading=true]:opacity-50")}
-				data-loading={reportsQuery.isFetching}
-			>
-				<GridHeader>
-					{grid.getHeaderGroups().map((group) => (
-						<GridRow className="border-b" key={group.id}>
-							{group.headers.map((header) => {
-								const sorted = header.column.getIsSorted();
-								return (
-									<GridHead
-										aria-sort={
-											header.column.getCanSort()
-												? sorted === "asc"
-													? "ascending"
-													: sorted === "desc"
-														? "descending"
-														: "none"
-												: undefined
-										}
-										className={cn(
-											"p-0 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]",
-											header.column.columnDef.meta?.hideOnMobile && "hidden sm:table-cell",
-										)}
-										key={header.id}
-										style={{ ...getPinningStyles(header.column) }}
-									>
-										{header.isPlaceholder
-											? null
-											: flexRender(header.column.columnDef.header, header.getContext())}
-									</GridHead>
-								);
-							})}
-						</GridRow>
-					))}
-				</GridHeader>
-				<GridBody>
-					{grid.getRowModel().rows?.length ? (
-						grid.getRowModel().rows.map((row) => (
-							<GridRow
-								className={cn("group/row", row.getIsSelected() && "bg-surface-hover")}
-								key={row.id}
-							>
-								{row.getVisibleCells().map((cell) => (
-									<GridCell
-										className={cn(
-											cell.column.columnDef.meta?.hideOnMobile && "hidden sm:table-cell",
-											cell.column.id === "amount" && "text-end",
-										)}
-										key={cell.id}
-										style={{ ...getPinningStyles(cell.column) }}
-									>
-										{flexRender(cell.column.columnDef.cell, cell.getContext())}
-									</GridCell>
-								))}
+			<div className="w-full overflow-x-auto">
+				<Grid
+					aria-busy={reportsQuery.isFetching}
+					aria-label={tCommon("table.reports")}
+					className={cn("border-t data-[loading=true]:opacity-50")}
+					data-loading={reportsQuery.isFetching}
+				>
+					<GridHeader>
+						{grid.getHeaderGroups().map((group) => (
+							<GridRow className="border-b" key={group.id}>
+								{group.headers.map((header) => {
+									const sorted = header.column.getIsSorted();
+									return (
+										<GridHead
+											aria-sort={
+												header.column.getCanSort()
+													? sorted === "asc"
+														? "ascending"
+														: sorted === "desc"
+															? "descending"
+															: "none"
+													: undefined
+											}
+											className={cn(
+												"p-0 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.08em]",
+												header.column.columnDef.meta?.hideOnMobile &&
+													"hidden sm:table-cell",
+											)}
+											key={header.id}
+											style={{ ...getPinningStyles(header.column) }}
+										>
+											{header.isPlaceholder
+												? null
+												: flexRender(header.column.columnDef.header, header.getContext())}
+										</GridHead>
+									);
+								})}
 							</GridRow>
-						))
-					) : (
-						<GridRow>
-							<GridCell className="h-24 text-center" colSpan={visibleColumnCount}>
-								{reportsQuery.error && !data ? (
-									<div className="flex flex-col items-center gap-2">
-										<p className="font-medium text-destructive text-sm">
-											{reportsQuery.error.message}
+						))}
+					</GridHeader>
+					<GridBody>
+						{grid.getRowModel().rows?.length ? (
+							grid.getRowModel().rows.map((row) => (
+								<GridRow
+									className={cn("group/row", row.getIsSelected() && "bg-surface-hover")}
+									key={row.id}
+								>
+									{row.getVisibleCells().map((cell) => (
+										<GridCell
+											className={cn(
+												cell.column.columnDef.meta?.hideOnMobile && "hidden sm:table-cell",
+												cell.column.id === "amount" && "text-end",
+											)}
+											key={cell.id}
+											style={{ ...getPinningStyles(cell.column) }}
+										>
+											{flexRender(cell.column.columnDef.cell, cell.getContext())}
+										</GridCell>
+									))}
+								</GridRow>
+							))
+						) : (
+							<GridRow>
+								<GridCell className="h-24 text-center" colSpan={visibleColumnCount}>
+									{reportsQuery.error && !data ? (
+										<div className="flex flex-col items-center gap-2">
+											<p className="font-medium text-destructive text-sm">
+												{reportsQuery.error.message}
+											</p>
+											<Button
+												onClick={() => void reportsQuery.refetch()}
+												size="sm"
+												variant="outline"
+											>
+												Retry
+											</Button>
+										</div>
+									) : columnFilters.length > 0 ||
+										filterUrl.amountMin !== "" ||
+										filterUrl.amountMax !== "" ||
+										filterUrl.type.length > 0 ? (
+										<div className="flex flex-col items-center gap-2">
+											<p className="font-medium text-sm">{t("noResults")}</p>
+											<button
+												className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
+												onClick={() => applyColumnFilters([])}
+												type="button"
+											>
+												Clear filters
+											</button>
+										</div>
+									) : (
+										<p className="font-medium text-muted-foreground text-sm">
+											No reports awaiting review
 										</p>
-										<Button
-											onClick={() => void reportsQuery.refetch()}
-											size="sm"
-											variant="outline"
+									)}
+								</GridCell>
+							</GridRow>
+						)}
+					</GridBody>
+					<GridFooter>
+						<GridRow>
+							<GridCell colSpan={visibleColumnCount}>
+								{/* The first render has no server response yet — there is no
+							    meaningful page count to show or paginate against. */}
+								{data === undefined ? null : (
+									<div className="flex flex-wrap justify-between gap-4 border-border">
+										<span
+											aria-live="polite"
+											className="font-mono text-muted-foreground text-xs tabular-nums"
+											role="status"
 										>
-											Retry
-										</Button>
+											{t("reportsCount", { count: data.pagination.totalCount })}
+										</span>
+										<div className="flex items-center justify-center gap-2">
+											<span className="me-2 font-mono text-muted-foreground text-xs tabular-nums">
+												{t("pageIndicator", {
+													current: page,
+													total: data.pagination.pageCount,
+												})}
+											</span>
+											<Button
+												aria-label={t("previousPage")}
+												disabled={page <= 1}
+												onClick={() => setPage((current) => current - 1)}
+												size={"icon-sm"}
+												variant={"outline"}
+											>
+												<ChevronLeftIcon className="rtl:-scale-x-100" />
+											</Button>
+											<Button
+												aria-label={t("nextPage")}
+												disabled={page >= data.pagination.pageCount}
+												onClick={() => setPage((current) => current + 1)}
+												size={"icon-sm"}
+												variant={"outline"}
+											>
+												<ChevronRightIcon className="rtl:-scale-x-100" />
+											</Button>
+										</div>
 									</div>
-								) : columnFilters.length > 0 ||
-									filterUrl.amountMin !== "" ||
-									filterUrl.amountMax !== "" ||
-									filterUrl.type.length > 0 ? (
-									<div className="flex flex-col items-center gap-2">
-										<p className="font-medium text-sm">{t("noResults")}</p>
-										<button
-											className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
-											onClick={() => applyColumnFilters([])}
-											type="button"
-										>
-											Clear filters
-										</button>
-									</div>
-								) : (
-									<p className="font-medium text-muted-foreground text-sm">
-										No reports awaiting review
-									</p>
 								)}
 							</GridCell>
 						</GridRow>
-					)}
-				</GridBody>
-				<GridFooter>
-					<GridRow>
-						<GridCell colSpan={visibleColumnCount}>
-							{/* The first render has no server response yet — there is no
-							    meaningful page count to show or paginate against. */}
-							{data === undefined ? null : (
-								<div className="flex flex-wrap justify-between gap-4 border-border">
-									<span
-										aria-live="polite"
-										className="font-mono text-muted-foreground text-xs tabular-nums"
-										role="status"
-									>
-										{t("reportsCount", { count: data.pagination.totalCount })}
-									</span>
-									<div className="flex items-center justify-center gap-2">
-										<span className="me-2 font-mono text-muted-foreground text-xs tabular-nums">
-											{t("pageIndicator", {
-												current: page,
-												total: data.pagination.pageCount,
-											})}
-										</span>
-										<Button
-											aria-label={t("previousPage")}
-											disabled={page <= 1}
-											onClick={() => setPage((current) => current - 1)}
-											size={"icon-sm"}
-											variant={"outline"}
-										>
-											<ChevronLeftIcon className="rtl:-scale-x-100" />
-										</Button>
-										<Button
-											aria-label={t("nextPage")}
-											disabled={page >= data.pagination.pageCount}
-											onClick={() => setPage((current) => current + 1)}
-											size={"icon-sm"}
-											variant={"outline"}
-										>
-											<ChevronRightIcon className="rtl:-scale-x-100" />
-										</Button>
-									</div>
-								</div>
-							)}
-						</GridCell>
-					</GridRow>
-				</GridFooter>
-			</Grid>
+					</GridFooter>
+				</Grid>
+			</div>
 		</div>
 	);
 }

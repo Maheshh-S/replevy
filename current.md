@@ -679,3 +679,21 @@
   - `bun run typecheck`: 15/15 tasks passed.
   - `bun run test`: 11/11 tasks passed (`65/65` test files, `650/650` tests in `@reimbursex/web`, skipped `next build` per localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 24 — End-to-End Visual & Responsive Audit Fixes Across All Routes (Desktop & Mobile)
+
+- **Why**:
+  1. Browser visual audit across desktop (`1440×900`) and mobile (`375×812`) uncovered mobile header clipping on public pages, missing mobile sidebar triggers on `(app)` routes, crushed `119px` mobile `<main>` + React hydration mismatch on `/settings`, `SegmentedControl` left-edge pill sliver & mobile clipping on `/pre-spend`, right-edge table clipping on `/pre-spend`, orphaned table header on empty `/reports`, squished `/admin/reports` mobile table, mobile card overflow + hardcoded `₹` on `/admin/reporting`, awkward workspace pill wrapping on `/mcp`, and duplicated step numbers in `ProductTour` / `ConnectedProgress`.
+- **How Implemented**:
+  - **Public Header (`apps/web/src/components/marketing-landing.tsx`, `locale-switcher.tsx`)**: Wrapped `<LocaleSwitcher>` in `<div className="hidden sm:block">`, converted `LocaleSwitcher` to `cn(...)`, added `whitespace-nowrap` and compact spacing so `Replevy`, `Docs`, `Pricing`, and `Dashboard` / `Sign in` fit cleanly inside `375px` mobile.
+  - **Mobile Navigation (`apps/web/src/components/navbar.tsx`, `pre-spend/page.tsx`, `mcp-connect-view.tsx`)**: Added `<SidebarTrigger className="shrink-0 md:hidden" />` across `Navbar`, `/pre-spend`, and `/mcp` headers.
+  - **Settings Mobile Drawer & Hydration (`settings-layout.tsx`, `use-settings-group.ts`)**: Collapsed desktop `SettingsSidebar` below `md:` (`hidden md:block`) with a mobile `< Dashboard` + `Menu` `<Sheet>` drawer, and gated `useSettingsGroup` on `mounted` so SSR and initial hydration match (`0 Issues`).
+  - **Tables & Controls (`segmented-control.tsx`, `pre-spend/page.tsx`, `reports-list.tsx`, `create-columns.tsx`, `admin-reports-grid.tsx`, `reporting-card.tsx`, `reporting-reports-timeline.tsx`)**: Removed the inset left border sliver on rounded `SegmentedControl` pills and enabled `flex-wrap` on `<sm`; made `pre-spend` action buttons compact `size="sm"` horizontal rows with bounded title width; hid empty desktop `/reports` table header when `rows.length === 0`; hid `tag` column below `640px` in `/admin/reports` and wrapped `<Grid>` in `overflow-x-auto`; added `min-w-0 overflow-hidden` to `ReportingCard` and replaced `₹{...}` in `ReportingReportsTimeline` with `<CurrencyAmount />`.
+  - **Tour & MCP Pill (`product-tour.tsx`, `connected-progress.tsx`, `mcp-connect-view.tsx`)**: Removed duplicate numeric labels in `ConnectedProgress` and wrapped the `/mcp` active workspace pill cleanly on mobile.
+- **Verification**:
+  - Re-verified live in browser across `/`, `/pricing`, `/docs`, `/auth`, `/dashboard`, `/reports`, `/pre-spend`, `/mcp`, `/settings`, `/settings/org/general`, `/admin/reporting`, and `/admin/reports` at both `1440×900` and `375×812` — all checks passed with `0 Issues` in Next.js dev overlay.
+  - `bun run check`: 9/9 tasks passed (`messages parity ok (1261 keys across 7 locales)`).
+  - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per localhost workflow).
+  - Committed locally.
