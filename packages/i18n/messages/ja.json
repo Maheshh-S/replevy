@@ -1427,6 +1427,17 @@
 					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
 					"descriptionNoDate": "Replevy を試しています。トライアル終了後も組織が業務を継続できるように、支払いの詳細を追加します。"
 				}
+			},
+			"betaFeedback": {
+				"triggerAria": "ベータフィードバックを送信",
+				"title": "ベータフィードバック",
+				"description": "バグやアイデアがあれば、開発者に直接送信できます。",
+				"placeholder": "良かった点や遅い・不具合と感じた点をお知らせください...",
+				"submit": "フィードバックを送信",
+				"sending": "送信中...",
+				"minLength": "5文字以上入力してください",
+				"sent": "フィードバックを送信しました — ありがとうございます！",
+				"error": "現在フィードバックを送信できません"
 			}
 		},
 		"preferences": {
@@ -1624,6 +1635,79 @@
 			"fieldType": "種別",
 			"chipType": "種別: {values}",
 			"activeSummary": "適用中のフィルター: {values}"
+		},
+		"preSpend": {
+			"title": "事前申請",
+			"requestCount": "{count} 件の申請",
+			"subtitle": "出張やソフトウェア、備品の購入前に承認を取得し、支出前に合意を形成します。",
+			"newRequest": "新規申請",
+			"form": {
+				"titleLabel": "件名",
+				"titlePlaceholder": "DevConf 出張・宿泊費",
+				"amountLabel": "見込金額",
+				"currencyLabel": "通貨",
+				"costUnitLabel": "コストユニット（任意）",
+				"costUnitPlaceholder": "コストユニットを選択…",
+				"purposeLabel": "目的 / メモ",
+				"purposePlaceholder": "新幹線 + ホテル1泊",
+				"submit": "申請を送信",
+				"submitting": "送信中…",
+				"cancel": "キャンセル",
+				"validationError": "有効な件名と金額を入力してください"
+			},
+			"stats": {
+				"pendingReview": "承認待ち",
+				"approvedReady": "承認済み・利用可能",
+				"convertedClaims": "レポート変換済み"
+			},
+			"list": {
+				"heading": "申請一覧",
+				"filterAria": "ステータスで絞り込む",
+				"emptyAll": "事前申請はまだありません",
+				"emptyFiltered": "この条件に一致する申請はありません",
+				"tableAria": "事前申請一覧",
+				"tableCaption": "ステータスと見込金額を含む事前申請"
+			},
+			"filters": {
+				"all": "すべて",
+				"pending": "承認待ち",
+				"approved": "承認済み",
+				"converted": "変換済み",
+				"rejected": "却下"
+			},
+			"status": {
+				"pending": "承認待ち",
+				"approved": "承認済み",
+				"converted": "変換済み",
+				"rejected": "却下"
+			},
+			"table": {
+				"title": "件名",
+				"status": "ステータス",
+				"estimated": "見込額",
+				"costUnit": "コストユニット",
+				"submitted": "申請日",
+				"actions": "操作"
+			},
+			"actions": {
+				"approve": "承認",
+				"reject": "却下",
+				"open": "開く",
+				"convertToReport": "レポートに変換",
+				"viewReport": "レポートを見る"
+			},
+			"rejectModal": {
+				"prompt": "この申請を却下しますか？理由を入力してください。",
+				"ariaLabel": "却下理由",
+				"placeholder": "申請者への理由…",
+				"confirm": "申請を却下",
+				"cancel": "キャンセル"
+			},
+			"toasts": {
+				"submitted": "事前申請を送信しました",
+				"updated": "事前申請を更新しました",
+				"converted": "下書き経費レポートに変換しました"
+			}
 		}
 	},
 	"validation": {

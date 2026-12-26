@@ -13,11 +13,13 @@ import {
 } from "@reimbursex/ui";
 import { MessageSquarePlusIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 
 export function BetaFeedbackButton() {
+	const t = useTranslations("modules.shared.betaFeedback");
 	const pathname = usePathname();
 	const [enabled, setEnabled] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -33,7 +35,7 @@ export function BetaFeedbackButton() {
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault();
 		if (message.trim().length < 5) {
-			toast.error("Please enter at least 5 characters");
+			toast.error(t("minLength"));
 			return;
 		}
 		setSending(true);
@@ -44,11 +46,11 @@ export function BetaFeedbackButton() {
 				body: JSON.stringify({ message: message.trim(), page: pathname }),
 			});
 			if (!res.ok) throw new Error("Failed");
-			toast.success("Feedback sent — thank you!");
+			toast.success(t("sent"));
 			setMessage("");
 			setOpen(false);
 		} catch {
-			toast.error("Could not send feedback right now");
+			toast.error(t("error"));
 		} finally {
 			setSending(false);
 		}
@@ -59,7 +61,7 @@ export function BetaFeedbackButton() {
 			<DialogTrigger
 				render={
 					<Button
-						aria-label="Send beta feedback"
+						aria-label={t("triggerAria")}
 						className="rounded-full"
 						size="icon-lg"
 						variant="ghost"
@@ -70,21 +72,19 @@ export function BetaFeedbackButton() {
 			/>
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader>
-					<DialogTitle>Beta Feedback</DialogTitle>
-					<DialogDescription>
-						Found a bug or have an idea? Send it straight to the founder.
-					</DialogDescription>
+					<DialogTitle>{t("title")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 				<form className="space-y-4 px-6 pb-5" onSubmit={handleSubmit}>
 					<Textarea
 						onChange={(e) => setMessage(e.target.value)}
-						placeholder="Tell us what worked well or what felt slow/broken..."
+						placeholder={t("placeholder")}
 						rows={4}
 						value={message}
 					/>
 					<DialogFooter>
 						<Button disabled={sending} size="sm" type="submit">
-							{sending ? "Sending..." : "Send Feedback"}
+							{sending ? t("sending") : t("submit")}
 						</Button>
 					</DialogFooter>
 				</form>

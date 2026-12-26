@@ -1427,6 +1427,17 @@
 					"descriptionEnded": "Votre essai est terminé. Sans détails de paiement, votre organisation devient rapidement en lecture seule.",
 					"descriptionNoDate": "Vous essayez Replevy. Ajoutez des détails de paiement afin que votre organisation puisse continuer à travailler après l'essai."
 				}
+			},
+			"betaFeedback": {
+				"triggerAria": "Envoyer un retour bêta",
+				"title": "Retour Bêta",
+				"description": "Un bug ou une idée ? Envoyez-le directement au fondateur.",
+				"placeholder": "Dites-nous ce qui a bien fonctionné ou ce qui était lent...",
+				"submit": "Envoyer le retour",
+				"sending": "Envoi...",
+				"minLength": "Veuillez saisir au moins 5 caractères",
+				"sent": "Retour envoyé — merci !",
+				"error": "Impossible d’envoyer le retour pour le moment"
 			}
 		},
 		"preferences": {
@@ -1624,6 +1635,79 @@
 			"fieldType": "Type",
 			"chipType": "Type : {values}",
 			"activeSummary": "Filtres appliqués : {values}"
+		},
+		"preSpend": {
+			"title": "Pré-dépense",
+			"requestCount": "{count} demandes",
+			"subtitle": "Demandez un accord avant de réserver un voyage, un logiciel ou un achat d’équipe afin de valider la dépense en amont.",
+			"newRequest": "Nouvelle demande",
+			"form": {
+				"titleLabel": "Titre",
+				"titlePlaceholder": "Déplacement & séjour DevConf",
+				"amountLabel": "Montant estimé",
+				"currencyLabel": "Devise",
+				"costUnitLabel": "Centre de coûts (optionnel)",
+				"costUnitPlaceholder": "Choisir un centre de coûts…",
+				"purposeLabel": "Objet / Notes",
+				"purposePlaceholder": "Billets de train + 1 nuit d’hôtel",
+				"submit": "Envoyer la demande",
+				"submitting": "Envoi…",
+				"cancel": "Annuler",
+				"validationError": "Saisissez un titre et un montant valides"
+			},
+			"stats": {
+				"pendingReview": "En attente",
+				"approvedReady": "Approuvées et prêtes",
+				"convertedClaims": "Converties en notes"
+			},
+			"list": {
+				"heading": "Demandes",
+				"filterAria": "Filtrer les demandes par statut",
+				"emptyAll": "Aucune demande de pré-dépense",
+				"emptyFiltered": "Aucune demande pour ce filtre",
+				"tableAria": "Demandes de pré-dépense",
+				"tableCaption": "Demandes de pré-dépense avec statuts et montants estimés"
+			},
+			"filters": {
+				"all": "Toutes",
+				"pending": "En attente",
+				"approved": "Approuvée",
+				"converted": "Convertie",
+				"rejected": "Refusée"
+			},
+			"status": {
+				"pending": "En attente",
+				"approved": "Approuvée",
+				"converted": "Convertie",
+				"rejected": "Refusée"
+			},
+			"table": {
+				"title": "Titre",
+				"status": "Statut",
+				"estimated": "Estimé",
+				"costUnit": "Centre de coûts",
+				"submitted": "Envoyée",
+				"actions": "Actions"
+			},
+			"actions": {
+				"approve": "Approuver",
+				"reject": "Refuser",
+				"open": "Ouvrir",
+				"convertToReport": "Convertir en note",
+				"viewReport": "Voir la note"
+			},
+			"rejectModal": {
+				"prompt": "Refuser cette demande ? Ajoutez un motif.",
+				"ariaLabel": "Motif du refus",
+				"placeholder": "Motif pour le demandeur…",
+				"confirm": "Refuser la demande",
+				"cancel": "Annuler"
+			},
+			"toasts": {
+				"submitted": "Demande de pré-dépense envoyée",
+				"updated": "Demande de pré-dépense mise à jour",
+				"converted": "Convertie en brouillon de note de frais"
+			}
 		}
 	},
 	"validation": {

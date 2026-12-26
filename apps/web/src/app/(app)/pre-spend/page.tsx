@@ -23,6 +23,7 @@ import {
 import { format } from "date-fns";
 import { ArrowRightIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CurrencyAmount } from "@/components/currency-amount";
@@ -42,6 +43,7 @@ import { api } from "@/trpc/react";
  * link to their draft report (terminal for decisions).
  */
 export default function PreSpendPage() {
+	const t = useTranslations("modules.preSpend");
 	const router = useRouter();
 	const utils = api.useUtils();
 	const { data: requests = [], isLoading } = api.preSpend.list.useQuery();
@@ -69,7 +71,7 @@ export default function PreSpendPage() {
 
 	const createMutation = api.preSpend.create.useMutation({
 		onSuccess: () => {
-			toast.success("Pre-spend request submitted");
+			toast.success(t("toasts.submitted"));
 			setTitle("");
 			setPurpose("");
 			setEstimatedAmount("");
@@ -81,7 +83,7 @@ export default function PreSpendPage() {
 
 	const reviewMutation = api.preSpend.review.useMutation({
 		onSuccess: () => {
-			toast.success("Pre-spend request updated");
+			toast.success(t("toasts.updated"));
 			setRejectingId(null);
 			setRejectNote("");
 			void utils.preSpend.list.invalidate();
@@ -91,7 +93,7 @@ export default function PreSpendPage() {
 
 	const convertMutation = api.preSpend.convertToReport.useMutation({
 		onSuccess: ({ reportId }) => {
-			toast.success("Converted to draft expense report");
+			toast.success(t("toasts.converted"));
 			router.push(`/reports/${reportId}`);
 		},
 		onError: (e) => toast.error(e.message),
@@ -107,22 +109,22 @@ export default function PreSpendPage() {
 			{
 				PENDING: {
 					dot: "bg-status-pending",
-					label: "Pending",
+					label: t("status.pending"),
 					className: "text-status-pending-ink",
 				},
 				APPROVED: {
 					dot: "bg-status-accepted",
-					label: "Approved",
+					label: t("status.approved"),
 					className: "text-status-accepted-ink",
 				},
 				CONVERTED: {
 					dot: "bg-status-paid",
-					label: "Converted",
+					label: t("status.converted"),
 					className: "text-foreground",
 				},
 				REJECTED: {
 					dot: "bg-destructive",
-					label: "Rejected",
+					label: t("status.rejected"),
 					className: "text-destructive",
 				},
 			};
@@ -148,13 +150,12 @@ export default function PreSpendPage() {
 		<div className="mx-auto max-w-5xl space-y-8 p-6">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
-					<h1 className="font-medium text-2xl text-foreground">Pre-spend</h1>
+					<h1 className="font-medium text-2xl text-foreground">{t("title")}</h1>
 					<p className="mt-2 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
-						<bdi dir="ltr">{requests.length} requests</bdi>
+						<bdi dir="ltr">{t("requestCount", { count: requests.length })}</bdi>
 					</p>
 					<p className="mt-3 max-w-xl text-muted-foreground text-sm leading-relaxed">
-						Ask for sign-off before booking travel, software or a club purchase, so
-						the spend is agreed before it happens.
+						{t("subtitle")}
 					</p>
 				</div>
 				<Button
@@ -163,7 +164,7 @@ export default function PreSpendPage() {
 					type="button"
 				>
 					<PlusIcon className="size-4" />
-					New request
+					{t("newRequest")}
 				</Button>
 			</div>
 
@@ -175,7 +176,7 @@ export default function PreSpendPage() {
 						e.preventDefault();
 						const amt = Number.parseFloat(estimatedAmount);
 						if (!title.trim() || !Number.isFinite(amt) || amt <= 0) {
-							toast.error("Enter a valid title and amount");
+							toast.error(t("form.validationError"));
 							return;
 						}
 						createMutation.mutate({
@@ -192,13 +193,13 @@ export default function PreSpendPage() {
 							className="mb-1.5 block font-medium text-[13px] text-foreground"
 							htmlFor="ps-title"
 						>
-							Title
+							{t("form.titleLabel")}
 						</label>
 						<Input
 							className="h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
 							id="ps-title"
 							onChange={(e) => setTitle(e.target.value)}
-							placeholder="Bengaluru DevConf Travel & Stay"
+							placeholder={t("form.titlePlaceholder")}
 							required
 							value={title}
 						/>
@@ -208,7 +209,7 @@ export default function PreSpendPage() {
 							className="mb-1.5 block font-medium text-[13px] text-foreground"
 							htmlFor="ps-amount"
 						>
-							Estimated amount
+							{t("form.amountLabel")}
 						</label>
 						<div className="flex gap-2">
 							<Input
@@ -224,7 +225,7 @@ export default function PreSpendPage() {
 							/>
 							<Select onValueChange={(v) => setCurrency(v ?? "INR")} value={currency}>
 								<SelectTrigger
-									aria-label="Currency"
+									aria-label={t("form.currencyLabel")}
 									className="h-12 w-24 shrink-0 rounded-[6px]"
 								>
 									<SelectValue />
@@ -244,14 +245,14 @@ export default function PreSpendPage() {
 							className="mb-1.5 block font-medium text-[13px] text-foreground"
 							htmlFor="ps-cc"
 						>
-							Cost unit (optional)
+							{t("form.costUnitLabel")}
 						</label>
 						<Select
 							onValueChange={(v) => setCostCenterId(v ?? "")}
 							value={costCenterId}
 						>
 							<SelectTrigger className="h-12 w-full rounded-[6px]" id="ps-cc">
-								<SelectValue placeholder="Select cost unit…" />
+								<SelectValue placeholder={t("form.costUnitPlaceholder")} />
 							</SelectTrigger>
 							<SelectContent>
 								{costUnits.map((cc: { id: string; tag: string; title: string }) => (
@@ -267,13 +268,13 @@ export default function PreSpendPage() {
 							className="mb-1.5 block font-medium text-[13px] text-foreground"
 							htmlFor="ps-purpose"
 						>
-							Purpose / Notes
+							{t("form.purposeLabel")}
 						</label>
 						<Textarea
 							className="min-h-12 rounded-[6px] bg-secondary focus-visible:ring-2"
 							id="ps-purpose"
 							onChange={(e) => setPurpose(e.target.value)}
-							placeholder="Train tickets + 1 night hotel"
+							placeholder={t("form.purposePlaceholder")}
 							value={purpose}
 						/>
 					</div>
@@ -283,14 +284,14 @@ export default function PreSpendPage() {
 							disabled={createMutation.isPending}
 							type="submit"
 						>
-							{createMutation.isPending ? "Submitting…" : "Submit request"}
+							{createMutation.isPending ? t("form.submitting") : t("form.submit")}
 						</Button>
 						<button
 							className="font-medium text-destructive text-sm underline underline-offset-4"
 							onClick={() => setFormOpen(false)}
 							type="button"
 						>
-							Cancel
+							{t("form.cancel")}
 						</button>
 					</div>
 				</form>
@@ -298,19 +299,25 @@ export default function PreSpendPage() {
 
 			<div className="grid gap-3 sm:grid-cols-3">
 				<div className="rounded-2xl border border-border bg-surface-2 p-5">
-					<p className="text-[13px] text-muted-foreground">Pending review</p>
+					<p className="text-[13px] text-muted-foreground">
+						{t("stats.pendingReview")}
+					</p>
 					<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
 						<bdi dir="ltr">{pendingCount}</bdi>
 					</p>
 				</div>
 				<div className="rounded-2xl border border-border bg-surface-2 p-5">
-					<p className="text-[13px] text-muted-foreground">Approved &amp; ready</p>
+					<p className="text-[13px] text-muted-foreground">
+						{t("stats.approvedReady")}
+					</p>
 					<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
 						<bdi dir="ltr">{approvedCount}</bdi>
 					</p>
 				</div>
 				<div className="rounded-2xl border border-border bg-surface-2 p-5">
-					<p className="text-[13px] text-muted-foreground">Converted to claims</p>
+					<p className="text-[13px] text-muted-foreground">
+						{t("stats.convertedClaims")}
+					</p>
 					<p className="mt-2 font-mono text-3xl text-foreground tabular-nums">
 						<bdi dir="ltr">{convertedCount}</bdi>
 					</p>
@@ -319,16 +326,18 @@ export default function PreSpendPage() {
 
 			<div className="space-y-3" data-tour="prespend-list">
 				<div className="flex flex-wrap items-center justify-between gap-2">
-					<h2 className="font-medium text-base text-foreground">Requests</h2>
+					<h2 className="font-medium text-base text-foreground">
+						{t("list.heading")}
+					</h2>
 					<SegmentedControl
-						aria-label="Filter requests by status"
+						aria-label={t("list.filterAria")}
 						onValueChange={setStatusFilter}
 						options={[
-							{ value: "ALL", label: "All" },
-							{ value: "PENDING", label: "Pending" },
-							{ value: "APPROVED", label: "Approved" },
-							{ value: "CONVERTED", label: "Converted" },
-							{ value: "REJECTED", label: "Rejected" },
+							{ value: "ALL", label: t("filters.all") },
+							{ value: "PENDING", label: t("filters.pending") },
+							{ value: "APPROVED", label: t("filters.approved") },
+							{ value: "CONVERTED", label: t("filters.converted") },
+							{ value: "REJECTED", label: t("filters.rejected") },
 						]}
 						value={statusFilter}
 					/>
@@ -347,9 +356,7 @@ export default function PreSpendPage() {
 					{filteredRequests.length === 0 ? (
 						<div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-6 py-12 text-center">
 							<p className="font-medium text-sm">
-								{requests.length === 0
-									? "No pre-spend requests yet"
-									: "No pre-spend requests in this filter"}
+								{requests.length === 0 ? t("list.emptyAll") : t("list.emptyFiltered")}
 							</p>
 							{requests.length === 0 ? (
 								<Button
@@ -358,7 +365,7 @@ export default function PreSpendPage() {
 									type="button"
 								>
 									<PlusIcon className="size-4" />
-									New request
+									{t("newRequest")}
 								</Button>
 							) : null}
 						</div>
@@ -368,21 +375,21 @@ export default function PreSpendPage() {
 							<ElasticScroll className="hidden max-h-[65vh] sm:block">
 								<FloatingSelectionToolbar>
 									<div className="overflow-x-auto">
-										<Table aria-label="Pre-spend requests" className="min-w-[720px]">
+										<Table aria-label={t("list.tableAria")} className="min-w-[720px]">
 											<TableCaption className="sr-only">
-												Pre-spend requests with statuses and estimated amounts
+												{t("list.tableCaption")}
 											</TableCaption>
 											<TableHeader>
 												<TableRow>
-													<TableHead className={headClass}>Title</TableHead>
-													<TableHead className={headClass}>Status</TableHead>
+													<TableHead className={headClass}>{t("table.title")}</TableHead>
+													<TableHead className={headClass}>{t("table.status")}</TableHead>
 													<TableHead className={cn(headClass, "text-end")}>
-														Estimated
+														{t("table.estimated")}
 													</TableHead>
-													<TableHead className={headClass}>Cost unit</TableHead>
-													<TableHead className={headClass}>Submitted</TableHead>
+													<TableHead className={headClass}>{t("table.costUnit")}</TableHead>
+													<TableHead className={headClass}>{t("table.submitted")}</TableHead>
 													<TableHead className={cn(headClass, "text-end")}>
-														Actions
+														{t("table.actions")}
 													</TableHead>
 												</TableRow>
 											</TableHeader>
@@ -456,7 +463,9 @@ export default function PreSpendPage() {
 								{filteredRequests.map((req) => (
 									<li key={req.id}>
 										<SwipeActionRow
-											actionLabel={req.status === "PENDING" ? "Approve" : "Open"}
+											actionLabel={
+												req.status === "PENDING" ? t("actions.approve") : t("actions.open")
+											}
 											actionTone="primary"
 											onAction={() => {
 												if (req.status === "PENDING") {
@@ -519,14 +528,12 @@ export default function PreSpendPage() {
 							{/* Inline reject reason (shared row under the table / cards) */}
 							{rejectingId ? (
 								<div className="space-y-2 rounded-2xl border border-border bg-surface-2 p-4">
-									<p className="font-medium text-sm">
-										Reject this request? Add a reason.
-									</p>
+									<p className="font-medium text-sm">{t("rejectModal.prompt")}</p>
 									<Textarea
-										aria-label="Rejection reason"
+										aria-label={t("rejectModal.ariaLabel")}
 										className="min-h-12 rounded-[6px] bg-card focus-visible:ring-2"
 										onChange={(e) => setRejectNote(e.target.value)}
-										placeholder="Reason for the requester…"
+										placeholder={t("rejectModal.placeholder")}
 										rows={3}
 										value={rejectNote}
 									/>
@@ -545,14 +552,14 @@ export default function PreSpendPage() {
 											type="button"
 											variant="outline"
 										>
-											Reject request
+											{t("rejectModal.confirm")}
 										</Button>
 										<button
 											className="font-medium text-sm underline underline-offset-4 hover:text-muted-foreground"
 											onClick={() => setRejectingId(null)}
 											type="button"
 										>
-											Cancel
+											{t("rejectModal.cancel")}
 										</button>
 									</div>
 								</div>
@@ -596,6 +603,7 @@ function RequestActions({
 	reviewPending: boolean;
 	convertPending: boolean;
 }) {
+	const t = useTranslations("modules.preSpend.actions");
 	if (req.status === "PENDING") {
 		return (
 			<div className="flex flex-wrap items-center justify-end gap-2">
@@ -607,7 +615,7 @@ function RequestActions({
 					type="button"
 				>
 					<CheckIcon className="size-4" />
-					Approve
+					{t("approve")}
 				</Button>
 				<Button
 					className="h-11 hover:border-destructive/40 hover:text-destructive"
@@ -618,7 +626,7 @@ function RequestActions({
 					variant="outline"
 				>
 					<XIcon className="size-4" />
-					Reject
+					{t("reject")}
 				</Button>
 			</div>
 		);
@@ -633,7 +641,7 @@ function RequestActions({
 				type="button"
 				variant="outline"
 			>
-				Convert to report
+				{t("convertToReport")}
 				<ArrowRightIcon className="size-4" />
 			</Button>
 		);
@@ -647,7 +655,7 @@ function RequestActions({
 				type="button"
 				variant="outline"
 			>
-				View report
+				{t("viewReport")}
 				<ArrowRightIcon className="size-4" />
 			</Button>
 		);

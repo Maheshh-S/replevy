@@ -1427,6 +1427,17 @@
 					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
 					"descriptionNoDate": "You are trying Replevy. Add payment details so your organization can keep working after the trial."
 				}
+			},
+			"betaFeedback": {
+				"triggerAria": "Send beta feedback",
+				"title": "Beta Feedback",
+				"description": "Found a bug or have an idea? Send it straight to the founder.",
+				"placeholder": "Tell us what worked well or what felt slow/broken...",
+				"submit": "Send Feedback",
+				"sending": "Sending...",
+				"minLength": "Please enter at least 5 characters",
+				"sent": "Feedback sent — thank you!",
+				"error": "Could not send feedback right now"
 			}
 		},
 		"preferences": {
@@ -1624,6 +1635,79 @@
 			"fieldType": "Type",
 			"chipType": "Type: {values}",
 			"activeSummary": "Filters applied: {values}"
+		},
+		"preSpend": {
+			"title": "Pre-spend",
+			"requestCount": "{count} requests",
+			"subtitle": "Ask for sign-off before booking travel, software or a club purchase, so the spend is agreed before it happens.",
+			"newRequest": "New request",
+			"form": {
+				"titleLabel": "Title",
+				"titlePlaceholder": "Bengaluru DevConf Travel & Stay",
+				"amountLabel": "Estimated amount",
+				"currencyLabel": "Currency",
+				"costUnitLabel": "Cost unit (optional)",
+				"costUnitPlaceholder": "Select cost unit…",
+				"purposeLabel": "Purpose / Notes",
+				"purposePlaceholder": "Train tickets + 1 night hotel",
+				"submit": "Submit request",
+				"submitting": "Submitting…",
+				"cancel": "Cancel",
+				"validationError": "Enter a valid title and amount"
+			},
+			"stats": {
+				"pendingReview": "Pending review",
+				"approvedReady": "Approved & ready",
+				"convertedClaims": "Converted to claims"
+			},
+			"list": {
+				"heading": "Requests",
+				"filterAria": "Filter requests by status",
+				"emptyAll": "No pre-spend requests yet",
+				"emptyFiltered": "No pre-spend requests in this filter",
+				"tableAria": "Pre-spend requests",
+				"tableCaption": "Pre-spend requests with statuses and estimated amounts"
+			},
+			"filters": {
+				"all": "All",
+				"pending": "Pending",
+				"approved": "Approved",
+				"converted": "Converted",
+				"rejected": "Rejected"
+			},
+			"status": {
+				"pending": "Pending",
+				"approved": "Approved",
+				"converted": "Converted",
+				"rejected": "Rejected"
+			},
+			"table": {
+				"title": "Title",
+				"status": "Status",
+				"estimated": "Estimated",
+				"costUnit": "Cost unit",
+				"submitted": "Submitted",
+				"actions": "Actions"
+			},
+			"actions": {
+				"approve": "Approve",
+				"reject": "Reject",
+				"open": "Open",
+				"convertToReport": "Convert to report",
+				"viewReport": "View report"
+			},
+			"rejectModal": {
+				"prompt": "Reject this request? Add a reason.",
+				"ariaLabel": "Rejection reason",
+				"placeholder": "Reason for the requester…",
+				"confirm": "Reject request",
+				"cancel": "Cancel"
+			},
+			"toasts": {
+				"submitted": "Pre-spend request submitted",
+				"updated": "Pre-spend request updated",
+				"converted": "Converted to draft expense report"
+			}
 		}
 	},
 	"validation": {

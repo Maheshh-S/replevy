@@ -5,7 +5,6 @@ import {
 	ArrowLeftIcon,
 	ArrowRightIcon,
 	CompassIcon,
-	SparklesIcon,
 	XIcon,
 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -618,7 +617,7 @@ function ProductTourInner() {
 				<div className="flex items-center justify-between gap-2">
 					<div className="flex items-center gap-1.5">
 						<span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-[11px] text-primary tabular-nums">
-							<SparklesIcon className="size-3" />
+							<CompassIcon className="size-3" />
 							{guide.badge}
 						</span>
 						<span className="text-[11px] text-muted-foreground tabular-nums">

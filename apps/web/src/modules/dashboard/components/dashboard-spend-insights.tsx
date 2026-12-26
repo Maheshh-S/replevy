@@ -11,7 +11,7 @@ import {
 	type HorizontalBarDatum,
 } from "@/components/charts/horizontal-bar-chart";
 import { SpendTrendChart } from "@/components/charts/spend-trend-chart";
-import { formatMoney } from "@/lib/currency";
+import { useCurrency } from "@/components/currency-provider";
 import { api } from "@/trpc/react";
 
 function startOfMonth(date: Date): Date {
@@ -33,6 +33,7 @@ export function DashboardSpendInsights({
 	...props
 }: React.ComponentProps<"section">) {
 	const t = useTranslations("modules.dashboard.spendInsights");
+	const { convertFrom, formatConverted } = useCurrency();
 
 	const { startDate, endDate } = useMemo(() => {
 		const end = new Date();
@@ -51,8 +52,8 @@ export function DashboardSpendInsights({
 
 	const trend = (trendQuery.data?.series ?? []).map((point) => ({
 		label: monthLabel(point.periodStart),
-		value: point.amount,
-		formattedValue: formatMoney(point.amount),
+		value: convertFrom(point.amount),
+		formattedValue: formatConverted(point.amount),
 	}));
 	const breakdown = breakdownQuery.data ?? [];
 	const budgeted = breakdown.filter((row) => row.budgetLimit !== null);
@@ -96,8 +97,8 @@ export function DashboardSpendInsights({
 								(row): HorizontalBarDatum => ({
 									key: row.costUnitId,
 									label: row.costUnitName,
-									value: row.total,
-									formattedValue: formatMoney(row.total),
+									value: convertFrom(row.total),
+									formattedValue: formatConverted(row.total),
 								}),
 							)}
 						/>
@@ -120,8 +121,8 @@ export function DashboardSpendInsights({
 						{budgeted.map((row) => (
 							<BudgetProgressBar
 								cap={row.budgetLimit ?? 0}
-								formattedCap={formatMoney(row.budgetLimit ?? 0)}
-								formattedUsed={formatMoney(row.total)}
+								formattedCap={formatConverted(row.budgetLimit ?? 0)}
+								formattedUsed={formatConverted(row.total)}
 								key={row.costUnitId}
 								label={row.costUnitName}
 								used={row.total}

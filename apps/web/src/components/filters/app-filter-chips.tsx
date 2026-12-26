@@ -3,7 +3,7 @@
 import { FilterChipBuilder, RangeFilter } from "@reimbursex/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { formatMoney } from "@/lib/currency";
+import { useCurrency } from "@/components/currency-provider";
 import { cn } from "@/lib/utils";
 
 export type FilterValues = {
@@ -50,6 +50,7 @@ export function AppFilterChips({
 	className,
 }: AppFilterChipsProps) {
 	const t = useTranslations("modules.filters");
+	const { formatConverted } = useCurrency();
 	const [editing, setEditing] = useState<
 		"status" | "costUnit" | "owner" | "createdAt" | "amount" | "type" | null
 	>(null);
@@ -88,7 +89,7 @@ export function AppFilterChips({
 			? {
 					id: "amount",
 					label: t("chipAmount", {
-						range: `${formatMoney(Number(values.amountMin ?? 0))} – ${formatMoney(Number(values.amountMax ?? 0))}`,
+						range: `${formatConverted(Number(values.amountMin ?? 0))} – ${formatConverted(Number(values.amountMax ?? 0))}`,
 					}),
 				}
 			: null;

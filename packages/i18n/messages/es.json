@@ -1427,6 +1427,17 @@
 					"descriptionEnded": "Tu juicio ha terminado. Sin detalles de pago, su organización pasará a ser de solo lectura en breve.",
 					"descriptionNoDate": "Estás probando Replevy. Agregue detalles de pago para que su organización pueda seguir trabajando después de la prueba."
 				}
+			},
+			"betaFeedback": {
+				"triggerAria": "Enviar comentarios beta",
+				"title": "Comentarios Beta",
+				"description": "¿Encontraste un error o tienes una idea? Envíala directamente al fundador.",
+				"placeholder": "Cuéntanos qué funcionó bien o qué se sintió lento/roto...",
+				"submit": "Enviar comentarios",
+				"sending": "Enviando...",
+				"minLength": "Ingresa al menos 5 caracteres",
+				"sent": "Comentarios enviados — ¡gracias!",
+				"error": "No se pudieron enviar los comentarios ahora"
 			}
 		},
 		"preferences": {
@@ -1624,6 +1635,79 @@
 			"fieldType": "Tipo",
 			"chipType": "Tipo: {values}",
 			"activeSummary": "Filtros aplicados: {values}"
+		},
+		"preSpend": {
+			"title": "Pre-gasto",
+			"requestCount": "{count} solicitudes",
+			"subtitle": "Solicita aprobación antes de reservar viajes, software o compras de equipo para acordar el gasto previamente.",
+			"newRequest": "Nueva solicitud",
+			"form": {
+				"titleLabel": "Título",
+				"titlePlaceholder": "Viaje y estancia DevConf",
+				"amountLabel": "Importe estimado",
+				"currencyLabel": "Moneda",
+				"costUnitLabel": "Centro de costo (opcional)",
+				"costUnitPlaceholder": "Seleccionar centro de costo…",
+				"purposeLabel": "Propósito / Notas",
+				"purposePlaceholder": "Billetes de tren + 1 noche de hotel",
+				"submit": "Enviar solicitud",
+				"submitting": "Enviando…",
+				"cancel": "Cancelar",
+				"validationError": "Ingresa un título y un importe válidos"
+			},
+			"stats": {
+				"pendingReview": "Pendiente de revisión",
+				"approvedReady": "Aprobado y listo",
+				"convertedClaims": "Convertidos en informes"
+			},
+			"list": {
+				"heading": "Solicitudes",
+				"filterAria": "Filtrar solicitudes por estado",
+				"emptyAll": "Aún no hay solicitudes de pre-gasto",
+				"emptyFiltered": "No hay solicitudes en este filtro",
+				"tableAria": "Solicitudes de pre-gasto",
+				"tableCaption": "Solicitudes de pre-gasto con estados e importes estimados"
+			},
+			"filters": {
+				"all": "Todas",
+				"pending": "Pendiente",
+				"approved": "Aprobada",
+				"converted": "Convertida",
+				"rejected": "Rechazada"
+			},
+			"status": {
+				"pending": "Pendiente",
+				"approved": "Aprobada",
+				"converted": "Convertida",
+				"rejected": "Rechazada"
+			},
+			"table": {
+				"title": "Título",
+				"status": "Estado",
+				"estimated": "Estimado",
+				"costUnit": "Centro de costo",
+				"submitted": "Enviada",
+				"actions": "Acciones"
+			},
+			"actions": {
+				"approve": "Aprobar",
+				"reject": "Rechazar",
+				"open": "Abrir",
+				"convertToReport": "Convertir en informe",
+				"viewReport": "Ver informe"
+			},
+			"rejectModal": {
+				"prompt": "¿Rechazar esta solicitud? Añade un motivo.",
+				"ariaLabel": "Motivo de rechazo",
+				"placeholder": "Motivo para el solicitante…",
+				"confirm": "Rechazar solicitud",
+				"cancel": "Cancelar"
+			},
+			"toasts": {
+				"submitted": "Solicitud de pre-gasto enviada",
+				"updated": "Solicitud de pre-gasto actualizada",
+				"converted": "Convertida en borrador de informe"
+			}
 		}
 	},
 	"validation": {

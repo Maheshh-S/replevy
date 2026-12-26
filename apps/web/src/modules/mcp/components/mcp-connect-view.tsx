@@ -16,16 +16,17 @@ import {
 } from "@reimbursex/ui";
 import {
 	ActivityIcon,
-	BotIcon,
 	CheckCircle2Icon,
 	CheckIcon,
 	CopyIcon,
+	CpuIcon,
 	ExternalLinkIcon,
 	EyeIcon,
 	EyeOffIcon,
 	KeyIcon,
 	Loader2Icon,
-	SparklesIcon,
+	MessageSquareTextIcon,
+	PlugIcon,
 	TerminalIcon,
 	WrenchIcon,
 } from "lucide-react";
@@ -324,7 +325,7 @@ export function McpConnectView({
 		<div className="flex flex-1 flex-col">
 			<header className="flex h-11 items-center justify-between border-b px-6">
 				<div className="flex items-center gap-2">
-					<SparklesIcon className="size-4 text-muted-foreground" />
+					<PlugIcon className="size-4 text-muted-foreground" />
 					<h1 className="font-medium text-sm">Connect AI (MCP)</h1>
 				</div>
 				<Badge className="gap-1.5" variant="outline">
@@ -339,7 +340,7 @@ export function McpConnectView({
 					<div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
 						<div className="space-y-2">
 							<div className="inline-flex items-center gap-1.5 rounded-full border bg-background/80 px-2.5 py-0.5 font-medium text-xs">
-								<BotIcon className="size-3.5 text-muted-foreground" />
+								<CpuIcon className="size-3.5 text-muted-foreground" />
 								<span>Active Workspace: {organizationName}</span>
 								<span className="text-muted-foreground">•</span>
 								<span className="text-muted-foreground">{userEmail}</span>
@@ -477,9 +478,12 @@ export function McpConnectView({
 
 				{/* Tabs for Config, Demo, Prompts, Tools */}
 				<Tabs className="w-full" defaultValue="prompts">
-					<TabsList className="gap-1 bg-transparent p-0" variant="line">
+					<TabsList
+						className="h-auto flex-wrap justify-start gap-1 bg-transparent p-0"
+						variant="line"
+					>
 						<TabsTrigger className="gap-1.5" value="prompts">
-							<SparklesIcon className="size-3.5" />
+							<MessageSquareTextIcon className="size-3.5" />
 							Example Prompts
 						</TabsTrigger>
 						<TabsTrigger className="gap-1.5" value="config">

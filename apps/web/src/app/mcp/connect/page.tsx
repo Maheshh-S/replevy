@@ -1,4 +1,4 @@
-import { AlertTriangleIcon, SparklesIcon } from "lucide-react";
+import { AlertTriangleIcon, PlugIcon } from "lucide-react";
 import Link from "next/link";
 import { getCurrentSession } from "@/server/better-auth/session";
 import { db } from "@/server/db";
@@ -57,7 +57,7 @@ export default async function McpConnectPage({
 			<div className="w-full max-w-md rounded-2xl border bg-card p-6">
 				<div className="mb-5 flex items-center gap-2.5">
 					<div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-						<SparklesIcon className="size-5" />
+						<PlugIcon className="size-5" />
 					</div>
 					<div>
 						<h1 className="font-medium text-base">Connect AI Agent to Replevy</h1>

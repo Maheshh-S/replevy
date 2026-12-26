@@ -5,7 +5,11 @@ import {
 	protectedProcedure,
 	publicProcedure,
 } from "@/server/api/trpc";
-import { convertAmount, getExchangeRate } from "@/server/modules/fx/fx.service";
+import {
+	convertAmount,
+	getExchangeRate,
+	getExchangeRatesTable,
+} from "@/server/modules/fx/fx.service";
 
 export const fxRouter = createTRPCRouter({
 	quote: protectedProcedure
@@ -35,15 +39,13 @@ export const fxRouter = createTRPCRouter({
 		)
 		.query(async ({ input }) => {
 			const base = input?.base ?? "INR";
-			const entries = await Promise.all(
-				SUPPORTED_CURRENCIES.map(async (cur) => {
-					const q = await getExchangeRate(base, cur.code);
-					return [cur.code, q.rate] as const;
-				}),
+			const rates = await getExchangeRatesTable(
+				base,
+				SUPPORTED_CURRENCIES.map((c) => c.code),
 			);
 			return {
 				base,
-				rates: Object.fromEntries(entries) as Record<string, number>,
+				rates,
 			};
 		}),
 });

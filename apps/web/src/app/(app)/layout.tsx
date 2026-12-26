@@ -1,8 +1,7 @@
 import { SidebarProvider } from "@reimbursex/ui";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
-import { CommandPalette } from "@/components/command-palette/command-palette";
-import { ProductTour } from "@/components/product-tour";
+import { AppOverlays } from "@/components/app-overlays";
 import {
 	isOrganizationAdminRole,
 	isOrganizationOwnerRole,
@@ -47,8 +46,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 				</HydrateClient>
 				{children}
 			</main>
-			<ProductTour />
-			<CommandPalette isAdmin={isOrganizationAdminRole(role)} />
+			<AppOverlays isAdmin={isOrganizationAdminRole(role)} />
 		</SidebarProvider>
 	);
 }

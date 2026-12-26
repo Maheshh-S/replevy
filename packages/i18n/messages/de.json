@@ -1427,6 +1427,17 @@
 					"descriptionEnded": "Ihre Testversion ist beendet. Ohne Zahlungsdetails ist Ihre Organisation in Kürze schreibgeschützt.",
 					"descriptionNoDate": "Sie versuchen Replevy. Fügen Sie Zahlungsdetails hinzu, damit Ihre Organisation nach der Testversion weiterarbeiten kann."
 				}
+			},
+			"betaFeedback": {
+				"triggerAria": "Beta-Feedback senden",
+				"title": "Beta-Feedback",
+				"description": "Fehler gefunden oder eine Idee? Direkt an den Gründer senden.",
+				"placeholder": "Was hat gut funktioniert oder wirkte langsam/fehlerhaft...",
+				"submit": "Feedback senden",
+				"sending": "Wird gesendet...",
+				"minLength": "Bitte mindestens 5 Zeichen eingeben",
+				"sent": "Feedback gesendet — danke!",
+				"error": "Feedback konnte gerade nicht gesendet werden"
 			}
 		},
 		"preferences": {
@@ -1624,6 +1635,79 @@
 			"fieldType": "Art",
 			"chipType": "Art: {values}",
 			"activeSummary": "Angewendete Filter: {values}"
+		},
+		"preSpend": {
+			"title": "Vorab-Freigaben",
+			"requestCount": "{count} Anträge",
+			"subtitle": "Holen Sie vor Reise-, Software- oder Teamkäufen eine Freigabe ein, damit Ausgaben vorab abgestimmt sind.",
+			"newRequest": "Neuer Antrag",
+			"form": {
+				"titleLabel": "Titel",
+				"titlePlaceholder": "DevConf Reise & Unterkunft",
+				"amountLabel": "Geschätzter Betrag",
+				"currencyLabel": "Währung",
+				"costUnitLabel": "Kostenstelle (optional)",
+				"costUnitPlaceholder": "Kostenstelle wählen…",
+				"purposeLabel": "Zweck / Notizen",
+				"purposePlaceholder": "Bahntickets + 1 Übernachtung",
+				"submit": "Antrag einreichen",
+				"submitting": "Wird eingereicht…",
+				"cancel": "Abbrechen",
+				"validationError": "Gültigen Titel und Betrag eingeben"
+			},
+			"stats": {
+				"pendingReview": "Prüfung ausstehend",
+				"approvedReady": "Freigegeben & bereit",
+				"convertedClaims": "In Berichte umgewandelt"
+			},
+			"list": {
+				"heading": "Anträge",
+				"filterAria": "Anträge nach Status filtern",
+				"emptyAll": "Noch keine Vorab-Anträge",
+				"emptyFiltered": "Keine Anträge in diesem Filter",
+				"tableAria": "Vorab-Freigaben",
+				"tableCaption": "Vorab-Freigaben mit Status und geschätzten Beträgen"
+			},
+			"filters": {
+				"all": "Alle",
+				"pending": "Ausstehend",
+				"approved": "Freigegeben",
+				"converted": "Umgewandelt",
+				"rejected": "Abgelehnt"
+			},
+			"status": {
+				"pending": "Ausstehend",
+				"approved": "Freigegeben",
+				"converted": "Umgewandelt",
+				"rejected": "Abgelehnt"
+			},
+			"table": {
+				"title": "Titel",
+				"status": "Status",
+				"estimated": "Geschätzt",
+				"costUnit": "Kostenstelle",
+				"submitted": "Eingereicht",
+				"actions": "Aktionen"
+			},
+			"actions": {
+				"approve": "Genehmigen",
+				"reject": "Ablehnen",
+				"open": "Öffnen",
+				"convertToReport": "In Bericht umwandeln",
+				"viewReport": "Bericht ansehen"
+			},
+			"rejectModal": {
+				"prompt": "Diesen Antrag ablehnen? Grund hinzufügen.",
+				"ariaLabel": "Ablehnungsgrund",
+				"placeholder": "Grund für den Antragsteller…",
+				"confirm": "Antrag ablehnen",
+				"cancel": "Abbrechen"
+			},
+			"toasts": {
+				"submitted": "Vorab-Antrag eingereicht",
+				"updated": "Vorab-Antrag aktualisiert",
+				"converted": "In Ausgabenbericht-Entwurf umgewandelt"
+			}
 		}
 	},
 	"validation": {

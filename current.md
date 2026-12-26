@@ -651,3 +651,31 @@
   - `bun run check`: 9/9 tasks passed.
   - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 23 — Route Speed Optimization, De-Slop Icons, Responsive Tables, Pre-Spend/Feedback 7-Locale i18n & Live FX Wiring
+
+- **Why**:
+  1. Local routes felt slow because `devDelayMiddleware` injected 100–500ms random sleep on every tRPC call and `fx.rates` fanned out N sequential/parallel `getExchangeRate` calls on cold cache.
+  2. Several routes lacked route-specific `loading.tsx` skeletons and eagerly bundled `ProductTour` + `CommandPalette` in the `(app)` layout.
+  3. AI-slop icons (`SparklesIcon`, `BotIcon`) remained in navigation, MCP views, and the product guide.
+  4. `pre-spend/page.tsx` and `beta-feedback-button.tsx` still contained hardcoded English copy instead of 7-locale i18n keys.
+  5. `DashboardSpendInsights`, `CostUnitBudgets`, and `AppFilterChips` used static `formatMoney(...)` instead of live FX conversion (`useCurrency().formatConverted`).
+- **How Implemented**:
+  - **Performance (`apps/web/src/server/api/trpc.ts`, `fx.service.ts`, `fx.ts`, `app-overlays.tsx`, `(app)/layout.tsx`, 5 `loading.tsx` files)**:
+    - Default-disabled `devDelayMiddleware` (opt-in via `ENABLE_DEV_DELAY=true`).
+    - Added `getExchangeRatesTable(base, codes)` with L1 in-memory cache (15 min) + single Redis key `fx:table:{base}` (60 min) + single Frankfurter/Open ER API fetch.
+    - Lazy-loaded `ProductTour` and `CommandPalette` via `next/dynamic(..., { ssr: false })` in `app-overlays.tsx`, and added `loading.tsx` skeletons for `dashboard`, `mcp`, `reports/[id]`, `admin/reports`, and `admin/reporting`.
+  - **De-Slop Icons & Responsive Tables (`app-sidebar.tsx`, `mcp-connect-view.tsx`, `mcp/connect/page.tsx`, `product-tour.tsx`, `dashboard-report-list.tsx`, `reports-list.tsx`)**:
+    - Replaced all `SparklesIcon` / `BotIcon` instances with `PlugIcon`, `CpuIcon`, `MessageSquareTextIcon`, and `CompassIcon`.
+    - Added `overflow-x-auto` to desktop table containers and `flex-wrap` to MCP tab lists for tablet/mobile viewports.
+  - **i18n (`packages/i18n/messages/*.json`, `pre-spend/page.tsx`, `beta-feedback-button.tsx`)**:
+    - Added `modules.preSpend` and `modules.shared.betaFeedback` across all 7 locales (`en`, `hi`, `de`, `es`, `fr`, `ja`, `ar`), bringing parity to 1,261 keys.
+  - **Live FX (`dashboard-spend-insights.tsx`, `cost-unit-budgets.tsx`, `app-filter-chips.tsx`)**:
+    - Wired all chart series, tooltips, budget progress bars, and amount-range filter chips to `useCurrency().convertFrom` / `formatConverted`.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed (`messages parity ok (1261 keys across 7 locales)`).
+  - `bun run typecheck`: 15/15 tasks passed.
+  - `bun run test`: 11/11 tasks passed (`65/65` test files, `650/650` tests in `@reimbursex/web`, skipped `next build` per localhost workflow).
+  - Committed locally.

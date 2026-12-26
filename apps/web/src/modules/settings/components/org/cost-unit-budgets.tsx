@@ -3,7 +3,7 @@
 import { BudgetProgressBar, Skeleton } from "@reimbursex/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { formatMoney } from "@/lib/currency";
+import { useCurrency } from "@/components/currency-provider";
 import { api } from "@/trpc/react";
 
 /**
@@ -14,6 +14,7 @@ import { api } from "@/trpc/react";
  */
 export function CostUnitBudgets({ className }: { className?: string }) {
 	const t = useTranslations("modules.dashboard.spendInsights");
+	const { formatConverted } = useCurrency();
 	const query = api.reporting.byCostUnit.useQuery(
 		{ filters: { logic: "and", rules: [] } },
 		{ placeholderData: keepPreviousData },
@@ -38,8 +39,8 @@ export function CostUnitBudgets({ className }: { className?: string }) {
 					{budgeted.map((row) => (
 						<BudgetProgressBar
 							cap={row.budgetLimit ?? 0}
-							formattedCap={formatMoney(row.budgetLimit ?? 0)}
-							formattedUsed={formatMoney(row.amount)}
+							formattedCap={formatConverted(row.budgetLimit ?? 0)}
+							formattedUsed={formatConverted(row.amount)}
 							key={row.key}
 							label={row.label}
 							used={row.amount}

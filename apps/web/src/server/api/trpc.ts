@@ -95,7 +95,7 @@ export const createTRPCRouter = t.router;
  */
 const devDelayMiddleware = t.middleware(async ({ next }) => {
 	const shouldAddDelay =
-		t._config.isDev && process.env.DISABLE_DEV_DELAY !== "true";
+		t._config.isDev && process.env.ENABLE_DEV_DELAY === "true";
 	if (shouldAddDelay) {
 		const waitMs = Math.floor(Math.random() * 400) + 100;
 		await new Promise((resolve) => setTimeout(resolve, waitMs));

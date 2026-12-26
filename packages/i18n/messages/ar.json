@@ -1427,6 +1427,17 @@
 					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
 					"descriptionNoDate": "You are trying Replevy. Add payment details so your organization can keep working after the trial."
 				}
+			},
+			"betaFeedback": {
+				"triggerAria": "إرسال ملاحظات النسخة التجريبية",
+				"title": "ملاحظات التجربة",
+				"description": "هل وجدت خطأً أو لديك فكرة؟ أرسلها مباشرة للمؤسس.",
+				"placeholder": "أخبرنا بما عمل بشكل جيد أو ما بدا بطيئاً أو معطلاً...",
+				"submit": "إرسال الملاحظات",
+				"sending": "جارٍ الإرسال...",
+				"minLength": "يرجى إدخال 5 أحرف على الأقل",
+				"sent": "تم إرسال الملاحظات — شكراً لك!",
+				"error": "تعذر إرسال الملاحظات الآن"
 			}
 		},
 		"preferences": {
@@ -1624,6 +1635,79 @@
 			"fieldType": "النوع",
 			"chipType": "النوع: {values}",
 			"activeSummary": "عوامل التصفية المطبقة: {values}"
+		},
+		"preSpend": {
+			"title": "الإنفاق المسبق",
+			"requestCount": "{count} طلبات",
+			"subtitle": "اطلب الموافقة قبل حجز السفر أو البرمجيات أو مشتريات الفريق لضمان الاتفاق على التكلفة مسبقاً.",
+			"newRequest": "طلب جديد",
+			"form": {
+				"titleLabel": "العنوان",
+				"titlePlaceholder": "سفر وإقامة مؤتمر المطورين",
+				"amountLabel": "المبلغ التقديري",
+				"currencyLabel": "العملة",
+				"costUnitLabel": "وحدة التكلفة (اختياري)",
+				"costUnitPlaceholder": "اختر وحدة التكلفة…",
+				"purposeLabel": "الغرض / ملاحظات",
+				"purposePlaceholder": "تذاكر القطار + ليلة فندقية",
+				"submit": "إرسال الطلب",
+				"submitting": "جارٍ الإرسال…",
+				"cancel": "إلغاء",
+				"validationError": "أدخل عنواناً ومبلغاً صحيحين"
+			},
+			"stats": {
+				"pendingReview": "قيد المراجعة",
+				"approvedReady": "موافق عليه وجاهز",
+				"convertedClaims": "تم تحويله لمطالبات"
+			},
+			"list": {
+				"heading": "الطلبات",
+				"filterAria": "تصفية الطلبات حسب الحالة",
+				"emptyAll": "لا توجد طلبات إنفاق مسبق بعد",
+				"emptyFiltered": "لا توجد طلبات مطابقة للتصفية",
+				"tableAria": "طلبات الإنفاق المسبق",
+				"tableCaption": "طلبات الإنفاق المسبق مع الحالات والمبالغ التقديرية"
+			},
+			"filters": {
+				"all": "الكل",
+				"pending": "قيد الانتظار",
+				"approved": "موافق عليه",
+				"converted": "تم التحويل",
+				"rejected": "مرفوض"
+			},
+			"status": {
+				"pending": "قيد الانتظار",
+				"approved": "موافق عليه",
+				"converted": "تم التحويل",
+				"rejected": "مرفوض"
+			},
+			"table": {
+				"title": "العنوان",
+				"status": "الحالة",
+				"estimated": "التقديري",
+				"costUnit": "وحدة التكلفة",
+				"submitted": "تاريخ الإرسال",
+				"actions": "الإجراءات"
+			},
+			"actions": {
+				"approve": "موافقة",
+				"reject": "رفض",
+				"open": "فتح",
+				"convertToReport": "تحويل إلى تقرير",
+				"viewReport": "عرض التقرير"
+			},
+			"rejectModal": {
+				"prompt": "رفض هذا الطلب؟ أضف سبباً.",
+				"ariaLabel": "سبب الرفض",
+				"placeholder": "السبب لمقدم الطلب…",
+				"confirm": "رفض الطلب",
+				"cancel": "إلغاء"
+			},
+			"toasts": {
+				"submitted": "تم إرسال طلب الإنفاق المسبق",
+				"updated": "تم تحديث طلب الإنفاق المسبق",
+				"converted": "تم التحويل إلى مسودة تقرير مصروفات"
+			}
 		}
 	},
 	"validation": {

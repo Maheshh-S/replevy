@@ -422,7 +422,7 @@ function ReportsList({ className, ...props }: React.ComponentProps<"div">) {
 					)}
 
 				{!reportsQuery.isPending && (
-					<div className="container hidden max-w-none px-0 sm:block">
+					<div className="container hidden max-w-none overflow-x-auto px-0 sm:block">
 						<Table aria-label="Reports">
 							<TableHeader>
 								<TableRow>

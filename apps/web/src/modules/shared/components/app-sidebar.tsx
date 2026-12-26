@@ -18,8 +18,8 @@ import {
 	FileIcon,
 	HomeIcon,
 	ListIcon,
+	PlugIcon,
 	SettingsIcon,
-	SparklesIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,7 +61,7 @@ const sidebarItems = [
 	{
 		label: t("nav.connectAi"),
 		href: ROUTES.MCP(),
-		icon: SparklesIcon,
+		icon: PlugIcon,
 		tourId: "nav-mcp",
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.MCP());

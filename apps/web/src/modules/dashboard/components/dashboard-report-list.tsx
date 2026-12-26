@@ -195,7 +195,7 @@ function ReportList({
 			</ul>
 
 			{/* Desktop terrazzo table */}
-			<div className="hidden sm:block">
+			<div className="hidden overflow-x-auto sm:block">
 				<Table>
 					<TableCaption className="sr-only">{tHeader("title")}</TableCaption>
 					<TableHeader>
