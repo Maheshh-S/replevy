@@ -713,3 +713,19 @@
   - `bun run test`: 11/11 tasks passed (`65/65` test files, `650/650` tests in `@replevy/web`).
   - `bun run --filter=@replevy/web build`: `next build` compiled and generated all 68 static/dynamic routes cleanly in 20.25s.
   - Committed and pushed to `origin`.
+
+---
+
+## Entry 26 — Replevy v2.0.0 Production Cutover, `DEMO_MODE=false` & Branch Consolidation
+
+- **Why**:
+  1. Finalize the production release of **Replevy v2.0.0**, turn `DEMO_MODE` completely off across Vercel and local environments, bump semantic versions, consolidate all merged feature branches onto `main`, and verify the live production deployment at `https://replevy.maheshs.tech`.
+- **How Implemented**:
+  - **Vercel (`prj_95qqncLb9DRty6u9p3sEiIhUR3uI`)**: Set `DEMO_MODE=false` across `production`, `preview`, and `development`; synced `APPSIGNAL_APP_NAME=replevy-web` and `EMAIL_FROM="Replevy <noreply@maheshs.site>"`; confirmed `replevy.maheshs.tech` verified and old `reimbursex.maheshs.tech` removed.
+  - **Local Env**: Set `DEMO_MODE=false` in `apps/web/.env`.
+  - **Versioning & Changelog**: Bumped root `package.json` (`0.3.0` → `1.0.0`), `apps/web/package.json` (`1.3.1` → `2.0.0`), and `apps/api/package.json` (`1.1.2` → `2.0.0`), and added the `2.0.0` release section in `CHANGELOG.md`.
+  - **Git Consolidation**: Fast-forward merged `final-design-pass-20260215` into `main`, deleted all 8 merged branches (`a11y-fixes-20260215`, `amount-type-filters-20260215`, `component-restyle-20260215`, `engineering-p0-20260226`, `filter-wiring-20260215`, `modernization-20260215`, `pattern-build-20260215`, `final-design-pass-20260215`), removed `origin/final-design-pass-20260215`, pushed `main`, and tagged `v2.0.0`.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed.
+  - Production Vercel deployment on `main` verified `READY`.
