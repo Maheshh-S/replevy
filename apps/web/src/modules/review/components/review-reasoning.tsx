@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage, Skeleton } from "@reimbursex/ui";
+import { Avatar, AvatarFallback, AvatarImage, Skeleton } from "@replevy/ui";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { ReviewLoadState, ReviewReport } from "./review-types";

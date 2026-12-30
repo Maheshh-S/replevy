@@ -1,5 +1,5 @@
 import "server-only";
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import type Stripe from "stripe";
 // Reached by its own path rather than the audit barrel, which pulls in

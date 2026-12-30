@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@reimbursex/ui";
+import { Button } from "@replevy/ui";
 import {
 	ArrowRightIcon,
 	BuildingIcon,

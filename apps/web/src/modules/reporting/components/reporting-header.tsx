@@ -8,7 +8,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 	Separator,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format } from "date-fns";
 import {
 	CalendarIcon,

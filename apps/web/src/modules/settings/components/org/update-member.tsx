@@ -20,7 +20,7 @@ import {
 	SheetFooter,
 	SheetHeader,
 	SheetTitle,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
 import { CircleIcon, Trash2Icon } from "lucide-react";

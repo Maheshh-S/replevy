@@ -1,7 +1,7 @@
 /**
  * Locally-declared mirrors of the Prisma `ReportStatus`/`ExpenseType` enum
- * values. Kept independent of `@reimbursex/db` so this package has no dependency
- * on the Prisma-generated client — callers pass in their own `@reimbursex/db`
+ * values. Kept independent of `@replevy/db` so this package has no dependency
+ * on the Prisma-generated client — callers pass in their own `@replevy/db`
  * enum values, which are structurally compatible with these string unions.
  */
 export type ReportStatusValue =

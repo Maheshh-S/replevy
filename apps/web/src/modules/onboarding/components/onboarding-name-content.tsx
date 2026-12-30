@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Field, FieldContent, FieldError, Input } from "@reimbursex/ui";
+import { Button, Field, FieldContent, FieldError, Input } from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

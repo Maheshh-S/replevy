@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { type AuditEventDTO, toAuditEventDTO } from "./audit.dto";
 import { type AuditRepository, auditRepository } from "./audit.repository";
 

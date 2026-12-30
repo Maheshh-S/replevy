@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { type ExpenseType, ReportStatus } from "@reimbursex/db/enums";
-import { decryptBankingDetails } from "@reimbursex/encryption";
+import { type ExpenseType, ReportStatus } from "@replevy/db/enums";
+import { decryptBankingDetails } from "@replevy/encryption";
 import { z } from "zod";
 import { env } from "@/env";
 import { db } from "@/server/db";

@@ -1,4 +1,4 @@
-import { Prisma, type PrismaClient } from "@reimbursex/db";
+import { Prisma, type PrismaClient } from "@replevy/db";
 import type { NewAuditAction } from "./audit.validators";
 
 type Db = PrismaClient;

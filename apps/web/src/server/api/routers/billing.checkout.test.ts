@@ -2,7 +2,7 @@ import {
 	asTRPCContext,
 	createMockOrgContext,
 	expectTRPCErrorCode,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Billing has to be on for these procedures to be reachable at all.
@@ -63,7 +63,7 @@ beforeEach(async () => {
 				currency: "eur",
 				unit_amount: 1900,
 				recurring: { interval: "month", interval_count: 1 },
-				metadata: { reimbursex_tier: "M", reimbursex_seats: "25" },
+				metadata: { replevy_tier: "M", replevy_seats: "25" },
 			},
 		],
 		has_more: false,

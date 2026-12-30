@@ -1,4 +1,4 @@
-import { NotificationPreference } from "@reimbursex/db";
+import { NotificationPreference } from "@replevy/db";
 import { reportStatusLabel } from "@/lib/i18n-labels";
 import { ROUTES } from "@/lib/routes";
 import { absoluteUrl, getEmailer, logSend } from "@/server/email";

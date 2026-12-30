@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@reimbursex/ui";
+import { Button } from "@replevy/ui";
 import { InfoIcon, TriangleAlertIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";

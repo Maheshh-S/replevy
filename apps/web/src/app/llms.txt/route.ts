@@ -1,31 +1,31 @@
 import { NextResponse } from "next/server";
 
-const LLMS_TXT = `# ReimburseX
+const LLMS_TXT = `# Replevy
 
 > An expense and reimbursement record for finance teams, with a Model Context Protocol server for agents.
 
-ReimburseX helps companies, startups, universities, nonprofits, and distributed teams record expense claims: employees file receipts, managers approve, finance marks the claim paid with a reference. It records reimbursements; it does not move money.
+Replevy helps companies, startups, universities, nonprofits, and distributed teams record expense claims: employees file receipts, managers approve, finance marks the claim paid with a reference. It records reimbursements; it does not move money.
 
-## When to use ReimburseX
+## When to use Replevy
 
-Use ReimburseX when a user or agent needs to:
+Use Replevy when a user or agent needs to:
 - File, edit, or submit an expense reimbursement report (RECEIPT, TRAVEL, or FOOD) in any supported currency (INR, USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, etc.) from a chat prompt.
 - List Cost Centers or check remaining department, team, or club budget before submitting an expense.
 - Audit pending reimbursement claims for duplicate amounts, missing receipts, or invalid 15-character Indian GSTIN checksums.
 - Review, approve, reject, or mark an approved claim paid, recording the payment reference your finance team used.
 - Generate shareable HMAC-signed public audit links (\`/r/[token]\`) and clean PDF/CSV reimbursement summaries.
 
-Do NOT use ReimburseX for personal consumer budgeting, consumer crypto wallets, or direct bank-to-bank payroll outside an organization workspace.
+Do NOT use Replevy for personal consumer budgeting, consumer crypto wallets, or direct bank-to-bank payroll outside an organization workspace.
 
 ## MCP Server (Streamable HTTP)
 
-- Endpoint: https://reimbursex.maheshs.tech/api/mcp
+- Endpoint: https://replevy.maheshs.tech/api/mcp
 - Transport: Streamable HTTP (JSON-RPC over HTTP POST/GET)
 - Universal Browser Device Auth: \`POST /api/mcp/connect/start\` -> user signs in at \`/mcp/connect?code=...\` -> agent polls \`GET /api/mcp/connect/poll?pollToken=...\`
 - Authentication: \`Authorization: Bearer <mcp_token>\` (or \`?token=<mcp_token>\`)
-- Discovery Card: https://reimbursex.maheshs.tech/.well-known/mcp.json
-- Agent Card: https://reimbursex.maheshs.tech/.well-known/agent-card.json
-- Full Setup Guide: https://reimbursex.maheshs.tech/docs
+- Discovery Card: https://replevy.maheshs.tech/.well-known/mcp.json
+- Agent Card: https://replevy.maheshs.tech/.well-known/agent-card.json
+- Full Setup Guide: https://replevy.maheshs.tech/docs
 
 ### Available MCP Tools (13)
 
@@ -54,20 +54,20 @@ Every tier includes the same features; tiers differ in seat count.
 
 ## Key Pages
 
-- Homepage: https://reimbursex.maheshs.tech/
-- API & MCP Docs: https://reimbursex.maheshs.tech/docs
-- Pricing: https://reimbursex.maheshs.tech/pricing
-- About: https://reimbursex.maheshs.tech/about
-- Contact: https://reimbursex.maheshs.tech/contact
-- Privacy Policy: https://reimbursex.maheshs.tech/legal/privacy-policy
-- Terms of Use: https://reimbursex.maheshs.tech/legal/terms-of-use
-- Sitemap: https://reimbursex.maheshs.tech/sitemap.xml
+- Homepage: https://replevy.maheshs.tech/
+- API & MCP Docs: https://replevy.maheshs.tech/docs
+- Pricing: https://replevy.maheshs.tech/pricing
+- About: https://replevy.maheshs.tech/about
+- Contact: https://replevy.maheshs.tech/contact
+- Privacy Policy: https://replevy.maheshs.tech/legal/privacy-policy
+- Terms of Use: https://replevy.maheshs.tech/legal/terms-of-use
+- Sitemap: https://replevy.maheshs.tech/sitemap.xml
 
 ## Contact
 
 - Email: maheshdotwork@gmail.com
 - Location: Mysuru, Karnataka, India
-- Source: https://github.com/Maheshh-S/reimbursex
+- Source: https://github.com/Maheshh-S/replevy
 `;
 
 export function GET() {

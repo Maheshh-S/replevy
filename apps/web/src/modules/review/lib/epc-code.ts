@@ -46,7 +46,7 @@ async function generateEPCCode(config: {
 		pn: name.trim(),
 		am: amount.toFixed(2),
 		cu: "INR",
-		tn: `ReimburseX Report #${tag}`,
+		tn: `Replevy Report #${tag}`,
 	});
 
 	const payload = `upi://pay?${params.toString()}`;

@@ -9,7 +9,7 @@ import {
 	DropdownMenuSub,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import type { Column, Table } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import type React from "react";

@@ -1,21 +1,21 @@
 # syntax=docker/dockerfile:1
 
-# ── Pruner: extract the minimal workspace subset for @reimbursex/api ───────────────
+# ── Pruner: extract the minimal workspace subset for @replevy/api ───────────────
 FROM oven/bun:1.3.14-alpine AS pruner
 WORKDIR /app
 COPY . .
-RUN bunx turbo prune @reimbursex/api --docker
+RUN bunx turbo prune @replevy/api --docker
 
 # ── Deps: install only the pruned dependencies ────────────────────────────────
 FROM oven/bun:1.3.14-alpine AS deps
 WORKDIR /app
 
-# out/json/ contains only the package.json files for @reimbursex/api and its
+# out/json/ contains only the package.json files for @replevy/api and its
 # transitive workspace dependencies. New packages require no Dockerfile changes.
 COPY --from=pruner /app/out/json/ .
 COPY --from=pruner /app/out/bun.lock ./bun.lock
 
-# The @reimbursex/db postinstall script runs `prisma generate`, which needs the
+# The @replevy/db postinstall script runs `prisma generate`, which needs the
 # schema file and prisma.config.js (schema now lives under prisma/schema/,
 # not the default prisma/schema.prisma Prisma falls back to without it).
 # Copy both from the pruned full source before installing.
@@ -36,10 +36,10 @@ COPY --from=deps /app/ .
 COPY --from=pruner /app/out/full/ .
 
 # Build workspace dependencies to dist now that full source is present.
-# turbo build --filter=@reimbursex/api runs ^build, which regenerates the Prisma
-# client and compiles @reimbursex/db and @reimbursex/encryption to dist — the form the
+# turbo build --filter=@replevy/api runs ^build, which regenerates the Prisma
+# client and compiles @replevy/db and @replevy/encryption to dist — the form the
 # app imports at runtime.
-RUN bun run turbo build --filter=@reimbursex/api
+RUN bun run turbo build --filter=@replevy/api
 
 ENV NODE_ENV=production
 

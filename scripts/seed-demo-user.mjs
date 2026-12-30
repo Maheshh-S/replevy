@@ -2,7 +2,7 @@
 /**
  * seed-demo-user.mjs
  *
- * Seeds the VVIET College Clubs ReimburseX ecosystem + ReimburseX India (4th org):
+ * Seeds the VVIET College Clubs Replevy ecosystem + Replevy India (4th org):
  *   - 2 College Administrators in all 3 clubs:
  *       * Chairman (owner): demo@maheshs.site / Demo@1234567
  *       * Treasurer (admin): treasurer@vviet.edu.in / Treasurer@1234
@@ -10,7 +10,7 @@
  *       1. Vistara — College Fest (vistara-vviet)
  *       2. Gravviety — Cultural Club (gravviety-vviet)
  *       3. GDGoC VVIET (gdgoc-vviet)
- *     + ReimburseX India (reimbursex-india) kept as the 4th org
+ *     + Replevy India (replevy-india) kept as the 4th org
  *   - Multiple seeded students (Student@1234) + user's 3 Gmail accounts
  *   - Cost Center Groups & Cost Centers per club
  *   - Realistic INR expense reports with real Indian bill/invoice images
@@ -271,7 +271,7 @@ async function ensureUser(client, spec) {
 }
 
 async function ensureOrganization(client, orgSpec) {
-	if (RESET_CLUBS && orgSpec.slug !== "reimbursex-india") {
+	if (RESET_CLUBS && orgSpec.slug !== "replevy-india") {
 		await client.query(`DELETE FROM "organization" WHERE slug = $1`, [
 			orgSpec.slug,
 		]);
@@ -1047,10 +1047,10 @@ try {
 		console.log(`👤  User ready: ${spec.name} <${spec.email}>`);
 	}
 
-	// 2. Ensure 4th org ("ReimburseX India") stays intact for Chairman
+	// 2. Ensure 4th org ("Replevy India") stays intact for Chairman
 	const legacyOrgId = await ensureOrganization(client, {
-		name: "ReimburseX India",
-		slug: "reimbursex-india",
+		name: "Replevy India",
+		slug: "replevy-india",
 		reviewerEmail: "finance@maheshs.site",
 		reports: [],
 	});

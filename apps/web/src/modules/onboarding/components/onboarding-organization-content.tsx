@@ -1,4 +1,4 @@
-import { Button } from "@reimbursex/ui";
+import { Button } from "@replevy/ui";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ROUTES } from "@/lib/routes";

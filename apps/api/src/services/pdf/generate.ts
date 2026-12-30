@@ -5,7 +5,7 @@ import type {
 	Report,
 	TravelExpenseDetail,
 	User,
-} from "@reimbursex/db";
+} from "@replevy/db";
 import { format } from "date-fns";
 import heicConvert from "heic-convert";
 import { PDFDocument as PDFLibDocument } from "pdf-lib";

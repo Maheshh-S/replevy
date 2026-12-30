@@ -3,7 +3,7 @@ import type {
 	CostUnitStatus,
 	Prisma,
 	PrismaClient,
-} from "@reimbursex/db";
+} from "@replevy/db";
 
 type Db = PrismaClient;
 

@@ -1,4 +1,4 @@
-import { ExpenseType, type Prisma, ReportStatus } from "@reimbursex/db";
+import { ExpenseType, type Prisma, ReportStatus } from "@replevy/db";
 import { z } from "zod";
 
 const MAX_FILTER_RULES = 50;

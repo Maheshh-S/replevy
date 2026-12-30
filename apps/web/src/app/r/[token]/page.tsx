@@ -1,4 +1,4 @@
-import { StatusBadge } from "@reimbursex/ui";
+import { StatusBadge } from "@replevy/ui";
 import { format } from "date-fns";
 import { FileXIcon } from "lucide-react";
 import Link from "next/link";

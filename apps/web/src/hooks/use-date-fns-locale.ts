@@ -1,4 +1,4 @@
-import type { Locale } from "@reimbursex/i18n";
+import type { Locale } from "@replevy/i18n";
 import type { Locale as DateFnsLocale } from "date-fns";
 import { ar, de, enIN, es, fr, hi, ja } from "date-fns/locale";
 import { useLocale } from "next-intl";

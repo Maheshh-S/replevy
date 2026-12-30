@@ -1,4 +1,4 @@
-import { type Locale, locales } from "@reimbursex/i18n";
+import { type Locale, locales } from "@replevy/i18n";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentSession } from "@/server/better-auth/session";

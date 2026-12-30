@@ -1,4 +1,4 @@
-import { decryptBankingDetails } from "@reimbursex/encryption";
+import { decryptBankingDetails } from "@replevy/encryption";
 import { env } from "../../env";
 import { db } from "../../lib/db";
 import { logger } from "../../lib/logger";

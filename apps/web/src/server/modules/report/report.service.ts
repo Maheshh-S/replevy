@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@reimbursex/db";
-import { NotificationPreference, ReportStatus } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
+import { NotificationPreference, ReportStatus } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import type { z } from "zod";
 import { env } from "@/env";

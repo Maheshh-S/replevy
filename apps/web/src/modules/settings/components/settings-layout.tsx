@@ -6,7 +6,7 @@ import {
 	SheetContent,
 	SheetTitle,
 	SheetTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { ChevronLeftIcon, MenuIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

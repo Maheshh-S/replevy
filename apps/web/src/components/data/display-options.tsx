@@ -10,7 +10,7 @@ import {
 	Tabs,
 	TabsList,
 	TabsTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import type { Table } from "@tanstack/react-table";
 import { ArrowDownNarrowWideIcon, ArrowUpNarrowWideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

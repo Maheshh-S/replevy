@@ -1,8 +1,8 @@
 "use client";
 
 import { Separator } from "@base-ui/react";
-import { createAppTranslator } from "@reimbursex/i18n";
-import { Avatar, AvatarFallback, AvatarImage, Skeleton } from "@reimbursex/ui";
+import { createAppTranslator } from "@replevy/i18n";
+import { Avatar, AvatarFallback, AvatarImage, Skeleton } from "@replevy/ui";
 import {
 	ArrowLeftIcon,
 	BellIcon,

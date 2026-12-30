@@ -13,7 +13,7 @@ import {
 	SelectItem,
 	SelectValue,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format, subDays } from "date-fns";
 import { useTranslations } from "next-intl";
 import React from "react";

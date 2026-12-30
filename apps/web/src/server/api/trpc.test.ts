@@ -6,7 +6,7 @@ import {
 	createMockPlatformAdminContext,
 	createMockProtectedContext,
 	expectTRPCErrorCode,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { describe, expect, it } from "vitest";
 import {
 	createCallerFactory,

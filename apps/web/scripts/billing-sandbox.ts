@@ -25,7 +25,7 @@
  */
 
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "@reimbursex/db";
+import { PrismaClient } from "@replevy/db";
 import Stripe from "stripe";
 
 const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -74,7 +74,7 @@ async function seed() {
 
 	for (const tier of TIERS) {
 		const existing = prices.data.find(
-			(p) => p.metadata.reimbursex_tier === tier.name,
+			(p) => p.metadata.replevy_tier === tier.name,
 		);
 		if (existing) {
 			console.log(`price ${tier.name}: exists (${existing.id})`);
@@ -86,8 +86,8 @@ async function seed() {
 			unit_amount: tier.amount,
 			recurring: { interval: "month" },
 			metadata: {
-				reimbursex_tier: tier.name,
-				reimbursex_seats: String(tier.seats),
+				replevy_tier: tier.name,
+				replevy_seats: String(tier.seats),
 			},
 		});
 		console.log(`price ${tier.name}: created (${price.id})`);
@@ -95,7 +95,7 @@ async function seed() {
 
 	// A price deliberately left untagged, to prove the catalogue skips it.
 	const untagged = prices.data.find(
-		(p) => p.metadata.reimbursex_tier === undefined,
+		(p) => p.metadata.replevy_tier === undefined,
 	);
 	if (!untagged) {
 		const price = await stripe.prices.create({
@@ -146,7 +146,7 @@ async function priceFor(tierName: string): Promise<string> {
 		active: true,
 		limit: 100,
 	});
-	const price = prices.data.find((p) => p.metadata.reimbursex_tier === tierName);
+	const price = prices.data.find((p) => p.metadata.replevy_tier === tierName);
 	if (!price) throw new Error(`No sandbox price for tier ${tierName}.`);
 	return price.id;
 }
@@ -208,7 +208,7 @@ async function trialEnding(tierName: string) {
 		items: [{ price: await priceFor(tierName) }],
 		trial_end: Math.floor(Date.now() / 1000) + 24 * 60 * 60,
 		trial_settings: { end_behavior: { missing_payment_method: "cancel" } },
-		metadata: { organizationId: org.id, reimbursex_trial: "true" },
+		metadata: { organizationId: org.id, replevy_trial: "true" },
 	});
 	console.log(`subscription ${subscription.id}: ${subscription.status}`);
 }
@@ -292,8 +292,8 @@ async function show() {
 		console.log(`  id       : ${remote.id}`);
 		console.log(`  status   : ${remote.status}`);
 		console.log(`  price    : ${item?.price.id}`);
-		console.log(`  tier     : ${item?.price.metadata.reimbursex_tier}`);
-		console.log(`  seats    : ${item?.price.metadata.reimbursex_seats}`);
+		console.log(`  tier     : ${item?.price.metadata.replevy_tier}`);
+		console.log(`  seats    : ${item?.price.metadata.replevy_seats}`);
 		console.log(
 			`  period   : ${item ? new Date(item.current_period_end * 1000).toISOString() : "—"}`,
 		);

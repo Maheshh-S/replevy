@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Field, FieldError, Input } from "@reimbursex/ui";
+import { Button, Field, FieldError, Input } from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";

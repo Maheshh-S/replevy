@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 
 /**
  * Whether an address is held by a user nobody has proved it for, with a

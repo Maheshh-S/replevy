@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import type { ReportFiltersContext } from "./report-filters.service";
 
 type ReportFiltersRequestContext = {

@@ -1,4 +1,4 @@
-import { ExpenseType, ReportStatus } from "@reimbursex/db";
+import { ExpenseType, ReportStatus } from "@replevy/db";
 import { z } from "zod";
 import {
 	granularitySchema,

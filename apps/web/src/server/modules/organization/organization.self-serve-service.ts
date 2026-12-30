@@ -1,5 +1,5 @@
 import "server-only";
-import type { OrgType, PrismaClient } from "@reimbursex/db";
+import type { OrgType, PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { logger } from "@/lib/logger";
 import { createOrganizationSlug, SELF_SERVE_REFUSAL } from "@/lib/organization";

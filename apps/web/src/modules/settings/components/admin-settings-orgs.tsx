@@ -14,7 +14,7 @@ import {
 	FieldLabel,
 	Input,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { ChevronRightIcon, PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

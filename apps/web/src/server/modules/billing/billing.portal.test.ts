@@ -1,4 +1,4 @@
-import { createMockDb, expectTRPCErrorCode } from "@reimbursex/test-utils";
+import { createMockDb, expectTRPCErrorCode } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { openBillingPortal, type PortalDependencies } from "./billing.portal";
 

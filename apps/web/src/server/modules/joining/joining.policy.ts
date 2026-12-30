@@ -1,4 +1,4 @@
-import type { JoiningRuleMode, JoiningRuleType } from "@reimbursex/db";
+import type { JoiningRuleMode, JoiningRuleType } from "@replevy/db";
 
 /**
  * Which organizations are open to a person, and on what evidence.

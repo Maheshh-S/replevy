@@ -5,8 +5,8 @@ import {
 	type EmailAddress,
 	type Emailer,
 	type SendResult,
-} from "@reimbursex/email";
-import type { LogFields } from "@reimbursex/logger";
+} from "@replevy/email";
+import type { LogFields } from "@replevy/logger";
 import { EMAIL_FROM_HINT, EMAIL_FROM_PATTERN, env } from "@/env";
 import { logger } from "@/lib/logger";
 

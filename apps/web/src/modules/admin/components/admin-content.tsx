@@ -1,4 +1,4 @@
-import { Skeleton } from "@reimbursex/ui";
+import { Skeleton } from "@replevy/ui";
 import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { AdminNavbar } from "./admin-navbar";

@@ -20,7 +20,7 @@ import {
 	TableHeader,
 	TableRow,
 	Textarea,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format } from "date-fns";
 import { ArrowRightIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";

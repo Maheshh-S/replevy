@@ -17,14 +17,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         nodejs python3 make g++ ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# ── Pruner: extract the minimal workspace subset for @reimbursex/web ───────────────
+# ── Pruner: extract the minimal workspace subset for @replevy/web ───────────────
 # turbo prune emits out/json (manifests only, for a cached install layer) and
-# out/full (the source) for @reimbursex/web and its transitive workspace packages.
+# out/full (the source) for @replevy/web and its transitive workspace packages.
 # New packages require no Dockerfile changes.
 FROM base AS pruner
 WORKDIR /app
 COPY . .
-RUN bunx turbo prune @reimbursex/web --docker
+RUN bunx turbo prune @replevy/web --docker
 
 # ── Deps: install only the pruned dependencies ────────────────────────────────
 FROM base AS deps
@@ -32,7 +32,7 @@ WORKDIR /app
 
 COPY --from=pruner /app/out/json/ .
 COPY --from=pruner /app/out/bun.lock ./bun.lock
-# The @reimbursex/db postinstall runs `prisma generate`, which needs the schema
+# The @replevy/db postinstall runs `prisma generate`, which needs the schema
 # and prisma.config.js (schema now lives under prisma/schema/, not the
 # default prisma/schema.prisma Prisma falls back to without it).
 COPY --from=pruner /app/out/full/packages/db/prisma/ ./packages/db/prisma/
@@ -54,7 +54,7 @@ ENV NODE_ENV=production
 #
 # turbo build runs ^build first, so workspace packages (db, encryption, logger)
 # are compiled to dist before next build consumes them.
-RUN SKIP_ENV_VALIDATION=1 bun run turbo build --filter=@reimbursex/web
+RUN SKIP_ENV_VALIDATION=1 bun run turbo build --filter=@replevy/web
 
 # Next.js standalone does not include static assets; copy them into the
 # standalone directory so the server can serve them correctly.

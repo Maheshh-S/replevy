@@ -3,7 +3,7 @@ import {
 	BreadcrumbItem,
 	BreadcrumbList,
 	BreadcrumbPage,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { Navbar } from "@/components/navbar";
 import { cn } from "@/lib/utils";
 

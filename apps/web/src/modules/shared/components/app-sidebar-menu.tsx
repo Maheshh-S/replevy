@@ -12,7 +12,7 @@ import {
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import {
 	Building2Icon,
 	ChevronDownIcon,

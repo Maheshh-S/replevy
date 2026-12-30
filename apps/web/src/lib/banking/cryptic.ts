@@ -5,7 +5,7 @@ import {
 	encryptBankingDetails as _encryptBankingDetails,
 	type BankingDetailsSensitiveData,
 	type EncryptedBankingDetails,
-} from "@reimbursex/encryption";
+} from "@replevy/encryption";
 import { env } from "@/env";
 
 function getKey(): Buffer {

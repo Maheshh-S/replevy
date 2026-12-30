@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input, Switch } from "@reimbursex/ui";
+import { Button, Input, Switch } from "@replevy/ui";
 import { ShieldCheckIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";

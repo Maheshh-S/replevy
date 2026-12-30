@@ -1,4 +1,4 @@
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import { z } from "zod";
 
 /**

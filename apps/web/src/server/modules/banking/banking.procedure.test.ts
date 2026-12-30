@@ -2,7 +2,7 @@ import {
 	asTRPCContext,
 	createMockProtectedContext,
 	expectTRPCErrorCode,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { describe, expect, it } from "vitest";
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
 import { bankingProcedure } from "./banking.procedure";

@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const baseUrl =
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
+	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
 	const now = new Date();
 	return [
 		{

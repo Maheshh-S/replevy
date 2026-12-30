@@ -1,6 +1,6 @@
 "use client";
 
-import { createAppTranslator } from "@reimbursex/i18n";
+import { createAppTranslator } from "@replevy/i18n";
 import {
 	Sidebar,
 	SidebarContent,
@@ -11,7 +11,7 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import {
 	ChartPieIcon,
 	ClipboardCheckIcon,

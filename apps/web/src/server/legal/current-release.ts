@@ -1,4 +1,4 @@
-import { LegalAcceptanceType } from "@reimbursex/db";
+import { LegalAcceptanceType } from "@replevy/db";
 
 export interface CurrentLegalReleaseDefinition {
 	version: string;

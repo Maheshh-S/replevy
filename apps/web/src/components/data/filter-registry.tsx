@@ -17,7 +17,7 @@ import {
 	DropdownMenuSubSearchItem,
 	DropdownMenuSubSearchList,
 	DropdownMenuTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import type { Column, Table } from "@tanstack/react-table";
 import { differenceInDays } from "date-fns";
 import { XIcon } from "lucide-react";

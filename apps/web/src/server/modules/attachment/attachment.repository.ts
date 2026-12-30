@@ -1,4 +1,4 @@
-import type { Prisma, PrismaClient } from "@reimbursex/db";
+import type { Prisma, PrismaClient } from "@replevy/db";
 
 type Db = PrismaClient;
 

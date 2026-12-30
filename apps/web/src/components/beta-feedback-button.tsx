@@ -10,7 +10,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 	Textarea,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { MessageSquarePlusIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";

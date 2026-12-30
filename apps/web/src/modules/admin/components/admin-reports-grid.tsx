@@ -1,6 +1,6 @@
 "use client";
 
-import { reportStatusKeys } from "@reimbursex/i18n";
+import { reportStatusKeys } from "@replevy/i18n";
 import {
 	Avatar,
 	AvatarFallback,
@@ -15,7 +15,7 @@ import {
 	GridRow,
 	getPinningStyles,
 	Input,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import type {
 	ColumnFiltersState,

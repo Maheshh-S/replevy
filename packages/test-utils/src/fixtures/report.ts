@@ -1,4 +1,4 @@
-import type { Report } from "@reimbursex/db";
+import type { Report } from "@replevy/db";
 
 export function createReportFixture(overrides?: Partial<Report>): Report {
 	return {

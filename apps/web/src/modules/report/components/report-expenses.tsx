@@ -21,7 +21,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useQueries } from "@tanstack/react-query";
 import { formatDate, isSameDay } from "date-fns";
 import {

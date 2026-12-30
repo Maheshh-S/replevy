@@ -1,4 +1,4 @@
-import { createMockDb, expectTRPCErrorCode } from "@reimbursex/test-utils";
+import { createMockDb, expectTRPCErrorCode } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	CHECKOUT_RETURN_PATH,
@@ -15,7 +15,7 @@ function price(overrides: Record<string, unknown> = {}) {
 		currency: "eur",
 		unit_amount: 1900,
 		recurring: { interval: "month", interval_count: 1 },
-		metadata: { reimbursex_tier: "M", reimbursex_seats: "25" },
+		metadata: { replevy_tier: "M", replevy_seats: "25" },
 		...overrides,
 	};
 }

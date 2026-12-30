@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTitle } from "@reimbursex/ui";
+import { Dialog, DialogContent, DialogTitle } from "@replevy/ui";
 import { Command } from "cmdk";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

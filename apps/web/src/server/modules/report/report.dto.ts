@@ -1,9 +1,4 @@
-import type {
-	CostUnit,
-	ExpenseType,
-	Prisma,
-	ReportStatus,
-} from "@reimbursex/db";
+import type { CostUnit, ExpenseType, Prisma, ReportStatus } from "@replevy/db";
 import {
 	decryptBankingDetails,
 	type EncryptedBankingDetails,

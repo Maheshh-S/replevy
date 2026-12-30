@@ -1,10 +1,10 @@
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import {
 	createMockDb,
 	createReportFixture,
 	type MockPrismaClient,
 	readRawQueryCall,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, type Mock } from "vitest";
 import { reportRepository } from "./report.repository";
 

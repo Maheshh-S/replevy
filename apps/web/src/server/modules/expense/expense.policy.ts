@@ -1,4 +1,4 @@
-import type { ReportStatus } from "@reimbursex/db";
+import type { ReportStatus } from "@replevy/db";
 import { isEditable } from "@/server/modules/report/report.state";
 import { definePolicy } from "@/server/shared/authz/policy";
 

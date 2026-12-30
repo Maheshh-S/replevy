@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReportStatus } from "@reimbursex/db";
-import { Separator, Skeleton, StatusBadge, Stepper } from "@reimbursex/ui";
+import type { ReportStatus } from "@replevy/db";
+import { Separator, Skeleton, StatusBadge, Stepper } from "@replevy/ui";
 import { format } from "date-fns";
 import { CornerDownRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

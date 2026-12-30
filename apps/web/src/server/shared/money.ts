@@ -1,4 +1,4 @@
-import type { Prisma } from "@reimbursex/db";
+import type { Prisma } from "@replevy/db";
 
 /**
  * Single source of truth for converting a Prisma `Decimal` to a JS `number`.

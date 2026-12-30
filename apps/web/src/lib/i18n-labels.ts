@@ -1,9 +1,9 @@
-import type { ExpenseType, ReportStatus } from "@reimbursex/db";
+import type { ExpenseType, ReportStatus } from "@replevy/db";
 import {
 	createAppTranslator,
 	expenseTypeKeys,
 	reportStatusKeys,
-} from "@reimbursex/i18n";
+} from "@replevy/i18n";
 import { useTranslations } from "next-intl";
 
 export { expenseTypeKeys, reportStatusKeys };

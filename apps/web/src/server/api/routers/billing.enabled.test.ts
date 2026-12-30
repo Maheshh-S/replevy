@@ -2,7 +2,7 @@ import {
 	asTRPCContext,
 	createMockOrgContext,
 	expectTRPCErrorCode,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { describe, expect, it, vi } from "vitest";
 
 // The router reaches its configuration through the module-level `billingConfig`,

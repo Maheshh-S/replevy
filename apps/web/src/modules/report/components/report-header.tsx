@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react";
-import type { Report, ReportStatus } from "@reimbursex/db";
+import type { Report, ReportStatus } from "@replevy/db";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -27,7 +27,7 @@ import {
 	Skeleton,
 	StatusBadge,
 	Stepper,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { formatDistanceToNow } from "date-fns";
 import { enIN } from "date-fns/locale";

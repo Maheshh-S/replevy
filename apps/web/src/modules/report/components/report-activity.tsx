@@ -1,6 +1,6 @@
 "use client";
 
-import type { ExpenseType, ReportStatus } from "@reimbursex/db";
+import type { ExpenseType, ReportStatus } from "@replevy/db";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -9,7 +9,7 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format, formatDistanceToNow } from "date-fns";
 import { enIN } from "date-fns/locale";
 import {

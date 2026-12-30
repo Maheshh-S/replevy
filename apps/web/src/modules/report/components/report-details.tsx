@@ -10,7 +10,7 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useQueries } from "@tanstack/react-query";
 import { formatDate, formatDistanceToNow } from "date-fns";
 import {

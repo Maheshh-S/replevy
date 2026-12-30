@@ -172,7 +172,7 @@ async function main() {
 				await db.orgWebhookEndpoint.create({
 					data: {
 						organizationId: org.id,
-						url: "https://hooks.reimbursex.maheshs.tech/demo-audit-sink",
+						url: "https://hooks.replevy.maheshs.tech/demo-audit-sink",
 						secret: `whsec_demo_${createHash("sha256").update(org.id).digest("hex").slice(0, 24)}`,
 						events: [
 							"report.submitted",

@@ -75,14 +75,14 @@ function releaseApp(app) {
 	const tag = `${app}-v${version}`;
 
 	if (git(["tag", "-l", tag]) === tag) {
-		console.log(`Tag ${tag} already exists; skipping @reimbursex/${app}.`);
+		console.log(`Tag ${tag} already exists; skipping @replevy/${app}.`);
 		return;
 	}
 
 	const notes = readAppSection(app, version);
 	if (notes === null) {
 		console.log(
-			`No changelog entry for @reimbursex/${app} in ${version}; skipping release.`,
+			`No changelog entry for @replevy/${app} in ${version}; skipping release.`,
 		);
 		return;
 	}

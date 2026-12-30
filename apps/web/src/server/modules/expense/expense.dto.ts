@@ -1,4 +1,4 @@
-import type { ExpenseType, Prisma } from "@reimbursex/db";
+import type { ExpenseType, Prisma } from "@replevy/db";
 import { decimalToNumber } from "@/server/shared/money";
 import { foodDetailFromMeta, travelDetailFromMeta } from "./expense.meta";
 import type { ExpenseDetail, ExpenseListItem } from "./expense.repository";

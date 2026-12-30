@@ -1,5 +1,5 @@
 {
-	"name": "@reimbursex/ui",
+	"name": "@replevy/ui",
 	"version": "0.1.1",
 	"private": true,
 	"type": "module",
@@ -48,7 +48,7 @@
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
 		"@vitejs/plugin-react": "^4.3.4",
-		"@reimbursex/typescript-config": "workspace:*",
+		"@replevy/typescript-config": "workspace:*",
 		"jsdom": "^25.0.1",
 		"react": "^19.2.3",
 		"react-day-picker": "^9.13.0",

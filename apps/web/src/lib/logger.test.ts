@@ -24,7 +24,7 @@ const appsignal: {
 	logger: () => sink,
 };
 
-vi.mock("@reimbursex/logger", () => ({ createLogger: () => consoleLogger }));
+vi.mock("@replevy/logger", () => ({ createLogger: () => consoleLogger }));
 vi.mock("@appsignal/nodejs", () => ({ Appsignal: appsignal }));
 
 /**

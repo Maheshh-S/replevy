@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Skeleton } from "@reimbursex/ui";
+import { Button, Skeleton } from "@replevy/ui";
 import { DownloadIcon, FileIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";

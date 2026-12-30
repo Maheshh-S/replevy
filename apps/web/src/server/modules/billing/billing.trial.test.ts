@@ -1,4 +1,4 @@
-import { createMockDb } from "@reimbursex/test-utils";
+import { createMockDb } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { logger } from "@/lib/logger";
 import { clearTierCatalogue } from "./billing.catalogue";
@@ -14,9 +14,9 @@ function price(overrides: Record<string, unknown> = {}) {
 		unit_amount: 900,
 		recurring: { interval: "month", interval_count: 1 },
 		metadata: {
-			reimbursex_tier: "S",
-			reimbursex_seats: "10",
-			reimbursex_trial: "true",
+			replevy_tier: "S",
+			replevy_seats: "10",
+			replevy_trial: "true",
 		},
 		...overrides,
 	};
@@ -117,7 +117,7 @@ describe("startTrial", () => {
 
 		expect(d.subscriptionsCreate).toHaveBeenCalledWith(
 			expect.objectContaining({
-				metadata: { organizationId: "org_1", reimbursex_trial: "true" },
+				metadata: { organizationId: "org_1", replevy_trial: "true" },
 			}),
 			expect.anything(),
 		);
@@ -186,9 +186,7 @@ describe("startTrial", () => {
 
 	it("switches nothing on when there was no trial to start", async () => {
 		const d = deps({
-			prices: [
-				price({ metadata: { reimbursex_tier: "S", reimbursex_seats: "10" } }),
-			],
+			prices: [price({ metadata: { replevy_tier: "S", replevy_seats: "10" } })],
 		});
 
 		await startTrial(d as never, { organizationId: "org_1" });
@@ -207,9 +205,7 @@ describe("startTrial", () => {
 
 	it("starts nothing when no price is tagged as the trial tier", async () => {
 		const d = deps({
-			prices: [
-				price({ metadata: { reimbursex_tier: "S", reimbursex_seats: "10" } }),
-			],
+			prices: [price({ metadata: { replevy_tier: "S", replevy_seats: "10" } })],
 		});
 
 		await expect(
@@ -225,10 +221,10 @@ describe("startTrial", () => {
 			prices: [
 				price({
 					metadata: {
-						reimbursex_tier: "XL",
-						reimbursex_seats: "500",
-						reimbursex_trial: "true",
-						reimbursex_org: "org_other",
+						replevy_tier: "XL",
+						replevy_seats: "500",
+						replevy_trial: "true",
+						replevy_org: "org_other",
 					},
 				}),
 			],
@@ -265,7 +261,7 @@ describe("startTrial when the trial price is misconfigured", () => {
 
 	it("says nothing is tagged when nothing is", async () => {
 		await expectNotStarted(
-			[price({ metadata: { reimbursex_tier: "S", reimbursex_seats: "10" } })],
+			[price({ metadata: { replevy_tier: "S", replevy_seats: "10" } })],
 			"none",
 			[],
 		);
@@ -294,7 +290,7 @@ describe("startTrial when the trial price is misconfigured", () => {
 				price(),
 				price({
 					id: "price_broken",
-					metadata: { reimbursex_tier: "S", reimbursex_trial: "true" },
+					metadata: { replevy_tier: "S", replevy_trial: "true" },
 				}),
 			],
 			"ambiguous",
@@ -306,7 +302,7 @@ describe("startTrial when the trial price is misconfigured", () => {
 		// Missing seats: dropped from the catalogue like any half-tagged price,
 		// but reported as what it is rather than as "nothing tagged".
 		await expectNotStarted(
-			[price({ metadata: { reimbursex_tier: "S", reimbursex_trial: "true" } })],
+			[price({ metadata: { replevy_tier: "S", replevy_trial: "true" } })],
 			"invalid",
 			[TRIAL_PRICE],
 		);
@@ -317,10 +313,10 @@ describe("startTrial when the trial price is misconfigured", () => {
 			[
 				price({
 					metadata: {
-						reimbursex_tier: "XL",
-						reimbursex_seats: "500",
-						reimbursex_trial: "true",
-						reimbursex_org: "org_other",
+						replevy_tier: "XL",
+						replevy_seats: "500",
+						replevy_trial: "true",
+						replevy_org: "org_other",
 					},
 				}),
 			],

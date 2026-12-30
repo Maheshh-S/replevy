@@ -16,7 +16,7 @@ import {
 	SheetFooter,
 	SheetHeader,
 	SheetTitle,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { LoaderIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

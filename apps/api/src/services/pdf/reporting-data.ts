@@ -1,4 +1,4 @@
-import { type ExpenseType, type Prisma, ReportStatus } from "@reimbursex/db";
+import { type ExpenseType, type Prisma, ReportStatus } from "@replevy/db";
 import { db } from "../../lib/db";
 import type { ReportingPdfRequest } from "./reporting.validators";
 

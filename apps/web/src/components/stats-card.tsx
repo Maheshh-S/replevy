@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardTitle } from "@reimbursex/ui";
+import { Card, CardContent, CardDescription, CardTitle } from "@replevy/ui";
 import { cn } from "@/lib/utils";
 
 export function StatsCard({

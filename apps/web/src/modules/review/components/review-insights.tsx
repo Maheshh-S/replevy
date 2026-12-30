@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Input } from "@reimbursex/ui";
+import { Badge, Button, Input } from "@replevy/ui";
 import {
 	AlertTriangleIcon,
 	CheckCircle2Icon,

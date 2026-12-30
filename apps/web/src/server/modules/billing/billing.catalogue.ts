@@ -12,8 +12,8 @@ import { withStripe } from "./billing.stripe";
  */
 
 /** The price metadata keys that mark a Stripe price as a Replevy tier. */
-const TIER_KEY = "reimbursex_tier";
-const SEATS_KEY = "reimbursex_seats";
+const TIER_KEY = "replevy_tier";
+const SEATS_KEY = "replevy_seats";
 
 /**
  * Names the one organization a price is for.
@@ -24,7 +24,7 @@ const SEATS_KEY = "reimbursex_seats";
  * tier from it (ADR-0003), so without this a bespoke XL rate would sit in the
  * public catalogue for every other customer to read and subscribe to.
  */
-const ORG_KEY = "reimbursex_org";
+const ORG_KEY = "replevy_org";
 
 /**
  * Marks the one price a trial runs on.
@@ -34,7 +34,7 @@ const ORG_KEY = "reimbursex_org";
  * inference would break the first time a promotional price is added
  * (ADR-0009).
  */
-const TRIAL_KEY = "reimbursex_trial";
+const TRIAL_KEY = "replevy_trial";
 
 /** A tier as the product displays it. Every field comes from Stripe. */
 export type Tier = {
@@ -261,7 +261,7 @@ export async function listTiers(
 /**
  * The tier a trial runs on, or why there is none.
  *
- * Exactly one active price tagged `reimbursex_trial`, and it must be a published
+ * Exactly one active price tagged `replevy_trial`, and it must be a published
  * tier (ADR-0009). Anything else is the operator's to fix, and each case says
  * which mistake it is:
  *

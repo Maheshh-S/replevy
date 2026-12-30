@@ -1,4 +1,4 @@
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { describe, expect, it } from "vitest";
 import {

@@ -1,4 +1,4 @@
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import { describe, expect, it } from "vitest";
 import { attachmentPolicy } from "./attachment.policy";
 

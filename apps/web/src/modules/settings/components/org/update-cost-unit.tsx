@@ -6,7 +6,7 @@ import {
 	Radio,
 	RadioGroup,
 } from "@base-ui/react";
-import type { CostUnitGroup, CostUnitStatus } from "@reimbursex/db";
+import type { CostUnitGroup, CostUnitStatus } from "@replevy/db";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -44,7 +44,7 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { useSuspenseQueries } from "@tanstack/react-query";
 import { CircleIcon, InfoIcon, TrashIcon } from "lucide-react";

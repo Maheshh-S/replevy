@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@reimbursex/ui";
+import { Skeleton } from "@replevy/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import { TagIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

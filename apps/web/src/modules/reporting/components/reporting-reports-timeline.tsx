@@ -12,7 +12,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import { differenceInDays, format } from "date-fns";
 import { useTranslations } from "next-intl";

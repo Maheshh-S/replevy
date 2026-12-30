@@ -1,4 +1,4 @@
-import type { CostUnitStatus } from "@reimbursex/db";
+import type { CostUnitStatus } from "@replevy/db";
 
 export const ROUTES = {
 	USER_DASHBOARD: "/dashboard",

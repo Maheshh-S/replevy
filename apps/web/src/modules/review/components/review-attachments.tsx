@@ -8,7 +8,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { DownloadIcon, EyeIcon, FileIcon } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";

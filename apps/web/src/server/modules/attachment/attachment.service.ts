@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@reimbursex/db";
-import { ExpenseType } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
+import { ExpenseType } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { type AuditRepository, auditRepository } from "@/server/modules/audit";
 import type { ExpenseDetail } from "@/server/modules/expense/expense.repository";

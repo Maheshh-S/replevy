@@ -2,7 +2,7 @@ import {
 	NotificationPreference,
 	type Prisma,
 	type PrismaClient,
-} from "@reimbursex/db";
+} from "@replevy/db";
 
 type Db = PrismaClient;
 

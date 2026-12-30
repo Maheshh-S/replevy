@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@reimbursex/ui/styles.css";
+@import "@replevy/ui/styles.css";
 
 @source "../../../../packages/ui/src";
 

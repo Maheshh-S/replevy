@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/server/db";

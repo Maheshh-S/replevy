@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 
 /**
  * The six report statuses (DESIGN.md §6). String union so this package stays
- * decoupled from @reimbursex/db; the values match the Prisma enum exactly.
+ * decoupled from @replevy/db; the values match the Prisma enum exactly.
  */
 export type StatusBadgeState =
 	| "DRAFT"

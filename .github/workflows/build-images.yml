@@ -74,7 +74,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/reimbursex-web
+          images: ghcr.io/${{ github.repository_owner }}/replevy-web
           tags: |
             type=sha,format=long
             type=ref,event=branch
@@ -114,7 +114,7 @@ jobs:
       - name: Extract sourcemaps
         if: github.event_name != 'pull_request' && (github.ref_name == 'canary' || github.ref_name == 'master')
         run: |
-          image="ghcr.io/${{ github.repository_owner }}/reimbursex-web@${{ steps.build.outputs.digest }}"
+          image="ghcr.io/${{ github.repository_owner }}/replevy-web@${{ steps.build.outputs.digest }}"
           docker pull -q "$image"
           container=$(docker create "$image")
           docker cp "$container:/app/sourcemaps" ./sourcemaps
@@ -136,7 +136,7 @@ jobs:
         if: github.event_name != 'pull_request' && (github.ref_name == 'canary' || github.ref_name == 'master')
         env:
           APPSIGNAL_PUSH_API_KEY: ${{ secrets.APPSIGNAL_PUSH_API_KEY }}
-          APPSIGNAL_APP_NAME: reimbursex-web
+          APPSIGNAL_APP_NAME: replevy-web
           APPSIGNAL_APP_ENV: ${{ github.ref_name == 'canary' && 'staging' || 'production' }}
           ASSET_ORIGIN: ${{ github.ref_name == 'canary' && 'https://staging.maheshs.site' || 'https://app.maheshs.site' }}
           APP_REVISION: ${{ github.sha }}
@@ -163,7 +163,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/reimbursex-api
+          images: ghcr.io/${{ github.repository_owner }}/replevy-api
           tags: |
             type=sha,format=long
             type=ref,event=branch
@@ -196,8 +196,8 @@ jobs:
     strategy:
       matrix:
         service_id:
-          - 7f4af184-7675-483a-85a3-e034746d661e # frontend-staging (reimbursex-web image)
-          - e533fc67-9c2d-4064-b918-52f16d105e59 # api-staging (reimbursex-api image)
+          - 7f4af184-7675-483a-85a3-e034746d661e # frontend-staging (replevy-web image)
+          - e533fc67-9c2d-4064-b918-52f16d105e59 # api-staging (replevy-api image)
     steps:
       - name: Install Railway CLI
         run: npm install -g @railway/cli

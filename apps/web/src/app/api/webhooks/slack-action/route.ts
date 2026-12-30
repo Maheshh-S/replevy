@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { env } from "@/env";
@@ -27,8 +27,8 @@ export async function POST(req: Request) {
 	}
 
 	const rawBody = await req.text();
-	const timestampHeader = req.headers.get("x-reimbursex-timestamp") ?? "";
-	const signature = req.headers.get("x-reimbursex-signature") ?? "";
+	const timestampHeader = req.headers.get("x-replevy-timestamp") ?? "";
+	const signature = req.headers.get("x-replevy-signature") ?? "";
 
 	const ts = Number(timestampHeader);
 	const now = Math.floor(Date.now() / 1000);

@@ -1,5 +1,5 @@
 import { PrismaPg } from "@prisma/adapter-pg";
-import { createDbClient, PrismaClient } from "@reimbursex/db";
+import { createDbClient, PrismaClient } from "@replevy/db";
 import { env } from "@/env";
 
 export const db = createDbClient(

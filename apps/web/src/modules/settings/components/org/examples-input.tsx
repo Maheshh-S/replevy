@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@reimbursex/ui";
+import { Input } from "@replevy/ui";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 interface ExamplesInputProps {

@@ -1,5 +1,5 @@
 import "server-only";
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { logger } from "@/lib/logger";
 import { isOrganizationOwnerRole } from "@/lib/organization";

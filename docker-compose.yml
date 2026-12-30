@@ -3,12 +3,12 @@ version: '3.8'
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: ReimburseX-postgres
+    container_name: Replevy-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ReimburseX
+      POSTGRES_DB: Replevy
     ports:
       - "127.0.0.1:5435:5432"
     volumes:

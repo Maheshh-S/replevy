@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@reimbursex/ui";
+import { buttonVariants } from "@replevy/ui";
 import {
 	ArrowRightIcon,
 	CheckCircle2Icon,
@@ -234,14 +234,14 @@ const STRUCTURED_DATA = {
 		{
 			"@type": "WebSite",
 			name: "Replevy",
-			url: "https://reimbursex.maheshs.tech",
+			url: "https://replevy.maheshs.tech",
 		},
 		{
 			"@type": "SoftwareApplication",
 			name: "Replevy",
 			applicationCategory: "BusinessApplication",
 			operatingSystem: "Web",
-			url: "https://reimbursex.maheshs.tech",
+			url: "https://replevy.maheshs.tech",
 			description:
 				"Multi-currency expense and reimbursement platform powered by a 13-tool Streamable HTTP MCP server, pre-spend approvals, cost centre budgets, and UPI QR payouts.",
 			offers: PRICING_TIERS.map((tier) => ({
@@ -434,7 +434,7 @@ export function MarketingFooter() {
 								<li>
 									<a
 										className="hover:text-ink-roast"
-										href="https://github.com/Maheshh-S/reimbursex"
+										href="https://github.com/Maheshh-S/replevy"
 										rel="noopener noreferrer"
 										target="_blank"
 									>

@@ -1,7 +1,7 @@
 "use client";
 
-import { createAppTranslator } from "@reimbursex/i18n";
-import { Badge, Button, Skeleton } from "@reimbursex/ui";
+import { createAppTranslator } from "@replevy/i18n";
+import { Badge, Button, Skeleton } from "@replevy/ui";
 import { format, isSameDay } from "date-fns";
 import { DownloadIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as DialogPrimitive } from "@base-ui/react";
-import type { CostUnitStatus } from "@reimbursex/db";
+import type { CostUnitStatus } from "@replevy/db";
 import {
 	Badge,
 	Button,
@@ -17,7 +17,7 @@ import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import {
 	type ColumnDef,

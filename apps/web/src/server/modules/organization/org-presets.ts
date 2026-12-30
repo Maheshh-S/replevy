@@ -1,4 +1,4 @@
-import type { CostUnitColor, OrgType } from "@reimbursex/db";
+import type { CostUnitColor, OrgType } from "@replevy/db";
 
 export interface OrgPreset {
 	label: string;

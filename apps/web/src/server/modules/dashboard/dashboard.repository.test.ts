@@ -1,9 +1,9 @@
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import {
 	createMockDb,
 	type MockPrismaClient,
 	readRawQueryCall,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import { dashboardRepository } from "./dashboard.repository";
 

@@ -1,5 +1,5 @@
 {
-	"name": "@reimbursex/api",
+	"name": "@replevy/api",
 	"version": "1.1.2",
 	"private": true,
 	"type": "module",
@@ -17,9 +17,9 @@
 		"@aws-sdk/s3-request-presigner": "^3.1029.0",
 		"@prisma/adapter-pg": "^7.2.0",
 		"@prisma/client": "^7.2.0",
-		"@reimbursex/db": "workspace:*",
-		"@reimbursex/encryption": "workspace:*",
-		"@reimbursex/i18n": "workspace:*",
+		"@replevy/db": "workspace:*",
+		"@replevy/encryption": "workspace:*",
+		"@replevy/i18n": "workspace:*",
 		"date-fns": "^4.1.0",
 		"heic-convert": "^2.1.0",
 		"hono": "^4",
@@ -35,7 +35,7 @@
 		"@types/heic-convert": "^2.1.1",
 		"@types/pdfkit": "^0.17.4",
 		"@types/pg": "^8",
-		"@reimbursex/typescript-config": "workspace:*",
+		"@replevy/typescript-config": "workspace:*",
 		"typescript": "^5.8.2"
 	}
 }

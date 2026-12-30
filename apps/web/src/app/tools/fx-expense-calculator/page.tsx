@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@reimbursex/ui";
+import { buttonVariants } from "@replevy/ui";
 import { ArrowRightIcon, ArrowRightLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -45,7 +45,7 @@ export default function FxExpenseCalculatorPage() {
 		name: "Multi-Currency Expense & Per-Diem Calculator — Replevy",
 		applicationCategory: "FinanceApplication",
 		operatingSystem: "Web",
-		url: "https://reimbursex.maheshs.tech/tools/fx-expense-calculator",
+		url: "https://replevy.maheshs.tech/tools/fx-expense-calculator",
 		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 	};
 

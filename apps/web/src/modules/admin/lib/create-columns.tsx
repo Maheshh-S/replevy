@@ -1,13 +1,13 @@
 "use client";
 
-import type { CostUnit, User } from "@reimbursex/db";
+import type { CostUnit, User } from "@replevy/db";
 import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
 	Checkbox,
 	StatusBadge,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import type { Column, ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import {

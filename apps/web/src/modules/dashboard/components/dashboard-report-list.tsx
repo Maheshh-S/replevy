@@ -1,6 +1,6 @@
 "use client";
 
-import type { Report as ReportPrimitive } from "@reimbursex/db";
+import type { Report as ReportPrimitive } from "@replevy/db";
 import {
 	Button,
 	buttonVariants,
@@ -14,7 +14,7 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format } from "date-fns";
 import { ArrowRightIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";

@@ -1,4 +1,4 @@
-import { locales } from "@reimbursex/i18n";
+import { locales } from "@replevy/i18n";
 import { z } from "zod";
 import { SUPPORTED_CURRENCIES } from "@/lib/currency";
 import { updatePreferencesServerSchema } from "@/lib/validators";

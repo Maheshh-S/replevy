@@ -1,6 +1,6 @@
 "use client";
 
-import { FieldErrorFormatProvider, TooltipProvider } from "@reimbursex/ui";
+import { FieldErrorFormatProvider, TooltipProvider } from "@replevy/ui";
 import { MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { NuqsAdapter } from "nuqs/adapters/next/app";

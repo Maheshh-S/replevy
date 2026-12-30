@@ -1,14 +1,14 @@
-import { ReportStatus } from "@reimbursex/db";
+import { ReportStatus } from "@replevy/db";
 import {
 	createMockDb,
 	type MockPrismaClient,
 	readRawQueryCall,
-} from "@reimbursex/test-utils";
+} from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 // reportingRepository only calls reportRepository.sumByReportIds; mocking the
 // barrel here avoids pulling in the report module's email templates (and
-// their @reimbursex/i18n -> next-intl -> next/headers chain, which needs a real
+// their @replevy/i18n -> next-intl -> next/headers chain, which needs a real
 // Next.js runtime). reportRepository's own behavior is covered directly in
 // report.repository.test.ts.
 vi.mock("@/server/modules/report", () => ({

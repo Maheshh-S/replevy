@@ -1,6 +1,6 @@
 "use client";
 
-import { BudgetProgressBar, Skeleton } from "@reimbursex/ui";
+import { BudgetProgressBar, Skeleton } from "@replevy/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useCurrency } from "@/components/currency-provider";

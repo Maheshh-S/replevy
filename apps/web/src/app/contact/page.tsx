@@ -53,11 +53,11 @@ export default function ContactPage() {
 						</p>
 						<a
 							className="mt-4 inline-block font-medium text-signal-orange text-sm underline underline-offset-4 hover:text-ink-roast"
-							href="https://github.com/Maheshh-S/reimbursex"
+							href="https://github.com/Maheshh-S/replevy"
 							rel="noopener noreferrer"
 							target="_blank"
 						>
-							github.com/Maheshh-S/reimbursex
+							github.com/Maheshh-S/replevy
 						</a>
 					</div>
 				</section>

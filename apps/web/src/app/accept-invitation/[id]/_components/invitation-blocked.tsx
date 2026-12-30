@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@reimbursex/ui";
+import { Button } from "@replevy/ui";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";

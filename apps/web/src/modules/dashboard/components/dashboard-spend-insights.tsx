@@ -1,6 +1,6 @@
 "use client";
 
-import { BudgetProgressBar } from "@reimbursex/ui";
+import { BudgetProgressBar } from "@replevy/ui";
 import { subMonths } from "date-fns";
 import Link from "next/link";
 import { useTranslations } from "next-intl";

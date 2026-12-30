@@ -1,4 +1,4 @@
-import type { Prisma } from "@reimbursex/db";
+import type { Prisma } from "@replevy/db";
 
 /**
  * Fallback parsing for the deprecated `Expense.meta` Json column.

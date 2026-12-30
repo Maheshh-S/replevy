@@ -1,4 +1,4 @@
-import { Skeleton } from "@reimbursex/ui";
+import { Skeleton } from "@replevy/ui";
 
 export default function SettingsLoading() {
 	return (

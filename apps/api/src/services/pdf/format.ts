@@ -1,9 +1,9 @@
-import type { Expense, Report } from "@reimbursex/db";
+import type { Expense, Report } from "@replevy/db";
 import {
 	createAppTranslator,
 	expenseTypeKeys,
 	reportStatusKeys,
-} from "@reimbursex/i18n";
+} from "@replevy/i18n";
 
 export function translateReportStatus(status: Report["status"]): string {
 	const t = createAppTranslator({ namespace: "enums.reportStatus" });

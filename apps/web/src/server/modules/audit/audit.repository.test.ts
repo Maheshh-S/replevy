@@ -1,5 +1,5 @@
-import { Prisma } from "@reimbursex/db";
-import { createMockDb, type MockPrismaClient } from "@reimbursex/test-utils";
+import { Prisma } from "@replevy/db";
+import { createMockDb, type MockPrismaClient } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import { auditRepository } from "./audit.repository";
 

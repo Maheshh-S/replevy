@@ -1,4 +1,4 @@
-import { createMockDb, type MockPrismaClient } from "@reimbursex/test-utils";
+import { createMockDb, type MockPrismaClient } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import { settingsRepository } from "./settings.repository";
 

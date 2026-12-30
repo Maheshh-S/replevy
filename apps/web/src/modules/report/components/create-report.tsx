@@ -24,7 +24,7 @@ import {
 	SheetTitle,
 	Skeleton,
 	Textarea,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { PlusIcon } from "lucide-react";
 import Link from "next/link";

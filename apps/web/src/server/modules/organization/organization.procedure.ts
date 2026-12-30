@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import type { PlatformOrganizationServiceContext } from "./organization.platform-service";
 import type { OrganizationServiceContext } from "./organization.service";
 

@@ -12,7 +12,7 @@ import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";

@@ -1,4 +1,4 @@
-import { Prisma } from "@reimbursex/db";
+import { Prisma } from "@replevy/db";
 import { describe, expect, it } from "vitest";
 import { decimalToNumber, nullableDecimalToNumber } from "./money";
 

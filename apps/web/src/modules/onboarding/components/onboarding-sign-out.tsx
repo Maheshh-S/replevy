@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@reimbursex/ui";
+import { Button } from "@replevy/ui";
 import { LogOutIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

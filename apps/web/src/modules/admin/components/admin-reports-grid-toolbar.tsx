@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReportStatus } from "@reimbursex/db";
-import { Button } from "@reimbursex/ui";
+import type { ReportStatus } from "@replevy/db";
+import { Button } from "@replevy/ui";
 import type { ColumnFiltersState, Table } from "@tanstack/react-table";
 import { ListFilterIcon, Settings2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";

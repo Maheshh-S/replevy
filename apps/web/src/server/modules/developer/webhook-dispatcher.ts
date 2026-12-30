@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { assertSafeExternalUrlAsync } from "@/server/shared/url-safety";
 
 export type WebhookEventName =

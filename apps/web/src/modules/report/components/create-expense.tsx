@@ -22,7 +22,7 @@ import {
 	SheetHeader,
 	SheetTitle,
 	Textarea,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { formatDate, isValid, parse } from "date-fns";
 import { CarIcon, ReceiptIcon, UtensilsIcon, XIcon } from "lucide-react";

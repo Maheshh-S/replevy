@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, buttonVariants } from "@reimbursex/ui";
+import { Badge, buttonVariants } from "@replevy/ui";
 import { ArrowRightIcon, CheckCircle2Icon, XCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -109,7 +109,7 @@ export default function GstinValidatorPage() {
 		name: "Free Indian GSTIN Mod-36 Validator — Replevy",
 		applicationCategory: "FinanceApplication",
 		operatingSystem: "Web",
-		url: "https://reimbursex.maheshs.tech/tools/gstin-validator",
+		url: "https://replevy.maheshs.tech/tools/gstin-validator",
 		offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
 	};
 

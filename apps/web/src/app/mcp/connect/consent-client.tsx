@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@reimbursex/ui";
+import { Button } from "@replevy/ui";
 import { CheckCircle2Icon, Loader2Icon, ShieldCheckIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { fireParticleBurst } from "@/components/motion";

@@ -7,7 +7,7 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { Navbar } from "@/components/navbar";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";

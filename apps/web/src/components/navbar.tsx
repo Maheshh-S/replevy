@@ -1,4 +1,4 @@
-import { SidebarTrigger } from "@reimbursex/ui";
+import { SidebarTrigger } from "@replevy/ui";
 import { cn } from "@/lib/utils";
 
 function Navbar({

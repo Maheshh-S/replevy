@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { type DeepMockProxy, mockDeep } from "vitest-mock-extended";
 
 export type MockPrismaClient = DeepMockProxy<PrismaClient>;

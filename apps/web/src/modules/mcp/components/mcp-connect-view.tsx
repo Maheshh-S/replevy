@@ -14,7 +14,7 @@ import {
 	TabsContent,
 	TabsList,
 	TabsTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import {
 	ActivityIcon,
 	CheckCircle2Icon,

@@ -1,4 +1,4 @@
-import type { CostUnitStatus, Prisma, PrismaClient } from "@reimbursex/db";
+import type { CostUnitStatus, Prisma, PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { type CostUnitSortField, NO_COST_UNIT_GROUP } from "@/lib/consts";
 import {

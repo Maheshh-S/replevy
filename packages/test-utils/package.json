@@ -1,5 +1,5 @@
 {
-	"name": "@reimbursex/test-utils",
+	"name": "@replevy/test-utils",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -12,13 +12,13 @@
 	},
 	"dependencies": {
 		"@trpc/server": "^11.0.0",
-		"@reimbursex/db": "workspace:*",
+		"@replevy/db": "workspace:*",
 		"vitest": "^3.0.4",
 		"vitest-mock-extended": "^3.1.1"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.2.5",
-		"@reimbursex/typescript-config": "workspace:*",
+		"@replevy/typescript-config": "workspace:*",
 		"typescript": "^5.8.2"
 	}
 }

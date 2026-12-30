@@ -1,4 +1,4 @@
-import type { ReportStatus } from "@reimbursex/db";
+import type { ReportStatus } from "@replevy/db";
 
 /**
  * Allowed **admin** status overrides. Broader than the owner submit flow: admins

@@ -1,4 +1,4 @@
-import type { NotificationPreference, ReportStatus } from "@reimbursex/db";
+import type { NotificationPreference, ReportStatus } from "@replevy/db";
 import { EventBus } from "@/server/shared/events/bus";
 
 export type ReportSubmittedEvent = {

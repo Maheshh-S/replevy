@@ -8,7 +8,7 @@ import {
 	FieldDescription,
 	FieldTitle,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format } from "date-fns";
 import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";

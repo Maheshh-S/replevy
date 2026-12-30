@@ -1,5 +1,5 @@
 import { Text } from "@react-email/components";
-import { createAppTranslator } from "@reimbursex/i18n";
+import { createAppTranslator } from "@replevy/i18n";
 import { EmailLayout } from "../components/email-layout";
 
 interface ReportSubmittedEmailProps {

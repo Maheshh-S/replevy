@@ -1,4 +1,4 @@
-import type { CostUnit, Report as ReportPrimitive, User } from "@reimbursex/db";
+import type { CostUnit, Report as ReportPrimitive, User } from "@replevy/db";
 
 export type ListReport = ReportPrimitive & {
 	sum: number;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@reimbursex/ui";
+import { Skeleton } from "@replevy/ui";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useReportStatusLabel } from "@/lib/i18n-labels";

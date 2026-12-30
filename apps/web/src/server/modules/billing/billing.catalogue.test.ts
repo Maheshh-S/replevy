@@ -18,7 +18,7 @@ function price(overrides: Record<string, unknown> = {}) {
 		currency: "eur",
 		unit_amount: 1900,
 		recurring: { interval: "month", interval_count: 1 },
-		metadata: { reimbursex_tier: "M", reimbursex_seats: "25" },
+		metadata: { replevy_tier: "M", replevy_seats: "25" },
 		...overrides,
 	};
 }
@@ -59,15 +59,15 @@ describe("tierFromPrice", () => {
 
 	it("ignores a price naming a tier but no seat count", () => {
 		expect(
-			tierFromPrice(price({ metadata: { reimbursex_tier: "M" } }) as never),
+			tierFromPrice(price({ metadata: { replevy_tier: "M" } }) as never),
 		).toBeNull();
 	});
 
 	it("ignores a seat count that is not a whole positive number", () => {
-		for (const reimbursex_seats of ["", "lots", "0", "-5", "2.5"]) {
+		for (const replevy_seats of ["", "lots", "0", "-5", "2.5"]) {
 			expect(
 				tierFromPrice(
-					price({ metadata: { reimbursex_tier: "M", reimbursex_seats } }) as never,
+					price({ metadata: { replevy_tier: "M", replevy_seats } }) as never,
 				),
 			).toBeNull();
 		}
@@ -80,7 +80,7 @@ describe("tierFromPrice", () => {
 		expect(
 			tierFromPrice(
 				price({
-					metadata: { reimbursex_tier: "XL", reimbursex_seats: "9999999999" },
+					metadata: { replevy_tier: "XL", replevy_seats: "9999999999" },
 				}) as never,
 			),
 		).toBeNull();
@@ -90,7 +90,7 @@ describe("tierFromPrice", () => {
 		expect(
 			tierFromPrice(
 				price({
-					metadata: { reimbursex_tier: "XL", reimbursex_seats: "2147483647" },
+					metadata: { replevy_tier: "XL", replevy_seats: "2147483647" },
 				}) as never,
 			),
 		).toMatchObject({ seatLimit: 2_147_483_647 });
@@ -110,7 +110,7 @@ describe("tierFromPrice", () => {
 				price({
 					id: "price_xl_acme",
 					unit_amount: 249_00,
-					metadata: { reimbursex_tier: "XL Acme", reimbursex_seats: "400" },
+					metadata: { replevy_tier: "XL Acme", replevy_seats: "400" },
 				}) as never,
 			),
 		).toMatchObject({ name: "XL Acme", seatLimit: 400, amount: 24_900 });
@@ -123,7 +123,7 @@ describe("listTiers", () => {
 			price({
 				id: "price_s",
 				unit_amount: 900,
-				metadata: { reimbursex_tier: "S", reimbursex_seats: "10" },
+				metadata: { replevy_tier: "S", replevy_seats: "10" },
 			}),
 			price({ id: "price_unrelated", metadata: { some_other_product: "yes" } }),
 		]);
@@ -145,17 +145,17 @@ describe("listTiers", () => {
 			price({
 				id: "price_l",
 				unit_amount: 4900,
-				metadata: { reimbursex_tier: "L", reimbursex_seats: "50" },
+				metadata: { replevy_tier: "L", replevy_seats: "50" },
 			}),
 			price({
 				id: "price_s",
 				unit_amount: 900,
-				metadata: { reimbursex_tier: "S", reimbursex_seats: "10" },
+				metadata: { replevy_tier: "S", replevy_seats: "10" },
 			}),
 			price({
 				id: "price_m",
 				unit_amount: 1900,
-				metadata: { reimbursex_tier: "M", reimbursex_seats: "25" },
+				metadata: { replevy_tier: "M", replevy_seats: "25" },
 			}),
 		]);
 
@@ -180,7 +180,7 @@ describe("listTiers", () => {
 				price({
 					id: "price_s",
 					unit_amount: 900,
-					metadata: { reimbursex_tier: "S", reimbursex_seats: "10" },
+					metadata: { replevy_tier: "S", replevy_seats: "10" },
 				}),
 			],
 			[price({ id: "price_m" })],
@@ -344,9 +344,9 @@ describe("listTiers scoping", () => {
 			id: "price_xl_acme",
 			unit_amount: 249_00,
 			metadata: {
-				reimbursex_tier: "XL Acme",
-				reimbursex_seats: "400",
-				reimbursex_org: organizationId,
+				replevy_tier: "XL Acme",
+				replevy_seats: "400",
+				replevy_org: organizationId,
 			},
 		});
 	}

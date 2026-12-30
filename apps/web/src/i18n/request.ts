@@ -3,7 +3,7 @@ import {
 	getMessages,
 	type Locale,
 	locales,
-} from "@reimbursex/i18n";
+} from "@replevy/i18n";
 import { cookies, headers } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
 import { logger } from "@/lib/logger";

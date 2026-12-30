@@ -1,4 +1,4 @@
-import type { Prisma, PrismaClient, ReportStatus } from "@reimbursex/db";
+import type { Prisma, PrismaClient, ReportStatus } from "@replevy/db";
 import {
 	foodDetailSelect,
 	travelDetailSelect,

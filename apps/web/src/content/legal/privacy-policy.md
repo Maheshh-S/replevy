@@ -1,19 +1,19 @@
 ---
 title: Privacy Policy
 version: 2026-11-30
-summary: How ReimburseX collects, processes, and protects personal and financial data in accordance with Indian data protection standards.
+summary: How Replevy collects, processes, and protects personal and financial data in accordance with Indian data protection standards.
 ---
 
 # Privacy Policy
 
 ## 1. Data Controller
 
-ReimburseX is operated by Mahesh S (Bengaluru, India).  
+Replevy is operated by Mahesh S (Bengaluru, India).  
 For privacy inquiries, contact: [support@maheshs.site](mailto:support@maheshs.site).
 
 ## 2. Data We Process
 
-When you use ReimburseX, we process only the information required to operate the expense management workflow:
+When you use Replevy, we process only the information required to operate the expense management workflow:
 
 - **Account Information**: Your name, email address, and authentication metadata.
 - **Expense Reports & Receipts**: Titles, descriptions, amounts in INR (`₹`), travel distances, meal allowances, and uploaded receipt attachments.

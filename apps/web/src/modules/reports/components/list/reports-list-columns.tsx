@@ -1,5 +1,5 @@
-import type { CostUnit, ReportStatus, User } from "@reimbursex/db";
-import { createAppTranslator } from "@reimbursex/i18n";
+import type { CostUnit, ReportStatus, User } from "@replevy/db";
+import { createAppTranslator } from "@replevy/i18n";
 import {
 	Avatar,
 	AvatarFallback,
@@ -10,7 +10,7 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import type { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import {

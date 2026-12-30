@@ -1,5 +1,5 @@
 import "server-only";
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import type Stripe from "stripe";
 import { logger } from "@/lib/logger";
 import { ROUTES } from "@/lib/routes";
@@ -55,7 +55,7 @@ export function isTrialStartedFor(
 ): boolean {
 	const metadata = subscription.metadata ?? {};
 	return (
-		metadata.reimbursex_trial === "true" &&
+		metadata.replevy_trial === "true" &&
 		metadata.organizationId === organizationId
 	);
 }
@@ -110,7 +110,7 @@ export async function startTrial(
 				// The organization so support can answer "whose is this?" without
 				// following it to its customer, and the trial tag so the webhook
 				// can recognise it (see `isTrialStartedFor`).
-				metadata: { organizationId: args.organizationId, reimbursex_trial: "true" },
+				metadata: { organizationId: args.organizationId, replevy_trial: "true" },
 			},
 			// One trial per organization, whatever retries: a request that timed
 			// out after Stripe created the subscription returns that subscription

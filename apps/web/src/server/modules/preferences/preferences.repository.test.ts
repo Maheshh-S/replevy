@@ -1,5 +1,5 @@
-import { NotificationPreference } from "@reimbursex/db";
-import { createMockDb, type MockPrismaClient } from "@reimbursex/test-utils";
+import { NotificationPreference } from "@replevy/db";
+import { createMockDb, type MockPrismaClient } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import { preferencesRepository } from "./preferences.repository";
 

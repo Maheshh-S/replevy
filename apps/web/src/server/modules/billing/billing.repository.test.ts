@@ -1,4 +1,4 @@
-import { createMockDb } from "@reimbursex/test-utils";
+import { createMockDb } from "@replevy/test-utils";
 import { describe, expect, it } from "vitest";
 import { billingRepository } from "./billing.repository";
 

@@ -21,7 +21,7 @@ Replevy is a multi-tenant Indian expense & reimbursement platform engineered as 
 | **PDF Sidecar Service** | Hono + PDFKit | Generates formatted INR (`₹`) expense report PDFs over an authenticated internal API (`INTERNAL_API_SECRET`) | [`apps/api`](../apps/api) |
 | **Database & ORM** | Neon PostgreSQL + Prisma 7 | Multi-tenant schema (`Organization`, `Member`, `CostUnitGroup`, `CostUnit`, `Report`, `Expense`, `Attachment`, `AuditEvent`) | [`packages/db`](../packages/db) |
 | **Object Storage** | Neon S3 (`@aws-sdk/client-s3`) | Stores uploaded Indian GST invoices & petrol/restaurant bills under `attachment/{orgId}/{uuid}.{ext}` | [`apps/web/src/server/storage`](../apps/web/src/server/storage) |
-| **Field Encryption** | AES-256-GCM (`@reimbursex/encryption`) | Encrypts sensitive Indian UPI IDs and Bank Account / IFSC strings at rest | [`packages/encryption`](../packages/encryption) |
+| **Field Encryption** | AES-256-GCM (`@replevy/encryption`) | Encrypts sensitive Indian UPI IDs and Bank Account / IFSC strings at rest | [`packages/encryption`](../packages/encryption) |
 | **Transactional Email** | Resend + React Email | Sends Magic Link sign-in emails, club invitations, and status notifications | [`packages/email`](../packages/email) |
 
 ---

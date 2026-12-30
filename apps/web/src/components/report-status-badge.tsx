@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReportStatus } from "@reimbursex/db";
-import { StatusBadge } from "@reimbursex/ui";
+import type { ReportStatus } from "@replevy/db";
+import { StatusBadge } from "@replevy/ui";
 import type React from "react";
 
 import { useReportStatusLabel } from "@/lib/i18n-labels";

@@ -1,4 +1,4 @@
-import { createMockDb, expectTRPCErrorCode } from "@reimbursex/test-utils";
+import { createMockDb, expectTRPCErrorCode } from "@replevy/test-utils";
 import { describe, expect, it } from "vitest";
 import { completeOnboarding } from "./onboarding.service";
 

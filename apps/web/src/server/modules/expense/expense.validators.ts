@@ -1,4 +1,4 @@
-import { ExpenseType } from "@reimbursex/db/enums";
+import { ExpenseType } from "@replevy/db/enums";
 import { isValid, parse } from "date-fns";
 import z from "zod";
 import {

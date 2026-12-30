@@ -1,4 +1,4 @@
-import { Prisma, type PrismaClient, ReportStatus } from "@reimbursex/db";
+import { Prisma, type PrismaClient, ReportStatus } from "@replevy/db";
 import { nullableDecimalToNumber } from "@/server/shared/money";
 import type { Granularity } from "./dashboard.dto";
 

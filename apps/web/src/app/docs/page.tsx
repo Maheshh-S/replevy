@@ -103,7 +103,7 @@ export default function DocsPage() {
 							<li>
 								<strong className="font-medium text-ink-roast">MCP Endpoint:</strong>{" "}
 								<code className="rounded bg-primary/[0.06] px-1.5 py-0.5 font-mono text-ink-roast text-xs">
-									https://reimbursex.maheshs.tech/api/mcp
+									https://replevy.maheshs.tech/api/mcp
 								</code>
 							</li>
 							<li>
@@ -153,7 +153,7 @@ export default function DocsPage() {
 							</li>
 						</ul>
 						<pre className="mt-4 overflow-x-auto rounded-[16px] bg-primary/[0.05] p-5 font-mono text-ink-roast text-xs">
-							{`curl -X POST https://reimbursex.maheshs.tech/api/mcp \\
+							{`curl -X POST https://replevy.maheshs.tech/api/mcp \\
   -H "Authorization: Bearer <your_mcp_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`}

@@ -1,6 +1,6 @@
-import type { ReportStatus } from "@reimbursex/db";
-import { reportStatusKeys } from "@reimbursex/i18n";
-import { Button } from "@reimbursex/ui";
+import type { ReportStatus } from "@replevy/db";
+import { reportStatusKeys } from "@replevy/i18n";
+import { Button } from "@replevy/ui";
 import type { Table } from "@tanstack/react-table";
 import { format } from "date-fns";
 import { Settings2Icon } from "lucide-react";

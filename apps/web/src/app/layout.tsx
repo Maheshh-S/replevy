@@ -1,6 +1,6 @@
 import "@/styles/globals.css";
 
-import { isRtlLocale } from "@reimbursex/i18n";
+import { isRtlLocale } from "@replevy/i18n";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from "next";
 import {
@@ -19,7 +19,7 @@ import { TRPCReactProvider } from "@/trpc/react";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech",
+		process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech",
 	),
 	title: {
 		default: "Replevy — Expense & Reimbursement Platform for Modern Teams",

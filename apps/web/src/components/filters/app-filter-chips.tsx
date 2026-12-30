@@ -1,6 +1,6 @@
 "use client";
 
-import { FilterChipBuilder, RangeFilter } from "@reimbursex/ui";
+import { FilterChipBuilder, RangeFilter } from "@replevy/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCurrency } from "@/components/currency-provider";

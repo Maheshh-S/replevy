@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, SheetTrigger } from "@reimbursex/ui";
+import { Button, SheetTrigger } from "@replevy/ui";
 import { FilterIcon, PlusIcon, TrafficConeIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";

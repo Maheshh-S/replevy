@@ -7,7 +7,7 @@ import {
 	FieldLabel,
 	Input,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";

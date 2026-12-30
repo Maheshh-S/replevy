@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@reimbursex/db";
-import { ReportStatus } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
+import { ReportStatus } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { env } from "@/env";
 import { expenseTypeLabel, reportStatusLabel } from "@/lib/i18n-labels";

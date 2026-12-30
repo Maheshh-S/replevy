@@ -1,5 +1,5 @@
 {
-	"extends": "@reimbursex/typescript-config/nextjs.json",
+	"extends": "@replevy/typescript-config/nextjs.json",
 	"compilerOptions": {
 		"baseUrl": ".",
 		"paths": {

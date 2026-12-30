@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@reimbursex/ui";
+import { buttonVariants } from "@replevy/ui";
 import { ArrowRightIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";

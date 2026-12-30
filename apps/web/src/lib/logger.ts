@@ -1,7 +1,7 @@
 import "server-only";
 
 import { Appsignal } from "@appsignal/nodejs";
-import { createLogger, type LogFields, type Logger } from "@reimbursex/logger";
+import { createLogger, type LogFields, type Logger } from "@replevy/logger";
 import { toLogAttributes } from "@/lib/log-redaction";
 
 /** Group all web logs land in on AppSignal. */

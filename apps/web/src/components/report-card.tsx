@@ -1,4 +1,4 @@
-import type { Report } from "@reimbursex/db";
+import type { Report } from "@replevy/db";
 import {
 	Card,
 	CardContent,
@@ -6,7 +6,7 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { format } from "date-fns";
 import Link from "next/link";
 import { cn } from "@/lib/utils";

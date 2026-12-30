@@ -43,7 +43,7 @@ All variables below are validated in [`apps/web/src/env.js`](../apps/web/src/env
 - **Current State:** Schema & service implemented (`packages/db/prisma/schema/joining.prisma` and `apps/web/src/server/modules/joining/`).
 - **Capability:** Automatically enrolls new users whose verified email domain matches (e.g., `*@vviet.edu.in`) into their respective club/organization on first sign-in without manual invites.
 
-### E. Multi-Language Localization (`@reimbursex/i18n`)
+### E. Multi-Language Localization (`@replevy/i18n`)
 - **Current State:** Locked to pure English (`en`) for clarity.
 - **Capability:** Message-parity-checked i18n pipeline (`bun run check` verifies 1,133 keys) ready to add regional Indian languages (Kannada, Hindi, Tamil) or international locales.
 

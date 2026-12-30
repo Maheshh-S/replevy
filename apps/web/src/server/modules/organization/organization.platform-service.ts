@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { createOrganizationSlug } from "@/lib/organization";
 import { mapPrismaError } from "@/server/shared/errors";

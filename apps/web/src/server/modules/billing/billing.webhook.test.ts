@@ -1,4 +1,4 @@
-import { createMockDb } from "@reimbursex/test-utils";
+import { createMockDb } from "@replevy/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handleStripeEvent, type WebhookDependencies } from "./billing.webhook";
 
@@ -19,7 +19,7 @@ function price(overrides: Record<string, unknown> = {}) {
 		currency: "eur",
 		unit_amount: 1900,
 		recurring: { interval: "month", interval_count: 1 },
-		metadata: { reimbursex_tier: "M", reimbursex_seats: "25" },
+		metadata: { replevy_tier: "M", replevy_seats: "25" },
 		...overrides,
 	};
 }
@@ -398,7 +398,7 @@ describe("handleStripeEvent tier resolution", () => {
 							current_period_end: PERIOD_END,
 							price: price({
 								id: "price_xl_acme",
-								metadata: { reimbursex_tier: "XL Acme", reimbursex_seats: "400" },
+								metadata: { replevy_tier: "XL Acme", replevy_seats: "400" },
 							}),
 						},
 					],
@@ -534,7 +534,7 @@ describe("handleStripeEvent: a trial Replevy started", () => {
 		const d = deps({
 			subscription: {
 				status: "trialing",
-				metadata: { organizationId: "org_1", reimbursex_trial: "true" },
+				metadata: { organizationId: "org_1", replevy_trial: "true" },
 			},
 		});
 
@@ -564,7 +564,7 @@ describe("handleStripeEvent: a trial Replevy started", () => {
 		const d = deps({
 			subscription: {
 				status: "active",
-				metadata: { organizationId: "org_1", reimbursex_trial: "true" },
+				metadata: { organizationId: "org_1", replevy_trial: "true" },
 			},
 		});
 
@@ -580,7 +580,7 @@ describe("handleStripeEvent: a trial Replevy started", () => {
 		const d = deps({
 			subscription: {
 				status: "trialing",
-				metadata: { organizationId: "org_other", reimbursex_trial: "true" },
+				metadata: { organizationId: "org_other", replevy_trial: "true" },
 			},
 		});
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, SheetBody, SheetFooter, Skeleton } from "@reimbursex/ui";
+import { Button, SheetBody, SheetFooter, Skeleton } from "@replevy/ui";
 import { useTranslations } from "next-intl";
 
 function SheetFormSkeleton({ fieldCount }: { fieldCount: number }) {

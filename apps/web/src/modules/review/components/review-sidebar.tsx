@@ -10,7 +10,7 @@ import {
 	Property,
 	PropertyLabel,
 	PropertyValue,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { formatDistanceToNow } from "date-fns";
 import {
 	CalendarPlusIcon,

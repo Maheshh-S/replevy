@@ -1,4 +1,4 @@
-import { Skeleton } from "@reimbursex/ui";
+import { Skeleton } from "@replevy/ui";
 
 const SKELETON_ROW_KEYS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 

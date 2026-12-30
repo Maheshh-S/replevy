@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { orgAdminProcedure, orgProcedure } from "@/server/api/trpc";

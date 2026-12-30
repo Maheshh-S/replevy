@@ -1,5 +1,5 @@
 {
-	"name": "@reimbursex/email",
+	"name": "@replevy/email",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
@@ -20,7 +20,7 @@
 	"dependencies": {
 		"@react-email/components": "1.0.4",
 		"@react-email/render": "2.0.4",
-		"@reimbursex/i18n": "workspace:*"
+		"@replevy/i18n": "workspace:*"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.2.5",
@@ -28,7 +28,7 @@
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
 		"@vitejs/plugin-react": "^4.3.4",
-		"@reimbursex/typescript-config": "workspace:*",
+		"@replevy/typescript-config": "workspace:*",
 		"react": "^19.2.3",
 		"react-dom": "^19.2.3",
 		"react-email": "5.2.5",

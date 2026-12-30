@@ -9,7 +9,7 @@ import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { formatDate as formatDateFn } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

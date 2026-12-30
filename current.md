@@ -697,3 +697,19 @@
   - `bun run check`: 9/9 tasks passed (`messages parity ok (1261 keys across 7 locales)`).
   - `bun run typecheck`: 15/15 tasks passed (skipped `next build` per localhost workflow).
   - Committed locally.
+
+---
+
+## Entry 25 — Full Monorepo, Codebase & Vercel Rebrand to Replevy (`@replevy/*`)
+
+- **Why**:
+  1. Complete the brand transition from `ReimburseX` / `@reimbursex/*` to **Replevy** (`@replevy/*`) across all workspace packages, source imports, agentic/SEO routes, legal markdown, email templates, PDF sidecar, Docker/CI configs, documentation, and Vercel project/domain configuration.
+- **How Implemented**:
+  - **Workspace & Codebase (`350` files)**: Renamed all 10 workspace packages (`@reimbursex/*` → `@replevy/*`), regenerated `bun.lock` via `bun install`, converted all `ReimburseX`/`reimbursex` identifiers in `apps/web`, `apps/api`, `packages/*`, `.github/workflows/build-images.yml`, `docker-compose.yml`, `README.md`, `DESIGN.md`, and `docs/*.md`, removed stale `.playwright-mcp/` logs, and removed the obsolete compare redirect block in `apps/web/next.config.js`.
+  - **Vercel (`prj_95qqncLb9DRty6u9p3sEiIhUR3uI`)**: Renamed Vercel project `web` → `replevy`, added & verified custom domain `replevy.maheshs.tech` (`configuredBy: "A"`, `misconfigured: false`), and updated `BETTER_AUTH_URL` to `https://replevy.maheshs.tech` for `production` and `preview`.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed (`messages parity ok (1261 keys across 7 locales)`).
+  - `bun run typecheck`: 15/15 tasks passed.
+  - `bun run test`: 11/11 tasks passed (`65/65` test files, `650/650` tests in `@replevy/web`).
+  - `bun run --filter=@replevy/web build`: `next build` compiled and generated all 68 static/dynamic routes cleanly in 20.25s.
+  - Committed and pushed to `origin`.

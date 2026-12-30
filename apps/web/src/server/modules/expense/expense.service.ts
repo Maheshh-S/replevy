@@ -1,4 +1,4 @@
-import { ExpenseType, type Prisma, type PrismaClient } from "@reimbursex/db";
+import { ExpenseType, type Prisma, type PrismaClient } from "@replevy/db";
 import { TRPCError } from "@trpc/server";
 import type { z } from "zod";
 import { roundToCents } from "@/lib/utils";

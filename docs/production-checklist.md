@@ -10,7 +10,7 @@ Use this checklist when moving from the **50–60 user beta** (`sk_test_...` / `
 | :--- | :--- | :--- |
 | `STRIPE_SECRET_KEY` | `sk_test_...` | Replace with **Live** `sk_live_...` from Stripe Dashboard |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` (test) | Create live webhook pointing to `https://replevy.maheshs.tech/api/billing/webhook` and paste live `whsec_...` |
-| `BILLING_ENABLED` | `true` | Keep `true` (ensure live Stripe prices carry `reimbursex_tier`, `reimbursex_seats`, `reimbursex_trial`) |
+| `BILLING_ENABLED` | `true` | Keep `true` (ensure live Stripe prices carry `replevy_tier`, `replevy_seats`, `replevy_trial`) |
 | `RAZORPAY_KEY_ID` | `rzp_test_...` | Replace with **Live** `rzp_live_...` |
 | `RAZORPAY_KEY_SECRET` | Test secret | Replace with **Live** Razorpay Key Secret |
 | `APPSIGNAL_*` | Live (`replevy-web`) | Already production-ready |

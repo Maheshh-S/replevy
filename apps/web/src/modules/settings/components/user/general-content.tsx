@@ -1,6 +1,6 @@
 "use client";
 
-import { locales } from "@reimbursex/i18n";
+import { locales } from "@replevy/i18n";
 import {
 	Avatar,
 	AvatarFallback,
@@ -12,7 +12,7 @@ import {
 	FieldLabel,
 	Input,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

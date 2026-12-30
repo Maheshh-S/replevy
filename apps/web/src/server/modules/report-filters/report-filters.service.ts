@@ -1,4 +1,4 @@
-import type { CostUnitColor, PrismaClient } from "@reimbursex/db";
+import type { CostUnitColor, PrismaClient } from "@replevy/db";
 import {
 	type ReportFiltersRepository,
 	reportFiltersRepository,

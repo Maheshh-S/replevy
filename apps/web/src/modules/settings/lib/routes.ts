@@ -1,6 +1,6 @@
 "use client";
 
-import { createAppTranslator } from "@reimbursex/i18n";
+import { createAppTranslator } from "@replevy/i18n";
 import {
 	BanknoteIcon,
 	BellIcon,

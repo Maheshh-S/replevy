@@ -1,4 +1,4 @@
-import type { CostUnitColor } from "@reimbursex/db";
+import type { CostUnitColor } from "@replevy/db";
 
 type CostUnitColors = Record<CostUnitColor, { fill: string; text: string }>;
 

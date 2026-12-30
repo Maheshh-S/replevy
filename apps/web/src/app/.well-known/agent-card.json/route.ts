@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server";
 
 export function GET() {
-	const baseUrl =
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
+	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
 
 	return NextResponse.json(
 		{
-			name: "ReimburseX",
+			name: "Replevy",
 			description:
 				"Global multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP with zero server-side AI cost.",
 			url: baseUrl,
 			version: "2.0.0",
 			provider: {
-				organization: "ReimburseX",
+				organization: "Replevy",
 				email: "maheshdotwork@gmail.com",
 				url: baseUrl,
 			},

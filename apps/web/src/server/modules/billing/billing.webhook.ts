@@ -1,5 +1,5 @@
 import "server-only";
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import type Stripe from "stripe";
 import { logger } from "@/lib/logger";
 import { isUniqueConstraintError } from "@/server/shared/errors";

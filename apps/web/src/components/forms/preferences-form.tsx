@@ -1,6 +1,6 @@
 "use client";
 
-import { NotificationPreference } from "@reimbursex/db/enums";
+import { NotificationPreference } from "@replevy/db/enums";
 import {
 	Button,
 	Field,
@@ -11,7 +11,7 @@ import {
 	Label,
 	RadioGroup,
 	RadioGroupItem,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";

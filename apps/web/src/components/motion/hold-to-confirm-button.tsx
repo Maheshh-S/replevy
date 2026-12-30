@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, type buttonVariants } from "@reimbursex/ui";
+import { Button, type buttonVariants } from "@replevy/ui";
 import type { VariantProps } from "class-variance-authority";
 import { motion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";

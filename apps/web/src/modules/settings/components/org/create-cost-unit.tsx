@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as DialogPrimitive, Radio, RadioGroup } from "@base-ui/react";
-import type { CostUnitGroup } from "@reimbursex/db";
+import type { CostUnitGroup } from "@replevy/db";
 import {
 	Button,
 	Field,
@@ -26,7 +26,7 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { useSuspenseQueries } from "@tanstack/react-query";
 import { InfoIcon, LoaderIcon } from "lucide-react";

@@ -12,6 +12,6 @@ export interface LegalDocumentDefinition extends LegalDocumentVersionSnapshot {
 export interface LegalReleaseDefinition {
 	version: string;
 	publishedAt: string;
-	acceptanceType: import("@reimbursex/db").LegalAcceptanceType;
+	acceptanceType: import("@replevy/db").LegalAcceptanceType;
 	documents: readonly LegalDocumentDefinition[];
 }

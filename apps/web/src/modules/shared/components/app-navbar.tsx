@@ -5,7 +5,7 @@ import {
 	buttonVariants,
 	SheetTrigger,
 	SidebarTrigger,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { CirclePlusIcon, SettingsIcon } from "lucide-react";
 import Link from "next/link";
 import { BetaFeedbackButton } from "@/components/beta-feedback-button";

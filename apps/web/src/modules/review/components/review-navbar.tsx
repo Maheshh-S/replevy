@@ -13,7 +13,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import {
 	CreditCardIcon,
 	EllipsisIcon,

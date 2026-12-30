@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input } from "@reimbursex/ui";
+import { Button, Input } from "@replevy/ui";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";

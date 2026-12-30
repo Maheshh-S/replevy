@@ -1,5 +1,5 @@
 {
-	"extends": "@reimbursex/typescript-config/base.json",
+	"extends": "@replevy/typescript-config/base.json",
 	"compilerOptions": {
 		"rootDir": "src",
 		"types": ["bun"]

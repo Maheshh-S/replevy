@@ -17,7 +17,7 @@ import {
 	FieldLabel,
 	Input,
 	Skeleton,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
 import { LoaderIcon, PlusIcon } from "lucide-react";

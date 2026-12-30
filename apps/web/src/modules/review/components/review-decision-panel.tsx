@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReportStatus } from "@reimbursex/db";
+import type { ReportStatus } from "@replevy/db";
 import {
 	Button,
 	DropdownMenu,
@@ -9,7 +9,7 @@ import {
 	DropdownMenuTrigger,
 	Input,
 	Textarea,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import { EllipsisIcon, Share2Icon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";

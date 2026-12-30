@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@reimbursex/db";
+import type { PrismaClient } from "@replevy/db";
 import type { PreferencesServiceContext } from "./preferences.service";
 
 type PreferencesRequestContext = {

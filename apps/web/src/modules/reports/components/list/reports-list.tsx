@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReportStatus } from "@reimbursex/db";
+import type { ReportStatus } from "@replevy/db";
 import {
 	Button,
 	SheetTrigger,
@@ -11,7 +11,7 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@reimbursex/ui";
+} from "@replevy/ui";
 import {
 	type ColumnFiltersState,
 	type ExpandedState,

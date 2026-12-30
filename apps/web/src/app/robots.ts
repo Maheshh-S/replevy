@@ -26,8 +26,7 @@ const DISALLOW_PRIVATE = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-	const baseUrl =
-		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech";
+	const baseUrl = process.env.BETTER_AUTH_URL ?? "https://replevy.maheshs.tech";
 	return {
 		rules: [
 			{

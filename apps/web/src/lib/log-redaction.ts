@@ -1,4 +1,4 @@
-import type { LogFields } from "@reimbursex/logger";
+import type { LogFields } from "@replevy/logger";
 
 /** Attribute shape AppSignal accepts: primitives only, no nested values. */
 export type LogAttributes = Record<string, string | number | boolean>;

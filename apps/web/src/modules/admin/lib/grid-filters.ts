@@ -1,4 +1,4 @@
-import type { ReportStatus } from "@reimbursex/db";
+import type { ReportStatus } from "@replevy/db";
 import type { ColumnFiltersState } from "@tanstack/react-table";
 import {
 	isDateRangeFilter,

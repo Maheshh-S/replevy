@@ -3,7 +3,7 @@ import {
 	Prisma,
 	type PrismaClient,
 	ReportStatus,
-} from "@reimbursex/db";
+} from "@replevy/db";
 import { reportRepository } from "@/server/modules/report";
 import { nullableDecimalToNumber } from "@/server/shared/money";
 import { type Granularity, MAX_BREAKDOWN_ROWS } from "./reporting.dto";

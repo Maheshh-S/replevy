@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@reimbursex/ui";
+import { Input } from "@replevy/ui";
 import type * as React from "react";
 
 export interface IbanInputProps

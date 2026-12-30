@@ -1,5 +1,5 @@
 import type { Dialog as DialogPrimitive } from "@base-ui/react";
-import type { Expense } from "@reimbursex/db";
+import type { Expense } from "@replevy/db";
 
 export type ClientExpense = Omit<Expense, "amount"> & {
 	amount: number;
