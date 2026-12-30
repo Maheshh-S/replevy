@@ -26,10 +26,10 @@ export default function MagicLinkEmail({
 				<Button
 					href={signInUrl}
 					style={{
-						backgroundColor: "#18181B",
+						backgroundColor: "#F73B20",
 						color: "#FFFFFF",
 						padding: "12px 24px",
-						borderRadius: "8px",
+						borderRadius: "10px",
 						fontWeight: 600,
 						fontSize: "14px",
 						textDecoration: "none",

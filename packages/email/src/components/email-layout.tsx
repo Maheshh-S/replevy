@@ -5,6 +5,7 @@ import {
 	Head,
 	Hr,
 	Html,
+	Img,
 	Preview,
 	Section,
 	Tailwind,
@@ -29,6 +30,7 @@ interface EmailLayoutProps {
  */
 export function EmailLayout({
 	preview,
+	logoUrl,
 	heading,
 	footer,
 	children,
@@ -39,36 +41,50 @@ export function EmailLayout({
 		<Html>
 			<Head />
 			<Tailwind config={{}}>
-				<Body className="bg-zinc-100 py-8 font-sans text-zinc-800">
+				<Body
+					className="py-8 font-sans"
+					style={{ backgroundColor: "#FAF8F7", color: "#360802" }}
+				>
 					<Preview>{preview}</Preview>
-					<Container className="mx-auto max-w-lg rounded-xl border border-zinc-200 bg-white px-8 py-8">
-						<Text className="m-0 font-bold text-xl text-zinc-900 tracking-tight">
-							Reimburse<span style={{ color: "#D97706" }}>X</span>
-						</Text>
-						<Text className="mt-8 mb-4 font-semibold text-2xl text-zinc-900">
+					<Container
+						className="mx-auto max-w-lg rounded-2xl bg-white px-8 py-8"
+						style={{ border: "1px solid #E7DCDB" }}
+					>
+						<Img
+							alt="Replevy"
+							height="32"
+							src={logoUrl}
+							style={{ display: "block", height: "32px", width: "auto" }}
+						/>
+						<Text
+							className="mt-8 mb-4 font-semibold text-2xl"
+							style={{ color: "#360802", letterSpacing: "-0.02em" }}
+						>
 							{heading}
 						</Text>
 						<Section>
 							{children}
-							<Text className="mt-6 text-sm text-zinc-600">
+							<Text className="mt-6 text-sm" style={{ color: "#6E4A45" }}>
 								{tShared.rich("supportPrompt", {
 									email: (chunks) => (
 										<Button
 											href="mailto:contact@maheshs.site"
-											style={{ color: "#D97706", textDecoration: "underline" }}
+											style={{ color: "#F73B20", textDecoration: "underline" }}
 										>
 											{chunks}
 										</Button>
 									),
 								})}
 							</Text>
-							<Text className="mt-4 text-sm text-zinc-700">
+							<Text className="mt-4 text-sm" style={{ color: "#360802" }}>
 								{tShared("regards")}
 								<br />
 								<strong>{tShared("team")}</strong>
 							</Text>
-							<Hr className="my-6 border-zinc-200" />
-							<Text className="text-xs text-zinc-500 leading-relaxed">{footer}</Text>
+							<Hr className="my-6" style={{ borderColor: "#E7DCDB" }} />
+							<Text className="text-xs leading-relaxed" style={{ color: "#8C6D68" }}>
+								{footer}
+							</Text>
 						</Section>
 					</Container>
 				</Body>

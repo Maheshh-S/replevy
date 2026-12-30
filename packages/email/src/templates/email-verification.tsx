@@ -22,8 +22,22 @@ export default function EmailVerificationEmail({
 		>
 			<Text>{t("greeting")}</Text>
 			<Text>{t("body")}</Text>
-			<Text>
-				<Button href={verifyUrl}>{t("cta")}</Button>
+			<Text className="my-6">
+				<Button
+					href={verifyUrl}
+					style={{
+						backgroundColor: "#F73B20",
+						color: "#FFFFFF",
+						padding: "12px 24px",
+						borderRadius: "10px",
+						fontWeight: 600,
+						fontSize: "14px",
+						textDecoration: "none",
+						display: "inline-block",
+					}}
+				>
+					{t("cta")}
+				</Button>
 			</Text>
 			<Text>{t("expiry")}</Text>
 		</EmailLayout>
