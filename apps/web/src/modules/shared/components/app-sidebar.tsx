@@ -25,7 +25,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type React from "react";
 import { ROUTES } from "@/lib/routes";
-import { AppSidebarMenu } from "./app-sidebar-menu";
+import { AppSidebarMenu, type SidebarOrganization } from "./app-sidebar-menu";
 import { TrialSidebarNotice } from "./trial-sidebar-notice";
 
 const t = createAppTranslator({ namespace: "modules.shared.sidebar" });
@@ -86,10 +86,14 @@ const sidebarItems = [
 function AppSidebar({
 	isOrgAdmin,
 	isOwner,
+	initialActiveOrg = null,
+	initialOrganizations = [],
 	...props
 }: React.ComponentProps<typeof Sidebar> & {
 	isOrgAdmin: boolean;
 	isOwner: boolean;
+	initialActiveOrg?: SidebarOrganization | null;
+	initialOrganizations?: SidebarOrganization[];
 }) {
 	const pathname = usePathname();
 
@@ -99,7 +103,11 @@ function AppSidebar({
 				className="flex h-11 items-center justify-center border-base-200 border-b p-0"
 				data-tour="org-switcher"
 			>
-				<AppSidebarMenu triggerClassName="h-11 hover:bg-base-100 px-4 rounded-none w-full" />
+				<AppSidebarMenu
+					initialActiveOrg={initialActiveOrg}
+					initialOrganizations={initialOrganizations}
+					triggerClassName="h-11 hover:bg-base-100 px-4 rounded-none w-full"
+				/>
 			</SidebarHeader>
 			<SidebarContent>
 				<SidebarGroup>

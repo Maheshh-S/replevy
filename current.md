@@ -729,3 +729,20 @@
   - `bun run check`: 9/9 tasks passed.
   - `bun run typecheck`: 15/15 tasks passed.
   - Production Vercel deployment on `main` verified `READY`.
+
+---
+
+## Entry 27 — SSR Organization Switcher, Non-Blocking Org Switch & MCP 300s Timeout Fix
+
+- **Why**:
+  1. Production screenshot showed `"Organization could not be loaded."` in the top-left sidebar even when dashboard data was loaded, because `AppSidebarMenu` ignored the server session and fired heavy uncached client Better Auth requests (`get-full-organization` + `list`) across `bom1 ↔ us-east-2` (~2.8s each).
+  2. Switching organizations ran two sequential DB roundtrips (`setActive` → `setLastActiveOrganization`), locked `switching.current = true` indefinitely on success, and forced a destructive full-page `window.location.reload()`.
+  3. Vercel production runtime errors showed **7× `Task timed out after 300 seconds`** on `GET /api/mcp` because the stateless Streamable HTTP MCP transport held idle SSE `GET` connections open until killed.
+- **How Implemented**:
+  - **SSR Org Switcher (`apps/web/src/app/(app)/layout.tsx`, `app-sidebar.tsx`, `app-sidebar-menu.tsx`)**: Resolved `activeMemberRole()` and a minimal Prisma membership list (`id`, `name`, `logo`) in parallel on the server and passed `initialActiveOrg` / `initialOrganizations` directly into `<AppSidebar>` → `<AppSidebarMenu>`, eliminating client auth waterfalls and `"Organization could not be loaded."` flashes.
+  - **Instant Soft Org Switching (`app-sidebar-menu.tsx`, `use-switch-organization.ts`)**: Added optimistic org header state + spinner + checkmark, moved `setLastActiveOrganization` to fire-and-forget after `setActive`, released `switching.current` in `finally`, and replaced `window.location.reload()` with `await queryClient.invalidateQueries()` + `router.refresh()`.
+  - **MCP Timeout Fix (`apps/web/src/app/api/mcp/route.ts`)**: Returned `405 Method Not Allowed` (`Allow: POST, OPTIONS`) immediately on `GET` and `DELETE` for the stateless Streamable HTTP server.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed.
+  - `bun run typecheck`: 15/15 tasks passed.
+  - Pushed to `origin/main` for production Vercel deploy.

@@ -93,14 +93,30 @@ export function OPTIONS() {
 	return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
 
-export async function GET(req: Request) {
-	return handleMcpRequest(req);
+// Stateless Streamable HTTP MCP server: reject GET/DELETE immediately so
+// serverless functions never hold idle SSE streams open until timeout (300s).
+export function GET() {
+	return withCors(
+		Response.json(
+			{
+				jsonrpc: "2.0",
+				error: {
+					code: -32000,
+					message: "Method not allowed. Use POST for stateless MCP requests.",
+				},
+				id: null,
+			},
+			{ status: 405, headers: { Allow: "POST, OPTIONS" } },
+		),
+	);
 }
 
 export async function POST(req: Request) {
 	return handleMcpRequest(req);
 }
 
-export async function DELETE(req: Request) {
-	return handleMcpRequest(req);
+export function DELETE() {
+	return withCors(
+		new Response(null, { status: 405, headers: { Allow: "POST, OPTIONS" } }),
+	);
 }
